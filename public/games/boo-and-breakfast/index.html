@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#20152d"><title>Boo &amp; Breakfast</title><link rel="stylesheet" href="style.css"><script defer src="game.js"></script></head>
+<body><main><header><div class="eyebrow">☾ &nbsp; THE MOONLIT INN</div><h1>Boo &amp; Breakfast</h1><div class="ledger"><span id="room"></span><span id="flames"></span><button id="mode" type="button" aria-pressed="false" title="Toggle relaxed mode">Relaxed: off</button></div></header>
+<section id="board" aria-label="Inn floor plan"></section>
+<div id="channels" aria-label="Kitchen hatches"></div>
+<div class="station"><div class="foods" aria-label="Tray selection" id="foods"></div><button id="turn" title="Swap left or right turn">↰ <span>Left</span></button><button id="launch">Serve ↑</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<details><summary>How to play</summary>Match the ghost’s dish. Pick a kitchen hatch, then tap a floor tile to place a single turn arrow. Swap its direction if needed. The dotted trail previews your shot. Walk through purple walls, but not dark furniture. Short routes stay hot. Keyboard: arrow keys move on the floor, Enter places the turn, and Space on a focused button activates it.</details><div id="record"></div>
+<section id="finish" hidden tabindex="-1"><div id="finishIcon"></div><h2 id="finishTitle"></h2><p id="finishText"></p><button id="again">Open the inn again</button></section></main></body></html>
