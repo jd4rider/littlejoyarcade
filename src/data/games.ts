@@ -22,6 +22,7 @@ export type Runtime =
   | 'PixiJS 8'
   | 'Three.js'
   | 'Godot 4'
+  | 'Canvas 2D'
 
 export interface DownloadLink {
   label: string
@@ -44,6 +45,8 @@ export interface Game {
   playUrl: string
   /** Preferred host for this game. Probed at play time; falls back to playUrl. */
   preferredPlayUrl?: string
+  /** Same-origin static game distributed with the portal; it has local saves only. */
+  bundled?: boolean
   siteUrl: string
   repoUrl: string
   releasesUrl: string
@@ -78,6 +81,7 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
     featured: Boolean(raw.featured),
     playUrl: raw.playUrl,
     preferredPlayUrl: raw.preferredPlayUrl,
+    bundled: raw.bundled === true,
     siteUrl: raw.siteUrl ?? raw.playUrl,
     repoUrl,
     releasesUrl: raw.releasesUrl ?? (repoUrl ? `${repoUrl}/releases` : ''),
@@ -91,6 +95,40 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 }
 
 export const GAMES: Game[] = [
+  {
+    id: 'firefly-ferry',
+    name: 'Firefly Ferry',
+    tagline: 'Carry little lights home with one thumb.',
+    description:
+      'A twilight arcade game about taking lost fireflies home. Hold to lift your lantern boat, gather glowing passengers above the marsh, then glide into a low dock to deliver them. Link docks for a scoring streak, or take your time: brambles scatter one passenger, but there are no lives to lose. Each short voyage has eight docks. Sail a new route every time, or replay the same worldwide daily route for a better local score.',
+    categories: ['Arcade', 'Relaxing', 'Casual'],
+    runtime: 'Canvas 2D',
+    version: '1.0.0',
+    updated: '2026-12-17',
+    status: 'live',
+    featured: true,
+    playUrl: 'https://littlejoyarcade.site/games/firefly-ferry/',
+    siteUrl: 'https://littlejoyarcade.site/games/firefly-ferry/',
+    bundled: true,
+    repoUrl: 'https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/firefly-ferry',
+    releasesUrl: '',
+    downloads: [],
+    cover: { from: '#d89a74', to: '#122c37', emoji: '🏮' },
+    highlights: [
+      'One-thumb hold and release controls, with keyboard and mouse support',
+      'Eight lantern docks per voyage, full-boat bonuses and delivery streaks',
+      'New routes or a replayable daily route; best scores saved on this device',
+      'Portrait-friendly artwork, optional chimes and reduced-motion support',
+    ],
+    howToPlay: [
+      'Hold the Lift button or the river to rise. Let go to glide down. On a keyboard, hold Space, W or Up Arrow.',
+      'Fly through golden fireflies to bring them aboard. The first flock is close to the water.',
+      'Glide low through the strip at a lit dock to unload. Full boats and consecutive deliveries earn extra points.',
+      'Steer clear of spiky brambles. Missed docks keep your passengers aboard, so try the next one.',
+    ],
+    levels: '8 docks per run · random and daily routes',
+    saveKey: 'lja:firefly-ferry:v1',
+  },
   {
     id: 'galactic-gadgeteer',
     name: 'Galactic Gadgeteer: The Lost Worlds',

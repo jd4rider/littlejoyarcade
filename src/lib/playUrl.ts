@@ -51,7 +51,10 @@ export async function probeReachable(url: string, timeoutMs = PROBE_TIMEOUT_MS):
 }
 
 export async function resolvePlayUrl(game: Game): Promise<PlayRoute> {
-  const canonical: PlayRoute = { url: game.playUrl, source: 'canonical' }
+  const url = game.bundled && typeof document !== 'undefined'
+    ? new URL(`./games/${encodeURIComponent(game.id)}/`, document.baseURI).href
+    : game.playUrl
+  const canonical: PlayRoute = { url, source: 'canonical' }
   if (!game.preferredPlayUrl) return canonical
 
   const cached = readCache(game.id)
