@@ -211,6 +211,49 @@ export const GAMES: Game[] = [
     "saveKey": "lja:pocket-post:v1"
   },
   {
+    "id": "creek-crossing",
+    "name": "Creek Crossing",
+    "tagline": "Build a bridge. Trust your triangles.",
+    "description": "A lightweight bridge-building workshop with real load-driven physics. Join points with road or support beams, then see whether a garden cart, delivery truck, or loaded stone hauler can reach the far bank. The vehicle rolls on the moving road and weights bend the structure: unsupported decks can sag and snap, even if the pieces look connected. Repair and retest without losing your layout.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Strategy"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/creek-crossing/",
+    "siteUrl": "https://littlejoyarcade.site/games/creek-crossing/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/creek-crossing",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#8bc4a9",
+      "to": "#154e53",
+      "emoji": "🌉"
+    },
+    "highlights": [
+      "Three budgeted scenarios, from a garden cart to a loaded stone hauler",
+      "Real joint and truss simulation, rolling contact, stress stripes and breaking pieces",
+      "Tap-to-build roads and beams, with Erase, Undo and optional blueprint hints",
+      "Retest your own layout; separate device saves for every scenario",
+      "Lightweight Canvas 2D: no engine download, install, or account"
+    ],
+    "howToPlay": [
+      "Choose Road, then tap the two joints on either side of the starter gap.",
+      "Tap Test bridge to send the cart across. Dark stripes mark stressed pieces; red split pieces have broken.",
+      "On the blank maps, join both banks with a continuous road and brace it with triangles underneath.",
+      "Choose Edit bridge after any test to keep your work. Use Hint for one working blueprint.",
+      "Keyboard: Tab into the grid, use arrow keys to move, and press Enter to choose each joint."
+    ],
+    "levels": "3 short bridge-building scenarios · one blueprint per scenario",
+    "saveKey": "lja:creek-crossing:v1"
+  },
+  {
     id: 'galactic-gadgeteer',
     name: 'Galactic Gadgeteer: The Lost Worlds',
     tagline: 'Explore strange worlds. Discover incredible gadgets. Save the galaxy.',

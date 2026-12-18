@@ -1,0 +1,40 @@
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:#102e32;color:#fff3d5;font-synthesis:none;color-scheme:dark;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;overscroll-behavior:contain;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 16%,#255659,#102e32 70%)}
+button{appearance:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible{outline:2px solid #fff4b7;outline-offset:2px}
+.workshop{display:flex;flex-direction:column;gap:5px;width:min(100%,510px);height:fit-content;margin:auto 0;padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:5px}
+.eyebrow{margin:0;color:#f5bc7b;font-size:.58rem;font-weight:860;letter-spacing:.13em}
+h1{margin:0;font:800 clamp(1.4rem,5.9vw,2.25rem)/1.05 Georgia,'Times New Roman',serif}
+.budget{min-width:63px;text-align:center;background:#133c3e;border:1px solid #67928a;border-radius:8px;padding:2px 5px}
+.budget span,.budget strong{display:block;line-height:1.05}
+.budget span{font-size:.54rem;font-weight:800;letter-spacing:.08em;color:#ffd38e}
+.budget strong{font-size:.98rem;font-variant-numeric:tabular-nums}
+.stages,.tools,.toolbar{display:flex;gap:4px}
+.stages button,.tools button,.toolbar button{flex:1;min-width:0;padding:4px 3px;font-weight:780;border:1px solid #678f86;border-radius:8px;color:#eff4da;background:#224a4b;min-height:43px;font-size:.75rem;white-space:nowrap}
+.stages button{min-height:34px;font-size:.68rem}
+:is(.stages,.tools) button[aria-pressed=true]{background:#ecce93;color:#203432;border-color:#ffe8aa}
+.tools button small{margin-left:1px;font-size:.62rem;color:inherit;opacity:.83}
+:is(.tools,.toolbar) button:disabled{opacity:.50}
+.toolbar .primary{flex:1.65;background:#ffce7c;color:#2d361f;border-color:#ffe4a6;font-size:.85rem}
+.toolbar button:not(:disabled):hover,.tools button:not(:disabled):hover{filter:brightness(1.10)}
+.brief{margin:0;min-height:28px;line-height:1.14;font-size:.74rem;display:flex;align-items:center;color:#f6e7bb}
+.board{width:100%;aspect-ratio:400/307;background:#b5d6c9;border:1px solid #6d9586;border-radius:12px;position:relative;overflow:hidden;isolation:isolate;container-type:inline-size}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#joints{position:absolute;inset:0;user-select:none;-webkit-user-select:none}
+.joint{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(32px,11cqw,45px);height:clamp(32px,11cqw,45px);border:0;border-radius:10px;padding:0;background:transparent;touch-action:manipulation}
+.joint::after{content:'';width:8px;height:8px;box-sizing:border-box;background:#fff7dc;border:2px solid #325451;border-radius:100%;box-shadow:0 0 0 1px #fff8d698}
+.joint[data-fixed=true]::after{width:11px;height:11px;border-radius:2px;background:#fff7dc;border-width:2px}
+.joint[aria-pressed=true]::after{width:14px;height:14px;box-shadow:0 0 0 3px #b5602b,0 0 0 6px #fff4c3}
+.joint:focus-visible{outline:2px solid #572b4a;outline-offset:-3px}
+.zone-label{position:absolute;top:4px;left:5px;right:5px;display:flex;justify-content:space-between;font-size:.55rem;font-weight:860;letter-spacing:.065em;color:#123633;pointer-events:none}
+.report{min-height:35px;border:1px solid #668f86;background:#183c3e;border-radius:8px;padding:3px 6px;display:flex;align-items:center;gap:5px;line-height:1.12}
+.report b{white-space:nowrap;color:#ffe1a1;font-size:.72rem}
+.report span{color:#f1f1dc;font-size:.68rem}
+.report[data-state=pass]{border-color:#8fbe80;background:#254b3c}
+.report[data-state=fail]{border-color:#dba871;background:#553c34}
+.help{margin:0;color:#d9e7d9;font-size:.6rem;line-height:1.15;text-align:center}
+@media(max-width:350px){.workshop{gap:4px}.brief{min-height:24px;font-size:.68rem}.help{font-size:.58rem}}
+@media(max-height:520px) and (orientation:landscape){.workshop{width:min(100%,420px)}}
