@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#edb155">
+  <meta name="description" content="Tap to flick a paper kite through a rooftop mail route. A one-thumb browser arcade game with instant retries.">
+  <title>Kite Mail | Little Joy Arcade</title>
+  <link rel="canonical" href="https://littlejoyarcade.site/games/kite-mail/">
+  <link rel="icon" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+  <main class="shell" aria-labelledby="title">
+    <header class="mast">
+      <div class="brand"><p>✸ LITTLE JOY POST</p><h1 id="title">Kite Mail</h1></div>
+      <button id="sound" type="button" class="small" aria-label="Sound" aria-pressed="false">Sound off</button>
+      <button id="pause" type="button" class="small" disabled>Pause</button>
+    </header>
+    <section class="flight" aria-label="Kite Mail playfield">
+      <canvas id="sky" width="360" height="460" aria-hidden="true"></canvas>
+      <div class="hud" id="hud" hidden>
+        <div><small>DELIVERED</small><b id="points">0</b></div>
+        <span aria-hidden="true" id="zone">OLD TOWN</span>
+        <div><small>BEST</small><b id="best">0</b></div>
+      </div>
+      <div class="cover" id="cover">
+        <div class="ticket">
+          <p class="ticket-label" id="label">AIR MAIL · ROOFTOP DISTRICT</p>
+          <h2 id="headline">You’ve got lift.</h2>
+          <p id="instruction">Tap to flick your paper kite up. Slip through the open windows between the rooftops. Every one earns a delivery stamp.</p>
+          <p id="summary"></p>
+          <button id="action" type="button">Start delivery</button>
+        </div>
+      </div>
+      <p id="notice" role="status" class="sr-only"></p>
+    </section>
+    <footer class="control">
+      <button id="flap" type="button" aria-describedby="help" disabled><span aria-hidden="true">↗</span> Tap to flap</button>
+      <p id="help">Tap the sky or button <span aria-hidden="true">·</span> Keyboard: Space or ↑</p>
+    </footer>
+    <noscript>Enable JavaScript to play Kite Mail.</noscript>
+  </main>
+  <script type="module" src="./game.js?v=1"></script>
+</body>
+</html>

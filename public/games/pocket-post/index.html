@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b27">
+<meta name="description" content="Pocket Post is a one-thumb sliding parcel puzzle. Tilt the sorting tray to send each package to its matching postbox.">
+<link rel="icon" href="../../favicon.svg"><link rel="canonical" href="https://littlejoyarcade.site/games/pocket-post/">
+<link rel="stylesheet" href="./style.css?v=1"><title>Pocket Post | Little Joy Arcade</title>
+</head>
+<body>
+<main class="shell">
+<header><div class="mark" aria-hidden="true">✉</div><div class="brand"><p>LITTLE JOY ARCADE</p><h1>Pocket Post</h1></div><div class="seal" aria-hidden="true">AIR<br>MAIL</div></header>
+<nav aria-label="Game mode"><button id="route" type="button" aria-pressed="true">Delivery route</button><button id="daily" type="button" aria-pressed="false">Daily dispatch</button></nav>
+<section class="sheet" aria-label="Puzzle">
+<div class="boardhead"><div><p id="eyebrow" class="label"></p><h2 id="name"></h2></div><div class="count"><strong id="tally">0</strong><span>TILTS</span></div><div class="count secondary"><strong id="best">–</strong><span>BEST</span></div></div>
+<div class="board" id="board" tabindex="0" role="region" aria-label="Sorting tray: swipe or use the arrow keys"></div>
+<p class="brief" id="brief">Tilt the whole tray. Match each parcel to its postbox.</p>
+<div class="directions" aria-label="Tilt the tray">
+<button type="button" data-dir="left" aria-label="Tilt left">←</button><button type="button" data-dir="up" aria-label="Tilt up">↑</button><button type="button" data-dir="down" aria-label="Tilt down">↓</button><button type="button" data-dir="right" aria-label="Tilt right">→</button>
+</div>
+<div class="tools"><button id="undo" type="button" disabled>Undo</button><button id="reset" type="button">Reset</button><button id="hint" type="button">Hint</button></div>
+<div id="complete" class="complete" hidden><strong id="verdict"></strong><button id="next" type="button">Next tray →</button></div>
+</section>
+<label class="select">Jump to tray <select id="pick"></select></label>
+<p class="sr" id="status" role="status"></p>
+</main>
+<script type="module" src="./game.js?v=1"></script>
+</body>
+</html>
