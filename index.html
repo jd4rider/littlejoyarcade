@@ -23,6 +23,8 @@
       content="A cosy collection of handcrafted puzzle and logic games. Free to play in your browser."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://littlejoyarcade.site/" />
+    <link rel="canonical" href="https://littlejoyarcade.site/" />
     <style>
       /* Painted before any JavaScript runs, so a slow or stale bundle shows a
          loading note rather than a blank page. */
@@ -49,6 +51,7 @@
         line-height: 1.5;
         color: #f6f1e7b3;
       }
+      #lja-boot a { color: #ffc46b; }
       .lja-boot-spinner {
         width: 1.75rem;
         height: 1.75rem;
@@ -88,6 +91,7 @@
       <div id="lja-boot" role="status" aria-live="polite">
         <span class="lja-boot-spinner" aria-hidden="true"></span>
         <p>Loading Little Joy Arcade…</p>
+        <p>In the meantime, <a href="./discover/">browse free browser games</a> or <a href="./blog/">read the devlog</a>.</p>
         <p id="lja-boot-help" hidden>
           This page could not finish loading. The arcade may have just been updated, or your connection dropped.
         </p>
