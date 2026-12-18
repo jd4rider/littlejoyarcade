@@ -1,0 +1,54 @@
+:root {
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+  color: #222941; background: #ecc173; font-synthesis: none; -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  width: 100%; height: 100vh; height: 100dvh; margin: 0; overflow: hidden; overscroll-behavior: none;
+  display: grid; place-items: center; background: radial-gradient(ellipse at 45% 18%, #ffe6a9, #e6a753 78%);
+}
+.shell {
+  display: flex; flex-direction: column; min-height: 0; overflow: hidden; gap: 7px; width: min(100%, 504px);
+  height: 100%; max-height: 850px; padding: max(7px, env(safe-area-inset-top)) max(9px, env(safe-area-inset-right))
+    max(7px, env(safe-area-inset-bottom)) max(9px, env(safe-area-inset-left));
+}
+.mast { display: flex; align-items: center; gap: 6px; }
+.brand { min-width: 0; flex: 1; }
+.brand p, .ticket-label { margin: 0; color: #753119; font-size: .64rem; font-weight: 900; letter-spacing: .08em; }
+h1,h2 { font-family: Georgia, 'Times New Roman', serif; margin: 0; font-weight: 900; line-height: 1; }
+h1 { font-size: clamp(1.34rem, 6vw, 2.05rem); white-space: nowrap; }
+button { appearance: none; color: inherit; min-height: 44px; font: inherit; font-weight: 870; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid #252a53; outline-offset: 2px; }
+.small { background: #fff1c5; border: 1px solid #864e30; border-radius: 9px; padding: 0 8px; font-size: .75rem; white-space: nowrap; }
+.small:disabled { opacity: .52; }
+.flight { position: relative; min-height: 0; flex: 1; isolation: isolate; background: #95cde0; border: 2px solid #283657; border-radius: 17px 17px 11px 11px; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+.hud { position: absolute; top: 7px; left: 7px; right: 7px; display: flex; justify-content: space-between; align-items: flex-start; gap: 2px; pointer-events: none; }
+.hud > div { background: #fff3cc; border: 1px solid #263b5a; box-shadow: 2px 2px #263b5a47; min-width: 56px; color: #1d2b47; text-align: center; border-radius: 6px; padding: 3px 5px 2px; }
+.hud small,.hud b { display: block; line-height: 1.13; }
+.hud small { font-size: .56rem; letter-spacing: .06em; font-weight: 900; }
+.hud b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+#zone { background: #243c5bf0; color: #fff3cc; padding: 3px 7px; border-radius: 12px; margin-top: 4px; letter-spacing: .08em; font-size: .58rem; font-weight: 900; text-align: center; }
+.cover { position: absolute; inset: 0; display: grid; place-items: center; padding: 11px; background: #29456747; }
+.ticket { width: min(100%, 326px); padding: clamp(11px, 4vw, 23px); background: #fff6d8; color: #263451; border: 2px solid #233a5e; border-radius: 6px; box-shadow: 6px 6px #263a5ea0; }
+.ticket h2 { font-size: clamp(1.68rem, 7.4vw, 2.65rem); margin: 5px 0 7px; }
+.ticket p:not(.ticket-label) { font-size: .88rem; margin: 0; line-height: 1.4; }
+.ticket #summary:not(:empty) { margin-top: 6px; font-weight: 850; color: #763419; }
+#action { width: 100%; margin-top: 10px; background: #aa3c30; color: #fff8e2; border: 2px solid #702921; border-radius: 9px; }
+#action:disabled { opacity: .65; }
+.control { flex: none; text-align: center; }
+#flap { width: 100%; min-height: 46px; border: 2px solid #293e68; border-radius: 10px; background: #293e68; color: #fff5d6; padding: 4px 7px; touch-action: none; user-select: none; -webkit-user-select: none; }
+#flap:not(:disabled):active { background: #38558c; }
+#flap:disabled { opacity: .62; cursor: default; }
+#flap span { margin-right: .3em; }
+.control p { margin: 2px 0 0; color: #3b3342; font-size: .65rem; font-weight: 700; }
+.control p span { margin: 0 .28em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-height: 420px) {
+  .shell { gap: 4px; }
+  .ticket { padding: 8px 10px; }
+  .ticket h2 { font-size: 1.4rem; margin: 3px 0; }
+  .ticket p:not(.ticket-label) { font-size: .78rem; line-height: 1.2; }
+  #action { margin-top: 5px; }
+}

@@ -23,6 +23,7 @@ export type Runtime =
   | 'Three.js'
   | 'Godot 4'
   | 'Canvas 2D'
+  | 'DOM 2D'
 
 export interface DownloadLink {
   label: string
@@ -128,6 +129,86 @@ export const GAMES: Game[] = [
     ],
     levels: '8 docks per run · random and daily routes',
     saveKey: 'lja:firefly-ferry:v1',
+  },
+  {
+    "id": "kite-mail",
+    "name": "Kite Mail",
+    "tagline": "One paper kite. An endless rooftop mail route.",
+    "description": "A one-tap arcade challenge through a sunny postal district. Flick your paper kite upward, slip between rooftop shutters and pennant lines, and stamp a delivery with every opening you clear. Start in Old Town, then meet faster routes and tighter gaps in Tile Market, Bell Tower and High Roofs. Keep chasing your best with short flights and quick, deliberate retries.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/kite-mail/",
+    "siteUrl": "https://littlejoyarcade.site/games/kite-mail/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/kite-mail",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#eaa94f",
+      "to": "#274572",
+      "emoji": "🪁"
+    },
+    "highlights": [
+      "Original paper-kite art and sunny illustrated rooftops",
+      "One-tap control, keyboard support, and a big thumb button",
+      "Wide early openings, four districts, and smoothly increasing challenge",
+      "Quick retries, optional original chimes, reduced motion, and a local best score"
+    ],
+    "howToPlay": [
+      "Tap the sky or the Flap button to flick upward. On desktop, press Space, W, or Up Arrow.",
+      "Glide through the opening between the cream bars. Every clean pass is one delivery.",
+      "Stay clear of the striped edges at the top and bottom.",
+      "Tap Fly again after a crash. The best score stays on this device."
+    ],
+    "levels": "Endless · four districts",
+    "saveKey": "lja:kite-mail:v1"
+  },
+  {
+    "id": "pocket-post",
+    "name": "Pocket Post",
+    "tagline": "One tilt sends the whole mailroom sliding.",
+    "description": "Turn a tiny postal tray into a proper delivery route. Swipe to tilt the whole tray and send every parcel sliding at once. Walls stop parcels, and only the matching shapes drop into each postbox. Play fourteen routes from a one-move introduction to a three-parcel brainteaser, or try the daily dispatch. No timer; use undo and optional hints whenever you like.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/pocket-post/",
+    "siteUrl": "https://littlejoyarcade.site/games/pocket-post/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pocket-post",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#df8e73",
+      "to": "#21493c",
+      "emoji": "📮"
+    },
+    "highlights": [
+      "All parcels slide together in this one-thumb puzzle",
+      "Fourteen shortest-path-tested trays, plus a daily dispatch",
+      "No timer, with move-by-move undo, hints, and on-device best scores"
+    ],
+    "howToPlay": [
+      "Swipe anywhere on the sorting tray, tap a direction arrow, or use the arrow keys on desktop.",
+      "All parcels slide at once. Match the circle, diamond, and triangle to the same shape on a postbox.",
+      "Shelves and other postboxes block the way. Deliver every parcel to clear the tray.",
+      "Try matching the target number of tilts. Use Undo or Hint if you get stuck."
+    ],
+    "levels": "14 campaign trays · daily dispatch",
+    "saveKey": "lja:pocket-post:v1"
   },
   {
     id: 'galactic-gadgeteer',
