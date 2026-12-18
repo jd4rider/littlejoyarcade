@@ -1,4 +1,6 @@
 const origin = 'https://littlejoyarcade.site'
+// Legacy public key used by the live Pages build; store only its SHA-256.
+const legacyPublicKeyDigest = 'cf7828803157e6d4d424fc9a10be343928ae52f3a32f72d4dd17ccbd6c9373eb'
 const areas = new Set(['arcade', 'game', 'devlog'])
 const cors = {
   'Access-Control-Allow-Origin': origin,
@@ -27,7 +29,12 @@ Deno.serve(async (request) => {
   } catch {
     return respond(503)
   }
-  if (!key || (key !== publishableKey && key !== Deno.env.get('SUPABASE_ANON_KEY'))) return respond(401)
+  if (!key || key.length > 2048) return respond(401)
+  if (key !== publishableKey && key !== Deno.env.get('SUPABASE_ANON_KEY')) {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key))
+    const digest = [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('')
+    if (digest !== legacyPublicKeyDigest) return respond(401)
+  }
   const url = Deno.env.get('SUPABASE_URL')
   if (!url || !serviceKey) return respond(503)
 
