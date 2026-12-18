@@ -57,7 +57,8 @@ describe('Creek Crossing', ()=>{
 
   it('replays precisely without editing original pieces or moving bank anchors',()=>{
     const placed=blueprint(STAGES[1]), fresh=structuredClone(placed)
-    const a=drive(STAGES[1],placed),b=drive(STAGES[1],placed)
+    const reverse=[...placed].reverse().map(m=>({...m,a:m.b,b:m.a}))
+    const a=drive(STAGES[1],placed),b=drive(STAGES[1],reverse)
     expect(a.cart).toEqual(b.cart)
     expect(a.members.map(m=>m.peak)).toEqual(b.members.map(m=>m.peak))
     expect(placed).toEqual(fresh)

@@ -58,11 +58,15 @@ const GRAVITY=650
 const ITERATIONS=23
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 export function createTrial(stage,members) {
-  const used=new Set(members.flatMap(({a,b})=>[a,b]))
+  // The same geometry must solve identically whichever endpoint or piece was
+  // tapped first. Iterative constraints use a stable, canonical sweep order.
+  const ordered=members.map(({a,b,material})=>({a:Math.min(a,b),b:Math.max(a,b),material}))
+    .sort((p,q)=>p.a-q.a||p.b-q.b)
+  const used=new Set(ordered.flatMap(({a,b})=>[a,b]))
   const points=NODES.map(n=>({...n, ox:n.x,oy:n.y, weight:n.fixed||!used.has(n.id)?0:1/.24}))
   return {
     stage,points,time:0,breaks:0,result:null, reason:'', message:'Cart rolling…', lastContact:'bank',
-    members:members.map(m=>({...m,length:Math.hypot(points[m.a].x-points[m.b].x,points[m.a].y-points[m.b].y),lambda:0,stress:0,peak:0,fatigue:0,broken:false})),
+    members:ordered.map(m=>({...m,length:Math.hypot(points[m.a].x-points[m.b].x,points[m.a].y-points[m.b].y),lambda:0,stress:0,peak:0,fatigue:0,broken:false})),
     cart:{ x:26,y:DECK_Y-TIRE, vx:0,vy:0, slope:0, ground:true },
   }
 }
