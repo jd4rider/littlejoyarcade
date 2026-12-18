@@ -97,6 +97,125 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "metro-mice",
+    "name": "Metro Mice",
+    "tagline": "Morning rush on the Underground Cheese Line.",
+    "description": "Dispatch tiny trams to their matching cheese platforms. Hold a train at the signal or flip a junction before it rolls past the switch. Learn one step at a time, then take over the mouse metro in real time.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Arcade"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/metro-mice/",
+    "siteUrl": "https://littlejoyarcade.site/games/metro-mice/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/metro-mice",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#37767c",
+      "to": "#282d57",
+      "emoji": "🚋"
+    },
+    "highlights": [
+      "Two junctions and three cheese platforms",
+      "Step through training before running the line in real time",
+      "Original little tram map and on-device best runs"
+    ],
+    "howToPlay": [
+      "Tap the A or B signal to release trams into the line. Keep one held when the shared track is busy.",
+      "Tap Switch 1 to select Swiss or send a tram onward. Switch 2 chooses Cheddar or Blue.",
+      "Use Step in the yard and Run in a timed service. Change the pace with ½×, 1×, or 2×."
+    ],
+    "levels": "4 services · step-by-step training and three timed rushes",
+    "saveKey": "lja-metro-mice-best"
+  },
+  {
+    "id": "glow-quilt",
+    "name": "Glow Quilt",
+    "tagline": "Follow the folds. Stitch a little light.",
+    "description": "Make a quilt of glowing fabrics using mirror and rotation rules. Match pinned patches first, then use the numbered row and column clues to deduce the colors that symmetry alone cannot tell you. Relax through eight handcrafted designs and a daily quilt with undo, hints and no timer.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/glow-quilt/",
+    "siteUrl": "https://littlejoyarcade.site/games/glow-quilt/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/glow-quilt",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#b288bd",
+      "to": "#372f57",
+      "emoji": "🧵"
+    },
+    "highlights": [
+      "Eight handcrafted quilts with five mirror and rotation rules",
+      "Color totals turn symmetry into a gentle deduction puzzle",
+      "Daily quilt, local progress, hints and undo without timers"
+    ],
+    "howToPlay": [
+      "Pick Gold, Rose or Mint, then tap a square. Symmetric partners stitch with it.",
+      "Pinned patches are clues. The numbers at the row and column edges show totals for the selected fabric.",
+      "Use arrows and Enter or Space on keyboard, and keys 1–3 to switch fabrics.",
+      "Check when the quilt is filled, or use Undo and Hint anytime."
+    ],
+    "levels": "8 handcrafted designs · daily quilt",
+    "saveKey": "lja:glow-quilt:v1"
+  },
+  {
+    "id": "comet-catcher",
+    "name": "Comet Catcher",
+    "tagline": "One satellite. One tether. A sky full of scrap.",
+    "description": "Sweep around a mint-green planet in this one-thumb orbital salvage game. Fire a reusable tether right as colored scrap lines up, build a chain of clean catches, and avoid striped red junk that jams the winch and damages the hull. Clear three increasingly quick orbits or learn the rhythm in an untimed practice run.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/comet-catcher/",
+    "siteUrl": "https://littlejoyarcade.site/games/comet-catcher/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/comet-catcher",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#65afad",
+      "to": "#2c2850",
+      "emoji": "🛰️"
+    },
+    "highlights": [
+      "Reusable tether with a visible aim line and distinct striped debris",
+      "Three mission waves that get faster, with chain and time bonuses",
+      "Untimed practice, quick retries, and local best scores",
+      "Original Canvas radar and satellite art and optional synthesized chimes"
+    ],
+    "howToPlay": [
+      "Tap Start mission, or choose Practice to learn without a clock.",
+      "Tap the radar or Fire tether button when the aim line meets colored salvage. On keyboard, use Space or Up Arrow.",
+      "Consecutive catches build a chain. Empty shots break the chain; striped red debris jams your tether and damages the hull.",
+      "Reach the target for each wave before time runs out. Pause with P or Esc."
+    ],
+    "levels": "Three escalating orbital waves plus untimed practice",
+    "saveKey": "lja:comet-catcher:v1"
+  },
+  {
     "id": "moon-movers",
     "name": "Moon Movers",
     "tagline": "Three pieces of furniture. Two straps. One bumpy moon.",

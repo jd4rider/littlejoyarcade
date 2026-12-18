@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#192837"><title>Metro Mice</title><link rel="stylesheet" href="./metro.css"><script type="module" src="./metro.mjs"></script></head><body><main>
+<header><div><small>THE UNDERGROUND CHEESE LINE</small><h1>Metro Mice</h1></div><span class="ticket" aria-hidden="true">◉◉<br>╰◒╯</span></header>
+<div class="info"><span id="service">Training Yard</span><span id="progress">0 / 3</span><span>BEST <b id="best">0</b></span></div>
+<section id="map" aria-label="Metro map">
+<svg viewBox="0 0 320 285" aria-hidden="true">
+<defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#6c969a" opacity=".24"/></pattern></defs>
+<rect width="320" height="285" rx="17" fill="#203d48"/><rect width="320" height="285" fill="url(#dots)"/>
+<path d="M-4 43Q72 0 148 28T330 20M-30 259Q70 273 146 250T350 265" stroke="#43717a" stroke-width="12" opacity=".2" fill="none"/>
+<g class="rail"><path id="a" d="M42 235 Q79 235 106 189"/><path id="b" d="M42 143 Q79 143 106 189"/><path id="shared" d="M106 189 H170"/><path id="long" d="M170 189 H205"/><path id="swiss" d="M170 189 Q186 81 264 58"/><path id="cheddar" d="M205 189 Q242 160 264 142"/><path id="blu" d="M205 189 Q231 224 264 228"/></g>
+<g id="route"></g><g id="gates"></g>
+<g class="term" font-family="system-ui" font-size="8" font-weight="900">
+<text x="11" y="124">B · MARKET</text><text x="11" y="216">A · BURROW</text>
+<g transform="translate(257 44)"><rect width="57" height="27" rx="7" fill="#a8e9aa"/><text x="5" y="17" fill="#174536">▲ SWISS</text></g>
+<g transform="translate(257 128)"><rect width="57" height="27" rx="7" fill="#ffd170"/><text x="4" y="17" fill="#562f18">■ CHEDDAR</text></g>
+<g transform="translate(257 214)"><rect width="57" height="27" rx="7" fill="#a9bcff"/><text x="6" y="17" fill="#322e65">● BLUE</text></g>
+</g>
+<g id="trams"></g></svg>
+<button type="button" class="switch s1" id="s1" aria-label="Switch 1">1</button><button type="button" class="switch s2" id="s2" aria-label="Switch 2">2</button>
+<div id="overlay" hidden><h2 id="headline"></h2><p id="result"></p><button id="continue"></button></div>
+</section>
+<p id="notice" role="status"></p>
+<div class="toolbar"><button id="gateA">A · HOLD</button><button id="gateB">B · HOLD</button><button id="advance">STEP ▶</button><button id="speed" aria-label="Change speed">½×</button></div>
+<footer>1 / 2 switches · A / B signals · Space step or pause</footer>
+</main></body></html>
