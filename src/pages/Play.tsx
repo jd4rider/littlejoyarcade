@@ -46,7 +46,7 @@ export default function Play() {
   }, [])
 
   const postSession = useCallback(async () => {
-    if (!route || !supabase) return
+    if (!route || !supabase || game?.bundled) return
     let origin: string
     try {
       origin = new URL(route.url).origin
@@ -57,10 +57,10 @@ export default function Play() {
     // A tab opened from here has no iframe; the session goes to its window so
     // the game can keep it in its own origin's storage.
     if (popup.current && !popup.current.closed) await postSessionTo(popup.current, origin)
-  }, [postSessionTo, route])
+  }, [game?.bundled, postSessionTo, route])
 
   useEffect(() => {
-    if (!route || !supabase) return
+    if (!route || !supabase || game?.bundled) return
     const client = supabase
     let origin: string
     try {
@@ -99,7 +99,7 @@ export default function Play() {
       window.removeEventListener('message', onMessage)
       data.subscription.unsubscribe()
     }
-  }, [postSession, route])
+  }, [game?.bundled, postSession, route])
 
   useEffect(() => {
     const onChange = () => setFullscreen(Boolean(document.fullscreenElement))
@@ -119,6 +119,10 @@ export default function Play() {
   // postMessage handshake the iframe uses until the game has the session.
   const openInNewTab = () => {
     if (!route) return
+    if (game.bundled) {
+      window.open(framedUrl, '_blank', 'noopener')
+      return
+    }
     let origin: string
     try {
       origin = new URL(route.url).origin
@@ -184,6 +188,7 @@ export default function Play() {
             href={framedUrl}
             target="_blank"
             rel="noreferrer"
+            aria-label="Open in new tab"
             onClick={(event) => {
               event.preventDefault()
               openInNewTab()
@@ -202,8 +207,15 @@ export default function Play() {
       </header>
       )}
 
+      {chromeHidden && game.bundled && (
+        <div className="flex justify-end border-b border-white/10 bg-ink-950 px-2 py-1">
+          <button type="button" onClick={toggleFullscreen} className="btn btn-ghost px-3 py-1.5 text-xs">
+            Exit full screen
+          </button>
+        </div>
+      )}
       <div className="relative min-h-0 flex-1 overflow-hidden bg-black">
-        {chromeHidden && (
+        {chromeHidden && !game.bundled && (
           <button
             type="button"
             onClick={toggleFullscreen}
@@ -235,11 +247,14 @@ export default function Play() {
 
       {!chromeHidden && (
       <p className="border-t border-white/10 bg-ink-900/90 px-4 py-2 text-center text-[0.7rem] text-white/35">
-        If the game does not load, use “Open in new tab”. Your progress saves on this device —{' '}
-        <Link to="/login" className="font-semibold text-white/70 underline underline-offset-2 hover:text-cream">
-          sign in
-        </Link>{' '}
-        to save it to the cloud and pick it up on any device.{' '}
+        If the game does not load, use “Open in new tab”. Your progress saves on this device.
+        {!game.bundled && (
+          <>
+            {' '}<Link to="/login" className="font-semibold text-white/70 underline underline-offset-2 hover:text-cream">
+              Sign in
+            </Link>{' '}to save it to the cloud and pick it up on any device.
+          </>
+        )}{' '}
         <Link to={`/game/${game.id}`} className="font-semibold text-white/55 underline underline-offset-2 hover:text-cream">
           Rate this game
         </Link>
