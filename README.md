@@ -77,6 +77,18 @@ certificate GitHub has not issued, and the embedded player would fail. The play 
 The portal uses hash routes (`/#/game/pipe-dreams`) so it works identically on the Pages project path, the
 custom domain and inside Electron without rewrite rules. Game pages themselves are served from each game's own origin.
 
+## Devlog and search discovery
+
+`npm run build` generates static HTML under `dist/blog/` and `dist/discover/`, plus `dist/sitemap.xml`.
+The devlog article body lives in `content/devlog/`; its title, date, and URL are set in
+`scripts/build-discovery.mjs`. The discovery pages use the checked-in live entries in
+`src/data/games.ts`. If a game is only listed in Supabase, add it to that catalogue seed before
+expecting a static discovery page. Existing app and play routes are unchanged.
+
+Use `npm run preview` after building to review the new pages. After deployment, verify
+`/blog/`, `/discover/`, `/robots.txt`, and `/sitemap.xml` before submitting the sitemap in
+a verified Google Search Console or Bing Webmaster Tools property.
+
 ## Status
 
 Working and verified: the catalogue, search and filters, game detail pages, embedded play shell, guest

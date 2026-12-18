@@ -63,6 +63,9 @@ export default function Layout() {
             <NavLink to="/support" className={navLink}>
               Support
             </NavLink>
+            <a href="./blog/" className={navLink({ isActive: false })}>
+              Devlog
+            </a>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -101,6 +104,9 @@ export default function Layout() {
           <NavLink to="/support" className={navLink}>
             Support
           </NavLink>
+          <a href="./blog/" className={navLink({ isActive: false })}>
+            Devlog
+          </a>
         </nav>
       </header>
 
@@ -134,6 +140,8 @@ export default function Layout() {
                   All games
                 </NavLink>
               </li>
+              <li><a href="./discover/" className="hover:text-cream">Browser game catalogue</a></li>
+              <li><a href="./blog/" className="hover:text-cream">Devlog</a></li>
               <li>
                 <NavLink to="/dashboard" className="hover:text-cream">
                   My arcade
