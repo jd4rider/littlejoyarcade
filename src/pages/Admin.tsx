@@ -36,6 +36,8 @@ export default function Admin() {
     sessions: number
     feedback: number
   } | null>(null)
+  const [views, setViews] = useState<{ total: number; devlog: number; game: number } | null>(null)
+  const [viewsUnavailable, setViewsUnavailable] = useState(false)
   const [feedback, setFeedback] = useState<FeedbackRecord[]>([])
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -47,7 +49,7 @@ export default function Admin() {
   const load = useCallback(async () => {
     if (!supabase) return
     setError(null)
-    const [gamesResult, productsResult, players, entitlements, sessions, feedbackTotal, inbox] =
+    const [gamesResult, productsResult, players, entitlements, sessions, feedbackTotal, inbox, pageviews] =
       await Promise.all([
         supabase.from('games').select('id,name,status,featured,version').order('sort_order'),
         supabase.from('products').select('id,name,entitlement,active,price_cents').order('created_at'),
@@ -56,6 +58,7 @@ export default function Admin() {
         supabase.from('game_sessions').select('id', { count: 'exact', head: true }),
         supabase.from('game_feedback').select('id', { count: 'exact', head: true }),
         loadFeedbackInbox(200),
+        supabase.rpc('site_pageview_summary'),
       ])
     if (gamesResult.error) setError(gamesResult.error.message)
     else if (feedbackTotal.error) setError(feedbackTotal.error.message)
@@ -63,6 +66,8 @@ export default function Admin() {
     setGames((gamesResult.data ?? []) as AdminGame[])
     setProducts((productsResult.data ?? []) as AdminProduct[])
     setFeedback(inbox.entries)
+    setViews(pageviews.error ? null : pageviews.data)
+    setViewsUnavailable(Boolean(pageviews.error || !pageviews.data))
     setCounts({
       players: players.count ?? 0,
       entitlements: entitlements.count ?? 0,
@@ -191,6 +196,18 @@ export default function Admin() {
         <h1 className="text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">Arcade admin</h1>
         <p className="mt-1 text-sm text-white/55">Every action here is checked again by Postgres row level security.</p>
       </header>
+
+      <section className="card mb-5 p-5" aria-labelledby="pageviews-title">
+        <h2 id="pageviews-title" className="text-lg font-bold text-cream">Website views</h2>
+        <p className="mt-1 text-sm text-white/55">Last 30 days (UTC). Counts page loads and public game navigation, not unique people.</p>
+        {views ? (
+          <dl className="mt-4 grid grid-cols-3 gap-3 text-sm text-white/65">
+            <div><dt>Total views</dt><dd className="text-xl font-bold text-cream">{views.total.toLocaleString()}</dd></div>
+            <div><dt>Game pages</dt><dd className="text-xl font-bold text-cream">{views.game.toLocaleString()}</dd></div>
+            <div><dt>Devlog</dt><dd className="text-xl font-bold text-cream">{views.devlog.toLocaleString()}</dd></div>
+          </dl>
+        ) : <p className="mt-3 text-sm text-white/55">{viewsUnavailable ? 'Pageview totals are unavailable.' : 'Loading pageview totals…'}</p>}
+      </section>
 
       {error ? (
         <p className="card mb-5 border-joy-coral/40 bg-joy-coral/10 px-4 py-3 text-sm text-joy-coral" role="alert">
