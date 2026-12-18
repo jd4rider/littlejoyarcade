@@ -25,6 +25,7 @@ jobs:
 
       - name: Probe every game URL
         id: probe
+        shell: bash
         continue-on-error: true
         run: node scripts/check-play-routes.mjs | tee play-routes.txt
 
