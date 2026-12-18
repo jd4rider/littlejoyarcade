@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#292139"><meta name="description" content="A cozy logic puzzle about stitching glowing fabric patterns with symmetry and color-count clues.">
+<link rel="canonical" href="https://littlejoyarcade.site/games/glow-quilt/"><link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="./style.css?v=1"><title>Glow Quilt | Little Joy Arcade</title></head>
+<body><main>
+<header><div class="icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="title"><p class="kicker">LITTLE JOY ARCADE</p><h1>Glow Quilt</h1></div><span class="tag">NIGHT<br>STUDIO</span></header>
+<nav aria-label="Puzzle mode"><button id="route" type="button" aria-pressed="true">Patchbook</button><button id="daily" type="button" aria-pressed="false">Daily quilt</button></nav>
+<section class="frame" aria-label="Puzzle">
+<div class="top"><div><p id="counter" class="kicker"></p><h2 id="name"></h2></div><span class="rule" id="rule"></span></div>
+<div class="layout"><div id="board" class="board" role="group" aria-label="Quilt grid"></div></div>
+<div class="palette" id="palette" aria-label="Fabric color"><button data-fabric="0" type="button" aria-pressed="true"><i>✦</i> Gold</button><button data-fabric="1" type="button" aria-pressed="false"><i>●</i> Rose</button><button data-fabric="2" type="button" aria-pressed="false"><i>▰</i> Mint</button></div>
+<p id="prompt" class="prompt" role="status"></p>
+<div class="tools"><button id="undo" type="button">Undo</button><button id="hint" type="button">Hint</button><button id="reset" type="button">Reset</button><button id="next" type="button">Check</button></div>
+</section>
+<div class="foot"><label>Design <select id="pick"></select></label><button type="button" id="guide" aria-expanded="false">How to play</button></div>
+<details id="how"><summary class="sr">Instructions</summary><p>Pick a fabric, then tap an empty square. Matching squares follow the quilt’s mirror or turn rule. Buttons with pins are givens. The numbers show how many patches of <em>your selected color</em> belong in that row or column; select a different color to see its clues. Arrow keys move between patches, 1–3 selects fabrics, and Enter or Space stitches. Use Undo or Hint whenever you like.</p></details>
+</main><script type="module" src="./game.mjs?v=1"></script></body></html>

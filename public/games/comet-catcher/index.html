@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191936">
+<meta name="description" content="Time a reusable tether from your satellite, recover drifting comet scrap, and dodge jamming debris in this one-thumb arcade game.">
+<title>Comet Catcher | Little Joy Arcade</title>
+<link rel="canonical" href="https://littlejoyarcade.site/games/comet-catcher/">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+<main class="console" aria-labelledby="title">
+ <header class="mast">
+   <div><p class="label">LITTLE JOY ORBITAL</p><h1 id="title">Comet Catcher</h1></div>
+   <button class="mini" type="button" id="sound" aria-label="Sound" aria-pressed="false">Sound off</button>
+   <button class="mini" type="button" id="pause" disabled>Pause</button>
+ </header>
+ <div class="hud" aria-label="Mission status">
+  <div><small>WAVE</small><b id="wave">—</b></div><div><small>SALVAGE</small><b id="quota">0</b></div>
+  <div><small>TIME</small><b id="time">—</b></div><div><small>SCORE</small><b id="score">0</b></div>
+  <div><small>HULL</small><b id="hull">3</b></div>
+ </div>
+ <section class="radar" aria-label="Comet Catcher playfield">
+  <canvas width="360" height="360" id="field" aria-hidden="true"></canvas>
+  <p class="toast" id="toast" hidden aria-hidden="true"></p>
+  <div id="cover" class="cover">
+   <div class="card">
+    <p class="label" id="tag">THREE ORBITS TO CLEAR</p>
+    <h2 id="heading">Bring the scrap home.</h2>
+    <p id="description">Your satellite sweeps around the planet. Tap when the aim line meets a piece of colored salvage. Avoid striped red junk.</p>
+    <p id="record">Best score: 0</p>
+    <div class="action"><button type="button" id="primary">Start mission</button><button class="mini" type="button" id="secondary">Practice</button></div>
+   </div>
+  </div>
+ </section>
+ <footer>
+  <button type="button" id="tether" disabled aria-describedby="controls">Fire tether</button>
+  <p id="controls">Tap the radar or button · Keyboard: Space</p>
+ </footer>
+ <p id="status" role="status" class="sr-only"></p>
+ <noscript>Enable JavaScript to play Comet Catcher.</noscript>
+</main>
+<script type="module" src="./game.js?v=1"></script>
+</body>
+</html>
