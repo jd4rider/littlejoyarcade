@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#30284d">
+<meta name="description" content="Pack and strap a moving truck for a bumpy low-gravity trip across the Moon in this free puzzle game.">
+<title>Moon Movers | Little Joy Arcade</title>
+<link rel="canonical" href="https://littlejoyarcade.site/games/moon-movers/">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+<main class="dispatch" aria-labelledby="title">
+  <header><div><p class="eyebrow">LUNAR MOVING CO.</p><h1 id="title">Moon Movers</h1></div><div class="badge"><small id="badge-label">PACKED</small><strong id="badge">0 / 3</strong></div></header>
+  <nav class="routes" aria-label="Routes">
+    <button type="button" data-route="0" aria-pressed="true">Porch Hop</button>
+    <button type="button" data-route="1" aria-pressed="false">Crater Row</button>
+    <button type="button" data-route="2" aria-pressed="false">Far Side</button>
+  </nav>
+  <p class="brief" id="brief">Tap a column to place furniture; stack it, then strap it to the bed.</p>
+  <section id="board" class="board" aria-label="Lunar truck bed">
+    <canvas id="field" width="400" height="260" aria-hidden="true"></canvas>
+    <div class="columns" id="columns" role="group" aria-label="Truck bed columns. Use Left or Right, then Enter." ></div>
+    <div class="panel" aria-hidden="true"><span id="panel">PACKING BAY 01</span><span id="road-progress"></span></div>
+  </section>
+  <div class="row" id="cargo-buttons" role="group" aria-label="Select cargo">
+    <button type="button" data-item="couch" aria-pressed="true">Couch</button>
+    <button type="button" data-item="fridge" aria-pressed="false">Fridge</button>
+    <button type="button" data-item="plant" aria-pressed="false">Plant</button>
+  </div>
+  <div class="row" id="strap-buttons" role="group" aria-label="Tools">
+    <button type="button" id="rotate" aria-label="Rotate selected cargo">Rotate</button>
+    <button type="button" data-strap="0" aria-pressed="false">Strap A</button>
+    <button type="button" data-strap="1" aria-pressed="false">Strap B</button>
+    <button type="button" id="reset" aria-label="Clear truck">Clear</button>
+  </div>
+  <div class="report" role="status" id="report"><b id="status">Load the couch.</b><span id="instruction">Pick a column. Heavy cargo rides best low.</span></div>
+  <div class="action"><button type="button" id="guide" aria-pressed="false">Packing tip</button><button type="button" id="drive" disabled>Test drive</button></div>
+  <noscript>Enable JavaScript to play Moon Movers.</noscript>
+</main>
+<script type="module" src="./game.js?v=1"></script>
+</body>
+</html>

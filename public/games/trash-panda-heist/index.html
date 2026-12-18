@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#131d34"><meta name="description" content="Plot a raccoon’s late-night pizza heist. Draw a path past sweeping porch lights, grab pizza and make it to the gate.">
+<link rel="canonical" href="https://littlejoyarcade.site/games/trash-panda-heist/"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="./style.css?v=1">
+<title>Trash Panda Heist | Little Joy Arcade</title></head>
+<body><main>
+<header><div class="badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#f7c990" d="M6 16C4 5 9 3 13 10h6c4-7 9-5 7 6 6 9-23 9-20 0Z"/><path fill="#18203a" d="M8 15c1-3 6-3 8 1 2-4 7-4 8-1v4c-2 2-5 1-8-1-3 2-6 3-8 1Z"/><circle fill="#fce8bf" cx="12" cy="16" r="1.25"/><circle fill="#fce8bf" cx="20" cy="16" r="1.25"/></svg></div><div><p class="stamp">LITTLE JOY ARCADE</p><h1>Trash Panda Heist</h1></div><span class="tag">NIGHT<br>SHIFT</span></header>
+<div class="modes"><button id="campaign" aria-pressed="true" type="button">Backyards</button><button id="daily" aria-pressed="false" type="button">Daily stakeout</button></div>
+<section class="yard" aria-label="Heist">
+ <div class="hud"><div><p id="case" class="stamp"></p><h2 id="name"></h2></div><span id="turn" class="turn">0 steps</span></div>
+ <div id="board" class="board" role="region" tabindex="0" aria-label="Backyard route board"></div>
+ <div class="legend" aria-hidden="true"><span>🍕 Pizza</span><span>🍰 Bonus</span><span>◆ Gate</span><span>☀ Light</span></div>
+ <p id="tip" class="tip" role="status"></p>
+ <div class="secondary"><button id="undo" type="button">↶ Undo</button><button id="wait" type="button">◷ Wait</button><button id="clear" type="button">Clear</button><button id="run" type="button" class="go">Go!</button></div>
+</section>
+<div class="foot"><label>Yard <select id="pick"></select></label><button id="how" type="button" aria-expanded="false">How to play</button></div>
+<details id="instructions"><summary class="hidden-label">Instructions</summary><p>Draw from the raccoon, or tap an adjacent tile or use your arrow keys. Get to pizza and then the gate. Cheesecake is optional. Yellow tiles show where lights will sweep on your next step. Add a one-beat Wait somewhere dark to let them pass. Undo rewinds your plan. Press Go to see it play.</p></details>
+</main><script type="module" src="./game.mjs?v=1"></script></body></html>

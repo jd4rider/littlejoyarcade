@@ -97,6 +97,205 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "moon-movers",
+    "name": "Moon Movers",
+    "tagline": "Three pieces of furniture. Two straps. One bumpy moon.",
+    "description": "A low-gravity moving-day puzzle. Pick a column to load a couch, fridge, and houseplant, rotate bulky cargo, and clip two straps over the stack. Then drive across three crater routes and watch the cargo shift, collide, or float off if it isn’t secure. Repack and retry the same bumps to see what your changes actually did.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/moon-movers/",
+    "siteUrl": "https://littlejoyarcade.site/games/moon-movers/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/moon-movers",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#db8d9d",
+      "to": "#36264e",
+      "emoji": "🌙"
+    },
+    "highlights": [
+      "Arrange a couch, fridge, and plant in a six-column truck bed",
+      "Two straps, cargo collisions, low-gravity craters, and clips that can snap",
+      "Porch Hop, Crater Row, and Far Side Rush offer three repeatable challenges",
+      "Original lunar art, touch and keyboard controls, and device-local packing and best scores"
+    ],
+    "howToPlay": [
+      "Choose Couch, Fridge, or Plant, then tap the column where its left edge should land. The piece lowers onto the bed or the highest cargo beneath it.",
+      "Use Rotate to turn the selected couch or fridge before placing it.",
+      "Select Strap A or Strap B and tap a column that runs through the center of the load you want to hold.",
+      "Tap Test drive. Watch the cargo and strap tension, then use Repack and retry to adjust the same loading plan.",
+      "For keyboard play, Tab into the grid, use Left and Right and press Enter to pick a column."
+    ],
+    "levels": "3 repeatable crater routes · Porch Hop, Crater Row, Far Side Rush",
+    "saveKey": "lja:moon-movers:v1"
+  },
+  {
+    "id": "pancake-panic",
+    "name": "Pancake Panic",
+    "tagline": "The diner cart rolls. The breakfast tower wobbles.",
+    "description": "Flip warm pancakes from a moving skillet onto a rolling diner cart. Time your flip to meet the stack, center the landing to keep it steady, and watch for blueberries as the diner tickets get trickier. A quick breakfast arcade game built around the perfect landing.",
+    "categories": [
+      "Arcade",
+      "Physics",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/pancake-panic/",
+    "siteUrl": "https://littlejoyarcade.site/games/pancake-panic/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pancake-panic",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e9a44e",
+      "to": "#813f4b",
+      "emoji": "🥞"
+    },
+    "highlights": [
+      "One-thumb timing with a visual landing guide",
+      "Rolling cart, wobbly stacks, and smaller blueberry pancakes",
+      "Quick retries and an on-device best score"
+    ],
+    "howToPlay": [
+      "Start a shift. Wait until the drop guide turns green, then tap Flip or press Space.",
+      "Aim for the center of the cart’s stack to keep it balanced.",
+      "Finish the current ticket before you run out of drops."
+    ],
+    "levels": "4 named tickets · endless midnight rush",
+    "saveKey": "lja.pancake-panic.best.v1"
+  },
+  {
+    "id": "trash-panda-heist",
+    "name": "Trash Panda Heist",
+    "tagline": "A little pizza. A little crime. A very bright porch light.",
+    "description": "Draw a getaway route for a raccoon on a midnight pizza raid. Plan every step around sweeping porch lights, grab the pizza (and optional cheesecake), then make it to the gate. Try six backyards and a rotating daily stakeout, with room to undo, wait out a light, and retry.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/trash-panda-heist/",
+    "siteUrl": "https://littlejoyarcade.site/games/trash-panda-heist/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/trash-panda-heist",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#745f8a",
+      "to": "#213836",
+      "emoji": "🦝"
+    },
+    "highlights": [
+      "One-thumb drag, tap controls, or desktop arrow keys",
+      "Six stealth backyards and a rotating daily stakeout",
+      "Cheesecake bonus and local best records"
+    ],
+    "howToPlay": [
+      "Draw from the raccoon or tap a neighboring tile to plan a step. Arrow keys work too.",
+      "Yellow tiles show the next sweep. Wait in a dark square or undo a risky move.",
+      "Grab pizza before reaching the gate. Cheesecake is optional.",
+      "Tap Go to watch the heist play out. Fix your route and retry if a light catches you."
+    ],
+    "levels": "6 backyards · daily stakeout",
+    "saveKey": "lja:trash-panda-heist:v1"
+  },
+  {
+    "id": "junkyard-jamboree",
+    "name": "Junkyard Jamboree",
+    "tagline": "A magnet, a mountain of junk, and one bad idea.",
+    "description": "Aim a swinging scrapyard magnet and drop appliances and odd bits of junk into a teetering tower. Use the heavy pieces as a foundation and find something flat to build on when the next load swings by. Build high, but make sure the tower is still standing.",
+    "categories": [
+      "Physics",
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/junkyard-jamboree/",
+    "siteUrl": "https://littlejoyarcade.site/games/junkyard-jamboree/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/junkyard-jamboree",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#c96a4e",
+      "to": "#424869",
+      "emoji": "🧲"
+    },
+    "highlights": [
+      "A moving scrapyard crane with varied junk shapes",
+      "Physics-driven landings, collisions, and topple risk",
+      "A three-strike run, with your tallest tower saved on this device"
+    ],
+    "howToPlay": [
+      "Tap Release Magnet or press Space to drop the next piece. Time the swing, or steer by dragging in the yard or holding an arrow key.",
+      "Land on the pad or the pile and let the load settle. Start with a wide foundation.",
+      "You get three strikes. A piece outside the pad or a big collapse costs a strike."
+    ],
+    "levels": "Repeatable high-score stacking runs",
+    "saveKey": "lja-junkyard-best"
+  },
+  {
+    "id": "boo-and-breakfast",
+    "name": "Boo & Breakfast",
+    "tagline": "Room service for ghosts. Cold cocoa won’t do.",
+    "description": "Run a moonlit inn for hungry ghosts. Pick a kitchen hatch, switch a turn arrow, and send breakfast through haunted walls to the right room. Avoid furniture and take a short route so the tray is still hot when it arrives.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/boo-and-breakfast/",
+    "siteUrl": "https://littlejoyarcade.site/games/boo-and-breakfast/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/boo-and-breakfast",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#a37c9c",
+      "to": "#302144",
+      "emoji": "👻"
+    },
+    "highlights": [
+      "Five ghost rooms with different dishes and route puzzles",
+      "A dotted route preview and an optional Relaxed mode",
+      "Short routes keep the dishes hot"
+    ],
+    "howToPlay": [
+      "Choose the ghost’s dish and pick a numbered kitchen hatch.",
+      "Tap a floor tile to set one turn, then choose Left or Right. Purple walls are passable; dark furniture is not.",
+      "Follow the dotted route preview and tap Serve. Try Relaxed to play without the warmth and mistake limits."
+    ],
+    "levels": "5 haunted rooms · optional Relaxed mode",
+    "saveKey": "littlejoyarcade.boo-and-breakfast.v1"
+  },
+  {
     id: 'firefly-ferry',
     name: 'Firefly Ferry',
     tagline: 'Carry little lights home with one thumb.',
