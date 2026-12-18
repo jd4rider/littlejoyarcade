@@ -18,6 +18,26 @@ async function output(path, content) {
   await writeFile(url, content)
 }
 
+const analyticsUrl = process.env.VITE_SUPABASE_URL
+const analyticsKey = process.env.VITE_SUPABASE_ANON_KEY
+const metricsScript = (relative) => {
+  if (!analyticsUrl || !analyticsKey) return ''
+  const endpoint = new URL('/functions/v1/record-pageview', analyticsUrl)
+  if (endpoint.protocol !== 'https:' || !/^[a-z0-9-]+\.supabase\.co$/.test(endpoint.hostname)) return ''
+  // Accept only browser-safe public keys. Never emit a service role or secret key.
+  const jwt = analyticsKey.split('.')
+  let legacyAnon = false
+  if (jwt.length === 3) {
+    try { legacyAnon = JSON.parse(Buffer.from(jwt[1], 'base64url').toString()).role === 'anon' } catch { /* Invalid key. */ }
+  }
+  if (!legacyAnon && !analyticsKey.startsWith('sb_publishable_')) return ''
+  return `<script defer src="${relative}pageviews.js" data-endpoint="${escape(endpoint.href)}" data-key="${escape(analyticsKey)}"></script>`
+}
+
+const home = await readFile(new URL('index.html', dist), 'utf8')
+const homeMetrics = metricsScript('./')
+if (homeMetrics) await output('index.html', home.replace('</body>', () => `${homeMetrics}\n</body>`))
+
 async function page({ path, title, description, body, schema, type = 'website', lastmod }) {
   const url = new URL(path, origin).href
   const relative = '../'.repeat(path.split('/').filter(Boolean).length)
@@ -50,6 +70,7 @@ async function page({ path, title, description, body, schema, type = 'website', 
   </nav></header>
   <main id="content">${body}</main>
   <footer>Little Joy Arcade · Small games, big smiles.</footer>
+  ${metricsScript(relative)}
 </body>
 </html>
 `)

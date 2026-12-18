@@ -89,6 +89,18 @@ Use `npm run preview` after building to review the new pages. After deployment, 
 `/blog/`, `/discover/`, `/robots.txt`, and `/sitemap.xml` before submitting the sitemap in
 a verified Google Search Console or Bing Webmaster Tools property.
 
+## Website views
+
+The owner dashboard shows 30-day totals for the portal, game pages and devlog. The collector
+ignores account routes, third-party game hosts, framed pages and browsers sending Do Not Track
+or Global Privacy Control. It sends only an area name and stores one daily total per area in
+Supabase, not visitor identifiers or full URLs. Counts are approximate and are not unique visitors.
+
+Deploy the `site_pageview_daily` migration and the `record-pageview` Edge Function before the
+Pages build. The build includes the collector only when the existing public Supabase variables
+are set. The Edge Function checks the public app key and works without a player login; a
+server-only key writes counts. Database policies grant only arcade admins report access.
+
 ## Status
 
 Working and verified: the catalogue, search and filters, game detail pages, embedded play shell, guest

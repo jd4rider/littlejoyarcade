@@ -25,7 +25,7 @@ const CONTENT: Record<Kind, { title: string; intro: string; sections: { heading:
       {
         heading: 'Analytics and advertising',
         body: [
-          'Product analytics are limited to privacy-friendly, aggregate events such as “a level was completed”. No advertising identifiers, fingerprinting or cross-site tracking are used.',
+          'Our first-party analytics count public arcade, game and devlog views by day. The counter stores totals, not cookies, visitor IDs or full URLs, and skips browsers that send Global Privacy Control or Do Not Track.',
           'If ads are enabled on a page, they are served through Google AdSense with a consent prompt where required, and never inside active gameplay. Players with an ad-free entitlement see no ads.',
         ],
       },
