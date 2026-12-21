@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
@@ -78,7 +79,8 @@ async function page({ path, title, description, body, schema, type = 'website', 
 
 // Read the same checked-in catalogue used by the portal without booting the app or querying Supabase.
 const source = new URL('../src/data/games.ts', import.meta.url)
-const compiled = ts.transpileModule(await readFile(source, 'utf8'), {
+const catalogueSource = await readFile(source, 'utf8')
+const compiled = ts.transpileModule(catalogueSource, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
 }).outputText
 const exports = {}
@@ -92,6 +94,10 @@ for (const game of games) {
   ids.add(game.id)
 }
 if (!games.length) throw new Error('The discovery catalogue is empty')
+// Keep a fresh entry URL when a new catalogue ships, and let old tabs
+// identify newly published game IDs without depending on the database.
+const revision = createHash('sha256').update(catalogueSource).digest('hex').slice(0, 16)
+await output('catalogue-revision.json', JSON.stringify({ revision, ids: [...ids] }) + '\n')
 
 const article = {
   path: '/blog/keeping-the-arcade-ready-to-play/',
@@ -141,7 +147,7 @@ for (const game of games) {
     description,
     body: `${breadcrumb('../', 'Browse games')}<p class="tags">${game.categories.map(escape).join(' · ')}</p>
     <h1>${escape(game.name)}</h1><p class="lede">${escape(game.tagline)}</p>
-    <p><a class="button" href="../../#/play/${game.id}">Play ${escape(game.name)}</a></p>
+    <p><a class="button" href="../../?catalog=${revision}#/play/${game.id}">Play ${escape(game.name)}</a></p>
     ${game.description ? `<p>${escape(game.description)}</p>` : ''}
     ${game.howToPlay.length ? `<h2>How to play</h2><ol>${game.howToPlay.map((tip) => `<li>${escape(tip)}</li>`).join('')}</ol>` : ''}
     ${game.highlights.length ? `<h2>What’s inside</h2><ul>${game.highlights.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>` : ''}
