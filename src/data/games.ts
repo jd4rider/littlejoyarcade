@@ -97,6 +97,46 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "jade-mahjong",
+    "name": "Jade Mahjong",
+    "tagline": "Unstack the Turtle, one pair at a time.",
+    "description": "Classic Mahjong Solitaire with the full 144-tile Turtle and a smaller 48-tile Pocket board. Match exposed tiles on a jade-green table, try a shared daily deal, or play at your own pace with hints and undo.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/jade-mahjong/",
+    "siteUrl": "https://littlejoyarcade.site/games/jade-mahjong/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/jade-mahjong",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#528573",
+      "to": "#173738",
+      "emoji": "🀄"
+    },
+    "highlights": [
+      "Classic five-layer 144-tile Turtle",
+      "48-tile Pocket layout and daily Turtle",
+      "Solvable starting deals, hints, undo and local resume",
+      "Zoom for small screens; no timer"
+    ],
+    "howToPlay": [
+      "Match tiles with the same face. Flowers match other flowers, and seasons match other seasons.",
+      "A tile is free if nothing covers it and at least one long side is open.",
+      "Tap two free tiles, or use arrows with Enter or Space. Use Hint, Undo, and Shuffle if you get stuck."
+    ],
+    "levels": "144-tile Turtle · 48-tile Pocket · daily Turtle",
+    "saveKey": "lja:jade-mahjong:v1"
+  },
+  {
     "id": "shadow-stamp",
     "name": "Shadow Stamp",
     "tagline": "Turn the cutouts. Match the museum’s shadow.",

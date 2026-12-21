@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jade Mahjong | Little Joy Arcade</title>
+<meta name="description" content="Classic Mahjong Solitaire with the 144-tile Turtle, a smaller Pocket layout, and a daily deal. Match free tiles at your own pace.">
+<meta name="theme-color" content="#173b37"><link rel="canonical" href="https://littlejoyarcade.site/games/jade-mahjong/"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="./style.css?v=1.0.0"></head>
+<body><main class="shell">
+<header><div><p class="eyebrow">LITTLE JOY ARCADE · TILE PARLOR</p><h1>Jade Mahjong</h1></div><button id="rules" class="quiet" type="button" aria-haspopup="dialog">Rules</button></header>
+<div class="bar"><label class="sr" for="mode">Layout</label><select id="mode"><option value="classic">Classic Turtle</option><option value="pocket">Pocket Board</option><option value="daily">Daily Turtle</option></select><span id="count"></span><button id="zoom" type="button" aria-pressed="false">Zoom</button></div>
+<div class="table" id="table">
+ <div class="board" id="board" role="group" aria-label="Mahjong tiles"></div>
+ <div class="finish" id="finish" hidden><div><i aria-hidden="true">福</i><h2>Board cleared</h2><p id="finish-text"></p><button id="again" type="button">New deal</button></div></div>
+</div>
+<p id="status" role="status" aria-live="polite">Match two free tiles.</p>
+<div class="tools"><button id="undo" type="button">↶ Undo</button><button id="hint" type="button">✧ Hint</button><button id="shuffle" type="button">Shuffle</button><button id="new" type="button">New deal</button></div>
+<dialog id="help"><h2>Free the tiles</h2><p>Match two tiles with the same face. A tile is free when nothing overlaps it from above and at least one of its long sides is clear.</p><p>Any two flowers match. Any two seasons match. Use Hint to see an available pair and Shuffle if you’re stuck. Zoom lets you pan the enlarged board.</p><p>Keyboard: Tab to the board, arrows to move between free tiles, Enter or Space to select.</p><form method="dialog"><button>Back to table</button></form></dialog>
+</main><script type="module" src="./game.mjs?v=1.0.0"></script></body></html>

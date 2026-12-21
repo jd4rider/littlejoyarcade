@@ -1,0 +1,115 @@
+import {SAVE,faces,group,layouts,masks,isFree,openings,availablePairs,deal,dailySeed} from './engine.mjs?v=1.0.0'
+const $=id=>document.getElementById(id),table=$('table'),board=$('board'),mode=$('mode')
+let state,selected=-1,hint=[],focus=-1,zoom=false
+const seed=()=>Math.floor(Math.random()*4294967296)
+const kind=()=>state.mode==='pocket'?'pocket':'classic'
+const say=s=>$('status').textContent=s
+const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(state))}catch{}}
+function fresh(m,s=m==='daily'?dailySeed():seed()){
+ const layout=m==='pocket'?'pocket':'classic',d=deal(layout,s)??deal(layout,1)
+ if(!d)return
+ state={mode:m,seed:s,tiles:d.tiles,plan:d.plan,history:[],matches:0,shuffles:0};mode.value=m
+ selected=-1;hint=[];focus=-1;say('Match two free tiles.');render();save()
+}
+function restore(){
+ try{
+  const s=JSON.parse(localStorage.getItem(SAVE)),n=s?.mode==='pocket'?48:144
+  const tiles=a=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isInteger(v)&&v>=-1&&v<faces.length)
+  const validPlan=p=>Array.isArray(p)&&p.length<=72&&p.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(v=>Number.isInteger(v)&&v>=0&&v<n))
+  if(!['classic','daily','pocket'].includes(s?.mode)||!tiles(s.tiles)||!validPlan(s.plan)||!Number.isInteger(s.seed)||!Number.isInteger(s.matches)||!Number.isInteger(s.shuffles))return false
+  if(s.mode==='daily'&&s.seed!==dailySeed())return false
+  s.history=Array.isArray(s.history)?s.history.slice(-80).filter(x=>tiles(x.tiles)&&validPlan(x.plan)&&Number.isInteger(x.matches)&&Number.isInteger(x.shuffles)):[]
+  state=s;mode.value=s.mode;say('Your saved table is ready.');return true
+ }catch{return false}
+}
+function art(f){
+ if(f.suit==='dots'||f.suit==='bamboo'){
+  const pos={1:[[15,19]],2:[[10,12],[20,25]],3:[[8,10],[15,19],[22,28]],4:[[8,10],[22,10],[8,27],[22,27]],5:[[8,9],[22,9],[15,19],[8,29],[22,29]],6:[[8,8],[22,8],[8,19],[22,19],[8,30],[22,30]],7:[[8,7],[22,7],[15,12],[8,19],[22,19],[8,30],[22,30]],8:[[8,6],[22,6],[8,14],[22,14],[8,23],[22,23],[8,31],[22,31]],9:Array.from({length:9},(_,i)=>[7+i%3*8,8+Math.floor(i/3)*11])}[f.n]
+  const marks=pos.map(([x,y],i)=>{const c=['#236553','#b04746','#244e85'][i%3];return f.suit==='dots'?'<circle cx="'+x+'" cy="'+y+'" r="'+(f.n===1?7:f.n>6?2.65:3.2)+'" fill="none" stroke="'+c+'" stroke-width="2.3"/><circle cx="'+x+'" cy="'+y+'" r="1" fill="'+c+'"/>':'<path d="M'+x+' '+(y-3)+'v6m-2 -2h4" stroke="'+c+'" stroke-width="'+(f.n===1?3:2)+'" stroke-linecap="round"/>'}).join('')
+  return '<svg viewBox="0 0 30 38" aria-hidden="true">'+marks+'</svg>'
+ }
+ return '<span class="symbol">'+f.glyph+'</span><span class="sub">'+(f.suit==='characters'?'萬':f.tag||'')+'</span>'
+}
+function size(){
+ const p=layouts[kind()],classic=kind()==='classic',cols=classic?15:6,rows=classic?8:6
+ const h=Math.max(126,window.innerHeight-153),step=Math.max(9,Math.floor(Math.min((table.clientWidth-12)/(cols+.38),h/(rows*1.19+.9),43)))*(zoom?1.65:1)
+ const th=step*1.19,pad=6,min=classic?-1:0
+ table.style.setProperty('--height',Math.min(h+8,rows*step*1.19+step*.5+pad*2)+'px')
+ board.style.width=cols*step+step*.37+pad*2+'px'
+ board.style.height=rows*th+step*.43+pad*2+'px'
+ board.style.setProperty('--tw',step+'px');board.style.setProperty('--th',th+'px')
+ for(const tile of board.children){
+  const {x,y,z}=p[+tile.dataset.i]
+  tile.style.left=pad+(x-min)*step+z*step*.085+'px'
+  tile.style.top=pad+y*th-z*step*.08+step*.34+'px'
+  tile.style.zIndex=String(z*20+Math.floor(y*2))
+ }
+}
+function render(focusTile=false){
+ const m=masks[kind()],free=new Set(openings(m,state.tiles)),pairs=availablePairs(m,state.tiles)
+ const count=state.tiles.filter(t=>t>=0).length
+ if(!free.has(focus))focus=free.values().next().value??-1
+ board.replaceChildren()
+ state.tiles.forEach((id,i)=>{
+  if(id<0)return
+  const face=faces[id],tile=document.createElement('button')
+  tile.type='button';tile.dataset.i=i;tile.dataset.face=id
+  tile.className=['tile',face.suit==='characters'?'character':face.suit,face.suit==='dragon'?['red','green','white'][face.tone]:'',free.has(i)?'free':'lock',selected===i?'chosen':'',hint.includes(i)?'hint':''].join(' ')
+  tile.setAttribute('aria-label',face.name+(free.has(i)?', free':', blocked'))
+  tile.setAttribute('aria-pressed',String(selected===i))
+  tile.tabIndex=i===focus?0:-1;tile.innerHTML=art(face);board.append(tile)
+ })
+ size()
+ $('count').textContent=count+' tiles · '+pairs.length+' pairs'
+ $('undo').disabled=!state.history.length;$('hint').disabled=!pairs.length;$('shuffle').disabled=!count
+ $('finish').hidden=!!count;$('finish-text').textContent=state.matches+' pairs matched'+(state.shuffles?' · '+state.shuffles+' shuffles':'')
+ if(focusTile)board.querySelector('[data-i="'+focus+'"]')?.focus({preventScroll:true})
+}
+function snapshot(){
+ const {tiles,plan,matches,shuffles}=state
+ state.history.push({tiles:tiles.slice(),plan, matches,shuffles})
+ if(state.history.length>80)state.history.shift()
+}
+function choose(i,e){
+ const m=masks[kind()],tiles=state.tiles
+ if(!isFree(m,tiles,i)){say('Covered, or blocked on both sides.');return}
+ focus=i;hint=[]
+ if(selected===i){selected=-1;say('Selection cleared.')}
+ else if(selected>=0&&group(tiles[selected])===group(tiles[i])){
+  snapshot();tiles[selected]=-1;tiles[i]=-1;selected=-1;state.matches++
+  say(tiles.every(v=>v<0)?'Board cleared!':availablePairs(m,tiles).length?'Pair cleared.':'No free pairs. Try Undo or Shuffle.')
+ }else{selected=i;say(faces[tiles[i]].name+' selected. Find its match.')}
+ render(e.detail===0);save()
+}
+board.addEventListener('click',e=>{const tile=e.target.closest('.tile');if(tile)choose(Number(tile.dataset.i),e)})
+board.addEventListener('keydown',e=>{
+ const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+ if(!dir)return
+ e.preventDefault()
+ const p=layouts[kind()],from=p[Number(e.target.dataset.i)]??p[focus]
+ if(!from)return
+ const candidates=openings(masks[kind()],state.tiles).map(i=>{
+  const d=[p[i].x-from.x,p[i].y-from.y],f=d[0]*dir[0]+d[1]*dir[1],s=Math.abs(d[0]*dir[1]+d[1]*dir[0])
+  return [i,f>0?f+2*s:Infinity]
+ }).sort((a,b)=>a[1]-b[1])
+ if(!Number.isFinite(candidates[0]?.[1]))return
+ focus=candidates[0][0];board.querySelector('[tabindex="0"]')?.setAttribute('tabindex','-1')
+ const el=board.querySelector('[data-i="'+focus+'"]');if(el){el.tabIndex=0;el.focus({preventScroll:true})}
+})
+$('undo').onclick=()=>{const prev=state.history.pop();if(!prev)return;Object.assign(state,prev);selected=-1;hint=[];say('Last move undone.');render();save()}
+$('hint').onclick=()=>{
+ const m=masks[kind()],t=state.tiles
+ hint=state.plan.find(([a,b])=>isFree(m,t,a)&&isFree(m,t,b)&&group(t[a])===group(t[b]))??availablePairs(m,t)[0]??[]
+ selected=-1;say(hint.length?'Try the two highlighted tiles.':'No free pairs. Try Undo or Shuffle.');render()
+}
+$('shuffle').onclick=()=>{
+ const d=deal(kind(),seed(),state.tiles)
+ if(!d){say('These remaining stacks can’t be shuffled. Try Undo.');return}
+ snapshot();state.tiles=d.tiles;state.plan=d.plan;state.shuffles++;selected=-1;hint=[];say('Remaining tiles shuffled.');render();save()
+}
+function newDeal(){fresh(state.mode);table.scrollTo(0,0)}
+$('new').onclick=newDeal;$('again').onclick=newDeal;mode.onchange=()=>{zoom=false;$('zoom').setAttribute('aria-pressed','false');$('zoom').textContent='Zoom';fresh(mode.value);table.scrollTo(0,0)}
+$('zoom').onclick=()=>{zoom=!zoom;$('zoom').setAttribute('aria-pressed',String(zoom));$('zoom').textContent=zoom?'Fit':'Zoom';size();table.scrollTo(0,0)}
+$('rules').onclick=()=>$('help').showModal()
+window.addEventListener('resize',size)
+if(restore())render();else fresh('classic')
