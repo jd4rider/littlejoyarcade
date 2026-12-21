@@ -97,10 +97,50 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "catnap-logic",
+    "name": "Catnap Logic",
+    "tagline": "Every cat deserves a quiet corner.",
+    "description": "Find a quiet spot for each curled-up cat in a cozy deduction puzzle. Each row, column, and pastel patterned room needs exactly one cat, and cats can’t touch, even diagonally. Play twenty unique puzzles from gentle 4×4 introductions up to 10×10, or try a daily catnap. No timers, accounts, or lives.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/catnap-logic/",
+    "siteUrl": "https://littlejoyarcade.site/games/catnap-logic/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/catnap-logic",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e4abbe",
+      "to": "#48324f",
+      "emoji": "🐱"
+    },
+    "highlights": [
+      "Twenty individually verified boards, 4×4 through 10×10",
+      "Pastel room patterns, hand-drawn sleepy cats, simple Cat and × tools",
+      "Untimed play, daily puzzle, optional hints, and local progress"
+    ],
+    "howToPlay": [
+      "Place one cat in every row, column, and patterned room. Cats may not touch, even diagonally.",
+      "Choose Cat to place a cat, or × to mark a square as ruled out. Tap again to erase.",
+      "On desktop use arrows to move, Enter or Space to place, and C / X to switch tools.",
+      "Hints highlight a safe placement or a misplaced cat. Undo or Reset whenever you like."
+    ],
+    "levels": "20 puzzles · 4×4 to 10×10 · daily catnap",
+    "saveKey": "lja:catnap-logic:v1"
+  },
+  {
     "id": "petal-parade",
     "name": "Petal Parade",
     "tagline": "Untangle the flowers. Grow a garden.",
-    "description": "A cozy portrait-first flower sorting puzzle. Move matching free-end blooms between hanging strands, collect full single-color bouquets in pastel pots, and reveal a celebratory bouquet. Sixteen solvable gardens grow from gentle introductions to ten-color tangles.",
+    "description": "A cozy portrait-first glass flower sorting puzzle. Drag or tap matching free-end blooms between hanging strands, collect full single-color bouquets in glossy glass pots, and reveal a celebratory bouquet. Sixteen verified-solvable gardens grow from gentle introductions to ten-color tangles.",
     "categories": [
       "Puzzle",
       "Logic",
@@ -108,7 +148,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-21",
     "status": "live",
     "featured": true,
@@ -125,12 +165,13 @@ export const GAMES: Game[] = [
     },
     "highlights": [
       "Sixteen verified-solvable gardens with up to ten flower types",
-      "Collect matching pots on a display shelf and reveal a bouquet",
+      "Glossy glass vases, dimensional blooms and animated collection",
       "Distinct petal shapes, colors and number cues",
-      "Undo, solver hints, retry and local progression; no timer"
+      "Undo, solver hints, retry and local progression; no timer",
+      "Finger-following drag or tap-to-sort controls"
     ],
     "howToPlay": [
-      "Tap a hanging strand to select the matching flowers at its free end. Tap an empty strand or matching free end with room.",
+      "Drag a strand’s matching free-end flowers to an empty or matching strand with room, or tap source then target.",
       "A full single-color strand collects into a matching pot on the shelf. Keep sorting until every pot is collected.",
       "Use Undo or Hint whenever you like. On desktop, Tab or arrows move between strands and Enter selects."
     ],
