@@ -97,6 +97,46 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "lantern-bastion",
+    "name": "Lantern Bastion",
+    "tagline": "Choose your path. Keep the last light burning.",
+    "description": "Defend a woodland lantern keep against waves of wandering spirits. Build Ember, Frost and Bloom towers, upgrade between battles, then choose one of three randomized relics and one of two branching encounters. Nine waves, giant spirits, seeded layouts and a daily challenge make every run a new strategy.",
+    "categories": [
+      "Strategy",
+      "Arcade"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/lantern-bastion/",
+    "siteUrl": "https://littlejoyarcade.site/games/lantern-bastion/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lantern-bastion",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#547d54",
+      "to": "#192e37",
+      "emoji": "🏰"
+    },
+    "highlights": [
+      "Three tower families and three upgrade levels",
+      "Nine branching encounters with randomized relics and giant spirits",
+      "Seeded random runs, UTC daily challenge and local best score",
+      "One-thumb tap placement, keyboard controls, pause and 1×/2×/4× speed"
+    ],
+    "howToPlay": [
+      "Choose Ember, Frost or Bloom and tap a glowing building site. Towers automatically target spirits as they approach the keep.",
+      "Upgrade or sell a built tower between waves. Spend gold before launching a wave; Frost slows enemies and Bloom hits groups.",
+      "After each cleared wave, pick one randomized relic and then your next encounter. Riskier routes have larger gold rewards.",
+      "Survive nine waves and three giant spirits. Use Tab and Enter to select sites, keys 1–3 for towers, and Space to start or pause from the board."
+    ],
+    "levels": "9 waves · random seeded runs and UTC daily challenge",
+    "saveKey": "lja:lantern-bastion:v1"
+  },
+  {
     "id": "metro-mice",
     "name": "Metro Mice",
     "tagline": "Morning rush on the Underground Cheese Line.",
