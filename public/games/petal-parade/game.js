@@ -3,7 +3,8 @@ import {LEVELS} from './levels.js'
 import {flower,pot,bouquet,vase} from './art.js?v=1.1.0'
 const $=id=>document.getElementById(id),root=$('board'),storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)}
 let progress=readProgress(storage,LEVELS.length),index=0,level,board,collected,history,selection=null,hint=null,moves=0,colors=[],won=false
-let drag=null,moveOrigin=null
+let drag=null,moveOrigin=null,animationEpoch=0
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const say=t=>{$('instruction').textContent=t;$('announce').textContent=t}
 function selectLevels(){
  $('level').replaceChildren()
@@ -11,6 +12,7 @@ function selectLevels(){
  $('level').value=String(index)
 }
 function start(i){
+ stopFlights();if(drag){removeDrag(drag);drag=null}
  index=Math.max(0,Math.min(progress.unlocked-1,i));level=LEVELS[index];board=copy(level.board);colors=[...new Set(board.flat())].sort((a,b)=>a-b);collected=[];history=[];selection=null;hint=null;moves=0;won=false
  $('celebration').hidden=true;progress.selected=index+1;saveProgress(storage,progress);selectLevels();$('garden').textContent=level.name
  root.style.setProperty('--cols',String(Math.ceil(board.length/(board.length>6?2:1))));root.style.setProperty('--rows',board.length>6?2:1)
@@ -41,6 +43,7 @@ function render(fresh=[],focus=null){
 }
 function tap(i){
  if(won)return
+ stopFlights()
  if(selection===null){if(!board[i].length){say('Choose a strand with flowers first.');return}selection=i;hint=null;say('Move the free-end '+FLOWERS[last(board[i])].name+' flowers to a highlighted strand.');render([],i);return}
  if(selection===i){selection=null;say('Choose a strand to move.');render([],i);return}
  const source=selection;const result=move(board,selection,i,level.cap)
@@ -50,28 +53,69 @@ function tap(i){
   return
  }
  const moving=moveOrigin||[...root.querySelectorAll('[data-index="'+source+'"] .flower')].slice(-result.count).map(f=>({rect:f.getBoundingClientRect(),html:f.innerHTML}));moveOrigin=null;const color=last(board[source]);
+ const destination=root.querySelector('[data-index="'+i+'"]'),slots=endSlots(destination,result.count),existing=[...destination.querySelectorAll('.flower')].map(f=>({rect:f.getBoundingClientRect(),html:f.innerHTML}));
  history.push({board:copy(board),collected:collected.slice(),moves});board=result.board;collected.push(...result.collected);moves++;selection=null;hint=null
  if(result.collected.length)say('Lovely! '+result.collected.map(c=>FLOWERS[c].name).join(' & ')+' bouquet collected.')
  else say('Nice move. Keep matching those free ends.')
- render(result.collected,i);animateMove(moving,i,color,result.collected.includes(color))
- if(board.every(a=>!a.length))complete()
+ render(result.collected,i);const duration=animateMove(moving,i,color,result.collected.includes(color),slots,existing)
+ if(board.every(a=>!a.length)){
+  const epoch=animationEpoch;won=true
+  if(duration)setTimeout(()=>{if(epoch===animationEpoch&&won)complete()},duration)
+  else complete()
+ }
 }
-function animateMove(moving,i,color,collect){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
- const targets=collect?[$('pots').children[colors.indexOf(color)]]:[...root.querySelectorAll('[data-index="'+i+'"] .flower')].slice(-moving.length)
- if(!targets.length)return
- moving.forEach((m,k)=>{
-  const target=targets[Math.min(k,targets.length-1)];if(!target)return
-  const to=target.getBoundingClientRect(),ghost=document.createElement('span');ghost.className='flight';ghost.innerHTML=m.html
+// Open sockets are measured from the actual free end, not from the finger's drop point.
+function endSlots(strand,count){
+ const stack=strand.querySelector('.flower-stack'),flowers=[...stack.children],
+       base=stack.getBoundingClientRect(),lastRect=flowers.at(-1)?.getBoundingClientRect(),
+       size=parseFloat(getComputedStyle(root).getPropertyValue('--flower'))
+ const top=lastRect?lastRect.bottom-1:base.top-1
+ return Array.from({length:count},(_,k)=>({left:base.left+(base.width-size)/2,top:top+k*(size-1),width:size,height:size}))
+}
+function stopFlights(){
+ animationEpoch++
+ document.querySelectorAll('.flight').forEach(f=>f.remove())
+ root.querySelectorAll('.landing').forEach(f=>f.classList.remove('landing'))
+}
+function center(r){return {x:r.left+r.width/2,y:r.top+r.height/2}}
+function animateMove(moving,i,color,collect,slots,existing){
+ if(reduced())return 0
+ const strand=root.querySelector('[data-index="'+i+'"]'),targets=collect?[]:[...strand.querySelectorAll('.flower')].slice(-moving.length)
+ const pot=$('pots').children[colors.indexOf(color)],potRect=pot.getBoundingClientRect()
+ const duration=collect?650:320
+ function fly(m,to,k,target=null,alreadyAtEnd=false){
+  if(!to)return
+  const from=center(m.rect),end=center(to),p=center(potRect),dx=end.x-from.x,dy=end.y-from.y
+  const ghost=document.createElement('span');ghost.className='flight';ghost.innerHTML=m.html
   Object.assign(ghost.style,{left:m.rect.left+'px',top:m.rect.top+'px',width:m.rect.width+'px',height:m.rect.height+'px'})
-  document.body.append(ghost)
-  const dx=to.left+to.width/2-m.rect.left-m.rect.width/2,dy=to.top+to.height/2-m.rect.top-m.rect.height/2
-  const anim=ghost.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx*.45+'px,'+(dy*.45-11)+'px) scale(1.12)',opacity:.95,offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale('+(collect?.42:1)+')',opacity:0}],{duration:390+k*25,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})
-  anim.finished.catch(()=>{}).finally(()=>ghost.remove())
- })
+  document.body.append(ghost);target?.classList.add('landing')
+  const shift=(x,y,scale=1)=>'translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
+  const frames=collect?[
+   {transform:shift(0,0),opacity:1,offset:0},
+   {transform:shift(dx,dy,1.06),opacity:1,offset:.38},
+   {transform:shift(dx,dy),opacity:1,offset:.50},
+   {transform:shift(p.x-from.x,p.y-from.y,.35),opacity:0,offset:1}
+  ]:[
+   {transform:shift(0,0,1.05),opacity:1,offset:0},
+   {transform:shift(dx*.62,dy*.62-5,1.08),opacity:1,offset:.52},
+   {transform:shift(dx,dy,1.08),opacity:1,offset:.83},
+   {transform:shift(dx,dy),opacity:1,offset:1}
+  ]
+  const anim=ghost.animate(frames,{duration,delay:alreadyAtEnd?0:k*25,easing:'cubic-bezier(.18,.76,.36,1)',fill:'both'})
+  anim.finished.catch(()=>{}).finally(()=>{ghost.remove();target?.classList.remove('landing');if(target?.isConnected)target.classList.add('snap-pop')})
+ }
+ moving.forEach((m,k)=>fly(m,collect?slots[k]:targets[k]?.getBoundingClientRect(),k,targets[k]))
+ if(collect)existing.forEach(m=>fly(m,m.rect,0,null,true))
+ return duration+Math.max(0,moving.length-1)*25
+}
+function clearPreview(){
+ root.querySelectorAll('.snapping').forEach(x=>x.classList.remove('snapping'))
+ root.querySelectorAll('.drop-slot').forEach(x=>x.remove())
 }
 function removeDrag(d){
+ if(d?.raf)cancelAnimationFrame(d.raf)
  if(d?.ghost)d.ghost.remove()
+ clearPreview()
  root.querySelectorAll('.drag-source').forEach(x=>x.classList.remove('drag-source'))
  if(d&&root.hasPointerCapture?.(d.id))root.releasePointerCapture(d.id)
 }
@@ -81,13 +125,42 @@ function showDrag(d,e){
   d.ghost=document.createElement('div');d.ghost.className='drag-ghost';d.ghost.setAttribute('aria-hidden','true')
   group.forEach(f=>{const r=f.getBoundingClientRect(),span=document.createElement('span');span.className='drag-bloom';span.style.width=r.width+'px';span.style.height=r.height+'px';span.innerHTML=f.innerHTML;d.ghost.append(span);f.classList.add('drag-source')})
   document.body.append(d.ghost)
+  d.tail=0;d.tailGoal=0;d.prevX=e.clientX;d.prevT=performance.now()
+  // The loose end tracks the finger; the other blooms trail and settle like a garland.
+  const flow=()=>{
+   if(drag!==d||!d.ghost.isConnected)return
+   d.tail+=(d.tailGoal-d.tail)*.24;d.tailGoal*=.72
+   const count=d.ghost.children.length
+   ;[...d.ghost.children].forEach((f,k)=>{
+    const weight=(count-k)/count,lag=d.tail*weight
+    f.style.transform='translate3d('+lag+'px,0,0) rotate('+(-lag*.65)+'deg) scale(1.07)'
+   })
+   d.raf=requestAnimationFrame(flow)
+  }
+  if(!reduced())d.raf=requestAnimationFrame(flow)
  }
- const r=d.ghost.getBoundingClientRect()
+ const r=d.ghost.getBoundingClientRect(),now=performance.now()
+ if(!reduced())d.tailGoal=Math.max(-25,Math.min(25,-(e.clientX-d.prevX)*16/Math.max(8,now-d.prevT)*1.8))
+ d.prevX=e.clientX;d.prevT=now
  d.ghost.style.transform='translate3d('+(e.clientX-r.width/2)+'px,'+(e.clientY-r.height+Math.min(12,r.height*.3))+'px,0)'
  source.classList.add('selected');root.querySelectorAll('.strand').forEach((b,j)=>b.classList.toggle('target',legal(board,d.i,j,level.cap)))
+ const hovered=document.elementFromPoint(e.clientX,e.clientY)?.closest('.strand'),j=hovered?Number(hovered.dataset.index):-1
+ if(d.hover!==j){
+  d.hover=j;clearPreview()
+  if(j>=0&&legal(board,d.i,j,level.cap)){
+   hovered.classList.add('snapping')
+   const rect=hovered.getBoundingClientRect()
+   endSlots(hovered,group.length).forEach(slot=>{
+    const el=document.createElement('span');el.className='drop-slot';el.setAttribute('aria-hidden','true')
+    Object.assign(el.style,{left:slot.left-rect.left+'px',top:slot.top-rect.top+'px',width:slot.width+'px',height:slot.height+'px'})
+    hovered.append(el)
+   })
+  }
+ }
 }
 root.addEventListener('pointerdown',e=>{
- if(won||!e.isPrimary||e.button!==0)return
+ if(won||drag||!e.isPrimary||e.button!==0)return
+ stopFlights()
  const b=e.target.closest('.strand');if(!b)return
  e.preventDefault();const i=Number(b.dataset.index)
  drag={i,id:e.pointerId,x:e.clientX,y:e.clientY,moving:false,ghost:null}
@@ -123,9 +196,9 @@ function complete(){
  const old=Number(progress.best[index+1])||Infinity;progress.best[index+1]=Math.min(old,moves);progress.unlocked=Math.max(progress.unlocked,Math.min(LEVELS.length,index+2));saveProgress(storage,progress);selectLevels()
  $('bouquet').innerHTML=bouquet(colors);$('result').textContent=colors.length+' pots collected · '+moves+' moves · best '+progress.best[index+1];$('continue').textContent=index===LEVELS.length-1?'Back to level 1':'Next garden';$('celebration').hidden=false;$('continue').focus({preventScroll:true});say('Garden complete! '+colors.length+' bouquets collected.')
 }
-$('undo').onclick=()=>{if(!history.length)return;const prev=history.pop();board=prev.board;collected=prev.collected;moves=prev.moves;selection=null;hint=null;won=false;$('celebration').hidden=true;say('Move undone.');render()}
-$('hint').onclick=()=>{if(won)return;const s=solve(board,level.cap);selection=null;if(!s||!s.length){hint=null;say('No solution from here. Undo a move or retry.')}else{hint=s[0];say('Hint: move strand '+(hint[0]+1)+' to '+(hint[1]+1)+'.')}render()}
+$('undo').onclick=()=>{if(!history.length)return;stopFlights();const prev=history.pop();board=prev.board;collected=prev.collected;moves=prev.moves;selection=null;hint=null;won=false;$('celebration').hidden=true;say('Move undone.');render()}
+$('hint').onclick=()=>{if(won)return;stopFlights();const s=solve(board,level.cap);selection=null;if(!s||!s.length){hint=null;say('No solution from here. Undo a move or retry.')}else{hint=s[0];say('Hint: move strand '+(hint[0]+1)+' to '+(hint[1]+1)+'.')}render()}
 $('retry').onclick=()=>start(index);$('again').onclick=()=>start(index);$('continue').onclick=()=>start((index+1)%LEVELS.length);$('level').onchange=e=>start(Number(e.target.value))
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selection!==null){selection=null;hint=null;render();say('Selection cleared.')}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selection!==null){stopFlights();selection=null;hint=null;render();say('Selection cleared.')}})
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(sizeFlowers).observe(root);else window.addEventListener('resize',sizeFlowers)
 start(progress.selected-1)

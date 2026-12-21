@@ -148,7 +148,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-21",
     "status": "live",
     "featured": true,
