@@ -136,6 +136,47 @@ export const GAMES: Game[] = [
     "saveKey": "lja-metro-mice-best"
   },
   {
+    "id": "skyline-shots",
+    "name": "Skyline Shots",
+    "tagline": "Flick. Swish. Own the rooftop.",
+    "description": "A portrait-first 3D basketball challenge on a sunset rooftop court. Swipe upward to aim and control power, sink baskets from five court positions, and chain streaks across a fifteen-shot round. The ball follows a simulated 3D arc, with rim and backboard rebounds, and your best score stays on-device.",
+    "categories": [
+      "Arcade",
+      "Physics",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/skyline-shots/",
+    "siteUrl": "https://littlejoyarcade.site/games/skyline-shots/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/skyline-shots",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#bb796f",
+      "to": "#2d375b",
+      "emoji": "🏀"
+    },
+    "highlights": [
+      "Perspective 3D rooftop court with real projectile trajectories",
+      "Five court positions and fifteen shots with streak bonuses",
+      "Portrait-first touch controls; mouse and keyboard supported",
+      "Local high score and instant rematch"
+    ],
+    "howToPlay": [
+      "Swipe up across the court to aim and set power. Use the gold power band and projected arc as a guide.",
+      "Hold and drag toward the hoop, then release. Alternatively adjust the power slider and tap Shoot.",
+      "On desktop, drag with the mouse or use arrow keys to aim and Space to shoot.",
+      "Sink baskets from five locations; three consecutive makes earn bonus points."
+    ],
+    "levels": "15 shots · 5 court positions · streak challenge",
+    "saveKey": "lja:skyline-shots:v1"
+  },
+  {
     "id": "glow-quilt",
     "name": "Glow Quilt",
     "tagline": "Follow the folds. Stitch a little light.",
