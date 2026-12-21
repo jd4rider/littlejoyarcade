@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#173e43"><meta name="description" content="Catch raindrops on the beat and let hail pass in a three-lane greenhouse rhythm game."><link rel="canonical" href="https://littlejoyarcade.site/games/rain-relay/"><title>Rain Relay | Little Joy Arcade</title><link rel="stylesheet" href="./style.css"></head><body>
+<main aria-labelledby="title">
+<header><div><small>LITTLE JOY GREENHOUSE</small><h1 id="title">Rain Relay</h1></div><button id="sound" aria-pressed="false" type="button">Sound off</button><button id="pause" disabled type="button">Pause</button></header>
+<div class="readouts" aria-label="Rain report"><span><small>ROUTE</small><b id="route">Seedling</b></span><span><small>WATER</small><b id="caught">0</b></span><span><small>CHAIN</small><b id="combo">0</b></span><span><small>SCORE</small><b id="score">0</b></span></div>
+<section class="window" aria-label="Greenhouse lanes"><canvas id="field" width="360" height="340" aria-hidden="true"></canvas>
+ <div id="overlay" class="overlay"><article><small id="tag">GREENHOUSE SHIFT</small><h2 id="headline">Catch the good rain.</h2><p id="explain">Tap the tray when a rounded drop reaches the yellow line. Let spiky hail go by. No sound required.</p><p id="record"></p><div class="menu"><button id="start" class="primary" type="button">Start Seedling</button><button id="extra" type="button">Practice</button></div></article></div>
+</section>
+<div class="pads" role="group" aria-label="Rain trays"><button type="button" id="left" aria-label="Left tray" data-lane="0" disabled>Left <small>A</small></button><button type="button" id="middle" aria-label="Center tray" data-lane="1" disabled>Center <small>S</small></button><button type="button" id="right" aria-label="Right tray" data-lane="2" disabled>Right <small>D</small></button></div>
+<p class="foot" id="meter">Tap steady, not fast · Keyboard A / S / D</p><p class="sr" id="notice" role="status"></p>
+</main><script type="module" src="./game.js"></script></body></html>

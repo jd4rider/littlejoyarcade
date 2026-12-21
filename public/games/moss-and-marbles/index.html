@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#253a37"><title>Moss &amp; Marbles | Little Joy Arcade</title><meta name="description" content="A cozy marble-sowing strategy game with two computer rivals and pass-and-play."><link rel="canonical" href="https://littlejoyarcade.site/games/moss-and-marbles/"><link rel="stylesheet" href="./style.css"></head><body><main>
+<header><span class="symbol" aria-hidden="true">❖</span><div><p>LITTLE JOY ARCADE</p><h1>Moss &amp; Marbles</h1></div><button id="rules" type="button" aria-expanded="false">Rules</button></header>
+<div class="mode"><label for="mode">Match</label><select id="mode"><option value="calm">Solo · Gentle</option><option value="sharp">Solo · Clever</option><option value="two">Pass &amp; play</option></select></div>
+<section class="table" aria-label="Mancala game">
+<div class="score"><div><span id="north">Heron</span><strong id="ns">0</strong></div><div><span id="south">You</span><strong id="ss">0</strong></div></div>
+<div class="sides"><p id="upper">NORTH · SOW LEFT ←</p><div id="top" class="row"></div><div class="seam" aria-hidden="true"></div><div id="bottom" class="row"></div><p id="lower">SOUTH · SOW RIGHT →</p></div>
+<p id="status" role="status"></p>
+<div class="tools"><button type="button" id="undo">Undo</button><button type="button" id="restart">New match</button></div>
+</section>
+<section id="help" class="help" hidden><h2>Follow the river</h2><p>Pick a pit on your side. Its marbles sow one by one along the row, into your store, then around the other side. Skip the opponent’s store.</p><p>Landing in your store gives another turn. An empty pit on your side captures the stones directly opposite. When a row empties, remaining stones go to their side’s store.</p><p>On keyboard, Tab between pits or press 1–6 for the active side.</p><button id="close" type="button">Back to match</button></section>
+</main><script type="module" src="./game.mjs"></script></body></html>
