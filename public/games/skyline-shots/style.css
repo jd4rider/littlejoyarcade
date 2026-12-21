@@ -13,3 +13,14 @@
 .track input::-moz-range-thumb{width:15px;height:15px;border:2px solid #ffe2a9;border-radius:50%;background:#ffb65f}
 @media(max-height:450px){.court{height:max(175px,calc(100dvh - 144px))}}
 @media(min-width:640px){.court{height:clamp(220px,calc(100dvh - 169px),590px)}}
+/* Manual pullback replaces the previous auto-aim controls. */
+.court,canvas{touch-action:none;overscroll-behavior:none;-webkit-user-select:none}
+canvas:focus-visible{outline:3px solid #ffce80;outline-offset:-3px}
+.control{grid-template-columns:minmax(0,1fr) 88px}
+.meter>span,.aim span{font-size:10px;color:#e5d9c0;font-weight:800}
+.track{height:12px;border:1px solid #7f7b94;border-radius:8px;background:#202641;overflow:hidden}
+.track #power-fill{position:absolute;left:0;top:0;height:100%;width:0;opacity:1;background:linear-gradient(90deg,#facb72,#ff9151);border-radius:8px}
+.aim{min-height:37px;border:1px solid #565b75;border-radius:8px;background:#303550;display:flex;gap:5px;align-items:center;justify-content:center}
+.aim output{font-size:13px;color:#ffd295;font-weight:850}
+.feedback{top:10%;font-size:12px}.hint{font-size:11px;line-height:1.25}
+@media(max-height:450px){.court{height:max(175px,calc(100dvh - 145px))}.hint{font-size:10px}.feedback{font-size:10px}}

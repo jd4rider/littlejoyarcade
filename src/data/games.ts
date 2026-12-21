@@ -260,15 +260,15 @@ export const GAMES: Game[] = [
   {
     "id": "skyline-shots",
     "name": "Skyline Shots",
-    "tagline": "Flick. Swish. Own the rooftop.",
-    "description": "A portrait-first 3D basketball challenge on a sunset rooftop court. Swipe upward to aim and control power, sink baskets from five court positions, and chain streaks across a fifteen-shot round. The ball follows a simulated 3D arc, with rim and backboard rebounds, and your best score stays on-device.",
+    "tagline": "Pull back. Let it fly.",
+    "description": "A portrait-first 3D basketball challenge on a sunset rooftop court. Aim each shot by pulling back on the ball and releasing, sink baskets from five court positions, and chain streaks across a fifteen-shot round. The ball follows a simulated 3D arc, with rim and backboard rebounds, and your best score stays on-device.",
     "categories": [
       "Arcade",
       "Physics",
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-21",
     "status": "live",
     "featured": true,
@@ -284,15 +284,15 @@ export const GAMES: Game[] = [
       "emoji": "🏀"
     },
     "highlights": [
-      "Perspective 3D rooftop court with real projectile trajectories",
+      "Close-up basketball, animated net, and real 3D projectile trajectories",
       "Five court positions and fifteen shots with streak bonuses",
       "Portrait-first touch controls; mouse and keyboard supported",
       "Local high score and instant rematch"
     ],
     "howToPlay": [
-      "Swipe up across the court to aim and set power. Use the gold power band and projected arc as a guide.",
-      "Hold and drag toward the hoop, then release. Alternatively adjust the power slider and tap Shoot.",
-      "On desktop, drag with the mouse or use arrow keys to aim and Space to shoot.",
+      "Grab the ball and pull down to set power. Watch the shot preview as you aim.",
+      "Pull left to aim right or right to aim left, then release. Each spot needs its own aim and power.",
+      "On desktop, drag with the mouse or focus the court, use left/right to aim and up/down for power, then press Space to release.",
       "Sink baskets from five locations; three consecutive makes earn bonus points."
     ],
     "levels": "15 shots · 5 court positions · streak challenge",

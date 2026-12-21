@@ -1,23 +1,23 @@
 export const HOOP={x:0,y:3.05,z:4.55,r:.235}, BALL=.122, G=9.81, SAVE='lja:skyline-shots:v1'
 export const SPOTS=[
- {name:'Free throw',x:0,z:0,value:2,target:.55},
- {name:'Left wing',x:-1.65,z:-.5,value:3,target:.58},
- {name:'Right wing',x:1.65,z:-.75,value:3,target:.58},
- {name:'Downtown',x:0,z:-1.8,value:3,target:.64},
- {name:'Corner shot',x:2.6,z:-.3,value:3,target:.60}
+ {name:'Free throw',x:0,z:0,value:2,yaw:0},
+ {name:'Left wing',x:-1.65,z:-.5,value:3,yaw:.12},
+ {name:'Right wing',x:1.65,z:-.75,value:3,yaw:-.12},
+ {name:'Downtown',x:0,z:-1.8,value:3,yaw:0},
+ {name:'Corner shot',x:2.6,z:-.3,value:3,yaw:-.18}
 ]
+export const ANGLE=Math.PI*55/180, MIN_SPEED=4.2, MAX_SPEED=11.2
 export const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 export function startBall(spot){return {x:spot.x,y:1.7,z:spot.z,vx:0,vy:0,vz:0,t:0,scored:false,done:false,hitRim:false,hitBoard:false}}
 export function gesture(dx,dy,w,h){
- // Signed drag in screen fractions; a straight swipe of roughly half the court height is ideal.
- return {aim:clamp(dx/Math.max(1,w)*1.8,-.75,.75),power:clamp(-dy/Math.max(1,h)*1.1,.14,1)}
+ // Pull down and away from the desired shot; physical velocity is determined
+ // entirely by the gesture, never adjusted to a target or ideal power.
+ return {aim:clamp(-dx/Math.max(1,w)*2.35,-.64,.64),power:clamp(dy/Math.max(1,h*.34),0,1)}
 }
 export function release(spot,aim,power){
- const d=power-spot.target; power=spot.target+d*(.21+.79*Math.min(1,Math.abs(d)/.25));
- const b=startBall(spot), t=1.10+(HOOP.z-spot.z)*.095, scale=.65+.35*(power/spot.target)
- b.vx=(HOOP.x-spot.x+aim*1.35)/t*scale
- b.vz=(HOOP.z-spot.z)/t*scale
- b.vy=(HOOP.y-b.y+G*t*t/2)/t*(.72+.28*power/spot.target)
+ const b=startBall(spot),heading=spot.yaw+clamp(aim,-.64,.64),speed=MIN_SPEED+(MAX_SPEED-MIN_SPEED)*clamp(power,0,1)
+ const horizontal=speed*Math.cos(ANGLE)
+ b.vx=Math.sin(heading)*horizontal;b.vz=Math.cos(heading)*horizontal;b.vy=speed*Math.sin(ANGLE)
  return b
 }
 export function step(b,dt){
@@ -28,7 +28,7 @@ export function step(b,dt){
  // A basket requires an actual downward crossing through the rim opening.
  if(!b.scored&&old.y>=HOOP.y&&b.y<HOOP.y&&b.vy<0){
   const f=(old.y-HOOP.y)/(old.y-b.y), x=old.x+(b.x-old.x)*f,z=old.z+(b.z-old.z)*f
-  if(Math.hypot(x-HOOP.x,z-HOOP.z)<=HOOP.r-BALL*.63)b.scored=true
+  if(Math.hypot(x-HOOP.x,z-HOOP.z)<=HOOP.r-BALL*.63){b.scored=true;b.scoreTime=b.t}
  }
  if(!b.scored&&!b.hitRim&&old.y>=HOOP.y&&b.y<HOOP.y){
   const dx=b.x-HOOP.x,dz=b.z-HOOP.z,d=Math.hypot(dx,dz)
