@@ -97,6 +97,47 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "petal-parade",
+    "name": "Petal Parade",
+    "tagline": "Untangle the flowers. Grow a garden.",
+    "description": "A cozy portrait-first flower sorting puzzle. Move matching free-end blooms between hanging strands, collect full single-color bouquets in pastel pots, and reveal a celebratory bouquet. Sixteen solvable gardens grow from gentle introductions to ten-color tangles.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/petal-parade/",
+    "siteUrl": "https://littlejoyarcade.site/games/petal-parade/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/petal-parade",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#abce9d",
+      "to": "#f2b0b4",
+      "emoji": "🌸"
+    },
+    "highlights": [
+      "Sixteen verified-solvable gardens with up to ten flower types",
+      "Collect matching pots on a display shelf and reveal a bouquet",
+      "Distinct petal shapes, colors and number cues",
+      "Undo, solver hints, retry and local progression; no timer"
+    ],
+    "howToPlay": [
+      "Tap a hanging strand to select the matching flowers at its free end. Tap an empty strand or matching free end with room.",
+      "A full single-color strand collects into a matching pot on the shelf. Keep sorting until every pot is collected.",
+      "Use Undo or Hint whenever you like. On desktop, Tab or arrows move between strands and Enter selects."
+    ],
+    "levels": "16 gardens · 2–10 flower types · progressive unlocks",
+    "saveKey": "lja:petal-parade:v1"
+  },
+  {
     "id": "lantern-bastion",
     "name": "Lantern Bastion",
     "tagline": "Choose your path. Keep the last light burning.",
