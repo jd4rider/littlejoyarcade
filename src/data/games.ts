@@ -107,7 +107,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-21",
     "status": "live",
     "featured": true,
@@ -124,13 +124,13 @@ export const GAMES: Game[] = [
     },
     "highlights": [
       "Twenty individually verified boards, 4×4 through 10×10",
-      "Pastel room patterns, hand-drawn sleepy cats, simple Cat and × tools",
+      "Pastel room patterns, hand-drawn sleepy cats, tap, swipe, and double-tap controls",
       "Untimed play, daily puzzle, optional hints, and local progress"
     ],
     "howToPlay": [
       "Place one cat in every row, column, and patterned room. Cats may not touch, even diagonally.",
-      "Choose Cat to place a cat, or × to mark a square as ruled out. Tap again to erase.",
-      "On desktop use arrows to move, Enter or Space to place, and C / X to switch tools.",
+      "Tap once to toggle an ×. Drag across a row or column to mark ×s without scrolling; double-tap to place or lift a cat.",
+      "On desktop, use the same mouse gestures or arrows to move, Enter / Space / X to mark ×, and C to place or lift a cat.",
       "Hints highlight a safe placement or a misplaced cat. Undo or Reset whenever you like."
     ],
     "levels": "20 puzzles · 4×4 to 10×10 · daily catnap",
