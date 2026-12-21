@@ -17,13 +17,15 @@ export const copy=b=>b.map(a=>a.slice())
 export function last(a){return a[a.length-1]}
 export function runLength(a){let n=0,v=last(a);for(let i=a.length-1;i>=0&&a[i]===v;i--)n++;return n}
 export function full(a,cap){return a.length===cap&&a.every(x=>x===a[0])}
-export function legal(board,i,j,cap){
+export function legal(board,i,j,cap,start){
  if(i===j||!board[i]?.length||!board[j]||board[j].length>=cap)return false
- const a=board[i],b=board[j];return (!b.length||last(a)===last(b))&&runLength(a)<=cap-b.length
+ const a=board[i],b=board[j];start??=a.length-runLength(a)
+ return Number.isInteger(start)&&start>=0&&start<a.length&&(!b.length||a[start]===last(b))&&a.length-start<=cap-b.length
 }
-export function move(board,i,j,cap){
- if(!legal(board,i,j,cap))return null
- const out=copy(board),n=runLength(out[i]);const group=out[i].splice(-n);out[j].push(...group)
+export function move(board,i,j,cap,start){
+ if(!legal(board,i,j,cap,start))return null
+ const out=copy(board);start??=out[i].length-runLength(out[i])
+ const group=out[i].splice(start),n=group.length;out[j].push(...group)
  const collected=[];for(let k=0;k<out.length;k++)if(full(out[k],cap)){collected.push(out[k][0]);out[k]=[]}
  return {board:out,collected,count:n}
 }

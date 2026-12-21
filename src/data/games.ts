@@ -140,7 +140,7 @@ export const GAMES: Game[] = [
     "id": "petal-parade",
     "name": "Petal Parade",
     "tagline": "Untangle the flowers. Grow a garden.",
-    "description": "A cozy portrait-first glass flower sorting puzzle. Drag or tap matching free-end blooms between hanging strands, collect full single-color bouquets in glossy glass pots, and reveal a celebratory bouquet. Sixteen verified-solvable gardens grow from gentle introductions to ten-color tangles.",
+    "description": "A cozy portrait-first glass flower sorting puzzle. Grab a bloom and move everything hanging below it to another strand, collect full single-color bouquets in glossy glass pots, and reveal a celebratory bouquet. Sixteen verified-solvable gardens grow from gentle introductions to ten-color tangles.",
     "categories": [
       "Puzzle",
       "Logic",
@@ -148,7 +148,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "updated": "2026-12-21",
     "status": "live",
     "featured": true,
@@ -171,7 +171,7 @@ export const GAMES: Game[] = [
       "Finger-following drag or tap-to-sort controls"
     ],
     "howToPlay": [
-      "Drag a strand’s matching free-end flowers to an empty or matching strand with room, or tap source then target.",
+      "Grab any flower to lift it and everything below it. Drop on an empty strand or one whose last flower matches the first lifted bloom, with room for the whole group.",
       "A full single-color strand collects into a matching pot on the shelf. Keep sorting until every pot is collected.",
       "Use Undo or Hint whenever you like. On desktop, Tab or arrows move between strands and Enter selects."
     ],

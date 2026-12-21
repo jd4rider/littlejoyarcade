@@ -7,6 +7,14 @@ describe('Petal Parade',()=>{
  const r=e.move(b,0,1,3);expect(r.board).toEqual([[0],[],[],[]]);expect(r.collected).toEqual([1,2]);expect(b[0]).toEqual([0,1,1])
  expect(e.legal([[0,1,1],[1,1]],0,1,3)).toBe(false)
  })
+ it('moves the exact top-to-bottom tail without rearranging it',()=>{
+ const b=[[0,1,2],[1],[],[2]]
+ expect(e.move(b,0,2,3,0).board).toEqual([[],[1],[0,1,2],[2]])
+ expect(e.move(b,0,1,3,1)).toMatchObject({board:[[0],[1,1,2],[],[2]],count:2})
+ expect(e.move(b,0,3,3,1)).toBeNull()
+ expect(e.move(b,0,1,3,0)).toBeNull()
+ expect(e.move(b,0,2,3,3)).toBeNull()
+ })
  it('all sixteen fixed boards have exact flower counts and a valid complete solution',()=>{
  for(const l of LEVELS){
  const totals=new Map();for(const c of l.board.flat())totals.set(c,(totals.get(c)||0)+1)
