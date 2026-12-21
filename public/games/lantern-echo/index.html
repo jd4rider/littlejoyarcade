@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#322b4b"><title>Lantern Echo | Little Joy Arcade</title><meta name="description" content="Watch four glowing lanterns, then echo their pattern in a cozy memory game."><link rel="canonical" href="https://littlejoyarcade.site/games/lantern-echo/"><link rel="stylesheet" href="./style.css"></head>
+<body><main>
+<header><span class="badge" aria-hidden="true">✧</span><div><p>LITTLE JOY ARCADE</p><h1>Lantern Echo</h1></div><button id="sound" type="button" aria-pressed="false">Sound off</button></header>
+<div class="options"><label><span>Mode</span> <select id="mode"><option value="trail">Glow Trail</option><option value="practice">Practice</option><option value="daily">Daily echo</option></select></label><span id="best">Best 0</span></div>
+<section class="frame" aria-label="Lantern memory game">
+<div class="hud"><strong id="round">Round 1</strong><span id="progress">3 lights</span></div>
+<div class="board" role="group" aria-label="Four lanterns">
+<button type="button" data-note="0" aria-label="Sun lantern, key 1"><i aria-hidden="true">☀</i><span>Sun · 1</span></button>
+<button type="button" data-note="1" aria-label="Leaf lantern, key 2"><i aria-hidden="true">❧</i><span>Leaf · 2</span></button>
+<button type="button" data-note="2" aria-label="Moon lantern, key 3"><i aria-hidden="true">☾</i><span>Moon · 3</span></button>
+<button type="button" data-note="3" aria-label="Star lantern, key 4"><i aria-hidden="true">✦</i><span>Star · 4</span></button>
+</div>
+<p id="status" role="status">Watch the lights, then tap them back in order.</p>
+<div class="controls"><button id="replay" type="button">Replay</button><button id="start" type="button">Light up</button></div>
+</section>
+</main><script type="module" src="./game.mjs"></script></body></html>

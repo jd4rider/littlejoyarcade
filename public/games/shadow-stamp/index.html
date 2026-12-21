@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#592d3c"><meta name="description" content="Rotate cut-paper artifacts to match the exhibit's silhouette in this pocket-size museum puzzle."><link rel="canonical" href="https://littlejoyarcade.site/games/shadow-stamp/"><title>Shadow Stamp | Little Joy Arcade</title><link rel="stylesheet" href="./style.css"></head><body>
+<main aria-labelledby="title">
+<header><div><small>LITTLE JOY MUSEUM</small><h1 id="title">Shadow Stamp</h1></div><span class="badge" id="level"></span></header>
+<p class="intro">Turn the paper artifacts until their combined shadow matches the exhibit.</p>
+<div class="field">
+<section aria-label="Your shadow"><h2>LIGHT TABLE</h2><div class="grid main" id="desk" role="img" aria-label="Your shadow"></div></section>
+<aside aria-label="Exhibit stencil"><h2>STENCIL</h2><div class="grid" id="stencil" role="img" aria-label="Exhibit stencil"></div><p id="diff"></p></aside>
+</div>
+<div class="choices" id="artifacts" role="group" aria-label="Turn an artifact clockwise"></div>
+<div class="status" id="status" role="status">Tap a cutout to rotate it.</div>
+<div class="choices controls"><button id="undo" type="button">Undo</button><button id="hint" type="button" aria-pressed="false">Hint</button><button id="restart" type="button">Reset</button><button id="next" class="primary" type="button" hidden>Next exhibit</button><button id="previous" type="button" aria-label="Previous exhibit">Back</button></div>
+<p class="foot" id="record"></p>
+</main><script type="module" src="./game.js"></script></body></html>

@@ -97,6 +97,242 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "shadow-stamp",
+    "name": "Shadow Stamp",
+    "tagline": "Turn the cutouts. Match the museum’s shadow.",
+    "description": "A cut-paper museum puzzle with a lit table and a clean stencil. Rotate the crane, mask, and fern until their combined outline matches. Twelve distinct exhibits start with two artifacts and build to three overlapping shapes. Optional hints flag one useful turn and show missing or extra shadow cells.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/shadow-stamp/",
+    "siteUrl": "https://littlejoyarcade.site/games/shadow-stamp/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/shadow-stamp",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#db9d89",
+      "to": "#57314e",
+      "emoji": "✂️"
+    },
+    "highlights": [
+      "12 distinct handcrafted-rule silhouettes",
+      "Two then three overlapping cut-paper artifacts",
+      "Undo, optional hints, and local move records",
+      "Portrait layout with tap or keyboard controls"
+    ],
+    "howToPlay": [
+      "Tap a cutout to rotate it clockwise, or press 1, 2, or 3.",
+      "Match the combined shadow on the table to the stencil at right.",
+      "Use Hint to see missing and extra cells, plus one recommended artifact.",
+      "Stamp the exhibit to see your turn count and advance."
+    ],
+    "levels": "12 untimed museum exhibits",
+    "saveKey": "lja:shadow-stamp:v1"
+  },
+  {
+    "id": "rain-relay",
+    "name": "Rain Relay",
+    "tagline": "Catch the beat. Water the greenhouse.",
+    "description": "A visual three-lane rhythm game inside a rainy greenhouse. Tap the correct tray when round drops cross the yellow catch line and let spiky hail pass. Build chains through Seedling, Evening, and Cloudburst. Try practice for a wider timing window, or clear all three to finish the shift.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/rain-relay/",
+    "siteUrl": "https://littlejoyarcade.site/games/rain-relay/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rain-relay",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#8fc7b0",
+      "to": "#1f4357",
+      "emoji": "🌧️"
+    },
+    "highlights": [
+      "Three increasingly quick visual rhythm charts",
+      "Three large trays, score chains, and spiky hail to avoid",
+      "Wider-window practice, quick retries, and local best",
+      "Original Canvas greenhouse and optional synthesized tones"
+    ],
+    "howToPlay": [
+      "Tap Start Seedling, or choose Practice for a wider catch window.",
+      "Tap Left, Center, or Right as a rounded drop reaches the yellow line. Use A/S/D or the arrows on a keyboard.",
+      "Let spiky hail pass. Empty taps interrupt your chain.",
+      "Clear the catch target to advance to the next shower. Pause with P or Esc."
+    ],
+    "levels": "Three short rhythm charts plus practice",
+    "saveKey": "lja:rain-relay:v1"
+  },
+  {
+    "id": "honey-halo",
+    "name": "Honey Halo",
+    "tagline": "One perfect release can make the garden bloom.",
+    "description": "Hold to send a bee circling a flower, then release along its flight guide to pollinate the next bloom. Later flowers drift and shrink, so find your angle before you run out of three chances.",
+    "categories": [
+      "Arcade",
+      "Casual",
+      "Physics"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/honey-halo/",
+    "siteUrl": "https://littlejoyarcade.site/games/honey-halo/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/honey-halo",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#334b49",
+      "to": "#211b4a",
+      "emoji": "🐝"
+    },
+    "highlights": [
+      "One-thumb hold and release with keyboard support",
+      "Shrinking, drifting targets through an endless garden",
+      "Three chances and a best score saved on this device"
+    ],
+    "howToPlay": [
+      "Hold the button, the playing field, or Space to circle the flower.",
+      "Release when your dotted flight path reaches the glowing bloom.",
+      "Pollinate as many blooms as you can in three chances."
+    ],
+    "levels": "Stationary starter bloom, then six repeating target locations with increasing speed and smaller target radius.",
+    "saveKey": "lja.honey-halo.best.v1"
+  },
+  {
+    "id": "snapshot-safari",
+    "name": "Snapshot Safari",
+    "tagline": "The perfect wildlife shot never holds still.",
+    "description": "Take an eight-shot roll into the thicket. Wait for the requested fox, owl, deer, or frog to cross your viewfinder, then catch it centered and alone for three points. Watch out for photobombs.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/snapshot-safari/",
+    "siteUrl": "https://littlejoyarcade.site/games/snapshot-safari/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/snapshot-safari",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#70a58c",
+      "to": "#263849",
+      "emoji": "📷"
+    },
+    "highlights": [
+      "Eight-shot timing challenge with four hand-drawn woodland animals",
+      "Centered photographs earn three points, clean off-center photos earn one",
+      "Tap the shutter or use Space; best scores stay on this device"
+    ],
+    "howToPlay": [
+      "Read the animal name at the top of the viewfinder.",
+      "Tap the shutter, tap the playing field, or press Space when the animal reaches the center without another animal in its way.",
+      "Every photo uses one frame, even if you miss."
+    ],
+    "levels": "Eight shots per roll, rotating fox, owl, deer, frog, with increasing movement speed.",
+    "saveKey": "lja.snapshot-safari.best.v1"
+  },
+  {
+    "id": "moss-and-marbles",
+    "name": "Moss & Marbles",
+    "tagline": "Sow a handful of stones along the river.",
+    "description": "A cozy take on Mancala. Pick a pit, sow marbles around the board, and outscore a gentle heron or a clever fox. Play alone or pass the phone, with move undo and your match saved on this device.",
+    "categories": [
+      "Strategy",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/moss-and-marbles/",
+    "siteUrl": "https://littlejoyarcade.site/games/moss-and-marbles/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/moss-and-marbles",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#99aa65",
+      "to": "#263e38",
+      "emoji": "🪨"
+    },
+    "highlights": [
+      "Classic sowing, captures and extra turns",
+      "Two computer rivals or local two-player",
+      "Untimed mobile play with local match resume"
+    ],
+    "howToPlay": [
+      "Tap a nonempty pit in your row to sow a marble per pit in the indicated direction.",
+      "Your store gives you an extra turn. Landing in your empty pit can capture the stones directly opposite.",
+      "On a keyboard use Tab and Enter or keys 1–6."
+    ],
+    "levels": "2 solo rivals · pass-and-play",
+    "saveKey": "lja:moss-and-marbles:v1"
+  },
+  {
+    "id": "lantern-echo",
+    "name": "Lantern Echo",
+    "tagline": "Four lanterns, one little memory trail.",
+    "description": "Watch four lanterns light up, then echo the sequence in a cozy memory challenge. Each round adds a light. Try a daily trail, an untimed practice, or play silently by the icons.",
+    "categories": [
+      "Casual",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-21",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/lantern-echo/",
+    "siteUrl": "https://littlejoyarcade.site/games/lantern-echo/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lantern-echo",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#da9ebf",
+      "to": "#3f355e",
+      "emoji": "🏮"
+    },
+    "highlights": [
+      "Four visual cues with optional tones",
+      "Twelve progressively longer rounds and a shared daily trail",
+      "Practice, replay and local best records"
+    ],
+    "howToPlay": [
+      "Watch the glowing lanterns, then tap them back in the same order.",
+      "Use Replay as often as you like or switch to slower Practice.",
+      "Keys 1–4 work on a keyboard. Sound is optional."
+    ],
+    "levels": "12 rounds · daily or practice",
+    "saveKey": "lja:lantern-echo:v1"
+  },
+  {
     "id": "catnap-logic",
     "name": "Catnap Logic",
     "tagline": "Every cat deserves a quiet corner.",
