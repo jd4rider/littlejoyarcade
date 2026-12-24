@@ -97,6 +97,387 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "meadow-reversi",
+    "name": "Meadow Reversi",
+    "tagline": "Turn the meadow to your color.",
+    "description": "A classic reversi board game with a garden-fresh look, local two-player or a thoughtful computer opponent.",
+    "categories": [
+      "Strategy",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/meadow-reversi/",
+    "siteUrl": "https://littlejoyarcade.site/games/meadow-reversi/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/meadow-reversi",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#89cda3",
+      "to": "#254c42",
+      "emoji": "🌿"
+    },
+    "highlights": [
+      "8×8 classic board",
+      "Solo and pass-and-play",
+      "Legal moves highlighted"
+    ],
+    "howToPlay": [
+      "Choose a marked empty square to sandwich and flip opposite discs.",
+      "If you have no legal move, your turn passes automatically.",
+      "Fill the board or end when neither player can move; the most discs wins."
+    ],
+    "levels": "Classic 8×8 matches",
+    "saveKey": "lja:meadow-reversi:v1"
+  },
+  {
+    "id": "acorn-checkers",
+    "name": "Acorn Checkers",
+    "tagline": "Leap across the woodland board.",
+    "description": "Traditional 8×8 checkers with mandatory jumps, kings and either a computer opponent or pass-and-play.",
+    "categories": [
+      "Strategy",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/acorn-checkers/",
+    "siteUrl": "https://littlejoyarcade.site/games/acorn-checkers/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/acorn-checkers",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e3a86a",
+      "to": "#533321",
+      "emoji": "🐿️"
+    },
+    "highlights": [
+      "Forced captures and multi-jumps",
+      "King promotions",
+      "Solo or two players"
+    ],
+    "howToPlay": [
+      "Tap your highlighted piece, then a legal landing square.",
+      "Capture whenever possible and continue a chain jump until no further capture is available.",
+      "Reach the far row to crown a king; kings move both ways. Win by leaving the other side no legal moves."
+    ],
+    "levels": "Classic 8×8 checkers",
+    "saveKey": "lja:acorn-checkers:v1"
+  },
+  {
+    "id": "garden-squares",
+    "name": "Garden Squares",
+    "tagline": "Fence off the most flowerbeds.",
+    "description": "A classic dots-and-boxes strategy game on a little floral garden grid.",
+    "categories": [
+      "Strategy",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/garden-squares/",
+    "siteUrl": "https://littlejoyarcade.site/games/garden-squares/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/garden-squares",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#ffd07b",
+      "to": "#544d38",
+      "emoji": "🌻"
+    },
+    "highlights": [
+      "Four-by-four flowerbed grid",
+      "Earn another turn by completing a square",
+      "Computer opponent and local play"
+    ],
+    "howToPlay": [
+      "Tap a line between neighboring dots to claim that fence.",
+      "Complete the fourth edge of a square to claim a flowerbed and take another turn.",
+      "When all edges are claimed, the player with the most flowerbeds wins."
+    ],
+    "levels": "4×4 flowerbed matches",
+    "saveKey": "lja:garden-squares:v1"
+  },
+  {
+    "id": "river-stones",
+    "name": "River Stones",
+    "tagline": "The last pebble wins.",
+    "description": "A gentle classic Nim game: choose a pile and take pebbles, leaving clever choices for your opponent.",
+    "categories": [
+      "Strategy",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/river-stones/",
+    "siteUrl": "https://littlejoyarcade.site/games/river-stones/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/river-stones",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8cc9df",
+      "to": "#294763",
+      "emoji": "🪨"
+    },
+    "highlights": [
+      "Classic last-stone Nim",
+      "Three difficulty presets",
+      "Play the computer or a friend"
+    ],
+    "howToPlay": [
+      "Choose one pile and take one or more stones from it.",
+      "You may not take from two piles in one turn.",
+      "The player who takes the final stone wins."
+    ],
+    "levels": "Three starting pile arrangements",
+    "saveKey": "lja:river-stones:v1"
+  },
+  {
+    "id": "postcard-pairs",
+    "name": "Postcard Pairs",
+    "tagline": "Match colorful postcards from the travel desk.",
+    "description": "Turn over cards to find matching destinations; remember what you have seen and collect the entire deck at a comfortable pace.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/postcard-pairs/",
+    "siteUrl": "https://littlejoyarcade.site/games/postcard-pairs/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/postcard-pairs",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#9f708f",
+      "to": "#47304f",
+      "emoji": "🌅"
+    },
+    "highlights": [
+      "Fresh shuffled decks",
+      "4×4 and 6×6 modes",
+      "Local resume"
+    ],
+    "howToPlay": [
+      "Tap a covered postcard to reveal it.",
+      "Reveal a second card to make a match.",
+      "A new flip hides any unmatched pair."
+    ],
+    "levels": "Pocket and Grand decks",
+    "saveKey": "lja:postcard-pairs:v1"
+  },
+  {
+    "id": "pocket-mines",
+    "name": "Pocket Mines",
+    "tagline": "Read clues and dig safely through the field.",
+    "description": "A compact minesweeper with safe first digs, two board sizes, flags, flood-fill discovery and local resume.",
+    "categories": [
+      "Puzzle",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/pocket-mines/",
+    "siteUrl": "https://littlejoyarcade.site/games/pocket-mines/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pocket-mines",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#68885a",
+      "to": "#203b30",
+      "emoji": "⚑"
+    },
+    "highlights": [
+      "Safe first dig",
+      "Flood-fill empty pockets",
+      "Dig and flag modes"
+    ],
+    "howToPlay": [
+      "Tap to uncover a square. Numbers count adjacent mines.",
+      "Toggle Flag mode to mark suspected mines.",
+      "Clear all non-mine squares to win."
+    ],
+    "levels": "6×6 and 8×8 fields",
+    "saveKey": "lja:pocket-mines:v1"
+  },
+  {
+    "id": "number-nook",
+    "name": "Number Nook",
+    "tagline": "Make room for bigger numbered tiles.",
+    "description": "Swipe a compact board to slide and combine equal numbers. Plan your moves, beat your local best and keep the board alive.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/number-nook/",
+    "siteUrl": "https://littlejoyarcade.site/games/number-nook/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/number-nook",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#7591b1",
+      "to": "#253345",
+      "emoji": "🔢"
+    },
+    "highlights": [
+      "Manual swipe or arrow controls",
+      "Single-merge-per-move rules",
+      "Undo and local best"
+    ],
+    "howToPlay": [
+      "Swipe or use the directional buttons to slide all tiles.",
+      "Matching numbers merge once per move.",
+      "Keep an empty space and aim for larger tiles."
+    ],
+    "levels": "Endless 4×4 board",
+    "saveKey": "lja:number-nook:v1"
+  },
+  {
+    "id": "garden-hoppers",
+    "name": "Garden Hoppers",
+    "tagline": "Hop lily pads until one frog remains.",
+    "description": "Classic peg solitaire in a pond of frogs, with the 33-pad cross and a tiny pocket practice board.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/garden-hoppers/",
+    "siteUrl": "https://littlejoyarcade.site/games/garden-hoppers/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/garden-hoppers",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#76a058",
+      "to": "#26483a",
+      "emoji": "🐸"
+    },
+    "highlights": [
+      "Classic 33-pad challenge",
+      "Solvable pocket practice",
+      "Undo and local resume"
+    ],
+    "howToPlay": [
+      "Select a frog, then a glowing destination.",
+      "Jump over one neighboring frog horizontally or vertically.",
+      "Each jump removes the middle frog; aim to leave one."
+    ],
+    "levels": "Classic cross and Pocket practice",
+    "saveKey": "lja:garden-hoppers:v1"
+  },
+  {
+    "id": "ink-paths",
+    "name": "Ink Paths",
+    "tagline": "Trace each line once without lifting your pen.",
+    "description": "Turn geometric ink drawings into continuous paths. Tap connected joints in order and use every line exactly once.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/ink-paths/",
+    "siteUrl": "https://littlejoyarcade.site/games/ink-paths/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/ink-paths",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f1ac77",
+      "to": "#3c293e",
+      "emoji": "🪶"
+    },
+    "highlights": [
+      "Four unique Euler trail puzzles",
+      "Used paths glow in bright copper",
+      "Undo, restart and local resume"
+    ],
+    "howToPlay": [
+      "Tap a starting joint.",
+      "Tap adjacent joints to trace each unused line.",
+      "Use every line without tracing one twice."
+    ],
+    "levels": "4 handcrafted puzzles",
+    "saveKey": "lja:ink-paths:v1"
+  },
+  {
+    "id": "lighthouse-lines",
+    "name": "Lighthouse Lines",
+    "tagline": "Illuminate every harbor square without crossing light beams.",
+    "description": "A classic light-up logic puzzle. Place lamps to illuminate dark bays while respecting adjacent numbered walls and keeping lights out of each other’s beam.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-24",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/lighthouse-lines/",
+    "siteUrl": "https://littlejoyarcade.site/games/lighthouse-lines/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lighthouse-lines",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#fce18c",
+      "to": "#253749",
+      "emoji": "💡"
+    },
+    "highlights": [
+      "Four numbered light-up harbors",
+      "Visible illuminated lanes and conflict glow",
+      "Undo, restart and local resume"
+    ],
+    "howToPlay": [
+      "Place lamps in open squares.",
+      "Use rock numbers to count adjacent lamps.",
+      "Illuminate the entire board without lamp conflicts."
+    ],
+    "levels": "4 handcrafted puzzles",
+    "saveKey": "lja:lighthouse-lines:v1"
+  },
+  {
     "id": "jade-mahjong",
     "name": "Jade Mahjong",
     "tagline": "Unstack the Turtle, one pair at a time.",
@@ -107,8 +488,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-21",
+    "version": "1.1.0",
+    "updated": "2026-12-24",
     "status": "live",
     "featured": true,
     "playUrl": "https://littlejoyarcade.site/games/jade-mahjong/",
@@ -126,7 +507,8 @@ export const GAMES: Game[] = [
       "Classic five-layer 144-tile Turtle",
       "48-tile Pocket layout and daily Turtle",
       "Solvable starting deals, hints, undo and local resume",
-      "Zoom for small screens; no timer"
+      "Zoom for small screens; no timer",
+      "Optional sound effects and match sparkles in Settings"
     ],
     "howToPlay": [
       "Match tiles with the same face. Flowers match other flowers, and seasons match other seasons.",

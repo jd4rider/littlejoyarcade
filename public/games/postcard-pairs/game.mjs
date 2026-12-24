@@ -1,0 +1,6 @@
+import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs';
+import {create,flip} from './engine.mjs';
+const key='lja:postcard-pairs:v1',ui=shell('Postcard Pairs','The travel desk','Tap two postcards · match the same destinations');let s=restore(key,()=>create(seed()));
+function reset(n=s.n){s=create(seed(),n);draw()}function play(i){s=flip(s,i);draw()}
+function draw(){save(key,s);ui.stat.textContent=s.turns+' turns';let won=s.matched.length===s.cards.length;ui.status.textContent=won?'All postcards collected! ✨':s.open.length===2?'Not quite a pair. Pick another postcard.':s.matched.length/2+' / '+s.cards.length/2+' matches';ui.status.className='status '+(won?'won':'');buttons(ui.controls,[['New deck',()=>reset()],['Pocket 4×4',()=>reset(4),s.n===4],['Grand 6×6',()=>reset(6),s.n===6]]);
+board(ui.stage,s.n,s.cards.length,(c,i)=>{let matched=s.matched.includes(i),visible=matched||s.open.includes(i);label(c,visible?'Postcard '+s.cards[i]:'Covered postcard '+(i+1),visible?s.cards[i]:'✦',matched?'good':visible?'selected':'');c.style.background=matched?'#62a78055':visible?'#f7dfb72e':'repeating-linear-gradient(140deg,#8b576e70 0px,#8b576e70 4px,#b47b8650 4px,#b47b8650 8px)';c.style.fontSize=s.n===6?'19px':''},play)}draw();
