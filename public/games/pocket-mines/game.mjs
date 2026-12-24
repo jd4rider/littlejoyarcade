@@ -1,4 +1,4 @@
-import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs';import {create,reveal,flag,won,around} from './engine.mjs';
+import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs?v=1.0.1';import {create,reveal,flag,won,around} from './engine.mjs';
 const key='lja:pocket-mines:v1',ui=shell('Pocket Mines','The geologist’s fieldbook','Tap to dig · use Flag mode to mark suspected mines');let s=restore(key,()=>create(seed())),mode='dig';
 function reset(n=s.n){s=create(seed(),n);mode='dig';draw()}function play(i){s=mode==='dig'?reveal(s,i):flag(s,i);draw()}
 function draw(){save(key,s);ui.stat.textContent=(s.count-s.flags.length)+' flags';ui.status.textContent=s.lost?'A mine! Try another field.':won(s)?'Field cleared! ✨':s.mines?'Use the numbers to deduce the next safe square.':'Your first dig is always safe, even at an edge.';ui.status.className='status '+(won(s)?'won':'');buttons(ui.controls,[['New field',()=>reset()],['Dig / '+(mode==='dig'?'Digging':'Flagging'),()=>{mode=mode==='dig'?'flag':'dig';draw()}],['6×6',()=>reset(6),s.n===6],['8×8',()=>reset(8),s.n===8]]);
