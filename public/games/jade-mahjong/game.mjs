@@ -1,6 +1,63 @@
-import {SAVE,faces,group,layouts,masks,isFree,openings,availablePairs,deal,dailySeed} from './engine.mjs?v=1.0.0'
+import {SAVE,faces,group,layouts,masks,isFree,openings,availablePairs,deal,dailySeed} from './engine.mjs?v=1.1.0'
+import {readPreferences,storePreferences,particlesAllowed} from './preferences.mjs?v=1.1.0'
+import {sounds} from './sound-assets.mjs?v=1.1.0'
 const $=id=>document.getElementById(id),table=$('table'),board=$('board'),mode=$('mode')
 let state,selected=-1,hint=[],focus=-1,zoom=false
+const store={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)}
+const prefs=readPreferences(store),motion=matchMedia('(prefers-reduced-motion: reduce)'),sparkLayer=$('sparks')
+const clips=new Map()
+for(const [name,url] of Object.entries(sounds)){const clip=new Audio(url);clip.preload='auto';clip.volume=.42;clips.set(name,clip)}
+function playSound(name){
+ if(!prefs.sound)return
+ const clip=clips.get(name)
+ if(clip){try{clip.currentTime=0;clip.play()?.catch(()=>{})}catch{}}
+}
+function silence(){for(const clip of clips.values()){try{clip.pause();clip.currentTime=0}catch{}}}
+function clearSparks(){sparkLayer.replaceChildren()}
+function canSpark(){return particlesAllowed(prefs,motion.matches)}
+function settingsUI(){
+ $('particles-toggle').checked=prefs.particles
+ $('reduced-note').hidden=!motion.matches||!prefs.particles
+ $('sound-row').hidden=!clips.size
+ $('sound-toggle').checked=prefs.sound
+}
+$('particles-toggle').onchange=e=>{prefs.particles=e.target.checked;if(!canSpark())clearSparks();settingsUI();storePreferences(store,prefs)}
+$('sound-toggle').onchange=e=>{prefs.sound=e.target.checked;if(!prefs.sound)silence();storePreferences(store,prefs)}
+motion.addEventListener('change',()=>{if(!canSpark())clearSparks();settingsUI()})
+$('gear').onclick=()=>{settingsUI();$('settings').showModal()}
+settingsUI()
+function point(i){
+ const tile=board.querySelector('[data-i="'+i+'"]')
+ if(!tile)return null
+ const r=tile.getBoundingClientRect(),layer=sparkLayer.getBoundingClientRect()
+ const x=r.left+r.width/2-layer.left,y=r.top+r.height/2-layer.top
+ if(x<0||x>layer.width||y<0||y>layer.height)return null
+ return {x,y,w:r.width}
+}
+const palette=['#fff3ce','#f5d572','#b2e8cf','#f1f7de']
+function particle(p,{dx=0,dy=0,size=5,color=palette[0],type='',time=520,spin=150}={}){
+ if(!p||!canSpark())return
+ const el=document.createElement('i')
+ el.className='spark '+type
+ Object.assign(el.style,{left:p.x+'px',top:p.y+'px'})
+ for(const [key,value] of Object.entries({size:size+'px',color,time:time+'ms'}))el.style.setProperty('--spark-'+key,value)
+ el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');el.style.setProperty('--spin',spin+'deg')
+ el.onanimationend=()=>el.remove();sparkLayer.append(el)
+ setTimeout(()=>el.remove(),time+200)
+ while(sparkLayer.childElementCount>90)sparkLayer.firstElementChild.remove()
+}
+function burst(p,celebrate=false){
+ if(!p||!canSpark())return
+ const n=celebrate?28:10
+ for(let j=0;j<n;j++){
+  const angle=j/n*Math.PI*2+Math.random()*.2,dist=celebrate?30+Math.random()*115:12+Math.random()*32
+  particle(p,{dx:Math.cos(angle)*dist,dy:Math.sin(angle)*dist,size:(celebrate?4:3)+Math.random()*5,color:palette[j%palette.length],type:(j%3===0?'star ':'')+(celebrate?'celebrate':''),time:(celebrate?650:380)+Math.random()*250,spin:Math.random()*360})
+ }
+}
+function ring(i,blocked=false){
+ const p=point(i)
+ if(p)particle(p,{size:Math.max(12,p.w*.9),color:blocked?'#f2b394':'#f5e1a0',type:'ring',time:420})
+}
 const seed=()=>Math.floor(Math.random()*4294967296)
 const kind=()=>state.mode==='pocket'?'pocket':'classic'
 const say=s=>$('status').textContent=s
@@ -8,7 +65,7 @@ const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(state))}catch{}}
 function fresh(m,s=m==='daily'?dailySeed():seed()){
  const layout=m==='pocket'?'pocket':'classic',d=deal(layout,s)??deal(layout,1)
  if(!d)return
- state={mode:m,seed:s,tiles:d.tiles,plan:d.plan,history:[],matches:0,shuffles:0};mode.value=m
+ clearSparks();state={mode:m,seed:s,tiles:d.tiles,plan:d.plan,history:[],matches:0,shuffles:0};mode.value=m
  selected=-1;hint=[];focus=-1;say('Match two free tiles.');render();save()
 }
 function restore(){
@@ -72,14 +129,21 @@ function snapshot(){
 }
 function choose(i,e){
  const m=masks[kind()],tiles=state.tiles
- if(!isFree(m,tiles,i)){say('Covered, or blocked on both sides.');return}
+ if(!isFree(m,tiles,i)){say('Covered, or blocked on both sides.');ring(i,true);playSound('blocked');return}
  focus=i;hint=[]
+ let effect=null,cleared=false,selectedNew=false
  if(selected===i){selected=-1;say('Selection cleared.')}
  else if(selected>=0&&group(tiles[selected])===group(tiles[i])){
-  snapshot();tiles[selected]=-1;tiles[i]=-1;selected=-1;state.matches++
-  say(tiles.every(v=>v<0)?'Board cleared!':availablePairs(m,tiles).length?'Pair cleared.':'No free pairs. Try Undo or Shuffle.')
- }else{selected=i;say(faces[tiles[i]].name+' selected. Find its match.')}
+  effect=[point(selected),point(i)]
+  snapshot();tiles[selected]=-1;tiles[i]=-1;selected=-1;state.matches++;cleared=tiles.every(v=>v<0)
+  say(cleared?'Board cleared!':availablePairs(m,tiles).length?'Pair cleared.':'No free pairs. Try Undo or Shuffle.')
+ }else{selected=i;selectedNew=true;say(faces[tiles[i]].name+' selected. Find its match.')}
  render(e.detail===0);save()
+ if(effect){
+  effect.forEach(p=>burst(p))
+  if(cleared){const r=sparkLayer.getBoundingClientRect();burst({x:r.width/2,y:r.height*.48},true);playSound('complete')}
+  else playSound('match')
+ }else if(selectedNew){ring(i);playSound('select')}
 }
 board.addEventListener('click',e=>{const tile=e.target.closest('.tile');if(tile)choose(Number(tile.dataset.i),e)})
 board.addEventListener('keydown',e=>{

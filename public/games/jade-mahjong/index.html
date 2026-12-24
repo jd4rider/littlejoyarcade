@@ -2,15 +2,20 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jade Mahjong | Little Joy Arcade</title>
 <meta name="description" content="Classic Mahjong Solitaire with the 144-tile Turtle, a smaller Pocket layout, and a daily deal. Match free tiles at your own pace.">
-<meta name="theme-color" content="#173b37"><link rel="canonical" href="https://littlejoyarcade.site/games/jade-mahjong/"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="./style.css?v=1.0.0"></head>
+<meta name="theme-color" content="#173b37"><link rel="canonical" href="https://littlejoyarcade.site/games/jade-mahjong/"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="./style.css?v=1.1.0"></head>
 <body><main class="shell">
-<header><div><p class="eyebrow">LITTLE JOY ARCADE · TILE PARLOR</p><h1>Jade Mahjong</h1></div><button id="rules" class="quiet" type="button" aria-haspopup="dialog">Rules</button></header>
+<header><div><p class="eyebrow">LITTLE JOY ARCADE · TILE PARLOR</p><h1>Jade Mahjong</h1></div><div class="header-tools"><button id="rules" class="quiet" type="button" aria-haspopup="dialog">Rules</button><button id="gear" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M9.8 2.8h4.4l.6 3a7 7 0 0 1 1.9 1.1l2.9-1 2.2 3.8-2.3 2a8 8 0 0 1 0 2.2l2.3 2-2.2 3.8-2.9-1a7 7 0 0 1-1.9 1.1l-.6 3H9.8l-.6-3a7 7 0 0 1-1.9-1.1l-2.9 1-2.2-3.8 2.3-2a8 8 0 0 1 0-2.2l-2.3-2 2.2-3.8 2.9 1a7 7 0 0 1 1.9-1.1z" transform="translate(0 -0.8)"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>
 <div class="bar"><label class="sr" for="mode">Layout</label><select id="mode"><option value="classic">Classic Turtle</option><option value="pocket">Pocket Board</option><option value="daily">Daily Turtle</option></select><span id="count"></span><button id="zoom" type="button" aria-pressed="false">Zoom</button></div>
-<div class="table" id="table">
+<div class="stage" id="stage"><div class="table" id="table">
  <div class="board" id="board" role="group" aria-label="Mahjong tiles"></div>
  <div class="finish" id="finish" hidden><div><i aria-hidden="true">福</i><h2>Board cleared</h2><p id="finish-text"></p><button id="again" type="button">New deal</button></div></div>
-</div>
+</div><div id="sparks" class="sparks" aria-hidden="true"></div></div>
 <p id="status" role="status" aria-live="polite">Match two free tiles.</p>
 <div class="tools"><button id="undo" type="button">↶ Undo</button><button id="hint" type="button">✧ Hint</button><button id="shuffle" type="button">Shuffle</button><button id="new" type="button">New deal</button></div>
+<dialog id="settings" aria-labelledby="settings-title"><h2 id="settings-title">Table settings</h2><p class="settings-intro">Make the table feel just right. Your choices are saved on this device.</p>
+<label class="setting-row" for="particles-toggle"><span><strong>Particle effects</strong><small>Little sparkles when you clear a pair.</small></span><input id="particles-toggle" type="checkbox"></label>
+<p id="reduced-note" class="settings-note" hidden>Reduced motion is enabled on your device; particles are paused.</p>
+<label id="sound-row" class="setting-row" for="sound-toggle" hidden><span><strong>Sound effects</strong><small>Gentle tile and completion sounds.</small></span><input id="sound-toggle" type="checkbox"></label>
+<form method="dialog"><button>Back to table</button></form></dialog>
 <dialog id="help"><h2>Free the tiles</h2><p>Match two tiles with the same face. A tile is free when nothing overlaps it from above and at least one of its long sides is clear.</p><p>Any two flowers match. Any two seasons match. Use Hint to see an available pair and Shuffle if you’re stuck. Zoom lets you pan the enlarged board.</p><p>Keyboard: Tab to the board, arrows to move between free tiles, Enter or Space to select.</p><form method="dialog"><button>Back to table</button></form></dialog>
-</main><script type="module" src="./game.mjs?v=1.0.0"></script></body></html>
+</main><script type="module" src="./game.mjs?v=1.1.0"></script></body></html>

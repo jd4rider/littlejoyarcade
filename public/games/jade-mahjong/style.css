@@ -12,3 +12,29 @@ button:focus-visible,select:focus-visible{outline:2px solid #ffde77;outline-offs
 .finish{position:absolute;inset:0;display:grid;place-items:center;z-index:500;background:#102d27c9;text-align:center}.finish div,dialog{padding:17px;border:1px solid #ae9c61;border-radius:14px;background:#1b4e43;color:#fff1c7;box-shadow:0 6px 25px #0b2224b3}.finish i{font:bold 34px Georgia;color:#e9cb79}dialog{max-width:min(92vw,390px)}dialog p,.finish p{font-size:.84rem;line-height:1.5}dialog::backdrop{background:#071c1bd9}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-height:430px){body{padding:4px}header{padding-bottom:3px}.eyebrow{font-size:8px}h1{font-size:23px}button,select{min-height:30px}#status{height:22px}.bar{margin-bottom:4px}}
+
+/* Effects layer is outside the scrollable table: nothing can extend its scroll range. */
+.header-tools{display:flex;align-items:center;gap:5px;flex-shrink:0}
+#gear{display:grid;place-items:center;padding:0;width:40px;min-height:40px;color:var(--gold)}
+.stage{position:relative;isolation:isolate}
+.sparks{position:absolute;inset:1px;z-index:600;overflow:hidden;pointer-events:none;border-radius:13px}
+.spark{position:absolute;display:block;pointer-events:none;background:var(--spark-color,#f8e8b0);width:var(--spark-size,5px);height:var(--spark-size,5px);border-radius:50%;box-shadow:0 0 7px var(--spark-color,#f8e8b0);transform:translate(-50%,-50%);animation:spark-away var(--spark-time,500ms) cubic-bezier(.14,.56,.3,1) both}
+.spark.star{border-radius:0;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 64%,50% 100%,39% 64%,0 50%,39% 36%)}
+.spark.ring{background:transparent;border:1px solid var(--spark-color,#f8e8b0);box-shadow:none;animation:spark-ring 420ms ease-out both}
+.spark.celebrate{animation:spark-away var(--spark-time,800ms) cubic-bezier(.22,.65,.55,1) both}
+@keyframes spark-away{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(0)}12%{opacity:.95}68%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.28) rotate(var(--spin,160deg))}}
+@keyframes spark-ring{from{opacity:.75;transform:translate(-50%,-50%) scale(.65)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+#settings{width:min(350px,92vw);max-height:calc(100% - 14px);overflow:auto}
+#settings h2{font-size:24px}
+#settings .settings-intro{margin:8px 0 9px;color:#cde3cf;line-height:1.35}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #547366;min-height:52px;cursor:pointer}
+.setting-row span{display:grid;gap:3px}
+.setting-row strong{font-size:.87rem}
+.setting-row small,.settings-note{font-size:.73rem;color:#cbe1d0;line-height:1.3}
+.setting-row input{width:24px;height:24px;flex-shrink:0;accent-color:#efcb74;cursor:pointer}
+.setting-row input:focus-visible{outline:2px solid #ffdc73;outline-offset:2px}
+#settings form{margin-top:10px}
+#settings form button{width:100%;min-height:40px}
+.settings-note{margin:0 0 10px;color:#e8d9ab}
+@media(prefers-reduced-motion:reduce){.sparks{display:none}.spark{animation:none!important}}
+@media(max-height:430px){#gear{width:38px;min-height:38px}}
