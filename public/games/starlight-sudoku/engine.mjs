@@ -1,0 +1,7 @@
+import {rng,shuffled} from '../_casual-kit/common.mjs';
+const dims=n=>n===4?[2,2]:n===6?[2,3]:[3,3];
+export function peers(i,n){let [h,w]=dims(n),r=Math.floor(i/n),c=i%n;return Array.from({length:n*n},(_,j)=>j).filter(j=>j!==i&&(Math.floor(j/n)===r||j%n===c||(Math.floor(Math.floor(j/n)/h)===Math.floor(r/h)&&Math.floor((j%n)/w)===Math.floor(c/w))))}
+export function candidates(board,i,n){let used=new Set(peers(i,n).map(j=>board[j]));return Array.from({length:n},(_,j)=>j+1).filter(v=>!used.has(v))}
+export function countSolutions(board,n,cap=2){let a=[...board];function dfs(){let i=-1,opts=null;for(let j=0;j<a.length;j++)if(!a[j]){let c=candidates(a,j,n);if(!c.length)return 0;if(!opts||c.length<opts.length){i=j;opts=c;if(c.length===1)break}}if(i<0)return 1;let count=0;for(let v of opts){a[i]=v;count+=dfs();a[i]=0;if(count>=cap)return cap}return count}return dfs()}
+export function create(seed,n=4){let [h,w]=dims(n),r=rng(seed),digits=shuffled(Array.from({length:n},(_,i)=>i+1),r);let solution=Array.from({length:n*n},(_,i)=>{let y=Math.floor(i/n),x=i%n;return digits[(y*w+Math.floor(y/h)+x)%n]});let given=[...solution],target=n===4?7:n===6?16:43;for(let i of shuffled(Array.from({length:n*n},(_,i)=>i),r)){if(given.filter(v=>!v).length>=target)break;let v=given[i];given[i]=0;if(countSolutions(given,n)!==1)given[i]=v}return {seed,n,solution,given,board:[...given],mistakes:0}}
+export function won(s){return s.board.every((v,i)=>v===s.solution[i])}

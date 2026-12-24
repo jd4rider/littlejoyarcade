@@ -1,4 +1,4 @@
-import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs';
+import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs?v=1.0.1';
 import {create,flip} from './engine.mjs';
 const key='lja:postcard-pairs:v1',ui=shell('Postcard Pairs','The travel desk','Tap two postcards · match the same destinations');let s=restore(key,()=>create(seed()));
 function reset(n=s.n){s=create(seed(),n);draw()}function play(i){s=flip(s,i);draw()}

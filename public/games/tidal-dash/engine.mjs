@@ -1,0 +1,10 @@
+import {W,H,clamp,basic,tick,burst,finish,gradient,dotField,circle,rect,line,text,meter,controlX,rngRange} from '../_action-kit/helpers.mjs'
+export function create(seed){return {...basic(seed),x:180,y:365,clock:31,gates:[],next:0,combo:0,lastX:180}}
+export function step(s,i,dt){if(s.done)return;tick(s,dt);s.clock-=dt;s.lastX=s.x;controlX(s,i,dt,20,340,270);s.next-=dt;if(s.next<=0){const last=s.gates.at(-1),x=clamp((last?.x??180)+rngRange(s,-115,115),55,305);s.gates.push({x,y:-15,w:Math.max(36,63-s.score*.65),checked:false});s.next=.97}
+ const speed=156+s.score*2.1;for(const g of s.gates){let y=g.y;g.y+=speed*dt;g.x=clamp(g.x+Math.sin(s.time*.8+g.y*.01)*7*dt,48,312);if(!g.checked&&y<s.y&&g.y>=s.y){g.checked=true;if(Math.abs(s.x-g.x)<=g.w-11){s.score++;s.combo++;s.clock=Math.min(34,s.clock+1.1);burst(s,s.x,s.y,'#aafae2')}else{s.combo=0;s.clock-=3.5;burst(s,s.x,s.y,'#f5b0a0')}}}s.gates=s.gates.filter(g=>g.y<500);if(s.score>=20)finish(s,true,'A perfect coast run');else if(s.clock<=0)finish(s,false,'The tide ran out')
+}
+export function draw(c,s){gradient(c,'#42aebe','#0c5e85');dotField(c,150,s.time,'#95f5fb4c');for(let j=0;j<11;j++){let y=(j*53+s.time*130)%H;c.beginPath();for(let x=0;x<=W;x+=8){const yy=y+Math.sin(x*.028+j)*10;c[x?'lineTo':'moveTo'](x,yy)}c.strokeStyle=j%2?'#f9ffff38':'#8decee69';c.lineWidth=j%3?1.3:3;c.stroke()}
+ for(const g of s.gates){line(c,g.x-g.w,g.y,g.x+g.w,g.y,g.checked?'#ffffff30':'#fff5b3aa',3);for(const x of[g.x-g.w,g.x+g.w]){circle(c,x,g.y,9,'#ff8c57','#ffdfab',2);rect(c,x-3,g.y-12,6,12,3,'#ffe7a6')}}
+ const {x,y}=s;c.save();c.translate(x,y);c.rotate(clamp((s.x-s.lastX)*.16,-.4,.4));c.beginPath();c.ellipse(0,1,12,23,0,0,Math.PI*2);c.fillStyle='#ffe39b';c.fill();line(c,0,-17,0,17,'#f88874',3);circle(c,0,-7,6,'#f6c4a0');rect(c,-5,-1,10,12,5,'#9af0db');c.restore();line(c,x-9,y+15,x-22,y+68,'#dcfaff82',3);line(c,x+9,y+15,x+22,y+68,'#dcfaff82',3)
+ meter(c,'TIDE / TIME',s.clock,34,'#ffe29c');text(c,s.combo>1?'×'+s.combo+' streak':'Gates '+s.score+'/20',345,23,13,'#e7faff','right')
+}
