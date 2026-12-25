@@ -19,3 +19,37 @@ describe('Seventeen original search and spatial letter games',()=>{
  it('maze routes are genuinely orthogonal and avoid walls',()=>{const g=byId['hearth-phrase-maze'];for(const l of g.levels){const p=l.targets[0].path;expect(p[0]).toBe(l.start);expect(p.at(-1)).toBe(l.end);for(let j=1;j<p.length;j++)expect(Math.abs(p[j]%l.w-p[j-1]%l.w)+Math.abs(Math.floor(p[j]/l.w)-Math.floor(p[j-1]/l.w))).toBe(1);expect(p.map(i=>l.cells[i]).join('')).toBe(l.targets[0].word)}})
  it('restore discards malformed level/save inputs and handles undo by replay',()=>{let g=games[0],l=g.levels[0];expect(restore(g,'broken').level).toBe(0);expect(restore(g,JSON.stringify({level:900,done:[-1,0,0]})).done).toEqual([0]);let a=answerActions(g,l);expect(replay(g,l,a).won).toBe(true);expect(replay(g,l,a.slice(0,-1)).won).toBe(false)})
 })
+
+import {BONUS_WORDS,BONUS_POINTS} from '../public/games/fern-word-hunt/bonus.mjs';
+describe('Fern Word Hunt bonus scoring',()=>{
+ const g=byId['fern-word-hunt'],l=g.levels[0],acts=path=>[...path.map(i=>({kind:'cell',i})),{kind:'check'}];
+ function findWord(level,word){for(let a=0;a<level.w*level.h;a++)for(let b=0;b<level.w*level.h;b++){let p=straightPath(level,a,b);if(p&&p.map(i=>level.cells[i]).join('')===word)return p}throw Error('Missing path '+word)}
+ it('awards each extra word once without completing required words',()=>{
+  const air=findWord(l,'AIR'),s=replay(g,l,acts(air));
+  expect(BONUS_POINTS).toBe(10);expect(s.bonusFound).toEqual(['AIR']);expect(s.found).toEqual([]);expect(s.won).toBe(false);expect(s.message).toContain('+10');
+  const fox=findWord(l,'FOX');const repeat=replay(g,l,[...acts(air),...acts(air),...acts(fox),...acts(fox.slice().reverse())]);expect(repeat.bonusFound).toEqual(['AIR','FOX']);expect(repeat.message).toContain('already earned');
+ })
+ it('does not award required targets or nonsense',()=>{
+  let s=replay(g,l,[...acts(l.targets[0].path),...acts(l.targets[0].path.slice().reverse())]);
+  expect(s.found).toEqual([0]);expect(s.bonusFound).toEqual([]);
+  let invalid;for(let a=0;a<l.w*l.h&&!invalid;a++)for(let b=0;b<l.w*l.h&&!invalid;b++){let p=straightPath(l,a,b);if(p?.length===3){let w=p.map(i=>l.cells[i]).join(''),r=[...w].reverse().join('');if(!BONUS_WORDS[l.name].includes(w)&&!BONUS_WORDS[l.name].includes(r)&&!l.targets.some(t=>[w,r].includes(t.word)))invalid=p}}
+  s=replay(g,l,acts(invalid));expect(s.bonusFound).toEqual([]);expect(s.effect).toBe('blocked')
+ })
+ it('continues to earn bonuses after all target words are complete',()=>{
+  const p=findWord(l,'AIR');const done=replay(g,l,[...answerActions(g,l),...acts(p)]);
+  expect(done.won).toBe(true);expect(done.found).toHaveLength(l.targets.length);expect(done.bonusFound).toEqual(['AIR'])
+ })
+ it('all offline extra words occur exactly as allowed straight paths',()=>{
+  for(const level of g.levels){let observed=new Set;for(let a=0;a<level.w*level.h;a++)for(let b=0;b<level.w*level.h;b++){let p=straightPath(level,a,b);if(p)observed.add(p.map(i=>level.cells[i]).join(''))}
+   let words=BONUS_WORDS[level.name];expect(words.length).toBeGreaterThan(20);expect(new Set(words).size).toBe(words.length);
+   for(const word of words){expect(observed.has(word)).toBe(true);expect(word.length).toBeGreaterThanOrEqual(3);expect(level.targets.some(t=>[word,[...word].reverse().join('')].includes(t.word))).toBe(false)}
+  }
+ })
+ it('restores legacy actions, completed boards and extra points across saved boards',()=>{
+  const bonus=acts(findWord(l,'AIR')),legacy=restore(g,JSON.stringify({level:0,actions:bonus,done:[]}));expect(legacy.state.bonusFound).toEqual(['AIR']);expect(legacy.rounds[0]).toEqual(bonus);
+  const next=g.levels[1],extra=acts(findWord(next,'BOX')),restored=restore(g,JSON.stringify({level:1,actions:extra,done:[],rounds:[bonus,extra]}));expect(restored.state.bonusFound).toEqual(['BOX']);expect(replay(g,l,restored.rounds[0]).bonusFound).toEqual(['AIR']);expect(replay(g,l,bonus.slice(0,-1)).bonusFound).toEqual([])
+ })
+ it('keeps bonuses exclusive to Fern',()=>{
+  const other=byId['atlas-letter-trails'];expect(restore(other,null).rounds).toBeNull();expect(replay(other,other.levels[0],answerActions(other,other.levels[0])).bonusFound).toEqual([])
+ })
+})

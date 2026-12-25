@@ -1,22 +1,25 @@
 import {byId} from './data.mjs';
-import {answerActions,apply,createState,replay,restore,stencilPath,stringFor,traceModes} from './model.mjs';
+import {answerActions,apply,createState,replay,restore,stencilPath,stringFor,traceModes,isFern,BONUS_POINTS} from './model.mjs?v=1.1.0';
 import {createEffects} from '../_effects/effects.mjs?v=1';
-const g=byId[document.body.dataset.game],mode=g.mode,key='lja:'+g.id+':v1';
+const g=byId[document.body.dataset.game],mode=g.mode,key='lja:'+g.id+':v1',fern=isFern(g);
 document.documentElement.style.setProperty('--accent',g.colors[0]);document.documentElement.style.setProperty('--bg',g.colors[1]);
-document.body.innerHTML='<main><header><span class="mark"></span><h1></h1><button id="help" aria-label="How to play">?</button></header><div class="nav"><label>Board <select id="level" aria-label="Puzzle board"></select></label><span class="done-count" id="done"></span></div><div class="summary" id="summary"></div><div id="clue"></div><div class="stage"><div id="board" aria-label="Game board"></div><div class="path-line" id="path" aria-live="polite"></div></div><div class="toolbar"><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button><button id="rotate" hidden>Rotate</button><button id="check" class="primary" hidden>Check</button><button id="next" class="primary" hidden>Next</button><button id="restart">Restart</button></div><div id="status" role="status" aria-live="polite"></div></main><dialog id="dialog"><h2>How to play</h2><p id="rules"></p><p>Touch or tap the tiles, or focus and press Enter. Your board saves automatically on this device. Undo any move and use the gear to switch off sound or particles.</p><form method="dialog"><button>Close</button></form></dialog>';
+document.body.innerHTML='<main><header><span class="mark"></span><h1></h1><button id="help" aria-label="How to play">?</button></header><div class="nav"><label>Board <select id="level" aria-label="Puzzle board"></select></label><span id="bonus-score" class="done-count" hidden></span><span class="done-count" id="done"></span></div><div class="summary" id="summary"></div><div id="clue"></div><div class="stage"><div id="board" aria-label="Game board"></div><div class="path-line" id="path" aria-live="polite"></div></div><div class="toolbar"><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button><button id="rotate" hidden>Rotate</button><button id="check" class="primary" hidden>Check</button><button id="next" class="primary" hidden>Next</button><button id="restart">Restart</button></div><div id="status" role="status" aria-live="polite"></div></main><dialog id="dialog"><h2>How to play</h2><p id="rules"></p><p>Touch or tap the tiles, or focus and press Enter. Your board saves automatically on this device. Undo any move and use the gear to switch off sound or particles.</p><form method="dialog"><button>Close</button></form></dialog>';
 const $=s=>document.querySelector(s), board=$('#board'),status=$('#status'),clue=$('#clue'),path=$('#path'),sel=$('#level');
-$('header .mark').textContent=g.emoji;$('h1').textContent=g.name;$('#summary').textContent=g.tagline;$('#rules').textContent=g.rules;
+$('header .mark').textContent=g.emoji;$('h1').textContent=g.name;$('#summary').textContent=g.tagline;$('#rules').textContent=g.rules+(fern?' Extra dictionary words of 3+ letters earn +10 points each, once per board. Keep finding them even after finishing the target list.':'');
+if(fern)$('#summary').textContent='Find all target words · +10 points per extra word';
 g.levels.forEach((l,i)=>sel.append(new Option((i+1)+'. '+l.name,String(i))));
 const fx=createEffects({host:$('header')});
 let raw;try{raw=localStorage.getItem(key)}catch{}let session=restore(g,raw),idx=session.level,l=g.levels[idx],s=session.state,actions=session.actions,done=session.done,hintCells=[],hintAction=null,transient='';
 let activePointer=null;
-function save(){try{localStorage.setItem(key,JSON.stringify({level:idx,actions,done}))}catch{}}
+let rounds=session.rounds,bonusScores=fern?g.levels.map((level,i)=>replay(g,level,rounds[i]).bonusFound.length*BONUS_POINTS):[];
+function save(){if(fern){rounds[idx]=actions;bonusScores[idx]=s.bonusFound.length*BONUS_POINTS}try{localStorage.setItem(key,JSON.stringify({level:idx,actions,done,...(fern?{rounds}: {})}))}catch{}}
 function commit(a,target=null){const next=apply(g,l,s,a);if(!next)return false;actions.push(a);s=next;hintCells=[];hintAction=null;transient='';if(s.won&&!done.includes(idx))done.push(idx);save();render();if(s.effect!=='select'||a.kind==='cell'&&s.path.length===1)fx.emit(s.effect,target||board,{particles:s.effect!=='select'});return true}
-function init(i){idx=i;l=g.levels[i];s=createState(l);actions=[];hintCells=[];hintAction=null;transient='';save();render()}
+function init(i,reset=false){idx=i;l=g.levels[i];actions=fern&&!reset?rounds[i].slice():[];s=actions.length?replay(g,l,actions):createState(l);hintCells=[];hintAction=null;transient='';save();render()}
 function btn(label,kind,i){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.kind=kind;b.dataset.index=i===undefined?'':String(i);if(kind==='cell')b.dataset.i=String(i);return b}
 function chip(text,cls=''){const span=document.createElement('span');span.className='chip '+cls;span.textContent=text;return span}
 function simpleText(str){const node=document.createElement('strong');node.className='target';node.textContent=str;clue.append(node)}
 function currentText(){
+ if(fern&&s.message)return s.message;
  if(s.won)return 'Board complete!';
  if(s.message)return s.message;
  if(traceModes.has(mode))return mode==='boggle'?s.found.length+'/'+l.goal+' discovered':s.found.length+'/'+l.targets.length+' words found';
@@ -66,7 +69,7 @@ function buildRacks(){
 function fit(){const grid=$('#grid');if(!grid)return;const w=+grid.dataset.cols,h=+grid.dataset.rows,sz=Math.max(8,Math.floor(Math.min(50,(board.clientWidth-(w-1)*2-3)/w,(board.clientHeight-(h-1)*2-3)/h)));board.style.setProperty('--cell',sz+'px')}
 new ResizeObserver(fit).observe(board);
 function render(){
- sel.value=String(idx);$('#done').textContent=done.length+'/'+g.levels.length+' boards';clue.replaceChildren();path.textContent='';
+ sel.value=String(idx);$('#done').textContent=done.length+'/'+g.levels.length+' boards';const bonus=$('#bonus-score');bonus.hidden=!fern;if(fern){const total=bonusScores.reduce((a,b)=>a+b,0);bonus.textContent='✦ '+total+' pts';bonus.setAttribute('aria-label','Total bonus points: '+total);bonus.title='This board: '+bonusScores[idx]+' bonus points'}clue.replaceChildren();path.textContent='';
  if(traceModes.has(mode)){
    if(mode==='boggle'){simpleText('Find '+l.goal+' unique words · '+s.found.length+' found');for(let j of s.found)clue.append(chip(l.targets[j].word,'found'))}
    else for(let i=0;i<l.targets.length;i++){const t=l.targets[i];clue.append(chip(mode==='compass'&&s.found.includes(i)?t.word:t.label,s.found.includes(i)?'found':s.half===i?'pending':''))}
@@ -79,9 +82,9 @@ function render(){
  if(mode==='stencil'){simpleText(l.clue+' · ');const stencil=document.createElement('span');stencil.className='inline-stencil';let offsets=l.offsets.map(x=>x.slice());for(let i=0;i<s.turn;i++)offsets=offsets.map(([x,y])=>[2-y,x]);for(let i=0;i<9;i++){let a=document.createElement('i'),n=offsets.findIndex(([x,y])=>y*3+x===i);if(n>=0){a.className='hole';a.textContent=n+1}stencil.append(a)}clue.append(stencil);path.textContent=stringFor(l,stencilPath(l,s.anchor,s.turn))||'Tap the top-left corner'}
  if(mode==='stack'||mode==='chunks'){simpleText(l.words.join(' · '));buildRacks();path.textContent=mode==='stack'?'Choose the next front letter':'Fit one whole crate'}
  else buildGrid();
- $('#check').hidden=!traceModes.has(mode)&&!['beacon','sieve','stencil'].includes(mode)||s.won;
+ $('#check').hidden=!traceModes.has(mode)&&!['beacon','sieve','stencil'].includes(mode)||s.won&&!fern;
  $('#rotate').hidden=mode!=='stencil'||s.won;
- $('#clear').hidden=!traceModes.has(mode)&&!['beacon','sieve','stencil','swap','rails','chunks'].includes(mode)||s.won;
+ $('#clear').hidden=!traceModes.has(mode)&&!['beacon','sieve','stencil','swap','rails','chunks'].includes(mode)||s.won&&!fern;
  $('#next').hidden=!s.won||idx===g.levels.length-1;
  $('#undo').disabled=!actions.length;
  $('#hint').disabled=s.won;
@@ -96,7 +99,7 @@ board.addEventListener('click',e=>{
 });
 function pointCell(x,y){let a=document.elementFromPoint(x,y)?.closest('button[data-i]');return a&&board.contains(a)&&!a.disabled?Number(a.dataset.i):null}
 board.addEventListener('pointerdown',e=>{
- if(!traceModes.has(mode)||s.won||!e.isPrimary)return;
+ if(!traceModes.has(mode)||s.won&&!fern||!e.isPrimary)return;
  const i=pointCell(e.clientX,e.clientY);if(i===null)return;
  e.preventDefault();activePointer={id:e.pointerId,x:e.clientX,y:e.clientY,last:i,moved:false};board.setPointerCapture(e.pointerId);
  commit({kind:'cell',i});
@@ -113,7 +116,7 @@ board.addEventListener('pointerup',e=>{
 board.addEventListener('pointercancel',e=>{if(activePointer?.id===e.pointerId){activePointer=null;commit({kind:'clear'})}});
 $('#level').onchange=()=>init(+sel.value);
 $('#undo').onclick=()=>{if(!actions.length)return;actions.pop();s=replay(g,l,actions);hintCells=[];hintAction=null;transient='Last move undone.';save();render()};
-$('#restart').onclick=()=>init(idx);$('#next').onclick=()=>init(Math.min(idx+1,g.levels.length-1));
+$('#restart').onclick=()=>init(idx,true);$('#next').onclick=()=>init(Math.min(idx+1,g.levels.length-1));
 $('#clear').onclick=()=>commit({kind:'clear'});$('#check').onclick=()=>commit({kind:'check'});$('#rotate').onclick=()=>commit({kind:'rotate'});
 $('#help').onclick=()=>$('#dialog').showModal();
 $('#hint').onclick=()=>{
