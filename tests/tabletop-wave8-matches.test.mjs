@@ -1,0 +1,2 @@
+import{it,expect}from'vitest';import{games}from'../public/games/_tabletop8-kit/data.mjs';import{initial,step,bot}from'../public/games/_tabletop8-kit/engine.mjs';
+for(const g of games.slice(0,8))it(g.name+' complete legal AI match from the initial board',()=>{let s=initial(g);for(let n=0;n<700&&!s.winner;n++){let a=bot(s);expect(a).toBeTruthy();s=step(s,a);expect(s).toBeTruthy()}expect(s.winner).toBeGreaterThan(0);if(g.mode==='togyz')expect(s.score[1]+s.score[2]+s.pits.reduce((a,b)=>a+b,0)).toBe(162)},60000);
