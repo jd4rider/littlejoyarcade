@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a39"><meta name="description" content="Catch falling arithmetic with a big friendly keypad. Six speeds, four colorful pails, and endless practice.">
+<title>Funnel &amp; Pail Math | Little Joy Arcade</title>
+<link rel="canonical" href="https://littlejoyarcade.site/games/funnel-and-pail-math/">
+<link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+<main id="app">
+  <header class="top">
+    <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 44 44"><defs><linearGradient id="badge" x2="1" y2="1"><stop stop-color="#abf1d6"/><stop offset="1" stop-color="#43b6b6"/></linearGradient></defs><rect x="2" y="2" width="40" height="40" rx="13" fill="url(#badge)"/><path d="M10 11h24l-9 12v4h-6v-4z" fill="#123746" stroke="#e9fff3" stroke-width="1.2" stroke-linejoin="round"/><path d="M13 28h18l-2 10H15z" fill="#204d5c"/><path d="M15 33h14" stroke="#fff2ae" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="titlebox"><div class="eyebrow">LITTLE JOY ARCADE · MATH LAB</div><h1>Funnel &amp; Pail Math</h1></div>
+    <button id="helpButton" class="iconButton" type="button" aria-label="How to play" title="How to play">?</button>
+    <button id="pauseButton" class="iconButton pauseButton" hidden type="button" aria-label="Pause game" title="Pause">II</button>
+  </header>
+  <section id="setup" class="setup" aria-labelledby="setupTitle">
+    <div class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <span class="chute-demo mint"><b>7 + 6</b><i></i><em></em></span>
+        <span class="chute-demo amber"><b>9 − 4</b><i></i><em></em></span>
+        <span class="chute-demo lilac"><b>4 × 3</b><i></i><em></em></span>
+        <span class="chute-demo coral"><b>12 ÷ 3</b><i></i><em></em></span>
+      </div>
+      <h2 id="setupTitle">Keep the pails dry!</h2>
+      <p>Catch the falling math before it reaches the buckets.</p>
+    </div>
+    <div class="optionGroup">
+      <div class="optionTitle"><h3>Operations</h3><span>Choose your practice</span></div>
+      <div class="operations" role="group" aria-label="Arithmetic operations">
+        <button type="button" data-op="mixed" aria-pressed="true" aria-label="Mixed operations"><b>✦</b><small>Mixed</small></button>
+        <button type="button" data-op="add" aria-pressed="false" aria-label="Addition"><b>+</b><small>Add</small></button>
+        <button type="button" data-op="subtract" aria-pressed="false" aria-label="Subtraction"><b>−</b><small>Subtract</small></button>
+        <button type="button" data-op="multiply" aria-pressed="false" aria-label="Multiplication"><b>×</b><small>Multiply</small></button>
+        <button type="button" data-op="divide" aria-pressed="false" aria-label="Division"><b>÷</b><small>Divide</small></button>
+      </div>
+    </div>
+    <div class="optionGroup">
+      <div class="optionTitle"><h3>Starting speed</h3><span id="speedDescription">A comfortable pace</span></div>
+      <div class="speeds" role="group" aria-label="Starting speed">
+        <button type="button" data-speed="0" aria-pressed="false"><span>1</span> Calm</button>
+        <button type="button" data-speed="1" aria-pressed="false"><span>2</span> Easy</button>
+        <button type="button" data-speed="2" aria-pressed="true"><span>3</span> Steady</button>
+        <button type="button" data-speed="3" aria-pressed="false"><span>4</span> Swift</button>
+        <button type="button" data-speed="4" aria-pressed="false"><span>5</span> Rapid</button>
+        <button type="button" data-speed="5" aria-pressed="false"><span>6</span> Rocket</button>
+      </div>
+    </div>
+    <button id="playButton" class="primary playButton" type="button"><span>▶</span> Start the funnels</button>
+    <p id="menuBest" class="menuBest">Best for this practice: 0</p>
+  </section>
+  <section id="play" class="play" hidden aria-label="Math game">
+    <div class="stats" aria-label="Game statistics">
+      <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Level</span><strong id="level">1</strong></div>
+      <div class="stat"><span>Streak</span><strong id="streak">0</strong></div>
+      <div class="stat"><span>Best</span><strong id="best">0</strong></div>
+    </div>
+    <div class="playline"><span id="modeLabel">Mixed · Steady</span><span id="bucketStatus">4 open pails</span></div>
+    <div id="stage" class="stage">
+      <canvas id="chutes" aria-label="Four funnels release falling equations into buckets. See active equations below for accessibility." role="img"></canvas>
+      <div id="shade" class="shade" hidden>
+        <div class="shadeCard">
+          <h2 id="shadeTitle">Paused</h2>
+          <p id="shadeText">The funnels are waiting for you.</p>
+          <button id="resumeButton" type="button" class="primary">Resume</button>
+          <button id="menuButton" type="button" class="secondary">Change practice</button>
+        </div>
+      </div>
+    </div>
+    <div class="answerbar">
+      <div class="answerHint"><span>TYPE AN ANSWER</span><small>Match any falling card</small></div>
+      <output id="answer" aria-label="Your answer" aria-live="polite" data-empty="true">—</output>
+      <button id="clearButton" class="clearButton" type="button" aria-label="Clear answer">Clear</button>
+    </div>
+    <div class="keypad" id="keypad" role="group" aria-label="Number keypad">
+      <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="Backspace" class="erase" aria-label="Delete last digit">⌫</button>
+      <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="0">0</button>
+      <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="Enter" class="send" aria-label="Submit answer">✓<small>Enter</small></button>
+    </div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite">Solve any equation, then tap Enter.</div>
+    <div class="sr" id="equationList" aria-live="off"></div>
+  </section>
+  <dialog id="helpDialog" class="helpDialog">
+    <h2>How to play</h2>
+    <p>Numbers fall through four funnels. Enter the answer to <strong>any</strong> falling equation before it hits the bucket. The equation due to reach its bucket first is cleared first when several share an answer.</p>
+    <p>A missed equation adds one splash to its pail. Four splashes close a pail. Play ends only when all four are full. Correct answers increase your score and every eight correct answers makes the funnels a little faster.</p>
+    <p>Choose a speed and one operation or mixed practice before starting. Subtraction never requires negative numbers and division uses whole-number answers. Use the big keypad or your keyboard (digits, Enter, Backspace, Escape).</p>
+    <p class="credit">An independently built tribute to <cite>Funnels &amp; Buckets</cite>, Data Sage’s 1984 DOS math game. Historical references: DOSGames and Home of the Underdogs. Original illustration and code; no original game assets or audio used.</p>
+    <form method="dialog"><button class="primary" type="submit">Back to math</button></form>
+  </dialog>
+</main>
+<script type="module" src="./game.mjs?v=1"></script>
+</body>
+</html>
