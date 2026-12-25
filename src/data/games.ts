@@ -12,6 +12,9 @@ export type Category =
   | 'Physics'
   | 'Brain Training'
   | 'Casual'
+  | 'Action'
+  | 'Adventure'
+  | 'Learning'
 
 export type Runtime =
   | 'Phaser 4'
@@ -24,6 +27,7 @@ export type Runtime =
   | 'Godot 4'
   | 'Canvas 2D'
   | 'DOM 2D'
+  | 'WebGL'
 
 export interface DownloadLink {
   label: string
@@ -97,6 +101,413 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "rocket-rabbit-rally",
+    "name": "Rocket Rabbit Rally",
+    "tagline": "Dash, bounce, and bubble-blast through three colorful worlds.",
+    "description": "An original, speedy 90s-inspired side-scrolling platformer. Guide a tiny rabbit through sunny Clover Coast, autumnal Amber Canopy and the mysterious Aurora Works. Leap over gaps, launch from spring pads, stun quirky robots with harmless bubbles, collect crystals and find the checkpoint lanterns. Play with responsive two-thumb mobile controls or keyboard. Inspired by the fast-paced spirit of DOS platform classics such as Jazz Jackrabbit; independently created and not affiliated with the original game.",
+    "categories": [
+      "Arcade",
+      "Casual",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/rocket-rabbit-rally/",
+    "siteUrl": "https://littlejoyarcade.site/games/rocket-rabbit-rally/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rocket-rabbit-rally",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a6e5b1",
+      "to": "#4668a1",
+      "emoji": "🐇"
+    },
+    "highlights": [
+      "Three handcrafted worlds with distinctive colors and terrain",
+      "Momentum, variable-height jumps, spring pads and patrol robots",
+      "Harmless bubble pulses, crystals, checkpoints and three hearts",
+      "Multitouch controls, keyboard, pause and local unlocks",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Hold Left or Right to run; hold Jump to climb high or release early for a short hop.",
+      "Hold Pulse to stun passing robots with bubbles, or bounce on a robot from above.",
+      "Jump across gaps and use springs to reach higher crystals. A checkpoint lantern restores one heart.",
+      "Reach each glowing exit to unlock the next world. Keyboard: arrows/A/D, Space/Up, X, Esc."
+    ],
+    "levels": "Three handcrafted side-scrolling worlds, checkpoint recovery and local high scores",
+    "saveKey": "lja:rocket-rabbit-rally:v1"
+  },
+  {
+    "id": "clockwork-keep",
+    "name": "Clockwork Keep",
+    "tagline": "Collect the keys. Slip past the clockwork sentries. Escape by moonlight.",
+    "description": "An original pixel-style side-scrolling castle adventure. Explore four increasingly varied handcrafted halls, climb ladders, leap gaps, ride a vertical lift and a moving bridge, collect hidden brass keys, and conceal yourself in marked alcoves to evade patrolling clockwork sentries. Timing and stealth, not combat. Mobile hold/multitouch controls, keyboard play, stage unlocks and local best times. An independent side-view interpretation of early castle escape and stealth games such as Castle Wolfenstein.",
+    "categories": [
+      "Arcade",
+      "Puzzle",
+      "Casual",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/clockwork-keep/",
+    "siteUrl": "https://littlejoyarcade.site/games/clockwork-keep/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/clockwork-keep",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#31465e",
+      "to": "#192b3d",
+      "emoji": "♜"
+    },
+    "highlights": [
+      "Four handcrafted side-scrolling castle halls",
+      "Jump, climb, hide and ride moving platforms",
+      "Clockwork lookout patrols and a real alert meter",
+      "Mobile multitouch, keyboard, stage unlocks and optional effects"
+    ],
+    "howToPlay": [
+      "Hold left/right to move; jump over gaps or past guards; use climb/down at ladders.",
+      "Hold hide in a marked alcove to let sentries pass. Collect all keys and reach the exit.",
+      "Ride the lift and moving bridge in later halls. Keyboard: arrows/WASD, Space, Shift; pause with P."
+    ],
+    "levels": "Four handcrafted stages",
+    "saveKey": "lja:clockwork-keep:v1"
+  },
+  {
+    "id": "echo-vault",
+    "name": "Echo Vault",
+    "tagline": "Bring three silent stations back online.",
+    "description": "Explore three handcrafted first-person sci-fi labyrinths rendered with classic raycasting. Aim your energy pulse at runaway relay robots, recharge shields, read the minimap, and unlock each station's beacon. Play with touch-friendly held controls and drag-to-look or keyboard. No timer or ad breaks.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/echo-vault/",
+    "siteUrl": "https://littlejoyarcade.site/games/echo-vault/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/echo-vault",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#284658",
+      "to": "#152036",
+      "emoji": "🤖"
+    },
+    "highlights": [
+      "True depth-buffered 2.5D raycasting with three handcrafted station mazes",
+      "Distinct roaming skitter and fixed sentry robots; telegraphed shield damage",
+      "Touch hold controls, drag-to-look, WASD or arrows and Space",
+      "Local checkpoints, shield pickups, score and optional shared sound and particle settings"
+    ],
+    "howToPlay": [
+      "Hold MOVE or BACK, and TURN left/right. Drag on the corridor to look. Desktop: WASD or arrows, Q/E to sidestep.",
+      "Align the crosshair with a glowing robot and hold PULSE. Walls block pulses; watch the enemy's amber charge ring.",
+      "Collect a blue shield cell when needed. The cyan beacon opens once all drones in a sector are quieted.",
+      "Reach the beacon to advance with a shield repair. Clear all three sectors; pause or close to resume saved progress."
+    ],
+    "levels": "3 handcrafted station mazes",
+    "saveKey": "lja:echo-vault:v1"
+  },
+  {
+    "id": "lanternwild-relic-trails",
+    "name": "Lanternwild: Relic Trails",
+    "tagline": "Explore a tiny 3D realm, help its spirits and restore the village beacon.",
+    "description": "An original low-poly exploration RPG with a village hub and three connected fantasy regions. Walk the trails, talk to guide characters, gather six quest items and restore three shrines in gentle turn-based magical trials. New regions unlock as you acquire relics; bring all three home to restore the beacon. The actual geometry renders with WebGL; a world-space perspective Canvas 2D fallback uses the same meshes when WebGL is unavailable. No combat, timers, downloads, ads or accounts are required for this game.",
+    "categories": [
+      "Puzzle",
+      "Relaxing",
+      "Casual",
+      "Adventure"
+    ],
+    "runtime": "WebGL",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": true,
+    "playUrl": "https://littlejoyarcade.site/games/lanternwild-relic-trails/",
+    "siteUrl": "https://littlejoyarcade.site/games/lanternwild-relic-trails/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lanternwild-relic-trails",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#81b59c",
+      "to": "#31585d",
+      "emoji": "🏮"
+    },
+    "highlights": [
+      "Original low-poly 3D WebGL dioramas with projected 3D fallback",
+      "Village hub, three regions and six collectible quest items",
+      "NPC dialogue, three rune trials, level progression and a final beacon",
+      "Portrait touch controls, keyboard and local save",
+      "Optional existing sound effects and particles"
+    ],
+    "howToPlay": [
+      "Use the arrow pad or WASD/arrow keys to explore. Tap Interact or press E beside glowing items, gates, travelers or shrines.",
+      "Speak with Keeper Lark, enter the Grove, then complete each region’s gathering quest. At a shrine, calm Stone with Bloom, Ember with Ripple, and Shade with Glow. Breathe once to recover focus.",
+      "Gather all three relics and return to the village beacon. Open the journal for progress and help."
+    ],
+    "levels": "Village hub and three original explorable regions, three trials and a finale",
+    "saveKey": "lja:lanternwild-relic-trails:v1"
+  },
+  {
+    "id": "nebula-lifeline",
+    "name": "Nebula Lifeline",
+    "tagline": "Fly a rescue tug through a glowing star corridor.",
+    "description": "Pilot a nimble portrait rescue tug through a scrolling nebula corridor, gather drifting escape pods, carry two crew aboard, and deliver them at green hospital docks. Dodge moving rocks and narrow gates, or use a rechargeable rescue pulse to reach a distant pod. Three handcrafted courses introduce faster routes and tighter corridors with progressive unlocks and local best scores.",
+    "categories": [
+      "Arcade",
+      "Casual",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/nebula-lifeline/",
+    "siteUrl": "https://littlejoyarcade.site/games/nebula-lifeline/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/nebula-lifeline",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#91e6d7",
+      "to": "#17395a",
+      "emoji": "🛟"
+    },
+    "highlights": [
+      "Three fully playable rescue corridors",
+      "Smooth drag or arrow steering and rechargeable rescue pulse",
+      "Progressive unlocks, local best scores and optional effects"
+    ],
+    "howToPlay": [
+      "Drag across the playfield to steer, or use arrow keys/WASD. Gather up to two drifting rescue pods.",
+      "Fly into the glowing green hospital dock to deliver your cargo. Pulse or Space reaches nearby pods every few seconds.",
+      "Avoid rocks and warning gates; clear the delivery target before passing the last hospital."
+    ],
+    "levels": "3 progressively challenging courses",
+    "saveKey": "lja:nebula-lifeline:v1"
+  },
+  {
+    "id": "cloudline-cruiser",
+    "name": "Cloudline Cruiser",
+    "tagline": "Ride neon rolling tracks and land clean aerial spins.",
+    "description": "Cruise automatically through three original illustrated skyline courses on a spring-powered hoverboard. Hop and hold for extra height, spin in the air, then release near upright to land cleanly. Catch golden sky rings and hop over soft foam cones while meeting course ring and stunt goals. Progressive unlocks and local best scores reward practice without a timer.",
+    "categories": [
+      "Arcade",
+      "Physics",
+      "Casual",
+      "Action"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/cloudline-cruiser/",
+    "siteUrl": "https://littlejoyarcade.site/games/cloudline-cruiser/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cloudline-cruiser",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f5c39c",
+      "to": "#434c81",
+      "emoji": "🛹"
+    },
+    "highlights": [
+      "Three unique rolling skyline stunt courses",
+      "Variable-height hops, held spins and slope-sensitive landings",
+      "One- or two-thumb touch controls, keyboard, local bests and optional effects"
+    ],
+    "howToPlay": [
+      "Tap Jump or Space to hop; hold it briefly to gain extra height.",
+      "After a short held hop, release Jump and hold Spin (X or Shift) while airborne; release near upright to align for a clean landing.",
+      "Catch sky rings, avoid foam cones, and reach the finish with the required rings, stunts and shield."
+    ],
+    "levels": "3 progressively challenging stunt courses",
+    "saveKey": "lja:cloudline-cruiser:v1"
+  },
+  {
+    "id": "state-trail-atlas",
+    "name": "State Trail Atlas",
+    "tagline": "Connect state-capital checkpoints along real neighboring state borders.",
+    "description": "A mobile-friendly illustrated US geography route planner with eight road journals. Find capital-city checkpoints in order, choose neighboring states, and plan within your hop budget. Every stop teaches its capital, and a route-computing hint helps when you are stuck. Diagrams are original schematics, not to scale.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual",
+      "Learning"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/state-trail-atlas/",
+    "siteUrl": "https://littlejoyarcade.site/games/state-trail-atlas/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/state-trail-atlas",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#6ed6b7",
+      "to": "#173e51",
+      "emoji": "🧭"
+    },
+    "highlights": [
+      "Eight US geography routes with real border connections",
+      "Capital checkpoints and limited-hop route planning",
+      "Undo, route-solving hints, local progress and optional effects"
+    ],
+    "howToPlay": [
+      "Tap a state sharing a border with your current state.",
+      "Visit the capital checkpoints in order, then the destination within the hop budget.",
+      "Undo to revise a route; use Hint for the next valid step."
+    ],
+    "levels": "8 regional road journals",
+    "saveKey": "lja:state-trail-atlas:v1"
+  },
+  {
+    "id": "living-food-web",
+    "name": "Living Food Web",
+    "tagline": "Connect food-energy arrows and see what changes when a species disappears.",
+    "description": "Build documented feeding links in seven illustrated habitat models through tap or drag. Arrows point from food to eater. In the resilience phase, predict which remaining consumers lose every modeled energy path when a species is removed. Clues explain ecology and emphasize that real ecosystems are more complex.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing",
+      "Learning"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/living-food-web/",
+    "siteUrl": "https://littlejoyarcade.site/games/living-food-web/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/living-food-web",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#cde28a",
+      "to": "#244c52",
+      "emoji": "🌿"
+    },
+    "highlights": [
+      "Seven habitat food-web puzzles and resilience challenges",
+      "Touch drag or tap, keyboard options, educational hints",
+      "Local progress, undo, independent sound and particles"
+    ],
+    "howToPlay": [
+      "Tap a food organism, then its eater, or drag an arrow.",
+      "Complete every modeled link, then tap Test web.",
+      "Select remaining consumers that lose all food paths from producers and check your prediction."
+    ],
+    "levels": "7 habitats × 2 phases",
+    "saveKey": "lja:living-food-web:v1"
+  },
+  {
+    "id": "prism-patisserie",
+    "name": "Prism Patisserie",
+    "tagline": "A glossy jewel-candy match-3 adventure with sweet cascading combos.",
+    "description": "Match colorful original jewel-like sweets, trigger striped line gems and sparkling bombs, and clear sugar frosting across fifteen distinctive recipe challenges. Swipe or tap neighboring gems, enjoy animated falling cascades with bonus points, and complete the recipe within its move limit. Play at your own pace, with free hints and unlimited retries, no ad breaks, and local recipe unlocks.",
+    "categories": [
+      "Puzzle",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/prism-patisserie/",
+    "siteUrl": "https://littlejoyarcade.site/games/prism-patisserie/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/prism-patisserie",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f7b9d9",
+      "to": "#78549d",
+      "emoji": "💎"
+    },
+    "highlights": [
+      "15 tested recipes with score, color and frosting goals",
+      "Glossy original candy art, striped and bomb power gems",
+      "Swipe, tap, and keyboard swaps; invalid moves roll back for free",
+      "Gravity cascades, combo scoring and automatic dead-board refresh",
+      "Free hints, local stars/unlocks and optional sound/particles"
+    ],
+    "howToPlay": [
+      "Swipe or tap adjacent gems to match three or more of one color.",
+      "Four in a row creates a line stripe; five or T/L matches create a bomb. Swap a special with a neighbor to trigger it.",
+      "Complete score, color or frosting recipe goals before your moves run out.",
+      "Use free hints or retry whenever you like. Keyboard arrows navigate; Enter/Space selects and swaps."
+    ],
+    "levels": "15 deterministic recipes; 6×6, 7×7 and 8×8 boards; local stars and recipe unlocks",
+    "saveKey": "lja:prism-patisserie:v1"
+  },
+  {
+    "id": "gemthread-grotto",
+    "name": "Gemthread Grotto",
+    "tagline": "Swipe glowing hex gems into long chains and sparkling cascades.",
+    "description": "An original premium hexagonal gem-link puzzle. Drag through adjacent matching gems, weave through opal wildcards, trigger recursive star bursts and long-chain blasts, crack double-layer ice, and watch jewels tumble through real gravity and automatic straight-line cascades. Twelve authored chambers feature escalating collection and special-tile goals with limited moves, saved progress, hints, physical keyboard and touch options.",
+    "categories": [
+      "Puzzle",
+      "Relaxing",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/gemthread-grotto/",
+    "siteUrl": "https://littlejoyarcade.site/games/gemthread-grotto/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/gemthread-grotto",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#68cab5",
+      "to": "#423b79",
+      "emoji": "💎"
+    },
+    "highlights": [
+      "Twelve hand-authored solvable hex chambers",
+      "True same-color chain linking, gravity and automatic cascades",
+      "Opal wildcards, star bursts, long-chain blasts and layered ice",
+      "Tap, swipe and keyboard controls; save progress and optional effects"
+    ],
+    "howToPlay": [
+      "Drag through at least three adjacent same-color gems, or tap a chain and press Match.",
+      "White opals connect any single color. Star gems clear adjacent cells, and six-gem chains trigger an endpoint burst.",
+      "Crack ice and meet all chamber goals before moves run out. Keyboard: arrows/Q E Z C, Space, Enter."
+    ],
+    "levels": "12 authored chambers",
+    "saveKey": "lja:gemthread-grotto:v1"
+  },
+  {
     "id": "funnel-and-pail-math",
     "name": "Funnel & Pail Math",
     "tagline": "Catch the falling math before the colorful pails fill up.",
@@ -104,7 +515,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Arcade",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "Canvas 2D",
     "version": "1.0.0",
@@ -144,7 +555,7 @@ export const GAMES: Game[] = [
     "description": "Choose the kick lane, then select a low drive or high chip. Kick while power is in the gold band, predicting the keeper’s movement during the ball’s flight. Score ten clean penalties.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -181,7 +592,7 @@ export const GAMES: Game[] = [
     "description": "Spin the flying disc to restore its lift, then raise or lower its nose to adjust altitude. High spin slows the fall; tilt changes climb. Reach the golden hoop while the disc still has spin.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -218,7 +629,7 @@ export const GAMES: Game[] = [
     "description": "Two minecarts roll toward a common intersection. Switch the junction to admit one cart, then wait until it has left the intersection before switching to the other. A cart waiting too long or switching under a cart costs a heart.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -255,7 +666,7 @@ export const GAMES: Game[] = [
     "description": "Arrow moves excavate the next sand square, making a fragile tunnel. Reinforce the current square with a support if its ceiling begins to crumble. Collect the gold fossil and climb back to the surface; do not stand in collapsing sand.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -440,7 +851,7 @@ export const GAMES: Game[] = [
     "description": "Open the canopy to slow down, then steer against the crosswind. Closing it briefly makes you descend faster. Reach the gold meadow with an open canopy and horizontal speed under control.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -551,7 +962,7 @@ export const GAMES: Game[] = [
     "description": "Launch a wave from the left or right bank. It takes time to reach the shell, then pushes it in that direction. Opposite ripples slow the shell. Settle in the gold docking pool without washing onto either bank.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -662,7 +1073,7 @@ export const GAMES: Game[] = [
     "description": "The lantern reveals the maze briefly, then the walls disappear. Use arrows to move toward the gold exit from memory. You have two extra flashes per maze to reveal the walls again. A wall collision costs a heart.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -1725,7 +2136,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Logic"
+      "Logic", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -1763,7 +2174,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Logic"
+      "Logic", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -1801,7 +2212,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Logic"
+      "Logic", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -2729,7 +3140,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -2767,7 +3178,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -2843,7 +3254,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -2881,7 +3292,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -2919,7 +3330,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -2957,7 +3368,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -2995,7 +3406,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -3033,7 +3444,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -3071,7 +3482,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -3109,7 +3520,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Brain Training",
-      "Casual"
+      "Casual", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.0.0",
@@ -29967,7 +30378,7 @@ export const GAMES: Game[] = [
     "description": "A spring-powered messenger leaps across a string of tiny rooftop platforms. Hold to charge and release at the right height; steer in midair.",
     "categories": [
       "Physics",
-      "Arcade"
+      "Arcade", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -30041,7 +30452,7 @@ export const GAMES: Game[] = [
     "description": "A visual rhythm challenge with colour-coded expanding rings and crisp timing windows. Catch the ring exactly when it reaches the bright rim with taps or keyboard hits.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -30078,7 +30489,7 @@ export const GAMES: Game[] = [
     "description": "A cat's paw snaps at pop-up squeakers in a tiny patchwork table. Choose the mouse tokens and avoid prickly toy decoys before the timer runs out.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -30561,7 +30972,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Logic",
-      "Brain Training"
+      "Brain Training", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.1.0",
@@ -30713,7 +31124,7 @@ export const GAMES: Game[] = [
     "description": "Move the hour and minute hands to practice analog time in progressively finer steps.",
     "categories": [
       "Puzzle",
-      "Brain Training"
+      "Brain Training", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.1.0",
@@ -31791,7 +32202,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Logic",
-      "Relaxing"
+      "Relaxing", "Learning"
     ],
     "runtime": "DOM 2D",
     "version": "1.1.0",
@@ -33635,7 +34046,7 @@ export const GAMES: Game[] = [
     "description": "Guide a tiny umbrella through a rising skyline, collecting golden droplets while avoiding drifting storm clouds. Hold to open your canopy; release to drift down.",
     "categories": [
       "Arcade",
-      "Physics"
+      "Physics", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -33671,7 +34082,7 @@ export const GAMES: Game[] = [
     "description": "Move a little rescue submarine through a coral canyon, gathering stranded fish and dodging pulsing jellyfish. Swim to the bright surface to refill your air.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -33707,7 +34118,7 @@ export const GAMES: Game[] = [
     "description": "Swing from rooftop to rooftop, releasing and grabbing the next anchor when your arc carries you near it. Build a chain of safe transfers as the city slides beneath.",
     "categories": [
       "Physics",
-      "Arcade"
+      "Arcade", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -33743,7 +34154,7 @@ export const GAMES: Game[] = [
     "description": "Surf through a turquoise wave course, steering left and right through floating gate pairs before the swell carries you onward. Missing gates costs time.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -33779,7 +34190,7 @@ export const GAMES: Game[] = [
     "description": "Spin a four-colour shield around its central crystal and intercept incoming sparks with the matching segment. Rotate precisely as the storm speeds up.",
     "categories": [
       "Arcade",
-      "Puzzle"
+      "Puzzle", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -33851,7 +34262,7 @@ export const GAMES: Game[] = [
     "description": "Keep a buoyant bubble drifting through a winding glasshouse air corridor. Hold to lower your parcel, release to rise, and glide through vertical gaps.",
     "categories": [
       "Physics",
-      "Arcade"
+      "Arcade", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -33887,7 +34298,7 @@ export const GAMES: Game[] = [
     "description": "Launch a little spacecraft through planet gravity fields, with a manual pullback and a limited number of launch attempts. Reach the blue docking ring across six systems.",
     "categories": [
       "Physics",
-      "Puzzle"
+      "Puzzle", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -33923,7 +34334,7 @@ export const GAMES: Game[] = [
     "description": "React to penalty shots and slide your keeper across the mouth of a tiny football stadium. Save cleanly before the balls cross the goal line.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -35650,7 +36061,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Arcade",
       "Casual",
-      "Physics"
+      "Physics", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -35688,7 +36099,7 @@ export const GAMES: Game[] = [
     "description": "Take an eight-shot roll into the thicket. Wait for the requested fox, owl, deer, or frog to cross your viewfinder, then catch it centered and alone for three points. Watch out for photobombs.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Adventure"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -35886,7 +36297,7 @@ export const GAMES: Game[] = [
     "description": "Defend a woodland lantern keep against waves of wandering spirits. Build Ember, Frost and Bloom towers, upgrade between battles, then choose one of three randomized relics and one of two branching encounters. Nine waves, giant spirits, seeded layouts and a daily challenge make every run a new strategy.",
     "categories": [
       "Strategy",
-      "Arcade"
+      "Arcade", "Adventure"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -35966,7 +36377,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Arcade",
       "Physics",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.2.0",
@@ -36046,7 +36457,7 @@ export const GAMES: Game[] = [
     "description": "Sweep around a mint-green planet in this one-thumb orbital salvage game. Fire a reusable tether right as colored scrap lines up, build a chain of clean catches, and avoid striped red junk that jams the winch and damages the hull. Clear three increasingly quick orbits or learn the rhythm in an untimed practice run.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -36168,7 +36579,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Puzzle",
       "Logic",
-      "Casual"
+      "Casual", "Adventure"
     ],
     "runtime": "DOM 2D",
     "version": "1.1.0",
@@ -36284,7 +36695,7 @@ export const GAMES: Game[] = [
     tagline: 'Carry little lights home with one thumb.',
     description:
       'A twilight arcade game about taking lost fireflies home. Hold to lift your lantern boat, gather glowing passengers above the marsh, then glide into a low dock to deliver them. Link docks for a scoring streak, or take your time: brambles scatter one passenger, but there are no lives to lose. Each short voyage has eight docks. Sail a new route every time, or replay the same worldwide daily route for a better local score.',
-    categories: ['Arcade', 'Relaxing', 'Casual'],
+    categories: ['Arcade', 'Relaxing', 'Casual', 'Action', 'Adventure'],
     runtime: 'Canvas 2D',
     version: "1.1.0",
     updated: "2026-12-25",
@@ -36319,7 +36730,7 @@ export const GAMES: Game[] = [
     "description": "A one-tap arcade challenge through a sunny postal district. Flick your paper kite upward, slip between rooftop shutters and pennant lines, and stamp a delivery with every opening you clear. Start in Old Town, then meet faster routes and tighter gaps in Tile Market, Bell Tower and High Roofs. Keep chasing your best with short flights and quick, deliberate retries.",
     "categories": [
       "Arcade",
-      "Casual"
+      "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -36400,7 +36811,7 @@ export const GAMES: Game[] = [
     "categories": [
       "Physics",
       "Puzzle",
-      "Strategy"
+      "Strategy", "Adventure"
     ],
     "runtime": "Canvas 2D",
     "version": "1.1.0",
@@ -38027,6 +38438,9 @@ export const CATEGORIES: Category[] = [
   'Logic',
   'Strategy',
   'Arcade',
+  'Action',
+  'Adventure',
+  'Learning',
   'Physics',
   'Brain Training',
   'Casual',
