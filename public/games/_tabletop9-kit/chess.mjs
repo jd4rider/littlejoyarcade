@@ -1,0 +1,17 @@
+export const clone=x=>JSON.parse(JSON.stringify(x)),opp=p=>3-p,pos=(r,c)=>r+','+c,rc=k=>k.split(',').map(Number),add=(k,d,n=1)=>{let[r,c]=rc(k);return pos(r+d[0]*n,c+d[1]*n)},D4=[[1,0],[-1,0],[0,1],[0,-1]],D8=[...D4,[1,1],[1,-1],[-1,1],[-1,-1]],DIA=D8.slice(4);
+export const A=(kind,from,to,ex={})=>({kind,from,to,...ex,id:[kind,from??'',to??'',ex.variant??'',ex.i??''].join(':')}),grid=(R,C)=>Object.fromEntries(Array.from({length:R*C},(_,i)=>[pos(Math.floor(i/C),i%C),null]));
+const P=(p,t)=>({p,t}),own=(s,k,p)=>s.b[k]?.p===p,enemy=(s,k,p)=>s.b[k]&&s.b[k].p!==p,inb=(s,k)=>Object.hasOwn(s.b,k);
+export function initChess(mode){let N=mode==='makruk'?8:6,b=grid(N,N),row=mode==='makruk'?['R','N','B','Q','K','B','N','R']:['R','N','B','Q','K','R'];for(let c=0;c<N;c++){b[pos(N-1,c)]=P(1,row[c]);b[pos(0,N-1-c)]=P(2,row[c]);b[pos(mode==='makruk'?N-3:N-2,c)]=P(1,'P');b[pos(mode==='makruk'?2:1,c)]=P(2,'P')}return{mode,b,turn:1,winner:0,ply:0,quiet:0,seen:{}}}
+function moves(s,k,attack=false){let pc=s.b[k],out=[];if(!pc)return out;let{p,t}=pc,f=p===1?-1:1;
+ const step=d=>{let x=add(k,d);if(inb(s,x)&&!own(s,x,p))out.push(x)},slide=ds=>{for(let d of ds)for(let x=add(k,d);inb(s,x);x=add(x,d)){if(own(s,x,p))break;out.push(x);if(enemy(s,x,p))break}};
+ if(t==='P'){if(!attack&&inb(s,add(k,[f,0]))&&!s.b[add(k,[f,0])])out.push(add(k,[f,0]));for(let d of [[f,-1],[f,1]]){let x=add(k,d);if(inb(s,x)&&(attack||enemy(s,x,p)))out.push(x)}}
+ if(t==='K')D8.forEach(step);if(t==='N')[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(step);if(t==='R')slide(D4);
+ if(t==='B')s.mode==='makruk'?[...DIA,[f,0]].forEach(step):slide(DIA);if(t==='Q')s.mode==='makruk'?DIA.forEach(step):slide(D8);return out}
+export function inCheck(s,p){let k=Object.keys(s.b).find(k=>s.b[k]?.p===p&&s.b[k].t==='K');return !k||Object.keys(s.b).some(t=>s.b[t]?.p===opp(p)&&moves(s,t,true).includes(k))}
+function pseudo(s){let p=s.turn,out=[];for(let k of Object.keys(s.b))if(own(s,k,p)){let pc=s.b[k];for(let t of moves(s,k)){if(s.mode==='makruk'&&s.b[t]?.t==='K')continue;let promo=pc.t==='P'&&rc(t)[0]===(s.mode==='makruk'?(p===1?2:5):(p===1?0:5));if(promo)for(let type of s.mode==='makruk'?['Q']:['Q','R','B','N','K'])out.push(A('move',k,t,{variant:type,promote:type,label:'Promote to '+type}));else out.push(A('move',k,t))}}return out}
+function apply(s,a){let n=clone(s);n.quiet=s.b[a.to]||s.b[a.from].t==='P'?0:s.quiet+1;n.b[a.to]={...n.b[a.from],t:a.promote||n.b[a.from].t};n.b[a.from]=null;return n}
+export function legalChess(s){if(s.winner)return[];let a=pseudo(s);if(s.mode==='anti'){let captures=a.filter(x=>s.b[x.to]);return captures.length?captures:a}return a.filter(x=>!inCheck(apply(s,x),s.turn))}
+export function stepChess(old,a){a=legalChess(old).find(x=>x.id===a.id);if(!a)return null;let s=apply(old,a),p=s.turn;s.turn=opp(p);s.ply++;let next=legalChess(s);if(!next.length){s.winner=s.mode==='anti'?s.turn:inCheck(s,s.turn)?p:3;return s}
+ let code=s.turn+':'+Object.values(s.b).map(c=>c?c.p+c.t:'0').join(',');s.seen[code]=(s.seen[code]||0)+1;if(s.seen[code]>=3||s.quiet>=100||s.ply>=250)s.winner=3;return s}
+const vals={K:20,Q:5,R:5,B:3,N:3,P:1};
+export function chessBot(s){let p=s.turn,a=legalChess(s);if(!a.length)return null;let v=x=>{let n=apply(s,x);if(s.mode==='anti'){let q={...n,turn:opp(p)},caps=legalChess(q).filter(y=>q.b[y.to]);return caps.length*2-(s.b[x.to]?1:0)+(x.promote==='K'?.5:0)}return (s.b[x.to]?vals[s.b[x.to].t]:0)+(x.promote?3:0)+(inCheck(n,opp(p))?2:0)};return [...a].sort((x,y)=>v(y)-v(x)||x.id.localeCompare(y.id))[0]}
