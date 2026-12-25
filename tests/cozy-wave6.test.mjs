@@ -1,0 +1,8 @@
+import {describe,it,expect} from 'vitest';import {games,byId} from '../public/games/_cozy-wave6/models.mjs'
+describe('Wave 6 cozy workshops',()=>{
+ for(const m of games)for(let l=0;l<m.levels;l++)it(m.id+' completes authored round '+(l+1),()=>{let s={...m.create(l),level:l,steps:0,done:false,won:false,msg:m.intro};for(let a of m.route(l)){expect(s.done).toBe(false);let tag=m.render(s).match(new RegExp('data-act="'+a+'"[^>]*>'))?.[0];expect(tag).toBeTruthy();expect(tag).not.toContain('disabled');m.step(s,a)}expect(s.done).toBe(true);expect(s.won).toBe(true)})
+ it('unavailable and premature actions do not win',()=>{let m=byId['poppy-paper-mill'],s=m.create(0);expect(m.step(s,'press')).toBe('blocked');expect(s.hour).toBe(0);m=byId['saltmarsh-boardwalk'];s=m.create(0);expect(m.step(s,'open')).toBe('blocked');expect(s.won).not.toBe(true);m=byId['birch-backpack'];s=m.create(0);expect(m.step(s,'leave')).toBe('blocked')})
+ it('expiry, missed deadlines and lights failure are recoverable losses',()=>{let m=byId['rosemary-harvest-calendar'],s=m.create(2);m.step(s,'skip');expect(s.done).toBe(true);expect(s.won).toBe(false);m=byId['sunbeam-battery-house'];s=m.create(0);m.step(s,'task:0');for(let i=0;i<4&&!s.done;i++)m.step(s,'skip');expect(s.done).toBe(true);expect(s.won).toBe(false)})
+ it('booking overlaps and flooded squares are rejected',()=>{let m=byId['alpine-booking-ledger'],s=m.create(0);expect(m.step(s,'room:0')).toBe('match');expect(m.step(s,'room:0')).toBe('blocked');m=byId['seashell-tide-trail'];s=m.create(0);expect(m.step(s,'walk:1')).toBe('blocked')})
+ it('all titles and first winning paths are unique',()=>{expect(new Set(games.map(m=>m.id)).size).toBe(17);expect(new Set(games.map(m=>m.route(0).join(','))).size).toBe(17)})
+})

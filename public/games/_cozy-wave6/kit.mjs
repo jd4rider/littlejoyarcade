@@ -1,0 +1,21 @@
+import {createEffects} from '../_effects/effects.mjs?v=1'
+export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+export const btn=(a,t,d=false,sel=false)=>`<button data-act="${esc(a)}" ${d?'disabled':''} class="${sel?'chosen':''}">${esc(t)}</button>`
+export const row=(...x)=>'<div class="row">'+x.flat().join('')+'</div>'
+export const grid=(n,...x)=>'<div class="grid" style="--n:'+n+'">'+x.flat().join('')+'</div>'
+export const label=(n,v)=>'<div class="tile"><small>'+esc(n)+'</small><strong>'+esc(v)+'</strong></div>'
+export const note=t=>'<div class="note">'+esc(t)+'</div>'
+export const meter=(n,v,max)=>'<div class="meter"><span>'+esc(n)+'</span><div><i style="width:'+100*clamp(v,0,max)/max+'%"></i></div><b>'+v+'/'+max+'</b></div>'
+export const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),range=n=>Array.from({length:n},(_,i)=>i)
+export const clear=(s,m='Lovely work!')=>{s.done=true;s.won=true;s.msg=m;return 'complete'}
+export const fail=(s,m)=>{s.done=true;s.won=false;s.msg=m;return 'blocked'}
+export const block=(s,m)=>{s.msg=m;return 'blocked'}
+export const cue=(s,m,k='match')=>{s.msg=m;return k}
+function illustration(m,s){return '<div class="illustration" aria-hidden="true">'+(m.art?.(s)||[]).map(([icon,p,n])=>'<div><div class="orb" style="--p:'+Math.round(100*clamp(p,0,1))+'%"><span>'+esc(icon)+'</span></div><small>'+esc(n)+'</small></div>').join('')+'</div>'}
+export function mount(m){const root=document.querySelector('main'),key='lja:'+m.id+':v1',initial=l=>({...m.create(l),level:l,steps:0,done:false,won:false,msg:m.intro});let s=initial(0),clears=0,fx;
+ try{const p=JSON.parse(localStorage.getItem(key));if(p?.state&&Number.isInteger(p.state.level)&&p.state.level>=0&&p.state.level<m.levels&&Number.isInteger(p.state.steps)){s=p.state;clears=Math.max(0,Math.min(m.levels,+p.clears||0))}}catch{}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify({state:s,clears}))}catch{}}
+ function render(focus){root.style.setProperty('--a',m.a);root.style.setProperty('--b',m.b);document.title=m.name+' | Little Joy Arcade';root.innerHTML=`<header><div><small>LITTLE JOY ARCADE · COUNTRYSIDE STUDIO</small><h1>${m.icon} ${esc(m.name)}</h1></div></header><div class="hud"><span>Round ${s.level+1}/${m.levels}</span><span>Actions ${s.steps}</span><span>${clears} cleared</span></div><section class="scene" aria-label="Workbench">${illustration(m,s)}${m.render(s)}</section><div class="status ${s.won?'win':s.done?'loss':''}" role="status">${esc(s.msg)}</div><footer>${btn('retry','↻ Retry')}${btn('help','How to play')}${s.won?btn('next',s.level===m.levels-1?'New cycle':'Next round'):''}</footer><dialog id="help"><h2>${esc(m.name)}</h2><p>${esc(m.rules)}</p><p>Tap or use Tab / Enter and arrow keys. Progress is saved on this device.</p><form method="dialog"><button>Back to game</button></form></dialog>`;if(fx)fx.attach(root.querySelector('header'));else fx=createEffects({host:root.querySelector('header')});if(s.done)root.querySelectorAll('.scene button[data-act]').forEach(b=>b.disabled=true);if(focus)root.querySelector('[data-act="'+CSS.escape(focus)+'"]:not(:disabled)')?.focus({preventScroll:true});save()}
+ root.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!b||b.disabled)return;let a=b.dataset.act,r=b.getBoundingClientRect();if(a==='help'){root.querySelector('#help').showModal();return}if(a==='retry'){s=initial(s.level);render();return}if(a==='next'&&s.won){s=initial((s.level+1)%m.levels);render();return}if(s.done)return;let before=JSON.stringify(s),k=m.step(s,a);if(JSON.stringify(s)===before)return;if(k!=='blocked'||s.done)s.steps++;if(s.won)clears=Math.max(clears,s.level+1);render(a);fx.emit(k||'match',{x:r.x+r.width/2,y:r.y+r.height/2});if(fx.particlesEnabled())root.querySelector('.scene').classList.add('feedback')})
+ root.addEventListener('keydown',e=>{if(!e.target.matches('button[data-act]')||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;let n=[...root.querySelectorAll('button[data-act]:not(:disabled)')],i=n.indexOf(e.target);if(i<0)return;e.preventDefault();n[(i+(['ArrowUp','ArrowLeft'].includes(e.key)?n.length-1:1))%n.length]?.focus({preventScroll:true})});render()
+}
