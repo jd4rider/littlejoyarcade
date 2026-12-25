@@ -96,6 +96,46 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 }
 
 export const GAMES: Game[] = [
+{
+  "id": "word-grove",
+  "name": "Word Grove",
+  "tagline": "Six guesses. One hidden five-letter word.",
+  "description": "A cozy original daily word-guessing puzzle: discover the secret word using position and letter clues, build a daily streak, and enjoy unlimited practice without a timer.",
+  "categories": [
+    "Puzzle",
+    "Brain Training",
+    "Relaxing"
+  ],
+  "runtime": "DOM 2D",
+  "version": "1.0.0",
+  "updated": "2026-12-25",
+  "status": "live",
+  "featured": false,
+  "playUrl": "https://littlejoyarcade.site/games/word-grove/",
+  "siteUrl": "https://littlejoyarcade.site/games/word-grove/",
+  "bundled": true,
+  "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/word-grove",
+  "releasesUrl": "",
+  "downloads": [],
+  "cover": {
+    "from": "#3e7455",
+    "to": "#18372e",
+    "emoji": "🔤"
+  },
+  "highlights": [
+    "Shared daily puzzle and unlimited practice",
+    "Six guesses with accurate repeated-letter clues",
+    "Local streaks, statistics, spoiler-free sharing",
+    "Touch and physical keyboard, optional effects"
+  ],
+  "howToPlay": [
+    "Enter a five-letter word using the keyboard.",
+    "Green means the letter is correct; gold means it belongs elsewhere; gray means it is not available.",
+    "Find the word in six guesses. Try a new practice word anytime after finishing."
+  ],
+  "levels": "Daily puzzle and unlimited practice",
+  "saveKey": "lja:word-grove:v1"
+},
   {
     "id": "twin-fireflies",
     "name": "Twin Fireflies",
