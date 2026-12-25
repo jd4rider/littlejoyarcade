@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range,row,col}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,row,col}from'../logic-100-kit/math.mjs?fx=1'
 function lineOK(a){return a.filter(v=>v===1).length===a.length/2&&a.filter(v=>v===2).length===a.length/2&&a.every((v,i)=>i<2||v!==a[i-1]||v!==a[i-2])}
 function make(n,offset){let patterns=[];for(let k=0;k<1<<n;k++){let a=range(n).map(i=>1+((k>>i)&1));if(lineOK(a))patterns.push(a)}patterns=patterns.slice(offset).concat(patterns.slice(0,offset));function dfs(rows){if(rows.length===n){let v=rows.flat();return range(n).every(i=>lineOK(col(v,n,i)))&&new Set(range(n).map(i=>col(v,n,i).join())).size===n?v:null}for(let p of patterns){if(rows.includes(p))continue;let a=[...rows,p];if(range(n).some(i=>a.filter(r=>r[i]===1).length>n/2||a.filter(r=>r[i]===2).length>n/2||a.length>=3&&a.slice(-3).every(r=>r[i]===p[i])))continue;let s=dfs(a);if(s)return s}return null}return dfs([])}
 const levels=[['Dawn',4,0,[0,3,6,9,12,15]],['Dusk',4,3,[1,4,7,8,11,13]],['Twilight',6,2,[0,2,5,7,9,11,12,15,18,20,23,25,27,30,34]],['Polar night',6,6,[1,3,6,8,10,13,16,19,21,24,26,29,31,33,35]]].map(([name,n,k,given])=>({name,n,target:make(n,k),given}))

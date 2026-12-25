@@ -1,4 +1,4 @@
-import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs?v=1.0.1';import {create,check,sets,traits} from './engine.mjs';
+import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs?v=1.0.1&fx=1';import {create,check,sets,traits} from './engine.mjs?fx=1';
 const key='lja:button-boutique:v1',ui=shell('Button Boutique','The sewing box','Find 3 buttons whose color, shape and mark are each all same or all different.');let s=restore(key,()=>create(seed())),pick=[],hint=[],feedback='';
 function play(i){if(pick.includes(i))pick=pick.filter(j=>j!==i);else pick.push(i);hint=[];feedback='';if(pick.length===3){let next=check(s,pick);feedback=next===s?'Not a set. Try different buttons.':'Lovely set! ✨';s=next;pick=[]}draw()}
 function draw(){save(key,s);ui.stat.textContent=s.score+' sets';ui.status.textContent=feedback||'Round '+s.round+' · '+pick.length+' of 3 selected';buttons(ui.controls,[['Clear',()=>{pick=[];hint=[];draw()},!pick.length&&!hint.length],['Hint',()=>{hint=sets(s.cards)[0];draw()}],['New game',()=>{s=create(seed());pick=[];hint=[];feedback='';draw()}]]);

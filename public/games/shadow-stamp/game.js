@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {ART,COUNT,make,cast,stamp,undo,hint} from './engine.js'
 const get=id=>document.getElementById(id),key='lja:shadow-stamp:v1'
 let saved={}
@@ -36,12 +38,12 @@ function draw(){
 }
 function turn(i){
   if(m.solved||i>=m.count)return
-  if(stamp(m,i)){
+  if(stamp(m,i)){effects.emit('complete',get('desk'));
     scores[m.index]=Math.min(scores[m.index]??Infinity,m.moves);persist()
     text(m.index===COUNT-1?'Museum complete! All 12 exhibits stamped.':'Exhibit stamped! You matched the silhouette.')
     peek=false;draw();get('next').focus({preventScroll:true});return
   }
-  text(peek?'Follow the highlighted artifact until the missing shapes fill in.':ART[i]+' turned. Check the stencil.')
+  effects.emit('select',art[i]);text(peek?'Follow the highlighted artifact until the missing shapes fill in.':ART[i]+' turned. Check the stencil.')
   draw()
 }
 function enter(i){m=make(i);peek=false;persist();text('Tap a cutout to rotate it.');draw()}

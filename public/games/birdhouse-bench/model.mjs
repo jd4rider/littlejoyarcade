@@ -1,4 +1,4 @@
-import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const tools=['🔧 Fit','🪛 Screw','🖌 Paint']
 const projects=[
 [['Base',0,[]],['Sides',1,[0]],['Front',1,[0,1]],['Roof',0,[1,2]],['Trim',2,[3]]],

@@ -1,3 +1,5 @@
+
+let effects=null;if(typeof document!=='undefined')import('../_effects/effects.mjs?fx=1').then(({createEffects})=>{effects=createEffects({host:document.querySelector('header')})}).catch(()=>{});
 "use strict";
 const $=id=>document.getElementById(id), cv=$("stage"),ctx=cv.getContext("2d"),action=$("action");
 const key="lja.honey-halo.best.v1", orbit={x:180,y:166,r:73}, W=360,H=340;
@@ -23,13 +25,14 @@ function target(){
   return {...ring,x:ring.x+Math.sin(t*(1.05+level*.12))*Math.min(17,8+level),y:ring.y+Math.cos(t*.87)*Math.min(22,8+level)};
 }
 function finish(good){
+  effects?.emit(good?'match':'blocked',cv,{particles:!good});
   if(good){
     score++;level++;best=Math.max(score,best);
     try{localStorage.setItem(key,String(best));}catch{}
     const centers=[[288,67],[74,88],[292,244],[72,237],[182,26],[176,302]];
     const [x,y]=centers[(level-1)%centers.length];
     ring={x,y,r:Math.max(12,22-level)};
-    for(let j=0;j<16;j++)sparks.push({x:ship.x,y:ship.y,vx:Math.cos(j*2.4)*85,vy:Math.sin(j*2.4)*85,life:.6});
+    if(effects?.particlesEnabled()!==false)for(let j=0;j<16;j++)sparks.push({x:ship.x,y:ship.y,vx:Math.cos(j*2.4)*85,vy:Math.sin(j*2.4)*85,life:.6});
     resetRound();sync("Flower pollinated!");
   }else{
     lives--;if(lives===0){mode="over";sync("Run over");}
@@ -77,7 +80,7 @@ function draw(){
   }
   ctx.save();ctx.translate(s.x,s.y);ctx.rotate(Math.atan2(s.vy,s.vx));disk(-1,-4,4,"#fff7eaa0");disk(-1,4,4,"#fff7eaa0");disk(0,0,5,"#ffd65d","#45382a",1.6);disk(4,0,2,"#4b362e");ctx.restore();
  }
- for(const a of sparks){ctx.globalAlpha=a.life/.6;disk(a.x,a.y,2,"#f0ffa3");}ctx.globalAlpha=1;
+ if(effects?.particlesEnabled()!==false)for(const a of sparks){ctx.globalAlpha=a.life/.6;disk(a.x,a.y,2,"#f0ffa3");}ctx.globalAlpha=1;
 }
 function scale(){
  portrait=cv.getBoundingClientRect();const dpr=Math.min(devicePixelRatio,2);cv.width=portrait.width*dpr;cv.height=portrait.height*dpr;ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);draw();

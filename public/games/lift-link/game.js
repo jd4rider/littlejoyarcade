@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[
 {name:'Post Office',platforms:[[66,390,0,0],[155,316,22,0],[245,245,27,1],[173,174,20,2]]},
 {name:'Clock Tower',platforms:[[80,393,0,0],[174,330,32,1],[258,256,24,.4],[165,184,28,2],[74,112,16,1]]},

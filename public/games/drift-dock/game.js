@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Quiet Cove',gates:[[110,116],[220,226],[330,172]],wind:.20},{name:'West Harbor',gates:[[110,235],[230,106],[350,239]],wind:-.26},{name:'Blue Passage',gates:[[100,100],[205,240],[310,120],[415,240]],wind:.30}];
 export function init(i){return {i,l:levels[i],x:170,dist:0,heading:0,target:0,trim:.8,speed:0,vx:0,started:false,won:false,passed:0,miss:0,time:0,keys:new Set()}}
 export function control(s,heading,trim=s.trim){s.target=clamp(heading,-1,1);s.trim=clamp(trim,.25,1);s.started=true}

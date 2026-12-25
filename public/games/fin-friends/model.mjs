@@ -1,4 +1,4 @@
-import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const fishes=[['🐠','Coral','warm',1,0],['🐟','Minnow','cool',1,0],['🐡','Puffer','warm',2,1],['🐠','Tetra','warm',1,0],['🐟','Trout','cool',2,1],['🐟','Darter','cool',1,0]]
 const layouts=[{fish:[0,1,3],tanks:[['warm',2],['cool',2]],goal:[0,1,0]},{fish:[0,2,3,1],tanks:[['warm',2],['warm',2],['cool',2]],goal:[0,1,0,2]},{fish:[0,1,2,3,4,5],tanks:[['warm',2],['warm',2],['cool',2],['cool',2]],goal:[0,2,1,0,3,2]}]
 function tankValid(d,s,i){const fish=s.where.flatMap((t,j)=>t===i?[fishes[d.fish[j]]]:[]);return fish.every(f=>f[2]===d.tanks[i][0])&&fish.reduce((a,b)=>a+b[3],0)<=d.tanks[i][1]&&(!fish.some(f=>f[4])||fish.length===1)}

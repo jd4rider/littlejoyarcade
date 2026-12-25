@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Coral Window',gates:[[100,152],[205,278],[310,205]]},{name:'Kelp Canyon',gates:[[100,288],[195,112],[300,271],[405,189]]},{name:'Pearl Cavern',gates:[[90,126],[180,292],[280,125],[390,260]]}];
 export function init(i){return {i,l:levels[i],y:220,vy:0,ballast:.5,target:.5,dist:0,passed:0,started:false,won:false,miss:0,time:0,hold:false}}
 export function control(s,target){s.target=clamp(target,0,1);s.started=true}

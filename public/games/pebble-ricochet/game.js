@@ -1,4 +1,4 @@
-import {W,H,clamp,dist,circle,line,box,text,background,glow} from '../physics-kit/kit.js';
+import {W,H,clamp,dist,circle,line,box,text,background,glow} from '../physics-kit/kit.js?fx=1';
 export const levels=[{name:'Blue Lagoon',start:[170,360],targets:[[170,103],[294,253]]},{name:'Moon Pool',start:[170,356],targets:[[61,106],[281,142],[170,224]]},{name:'Crystal Bay',start:[170,364],targets:[[52,83],[291,93],[291,319],[75,240]]}];
 const R=9,TL=20,TR=320,TT=50,TB=405,fric=-1.25;
 export function init(i){const l=levels[i];return {l,i,x:l.start[0],y:l.start[1],vx:0,vy:0,targets:l.targets.map(([x,y])=>({x,y,hit:false})),strokes:0,rest:true,won:false,aim:null,drag:false}}

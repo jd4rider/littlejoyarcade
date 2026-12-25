@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Reading Lamp',source:32,screen:287},{name:'Workshop Lamp',source:46,screen:310},{name:'Moon Projector',source:24,screen:260}];
 export function init(i){return {i,l:levels[i],x:150,f:48,focus:0,moves:0,won:false,drag:false}}
 export function image(s){let d=s.x-s.l.source;return d>s.f?s.x+s.f*d/(d-s.f):10000}

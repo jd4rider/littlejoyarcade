@@ -1,4 +1,4 @@
-import{numGrid,numsInit,numsApply,numsMoves,numsValid,groups,range}from'../logic-100-kit/math.mjs'
+import{numGrid,numsInit,numsApply,numsMoves,numsValid,groups,range}from'../logic-100-kit/math.mjs?fx=1'
 function fromRegions(name,n,regions,more=[]){let target=Array(n*n).fill(0),given=[];for(let g of regions){g.forEach(i=>target[i]=g.length);given.push(g[0])}given.push(...more);return{name,n,max:Math.max(...target),target,given}}
 const levels=[
  fromRegions('Pocket map',3,[[0,1],[2],[3,4,6,7],[5,8]]),

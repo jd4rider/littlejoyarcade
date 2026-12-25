@@ -1,5 +1,5 @@
-import{btn}from'../logic-100-kit/runner.mjs'
-import{range,same}from'../logic-100-kit/math.mjs'
+import{btn}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,same}from'../logic-100-kit/math.mjs?fx=1'
 // Segments a,b,c,d,e,f,g in standard seven-segment order.
 const masks=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'].map(s=>range(7).map(i=>s.includes('abcdefg'[i])?1:0))
 const decode=a=>masks.findIndex(m=>same(m,a))

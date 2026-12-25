@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {STEP,ROUTES,create,tap,tick} from './engine.js'
 const get=id=>document.getElementById(id), canvas=get('field'),ctx=canvas.getContext('2d',{alpha:false})
 const overlay=get('overlay'),start=get('start'),extra=get('extra'),sound=get('sound'),pause=get('pause')
@@ -9,7 +11,7 @@ let last=0,debt=0,frameId=0,flash=[0,0,0],flashKind=['','','']
 const paint=['#8acde6','#bee5a1','#ffd198'],W=360,H=340,Y=279
 function persist(){try{localStorage.setItem(key,JSON.stringify({best,sound:soundOn}))}catch{/* Optional device storage. */}}
 function tone(hz){
-  if(!soundOn)return
+  if(!soundOn||!effects.soundEnabled())return
   try{
     audio??=new (window.AudioContext||window.webkitAudioContext)()
     if(audio.state==='suspended')void audio.resume().catch(()=>{})
@@ -64,8 +66,8 @@ function choose(lane){if(mode==='live'){tap(game,lane);react();hud()}}
 function react(){
   if(!game.event||currentEvent===game.event)return
   currentEvent=game.event;const e=game.event
-  if(e.kind==='perfect'||e.kind==='good'){flash[e.lane]=.27;flashKind[e.lane]='hit';tone(320+e.lane*110)}
-  else if(e.kind==='hail'){flash[e.lane]=.27;flashKind[e.lane]='hail';tone(120)}
+  if(e.kind==='perfect'||e.kind==='good'){effects.emit('match',laneButtons[e.lane],{sound:false});flash[e.lane]=.27;flashKind[e.lane]='hit';tone(320+e.lane*110)}
+  else if(e.kind==='hail'){effects.emit('blocked',laneButtons[e.lane],{sound:false});flash[e.lane]=.27;flashKind[e.lane]='hail';tone(120)}
   get('meter').textContent=e.kind==='perfect'?'On the beat! Chain '+game.combo:e.kind==='good'?'Caught! Chain '+game.combo:e.kind==='hail'?'Hail in the tray. Let the spikes pass.':e.kind==='early'?'Wait for the yellow line.':'A drop slipped through.'
 }
 function syncSound(){sound.textContent=soundOn?'Sound on':'Sound off';sound.setAttribute('aria-pressed',String(soundOn))}

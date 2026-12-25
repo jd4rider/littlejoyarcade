@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-kit/common.mjs';
+import {rng,shuffled} from '../_casual-kit/common.mjs?fx=1';
 export const pictures=['Sunrise Cove','Lemon House','Moon Garden','Rainbow Kite'];
 export function create(seed,level=0,n=3){let tiles=shuffled(Array.from({length:n*n},(_,i)=>i),rng(seed));if(tiles.every((v,i)=>v===i))[tiles[0],tiles[1]]=[tiles[1],tiles[0]];return {seed,level,n,tiles,moves:0,history:[]}}
 export function swap(s,a,b){if(a===b||a<0||b<0||a>=s.tiles.length||b>=s.tiles.length)return s;let tiles=[...s.tiles];[tiles[a],tiles[b]]=[tiles[b],tiles[a]];return {...s,tiles,moves:s.moves+1,history:[...s.history,s.tiles]}}

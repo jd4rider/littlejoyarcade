@@ -1,4 +1,4 @@
-import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const levels=[{r:[1],c:[0,3]},{r:[0,3],c:[2]},{r:[1,4],c:[0,3]}]
 const size=5
 function dirty(l){let d=levels[l];return Array.from({length:25},(_,i)=>d.r.includes(Math.floor(i/5))||d.c.includes(i%5))}

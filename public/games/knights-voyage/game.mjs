@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range}from'../logic-100-kit/math.mjs?fx=1'
 function jump(a,b,w){let x=Math.abs(a%w-b%w),y=Math.abs(Math.floor(a/w)-Math.floor(b/w));return x*y===2}
 function tour(w,h,start){let p=[start],seen=new Set(p),adj=range(w*h).map(i=>range(w*h).filter(j=>jump(i,j,w)));function dfs(i){if(p.length===w*h)return true;let q=adj[i].filter(j=>!seen.has(j)).sort((a,b)=>adj[a].filter(x=>!seen.has(x)).length-adj[b].filter(x=>!seen.has(x)).length);for(let j of q){seen.add(j);p.push(j);if(dfs(j))return true;p.pop();seen.delete(j)}return false}return dfs(start)?p:null}
 const levels=[['Courtyard',5,5,0],['Castle square',5,5,4],['Moonlit keep',5,5,12],['Grand hall',5,6,0]].map(([name,w,h,start])=>({name,w,h,start,path:tour(w,h,start)}))

@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {FLOWERS,copy,last,runLength,legal,move,solve,readProgress,saveProgress} from './engine.js?v=1.3.0'
 import {LEVELS} from './levels.js'
 import {flower,pot,bouquet,vase} from './art.js?v=1.1.0'
@@ -55,7 +57,7 @@ function tap(i,start){
  }
  const moving=moveOrigin||[...root.querySelectorAll('[data-index="'+source+'"] .flower')].slice(-result.count).map(f=>({rect:f.getBoundingClientRect(),html:f.innerHTML}));moveOrigin=null;const color=board[source][selectionStart];
  const destination=root.querySelector('[data-index="'+i+'"]'),slots=endSlots(destination,result.count),existing=[...destination.querySelectorAll('.flower')].map(f=>({rect:f.getBoundingClientRect(),html:f.innerHTML}));
- history.push({board:copy(board),collected:collected.slice(),moves});board=result.board;collected.push(...result.collected);moves++;selection=null;hint=null
+ effects.emit(result.collected.length?'match':'select',destination);history.push({board:copy(board),collected:collected.slice(),moves});board=result.board;collected.push(...result.collected);moves++;selection=null;hint=null
  if(result.collected.length)say('Lovely! '+result.collected.map(c=>FLOWERS[c].name).join(' & ')+' bouquet collected.')
  else say('Nice move. Keep matching those free ends.')
  render(result.collected,i);const duration=animateMove(moving,i,color,result.collected.includes(color),slots,existing)
@@ -202,6 +204,7 @@ root.addEventListener('pointercancel',()=>{const d=drag;drag=null;removeDrag(d);
 root.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId){const d=drag;drag=null;removeDrag(d);render()}})
 root.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false})
 function complete(){
+ effects.emit('complete',root);
  won=true
  const old=Number(progress.best[index+1])||Infinity;progress.best[index+1]=Math.min(old,moves);progress.unlocked=Math.max(progress.unlocked,Math.min(LEVELS.length,index+2));saveProgress(storage,progress);selectLevels()
  $('bouquet').innerHTML=bouquet(colors);$('result').textContent=colors.length+' pots collected · '+moves+' moves · best '+progress.best[index+1];$('continue').textContent=index===LEVELS.length-1?'Back to level 1':'Next garden';$('celebration').hidden=false;$('continue').focus({preventScroll:true});say('Garden complete! '+colors.length+' bouquets collected.')

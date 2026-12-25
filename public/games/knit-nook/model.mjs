@@ -1,4 +1,4 @@
-import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const patterns=[['KKKKKK','PPPPPP','KKKKKK','PPPPPP'],['KPKPKP','PKPKPK','KPKPKP','PKPKPK'],['KKPPKK','PPKKPP','KPKPKP','PKPKPK','KKPPKK']]
 export default {id:'knit-nook',name:'Knit Nook',icon:'🧶',accent:'#e5b4c9',tone:'#6b536a',levels:3,intro:'Follow each row in its working direction.',instructions:'K means knit; P means purl. Work alternating rows left-to-right and right-to-left. Tap Knit or Purl for each stitch; an incorrect stitch is marked and can be undone. Complete the full pattern.',
  create:l=>({l,stitches:[],mistakes:0}),

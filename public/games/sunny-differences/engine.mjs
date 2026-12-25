@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-100-kit/common.mjs';
+import {rng,shuffled} from '../_casual-100-kit/common.mjs?fx=1';
 export const themes=[
  ['Garden',['🌻','🌷','🦋','🍄','🐦','🪴','🌿','🐝','🍎'],['🌹','🌼','🐞','🌰','🦉','🌵','🍀','🐛','🍐']],
  ['Beach',['🐚','⛵','🐠','🪸','🦀','🏖️','🍉','🦩','⭐'],['🪨','🚤','🐡','🌿','🦞','☂️','🍋','🐦','☀️']],

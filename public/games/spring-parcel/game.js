@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Low Shelf',height:230},{name:'Middle Loft',height:168},{name:'High Window',height:90}];
 const G=440,base=342,band=13;
 export function init(i){return {i,l:levels[i],compression:35,y:base+35*.35,v:0,phase:'ready',attempts:0,won:false,miss:0,drag:false}}

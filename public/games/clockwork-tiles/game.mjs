@@ -1,4 +1,4 @@
-import{btn,grid}from'../logic-kit/runner.mjs'
+import{btn,grid}from'../logic-kit/runner.mjs?fx=1'
 const near=(a,b,n)=>Math.abs(Math.floor(a/n)-Math.floor(b/n))+Math.abs(a%n-b%n)===1;
 const defs=[
  ['First gears',3,[7,4,3,6,7,8]],

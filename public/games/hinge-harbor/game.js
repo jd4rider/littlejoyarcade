@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js?fx=1';
 const bx=170,by=291,L=[69,63,52];
 export function joints(angles){let x=bx,y=by,a=-Math.PI/2,out=[[x,y]];for(let i=0;i<3;i++){a+=angles[i];x+=Math.cos(a)*L[i];y+=Math.sin(a)*L[i];out.push([x,y])}return out}
 const target=a=>joints(a)[3];

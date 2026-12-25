@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import { BOARD, CAPACITY, STOP_COUNT, createRun, dailySeed, step } from './engine.js?v=1'
 
 const el = (id) => document.getElementById(id)
@@ -64,7 +66,7 @@ function syncSound() {
   el('sound').setAttribute('aria-pressed', String(data.sound))
 }
 function playTune(notes, wave = 'sine') {
-  if (!data.sound) return
+  if (!data.sound||!effects.soundEnabled()) return
   try {
     audio ??= new (window.AudioContext || window.webkitAudioContext)()
     if (audio.state === 'suspended') void audio.resume().catch(() => {})
@@ -167,6 +169,7 @@ function resumeRun() {
   focusSafely(button)
 }
 function finishRun() {
+  effects.emit(run.delivered?'complete':'blocked',document.querySelector('canvas'),{sound:false})
   const key = mode === 'daily' ? 'dailyBest' : 'best'
   const newBest = run.score > data[key]
   if (newBest) {
@@ -193,7 +196,7 @@ function finishRun() {
   playTune([392, 523.25, 659.25, 783.99])
 }
 function burst(x, y, color, count) {
-  if (motion.matches) return
+  if (motion.matches||!effects.particlesEnabled()) return
   for (let i = 0; i < count; i++) {
     const a = Math.random() * Math.PI * 2
     const velocity = 25 + Math.random() * 75
@@ -428,7 +431,7 @@ function draw() {
     for (let i = 0; i < 7; i++) drawFly(22 + i * 48, 241 + Math.sin(i) * 66, t, i)
   }
   boat(t)
-  for (const p of particles) {
+  if(effects.particlesEnabled())for (const p of particles) {
     ctx.globalAlpha = Math.min(1, p.life * 3)
     circle(p.x, p.y, 2, p.color)
   }

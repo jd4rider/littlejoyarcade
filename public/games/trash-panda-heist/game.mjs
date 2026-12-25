@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {campaign,daily,neighbor,startState,step,direction,lightCells} from './engine.mjs'
 const $=id=>document.getElementById(id)
 const ui=Object.fromEntries('board campaign daily case name turn tip undo wait clear run how pick instructions'.split(' ').map(id=>[id,$(id)]))
@@ -78,7 +80,7 @@ function add(move){
  if(playing||finished||path.length>=36)return
  const {at}=inspect(),next=neighbor(b,at,move)
  if(next===null){notice='That way is blocked.';draw();return}
- path.push(move);state=startState(b);notice='';draw()
+ effects.emit('select',tiles[next]);path.push(move);state=startState(b);notice='';draw()
 }
 function selected(i,drawing){
  const p=inspect()
@@ -125,7 +127,7 @@ async function run(){
   state=step(b,state,move);draw()
   if(state.status!=='running')break
  }
- playing=false;finished=state.status==='won'
+ playing=false;finished=state.status==='won';effects.emit(finished?'complete':state.status==='caught'?'blocked':'select',tiles[state.at])
  if(finished){
   const old=records[getRecord()]
   const score={cake:state.cake,turn:state.turn}

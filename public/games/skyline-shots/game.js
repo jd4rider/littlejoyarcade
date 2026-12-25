@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {SPOTS,startBall,release,step,gesture,newGame,finish,readBest,saveBest,clamp} from './engine.js?v=1.1.0'
 import {createRenderer} from './render.js?v=1.1.0'
 const $=id=>document.getElementById(id),canvas=$('field'),court=$('court'),visual=createRenderer(canvas)
@@ -63,8 +65,8 @@ function loop(now){
  const dt=Math.min(.05,(now-last)/1000);last=now
  if(phase==='flight'){
   carry+=dt;while(carry>=1/120){step(ball,1/120);carry-=1/120}
-  if(ball.scored&&!ball.reported){ball.reported=true;say('SWISH! +'+(spot.value+(game.streak>=2?1:0)))}
-  if(ball.done||ball.scored&&ball.y<.4){finish(game,ball.scored);best=saveBest(storage,game.score);phase='result';delay=.85;if(!ball.scored)say(ball.hitRim?'OFF THE RIM':'MISSED · TRY AGAIN');update()}
+  if(ball.scored&&!ball.reported){ball.reported=true;effects.emit('match',canvas);say('SWISH! +'+(spot.value+(game.streak>=2?1:0)))}
+  if(ball.done||ball.scored&&ball.y<.4){finish(game,ball.scored);best=saveBest(storage,game.score);phase='result';delay=.85;if(!ball.scored){effects.emit('blocked',canvas);say(ball.hitRim?'OFF THE RIM':'MISSED · TRY AGAIN');}update()}
  }else if(phase==='result'){ball.t+=dt;delay-=dt;if(delay<=0)next()}
  visual.draw(ball,spot,phase==='ready'?trail:[],phase==='ready'?drag:null);requestAnimationFrame(loop)
 }

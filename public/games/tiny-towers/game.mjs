@@ -1,4 +1,4 @@
-import{btn,grid}from'../logic-kit/runner.mjs'
+import{btn,grid}from'../logic-kit/runner.mjs?fx=1'
 const raw=[
  ['Little block',[[1,2,3],[2,3,1],[3,1,2]]],
  ['Sunset skyline',[[4,3,1,2],[1,2,4,3],[3,4,2,1],[2,1,3,4]]],

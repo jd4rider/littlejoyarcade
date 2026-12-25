@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range,adj}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,adj}from'../logic-100-kit/math.mjs?fx=1'
 const raw=[
  ['Creek walk',4,[1,4,7,10,13,16],0],
  ['Woodland path',4,[1,3,6,9,12,16],1],

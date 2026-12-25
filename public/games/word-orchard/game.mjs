@@ -1,4 +1,4 @@
-import {shell,buttons,board,label,save,restore} from '../_casual-kit/common.mjs?v=1.0.1';import {levels,extend,wordAt,submit,findPath} from './engine.mjs';
+import {shell,buttons,board,label,save,restore} from '../_casual-kit/common.mjs?v=1.0.1&fx=1';import {levels,extend,wordAt,submit,findPath} from './engine.mjs';
 const key='lja:word-orchard:v1',ui=shell('Word Orchard','Harvest the letters','Tap neighboring letters or drag a path · then Pick');let s=restore(key,()=>({level:0,found:[]})),path=[],hint=[],gesture=null,feedback='';
 function pick(){let next=submit(s,path);feedback=next===s?'Try another word.':'Fresh harvest!';s=next;path=[];hint=[];draw()}
 function play(i){path=extend(path,i);hint=[];feedback='';draw()}

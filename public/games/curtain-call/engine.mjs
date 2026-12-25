@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-100-kit/common.mjs';
+import {rng,shuffled} from '../_casual-100-kit/common.mjs?fx=1';
 export const ROWS=4,COLS=7;
 export const names=['Family','Friends','Club','Duo','Guests'];
 export const colors=['#d89a72','#9cbd84','#a5b6df','#e2bb77','#cda2c8'];

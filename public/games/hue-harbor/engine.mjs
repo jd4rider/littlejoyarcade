@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-100-kit/common.mjs';export const palettes=[[206,215,'Blue hour'],[14,29,'Peach dawn'],[105,122,'Fern shade'],[275,295,'Lilac twilight'],[180,198,'Tidal pool'],[40,47,'Golden hour'],[335,353,'Berry sorbet'],[70,88,'Orchard light']];
+import {rng,shuffled} from '../_casual-100-kit/common.mjs?fx=1';export const palettes=[[206,215,'Blue hour'],[14,29,'Peach dawn'],[105,122,'Fern shade'],[275,295,'Lilac twilight'],[180,198,'Tidal pool'],[40,47,'Golden hour'],[335,353,'Berry sorbet'],[70,88,'Orchard light']];
 export function create(level=0,n=6){let tiles=shuffled(Array.from({length:n},(_,i)=>i+1),rng(level*17+n+13));if(tiles.every((v,i)=>v===i+1))[tiles[0],tiles[1]]=[tiles[1],tiles[0]];return {level,n,tiles,selected:null,moves:0,history:[]}}
 export function swap(s,i){if(i<0||i>=s.n)return s;if(s.selected===null)return {...s,selected:i};if(s.selected===i)return {...s,selected:null};let tiles=[...s.tiles];[tiles[i],tiles[s.selected]]=[tiles[s.selected],tiles[i]];return {...s,tiles,moves:s.moves+1,selected:null,history:[...s.history,s.tiles]}}
 export const won=s=>s.tiles.every((v,i)=>v===i+1);

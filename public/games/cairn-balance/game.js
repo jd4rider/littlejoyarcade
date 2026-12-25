@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,background,dist,glow} from '../physics-kit/kit.js';
+import {clamp,circle,line,box,text,background,dist,glow} from '../physics-kit/kit.js?fx=1';
 export const slots=[-3,-2,-1,1,2,3],levels=[{name:'Brook',weights:[1,2,3]},{name:'Ridge',weights:[2,4,1,3]},{name:'Summit',weights:[4,1,3,5,2]}];
 const center=170,beamY=238,unit=40;
 function tray(i,n){return {x:170+(i-(n-1)/2)*55,y:367}}

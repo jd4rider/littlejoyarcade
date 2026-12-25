@@ -1,4 +1,4 @@
-import {W,H,clamp,dist,circle,line,box,text,background,glow} from '../physics-kit/kit.js';
+import {W,H,clamp,dist,circle,line,box,text,background,glow} from '../physics-kit/kit.js?fx=1';
 export const levels=[{name:'Morning Air',wind:8,thermal:[168,47,31],target:[238,70]},{name:'Crosswind',wind:-28,thermal:[180,53,48],target:[275,60]},{name:'Golden Drift',wind:24,thermal:[150,44,55],target:[283,48]}];
 const floor=380;
 export function init(i){return {i,l:levels[i],x:70,y:300,vx:0,vy:0,rest:true,attempts:0,won:false,drag:false,aim:null,trail:[],miss:0,t:0}}

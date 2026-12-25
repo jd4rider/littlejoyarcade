@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[
 {name:'Iron Garden',start:[62,345],dock:[280,79],obstacles:[[175,221,35]],route:[[95,270],[108,180],[200,117],[280,79]]},
 {name:'Copper Arch',start:[52,340],dock:[285,70],obstacles:[[118,220,37],[230,183,31]],route:[[46,155],[125,111],[285,70]]},

@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-kit/common.mjs';
+import {rng,shuffled} from '../_casual-kit/common.mjs?fx=1';
 export const traits=i=>[Math.floor(i/9),Math.floor(i/3)%3,i%3];
 export function isSet(ids){if(ids.length!==3||new Set(ids).size!==3)return false;return [0,1,2].every(k=>{let a=new Set(ids.map(i=>traits(i)[k]));return a.size===1||a.size===3})}
 export function sets(cards){let out=[];for(let a=0;a<cards.length;a++)for(let b=a+1;b<cards.length;b++)for(let c=b+1;c<cards.length;c++)if(isSet([cards[a],cards[b],cards[c]]))out.push([a,b,c]);return out}

@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import { WIDTH, HEIGHT, WAVES, TOWERS, ROUTES, createRun, towerAt, stats, upgradeCost, place, upgrade, sell, launch, tick, chooseRelic, chooseBranch, pointAt, enemyStyle, wavePlan, dailySeed, readRecord, saveRecord } from './engine.js'
 const $=id=>document.getElementById(id)
 const canvas=$('field'), ctx=canvas.getContext('2d')
@@ -26,9 +28,9 @@ function chooseTower(type){
 function tapPad(i){
   if(run.phase!=='build'||modal)return
   if(towerAt(run,i)){inspect=i;notice='';update();return}
-  if(place(run,i,selected)){
+  if(place(run,i,selected)){effects.emit('select',buttons[i]);
     inspect=null;notice=TOWERS[selected].name+' placed. Add more or start the wave.';announce(notice)
-  }else{notice='Not enough gold for '+TOWERS[selected].name+'.';announce(notice)}
+  }else{effects.emit('blocked',buttons[i]);notice='Not enough gold for '+TOWERS[selected].name+'.';announce(notice)}
   update()
 }
 function tryLaunch(){
@@ -110,7 +112,7 @@ function renderOverlay(){
 function update(force=false){
   const build=run.phase==='build'&&!modal, fight=run.phase==='fight'&&!modal, t=inspect===null?null:towerAt(run,inspect)
   if(force||lastPhase!==run.phase){
-    if(lastPhase&&['relic','won','lost'].includes(run.phase)){record=saveRecord(storage,run)}
+    if(lastPhase&&lastPhase!==run.phase&&['relic','won','lost'].includes(run.phase)){effects.emit(run.phase==='lost'?'blocked':run.phase==='won'?'complete':'match',canvas);record=saveRecord(storage,run)}
     lastPhase=run.phase;renderOverlay()
   }
   $('wave').textContent=run.wave+'/'+WAVES;$('gold').textContent=run.gold;$('hearts').textContent=run.hearts

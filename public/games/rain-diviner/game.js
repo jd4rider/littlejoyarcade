@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 const G=275, source=170,py=172;
 export const levels=[{name:'Mint',cup:90,w:58},{name:'Rose',cup:258,w:56},{name:'Fern',cup:291,w:51}];
 export function init(i){return {i,l:levels[i],angle:0,phase:'ready',drops:[],spawn:0,clock:0,filled:0,attempts:0,won:false,drag:false}}

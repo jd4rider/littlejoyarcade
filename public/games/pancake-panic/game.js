@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import * as P from "./physics.js";
 const $=id=>document.getElementById(id);
 const canvas=$("stage"), ctx=canvas.getContext("2d"), flip=$("flip");
@@ -42,7 +44,7 @@ function finishCake(){
   const x=q.x+q.vx*q.dt;
   const r=P.place(at,ticket,stack,x);
   air=null;
-  if(r.kind==="miss"||r.kind==="topple"){
+  if(r.kind==="miss"||r.kind==="topple"){effects.emit('blocked',canvas);
     drops--;combo=0;
     if(r.kind==="topple"){
       const cx=P.cartX(time,ticket);
@@ -63,12 +65,12 @@ function finishCake(){
     combo=perfect?combo+1:0;
     const points=(q.berry?25:15)+(perfect?10+Math.min(combo-1,5)*3:0);
     addScore(points);
-    if(stack.length===P.order(ticket).need){
+    if(stack.length===P.order(ticket).need){effects.emit('complete',canvas);
       const cx=P.cartX(time,ticket);stack.forEach((v,i)=>pieces.push({x:cx+v.shift,y:P.BASE-i*9,berry:v.berry,s:time,dx:190,dy:-130,rot:0,serve:true}));
       ticket++;addScore(50);stack=[];cooldown=time+.56;
       notify("Order served!  +50",1.55);
     } else {
-      notify(perfect?"Perfect!  +"+points:"Stacked!  +"+points,.78);
+      effects.emit(perfect?'match':'select',canvas);notify(perfect?"Perfect!  +"+points:"Stacked!  +"+points,.78);
       cooldown=time+.15;
     }
   }

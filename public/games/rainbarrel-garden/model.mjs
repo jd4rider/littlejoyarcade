@@ -1,4 +1,4 @@
-import {btn,grid,card,meter,row,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,grid,card,meter,row,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const req=[[2,1,3],[3,4,2],[2,4,3,1]],names=['🥬 Lettuce','🍅 Tomato','🌿 Basil','🥕 Carrot']
 const sum=a=>a.reduce((x,y)=>x+y,0)
 export default {id:'rainbarrel-garden',name:'Rainbarrel Garden',icon:'🚿',accent:'#a7d596',tone:'#3d6957',levels:3,intro:'Open valves and water each bed exactly its requested amount.',instructions:'Each opened valve consumes one unit from the barrel per watering round. Close a valve when its bed has enough. Use the limited number of rounds to water several beds together. Every bed needs exactly the amount shown.',

@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Morning Bakery',orders:[0,1,0,1],gap:62,speed:64},{name:'Lunch Rush',orders:[1,0,1,1,0,0],gap:58,speed:72},{name:'Dinner Bell',orders:[0,1,1,0,1,0,0,1],gap:52,speed:81}];
 export function init(i){return {i,l:levels[i],switch:0,parcels:levels[i].orders.map((kind,j)=>({kind,y:36-j*levels[i].gap,x:170,route:null,done:false})),started:false,delivered:0,won:false,miss:0,time:0,flips:0}}
 export function flip(s){if(s.won)return false;s.switch=1-s.switch;s.started=true;s.flips++;return true}

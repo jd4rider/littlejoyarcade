@@ -1,4 +1,4 @@
-import {W,H,clamp,dist,circle,box,line,text,glow,background,DT} from '../physics-kit/kit.js';
+import {W,H,clamp,dist,circle,box,line,text,glow,background,DT} from '../physics-kit/kit.js?fx=1';
 export const levels=[
  {name:'Loft',start:[78,350],cup:[296,318],surfaces:[[0,358,98],[141,325,199]],bell:null},
  {name:'Bank Shot',start:[78,366],cup:[288,268],surfaces:[[0,374,102],[123,330,69],[207,275,133]],bell:null,wall:[318,144,268]},

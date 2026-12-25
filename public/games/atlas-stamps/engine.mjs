@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-100-kit/common.mjs';
+import {rng,shuffled} from '../_casual-100-kit/common.mjs?fx=1';
 const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
 const circ=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
 const h=(...colors)=>colors.map((c,i)=>rect(0,100*i/colors.length,150,100/colors.length,c)).join('');

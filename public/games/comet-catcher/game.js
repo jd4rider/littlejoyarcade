@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import { W,H,C,ORBIT,RANGE,STEP,WAVES,createMission,position,forecast,fire,tick } from './engine.js?v=1'
 const get=id=>document.getElementById(id)
 const canvas=get('field'), ctx=canvas.getContext('2d',{alpha:false}), sound=get('sound'), pause=get('pause'), tether=get('tether')
@@ -10,7 +12,7 @@ const primary=get('primary'),secondary=get('secondary'),cover=get('cover'),toast
 const newSeed=()=>Math.random().toString(36).slice(2)
 function save(){try{localStorage.setItem(key,JSON.stringify({best,cleared,sound:soundOn}))}catch{/* Play remains available. */}}
 function chime(notes){
-  if(!soundOn)return
+  if(!soundOn||!effects.soundEnabled())return
   try {
     audio??=new (window.AudioContext||window.webkitAudioContext)()
     if(audio.state==='suspended')void audio.resume().catch(()=>{})
@@ -75,10 +77,10 @@ function event(){
   if(!mission.practice&&(mission.score>best||mission.result==='clear'&&!cleared)){
     best=Math.max(best,mission.score);cleared||=mission.result==='clear';save()
   }
-  if(e.kind==='caught'){
+  if(e.kind==='caught'){effects.emit('match',canvas,{sound:false});
     tell('+'+e.gain+' salvage'+(e.chain>1?' · Chain '+e.chain:''))
     chime([450,600,760])
-  }else if(e.kind==='junk'){
+  }else if(e.kind==='junk'){effects.emit('blocked',canvas,{sound:false});
     tell(mission.practice?'Red junk jammed the winch.':'Red junk! Winch jammed. Hull −1.')
     chime([225,156])
   }else if(e.kind==='miss')tell('Empty tether. Try lining up the next piece.')
@@ -87,7 +89,7 @@ function event(){
     chime([420,580,750])
   }else{
     mode='done';tether.disabled=true;pause.disabled=true;toast.hidden=true
-    const won=mission.result==='clear'
+    const won=mission.result==='clear';effects.emit(won?'complete':'blocked',canvas,{sound:false})
     const reason=won?'All three waves cleared. Time left on each wave earned bonus points.':e.kind==='timeout'?'The recovery window closed. Try another route through the same debris.':'Three red junk strikes disabled the satellite. Aim for colored scrap instead.'
     panel(won?'MISSION COMPLETE':'BACK TO BASE',won?'Salvage secured!':'Run ended.',reason,
       mission.score+' points · Best '+best+' · Longest chain '+mission.bestChain,

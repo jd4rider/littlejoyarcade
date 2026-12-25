@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range,adj}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,adj}from'../logic-100-kit/math.mjs?fx=1'
 function snake(n,k){let p=range(n).flatMap(y=>range(n).map(x=>y*n+(y%2?n-1-x:x)));return p.map(i=>{let y=Math.floor(i/n),x=i%n;return k%2?x*n+(k>1?n-1-y:y):k>1?(n-1-y)*n+x:i})}
 const raw=[['Pink silk',4,[4,3,4,5],0],['Violet silk',4,[3,5,3,5],1],['Heartstrings',5,[5,4,6,5,5],2],['Festival threads',5,[4,6,4,5,6],3]]
 const levels=raw.map(([name,n,lengths,k])=>{let p=snake(n,k),idx=0,paths=lengths.map(x=>{let a=p.slice(idx,idx+x);idx+=x;return a});return{name,n,paths,ends:paths.map(p=>[p[0],p.at(-1)])}})

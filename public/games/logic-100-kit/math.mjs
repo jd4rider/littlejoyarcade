@@ -1,4 +1,4 @@
-import {btn,grid} from './runner.mjs'
+import {btn,grid} from './runner.mjs?fx=1'
 export const range=n=>Array.from({length:n},(_,i)=>i)
 export const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i])
 export const adj=(a,b,n)=>Math.abs(Math.floor(a/n)-Math.floor(b/n))+Math.abs(a%n-b%n)===1

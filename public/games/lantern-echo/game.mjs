@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {answer,dateSeed,roundLength,tune} from './engine.mjs'
 const $=id=>document.getElementById(id), ui=Object.fromEntries('sound mode best round progress status replay start'.split(' ').map(x=>[x,$(x)]))
 const notes=[...document.querySelectorAll('[data-note]')], names=['Sun','Leaf','Moon','Star'], key='lja:lantern-echo:v1', lastRound=12
@@ -29,7 +31,7 @@ function draw(){
  ui.status.textContent=notice||'Watch the lights, then tap them back in order.'
 }
 function beep(i){
- if(!sound||!ctx||ctx.state!=='running')return
+ if(!sound||!effects.soundEnabled()||!ctx||ctx.state!=='running')return
  try{
   const tone=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime
   tone.type='sine';tone.frequency.value=[261.63,329.63,392,523.25][i]
@@ -60,17 +62,17 @@ function play(i){
  if(phase!=='input')return
  const result=answer(set,input,i),flash=++step
  mark=i;beep(i)
- if(!result.ok){
+ if(!result.ok){effects.emit('blocked',notes[i],{sound:false});
   mark=-1;wrong=i;phase='oops'
   notice=mode==='practice'?`Try again. Next was ${names[set[input.length]]}.`:'Missed a light. Replay this round or start over.'
   draw();return
  }
  input=result.input
- if(result.complete){
+ if(result.complete){effects.emit(round>=lastRound?'complete':'match',notes[i],{sound:false});
   rec[id()]=Math.max(best(),round);persist()
   phase=round>=lastRound?'end':'between'
   notice=phase==='end'?'✦ All 12 rounds lit. Beautiful work!':'✦ Pattern matched. Ready for one more light?'
- }else notice=`Matched ${input.length} of ${set.length}. Keep going.`
+ }else {effects.emit('select',notes[i],{sound:false});notice=`Matched ${input.length} of ${set.length}. Keep going.`}
  draw()
  setTimeout(()=>{if(flash===step&&mark===i){mark=-1;draw()}},145)
 }
