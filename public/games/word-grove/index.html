@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#132d29">
+<title>Word Grove • Little Joy Arcade</title>
+<link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+<main>
+ <header><div class="brand"><span class="mark" aria-hidden="true">✿</span><h1>Word Grove</h1></div><button id="help" class="icon" aria-label="How to play" title="How to play">?</button><button id="stats" class="icon" aria-label="Statistics" title="Statistics">▥</button></header>
+ <nav aria-label="Game mode"><button id="daily" aria-pressed="true">Daily puzzle</button><button id="practice" aria-pressed="false">Practice</button></nav>
+ <div id="board" role="group" aria-label="Six guessing rows"></div>
+ <div id="feedback" role="status" aria-live="polite"></div>
+ <div id="keyboard" role="group" aria-label="Keyboard"></div>
+ <footer><span id="caption">Six tries. One word.</span><button id="next" hidden>New word</button><button id="share" hidden>Share result</button></footer>
+</main>
+<dialog id="info"><div id="modal-content"></div><form method="dialog"><button class="close">Close</button></form></dialog>
+<script type="module" src="./game.mjs?v=1"></script>
+</body>
+</html>
