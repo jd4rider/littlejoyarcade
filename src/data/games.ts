@@ -97,6 +97,46 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
 {
+  "id": "letter-ladle",
+  "name": "Letter Ladle",
+  "tagline": "Swipe letters into cozy crossword soup.",
+  "description": "Stir a bowl of floating alphabet noodles and connect letters to fill original crossword recipes. Play 24 untimed puzzles, find bonus words, stir the bowl, or uncover a hint.",
+  "categories": [
+    "Puzzle",
+    "Brain Training",
+    "Relaxing"
+  ],
+  "runtime": "DOM 2D",
+  "version": "1.0.0",
+  "updated": "2026-12-25",
+  "status": "live",
+  "bundled": true,
+  "featured": false,
+  "playUrl": "https://littlejoyarcade.site/games/letter-ladle/",
+  "siteUrl": "https://littlejoyarcade.site/games/letter-ladle/",
+  "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/letter-ladle",
+  "releasesUrl": "",
+  "downloads": [],
+  "cover": {
+    "from": "#b97b42",
+    "to": "#4e3028",
+    "emoji": "🍲"
+  },
+  "highlights": [
+    "24 connected crossword recipes",
+    "Swipe or tap floating letters, keyboard supported",
+    "Bonus words, hints, mixing, saved progression",
+    "Optional sound and particle effects"
+  ],
+  "howToPlay": [
+    "Swipe across letters and lift to submit a word, or tap letters and press Serve.",
+    "Complete all crossword words. Each noodle can be used once per word.",
+    "Mix the letters or reveal a clue. Find bonus menu words for fun."
+  ],
+  "levels": "24 original recipes",
+  "saveKey": "lja:letter-ladle:v1"
+},
+{
   "id": "word-grove",
   "name": "Word Grove",
   "tagline": "Six guesses. One hidden five-letter word.",
