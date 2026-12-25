@@ -108,3 +108,60 @@ function markovRound(start,sequence){const transfer=(s,k)=>{let z=[...s],v=z[k]/
 }
 add('markov-meadow','Markov Meadow','Transfer half-state probabilities to reach a target distribution.','Choose sequences of true stochastic population transitions among three states.','🌾','#a9c8b0','#566c78',[markovRound([16,8,8],[0,1]),markovRound([32,16,8],[2,0,1]),markovRound([32,32,16],[1,2,0,1])]);
 export {games,clone,same}
+
+// Reproducible, offline procedural puzzles. The original three rounds are
+// deliberately untouched; challenge saves use their own position and state.
+// Generation calls the same exact rule engine as the original campaigns.
+const challengeIds=Object.freeze([
+ 'hash-probe-harbor','bloom-filter-grove','recency-cache-cottage','interval-window',
+ 'xor-stripe-repair','increasing-trail','critical-bridge-watch','broadcast-center',
+ 'cycle-cut-studio','polynomial-product-tiles','complex-compass-plane',
+ 'balanced-ternary','triangulation-terrace','markov-meadow'
+]);
+const seedKey=(slug,index)=>{let seed=2166136261;for(const c of slug)seed=Math.imul(seed^c.charCodeAt(0),16777619);return (Math.imul(index+1,0x9e3779b1)^seed)>>>0};
+function rng(seed){return ()=>{seed=(seed+0x6d2b79f5)>>>0;let t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+function randomTools(random){const pick=(a,b)=>a+Math.floor(random()*(b-a+1));const shuffle=arr=>{let z=[...arr];for(let i=z.length-1;i>0;i--){let j=pick(0,i);[z[i],z[j]]=[z[j],z[i]]}return z};return {pick,shuffle}}
+const MAX_CHALLENGE=1000000;
+function makeChallenge(slug,index){
+ if(!challengeIds.includes(slug)||!Number.isInteger(index)||index<0||index>=MAX_CHALLENGE)return null;
+ const random=rng(seedKey(slug,index)),{pick,shuffle}=randomTools(random),difficulty=index<8?0:index<30?1:2;
+ const choose=a=>a[pick(0,a.length-1)],array=(n,f)=>range(n).map(f),bitrow=n=>array(n,()=>pick(0,1)),distinct=(n,a,b)=>shuffle(range(b-a+1).map(i=>a+i)).slice(0,n);
+ const interval=(a,b)=>distinct(2,a,b).sort((x,y)=>x-y),point=(a,b)=>[pick(a,b),pick(a,b)];
+ // Random connected graph, not merely vertex relabelings of a fixed template.
+ function graph(n,bridged=false){
+  let edges=[],parts=bridged?[shuffle(range(n))]:null;
+  if(bridged){let p=parts[0],split=pick(2,n-2);let groups=[p.slice(0,split),p.slice(split)];
+   for(const g of groups){for(let i=1;i<g.length;i++)edges.push([g[i],g[pick(0,i-1)]]);let extras=g.flatMap((a,i)=>g.slice(i+1).map(b=>[a,b])).filter(([a,b])=>!edges.some(([u,v])=>u===a&&v===b||u===b&&v===a));edges.push(...shuffle(extras).slice(0,Math.min(extras.length,pick(1,2))))}
+   edges.push([choose(groups[0]),choose(groups[1])]);
+  }else{let p=shuffle(range(n));for(let i=1;i<n;i++)edges.push([p[i],p[pick(0,i-1)]]);let extras=p.flatMap((a,i)=>p.slice(i+1).map(b=>[a,b])).filter(([a,b])=>!edges.some(([u,v])=>u===a&&v===b||u===b&&v===a));edges.push(...shuffle(extras).slice(0,pick(1,2+difficulty)))}
+  return shuffle(edges.map(e=>e.sort((a,b)=>a-b)));
+ }
+ function draft(){
+  switch(slug){
+  case 'hash-probe-harbor':{let n=pick(5+difficulty,6+difficulty),home=pick(0,n-1),keys=[home+n*pick(1,5),home];keys.push(...distinct(n-3,0,79).filter(k=>!keys.includes(k)));return hashRound(n,shuffle(keys))}
+  case 'bloom-filter-grove':{let m=7+difficulty,keys=distinct(2+difficulty,1,49),h=k=>[mod(k,m),mod(k*3+1,m)],set=new Set(keys.flatMap(h)),notKeys=range(50).filter(k=>!keys.includes(k)),neg=notKeys.filter(k=>!h(k).every(v=>set.has(v))),positive=notKeys.filter(k=>h(k).every(v=>set.has(v)));if(!neg.length||!positive.length)return null;return bloomRound(m,keys,shuffle([choose(keys),choose(neg),choose(positive)]))}
+  case 'recency-cache-cottage':{let n=difficulty?3:2,pool=shuffle(letters.slice(0,10).split('')).slice(0,n+3),req=[...pool.slice(0,n),pool[0],pool[n],pool[0],...array(3+difficulty,()=>choose(pool))];return cacheRound(n,req)}
+  case 'interval-window':{let op=choose(difficulty?['+','−','×']:['+','−']),a=interval(-5,6),b=interval(-5,6);return intervalRound(a,b,op,[0,0])}
+  case 'xor-stripe-repair':{let n=5+difficulty,data=array(3,()=>bitrow(n)),missing=pick(0,2);if(!data[missing].some(Boolean))return null;return stripeRound(data,missing)}
+  case 'increasing-trail':{let n=7+difficulty,vals=distinct(n,1,20);return lisRound(vals)}
+  case 'critical-bridge-watch':{let n=5+Math.min(2,difficulty+pick(0,1));return bridgeRound(n,graph(n,true))}
+  case 'broadcast-center':{let n=5+Math.min(2,difficulty+pick(0,1)),edges=graph(n);let candidates=shuffle(range(n)).map(i=>centerRound(n,edges,i));return candidates.find(r=>!r.win(r.initial))}
+  case 'cycle-cut-studio':{let n=4+difficulty,p=shuffle(range(n)),cycle=3+Math.min(1,difficulty),edges=p.slice(0,cycle).map((a,i)=>[a,p[(i+1)%cycle]]);let extras=p.flatMap(a=>p.filter(b=>a!==b).map(b=>[a,b])).filter(([a,b])=>!edges.some(([u,v])=>u===a&&v===b));edges.push(...shuffle(extras).slice(0,2+difficulty));return dagRound(n,shuffle(edges))}
+  case 'polynomial-product-tiles':{let a=array(2+Math.min(1,difficulty),()=>pick(-2,3)),b=array(2+(difficulty===2?1:0),()=>pick(-2,3));if(!a.at(-1)||!b.at(-1))return null;return polyRound(a,b)}
+  case 'complex-compass-plane':{let n=difficulty?3:2,z=point(-n,n),target=point(-n,n),start=point(-n,n);if(z.every(v=>v===0)||same(start,target))return null;return complexRound(z,target,start)}
+  case 'balanced-ternary':{let n=5+difficulty,target=pick(-(3**n-1)/2,(3**n-1)/2);return target?ternaryRound(target,n):null}
+  case 'triangulation-terrace':{let n=5+difficulty,rx=pick(72,99),ry=pick(34,46),phase=random()*Math.PI*2,pts=array(n,i=>{let t=phase+(2*Math.PI/n)*(i+(random()-.5)*.3);return [Math.round(120+rx*Math.cos(t)),Math.round(55+ry*Math.sin(t))]});return triangRound(pts)}
+  case 'markov-meadow':{let len=3+difficulty,start=array(3,()=>pick(1,8)*2**len),seq=array(len,()=>pick(0,2));return markovRound(start,seq)}
+  }
+ }
+ // Reject accidental trivial, degenerate and unwinnable seeds. This guard
+ // validates the complete returned route using exactly the player actions.
+ for(let attempt=0;attempt<80;attempt++){
+  let r=draft();if(!r||r.win(r.initial)||!r.solution.length)continue;
+  let state=clone(r.initial),valid=true;
+  for(const a of r.solution){if(r.win(state))break;if(!r.view(state).flatMap(v=>v.cells||v.groups?.flatMap(x=>x.cells)||[]).some(c=>c.a===a)){valid=false;break}state=r.act(state,a)}
+  if(valid&&r.win(state))return r;
+ }
+ throw Error('Cannot generate puzzle for '+slug+' challenge '+index);
+}
+export {challengeIds,makeChallenge,MAX_CHALLENGE};

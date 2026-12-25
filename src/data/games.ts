@@ -104,7 +104,7 @@ export const GAMES: Game[] = [
     "id": "rocket-rabbit-rally",
     "name": "Rocket Rabbit Rally",
     "tagline": "Dash, bounce, and bubble-blast through three colorful worlds.",
-    "description": "An original, speedy 90s-inspired side-scrolling platformer. Guide a tiny rabbit through sunny Clover Coast, autumnal Amber Canopy and the mysterious Aurora Works. Leap over gaps, launch from spring pads, stun quirky robots with harmless bubbles, collect crystals and find the checkpoint lanterns. Play with responsive two-thumb mobile controls or keyboard. Inspired by the fast-paced spirit of DOS platform classics such as Jazz Jackrabbit; independently created and not affiliated with the original game.",
+    "description": "Dash through three handcrafted worlds, then master 10,000 seeded Wild Routes with varied platforms, gaps, patrolling robots, crystals, and checkpoints. The routes grow tougher by tier, and have their own saved progression and scores apart from the original campaign.",
     "categories": [
       "Arcade",
       "Casual",
@@ -112,7 +112,7 @@ export const GAMES: Game[] = [
       "Adventure"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "bundled": true,
@@ -139,7 +139,7 @@ export const GAMES: Game[] = [
       "Jump across gaps and use springs to reach higher crystals. A checkpoint lantern restores one heart.",
       "Reach each glowing exit to unlock the next world. Keyboard: arrows/A/D, Space/Up, X, Esc."
     ],
-    "levels": "Three handcrafted side-scrolling worlds, checkpoint recovery and local high scores",
+    "levels": "3 handcrafted worlds + 10,000 distinct seeded routes",
     "saveKey": "lja:rocket-rabbit-rally:v1"
   },
   {
@@ -188,14 +188,14 @@ export const GAMES: Game[] = [
     "id": "echo-vault",
     "name": "Echo Vault",
     "tagline": "Bring three silent stations back online.",
-    "description": "Explore three handcrafted first-person sci-fi labyrinths rendered with classic raycasting. Aim your energy pulse at runaway relay robots, recharge shields, read the minimap, and unlock each station's beacon. Play with touch-friendly held controls and drag-to-look or keyboard. No timer or ad breaks.",
+    "description": "Explore three original raycast relay stations, then take on 10,000 distinct seeded Expedition sectors. Connected labyrinths, loop passages, shield pickups and stylized relay drones grow more complex by tier. Progress in Expeditions is saved independently of the campaign. Use movement controls and energy pulses to quiet drones and restore each beacon.",
     "categories": [
       "Arcade",
       "Action",
       "Adventure"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": true,
@@ -222,7 +222,7 @@ export const GAMES: Game[] = [
       "Collect a blue shield cell when needed. The cyan beacon opens once all drones in a sector are quieted.",
       "Reach the beacon to advance with a shield repair. Clear all three sectors; pause or close to resume saved progress."
     ],
-    "levels": "3 handcrafted station mazes",
+    "levels": "3 authored sectors + 10,000 connected seeded expedition mazes",
     "saveKey": "lja:echo-vault:v1"
   },
   {
@@ -437,7 +437,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "bundled": true,
@@ -464,7 +464,7 @@ export const GAMES: Game[] = [
       "Complete score, color or frosting recipe goals before your moves run out.",
       "Use free hints or retry whenever you like. Keyboard arrows navigate; Enter/Space selects and swaps."
     ],
-    "levels": "15 deterministic recipes; 6×6, 7×7 and 8×8 boards; local stars and recipe unlocks",
+    "levels": "15 original recipes + 1,000,000 numbered seeded challenges; 6×6, 7×7 and 8×8 boards",
     "saveKey": "lja:prism-patisserie:v1"
   },
   {
@@ -478,7 +478,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -504,7 +504,7 @@ export const GAMES: Game[] = [
       "White opals connect any single color. Star gems clear adjacent cells, and six-gem chains trigger an endpoint burst.",
       "Crack ice and meet all chamber goals before moves run out. Keyboard: arrows/Q E Z C, Space, Enter."
     ],
-    "levels": "12 authored chambers",
+    "levels": "12 original authored chambers + 1,000,000 numbered seeded expeditions",
     "saveKey": "lja:gemthread-grotto:v1"
   },
   {
@@ -1752,14 +1752,14 @@ export const GAMES: Game[] = [
     "id": "hash-probe-harbor",
     "name": "Hash Probe Harbor",
     "tagline": "Resolve collisions using the next free hash slot.",
-    "description": "Build a toy open-addressed hash table with genuine cyclic linear probing.",
+    "description": "Build a toy open-addressed hash table with genuine cyclic linear probing. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -1783,21 +1783,21 @@ export const GAMES: Game[] = [
       "Home slot is the key modulo the table size (indices start at 0). If occupied, advance one slot at a time, wrapping around the end, until the first empty slot. Tap that slot to insert the key.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:hash-probe-harbor:v1"
   },
   {
     "id": "bloom-filter-grove",
     "name": "Bloom Filter Grove",
     "tagline": "Classify queries using a two-hash bit filter.",
-    "description": "Explore genuine Bloom filter insertion, definite absence and possible false positives.",
+    "description": "Explore genuine Bloom filter insertion, definite absence and possible false positives. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -1821,21 +1821,21 @@ export const GAMES: Game[] = [
       "For each entry, mark positions h1 = key mod m and h2 = (3×key+1) mod m (indices start at 0). A query is definitely absent if either bit is clear; if both are set, it may be present. Mark the filter, then classify every query.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:bloom-filter-grove:v1"
   },
   {
     "id": "recency-cache-cottage",
     "name": "Recency Cache Cottage",
     "tagline": "Evict only the least recently accessed cached page.",
-    "description": "Simulate a true least-recently-used cache through a sequence of toy requests.",
+    "description": "Simulate a true least-recently-used cache through a sequence of toy requests. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -1859,21 +1859,21 @@ export const GAMES: Game[] = [
       "Tap a matching cached page on a hit. On a miss, tap an empty slot if available; otherwise evict the page with the oldest last-access number. Every access updates its timestamp.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:recency-cache-cottage:v1"
   },
   {
     "id": "interval-window",
     "name": "Interval Window",
     "tagline": "Calculate exact bounds for uncertain input ranges.",
-    "description": "Solve interval arithmetic bounds using true endpoint extrema, including negative products.",
+    "description": "Solve interval arithmetic bounds using true endpoint extrema, including negative products. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -1897,21 +1897,21 @@ export const GAMES: Game[] = [
       "Each input may be any number in its shown closed interval. Find the smallest and largest possible result of the indicated operation. For products, compare all four endpoint combinations.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:interval-window:v1"
   },
   {
     "id": "xor-stripe-repair",
     "name": "XOR Stripe Repair",
     "tagline": "Recover an erased data stripe from column parity.",
-    "description": "Reconstruct a missing block using actual bitwise XOR erasure parity.",
+    "description": "Reconstruct a missing block using actual bitwise XOR erasure parity. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -1935,7 +1935,7 @@ export const GAMES: Game[] = [
       "The saved parity row is the bitwise XOR of the three data rows. One row was erased. Toggle its bits until each column’s exclusive-OR (odd number of ones) equals the saved parity bit.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:xor-stripe-repair:v1"
   },
   {
@@ -1980,14 +1980,14 @@ export const GAMES: Game[] = [
     "id": "increasing-trail",
     "name": "Increasing Trail",
     "tagline": "Find the longest increasing subsequence in original order.",
-    "description": "Solve genuine longest-increasing-subsequence challenges with exact dynamic-programming optima.",
+    "description": "Solve genuine longest-increasing-subsequence challenges with exact dynamic-programming optima. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2011,21 +2011,21 @@ export const GAMES: Game[] = [
       "Tap numbers from left to right, skipping any you wish. Each selected number must exceed the previous one. Find the longest possible strictly increasing subsequence; undo to change your route.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:increasing-trail:v1"
   },
   {
     "id": "critical-bridge-watch",
     "name": "Critical Bridge Watch",
     "tagline": "Identify edges whose removal disconnects a graph.",
-    "description": "Find actual graph-theoretic bridges using connected-component tests.",
+    "description": "Find actual graph-theoretic bridges using connected-component tests. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2049,21 +2049,21 @@ export const GAMES: Game[] = [
       "Select an edge to inspect the graph if that edge is removed. If removal increases the number of connected components, mark it as a bridge. Identify every true bridge and no other edges.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:critical-bridge-watch:v1"
   },
   {
     "id": "broadcast-center",
     "name": "Broadcast Center",
     "tagline": "Minimize the farthest hop distance in a network.",
-    "description": "Find minimax graph centers using real breadth-first shortest-path distances.",
+    "description": "Find minimax graph centers using real breadth-first shortest-path distances. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2087,21 +2087,21 @@ export const GAMES: Game[] = [
       "Every edge takes one hop. Choose a starting vertex; its eccentricity is the largest shortest-path distance to another vertex. Find a vertex whose largest distance is as small as possible.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:broadcast-center:v1"
   },
   {
     "id": "cycle-cut-studio",
     "name": "Cycle Cut Studio",
     "tagline": "Remove the fewest arrows to break every directed cycle.",
-    "description": "Find minimum feedback-edge sets using actual topological graph validation.",
+    "description": "Find minimum feedback-edge sets using actual topological graph validation. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2125,21 +2125,21 @@ export const GAMES: Game[] = [
       "Arrows point from prerequisites to dependents. A directed cycle cannot be completed. Toggle edges to remove them; make the graph acyclic using the smallest possible number of cuts.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:cycle-cut-studio:v1"
   },
   {
     "id": "polynomial-product-tiles",
     "name": "Polynomial Product Tiles",
     "tagline": "Combine powers into exact product coefficients.",
-    "description": "Build coefficients using actual polynomial convolution.",
+    "description": "Build coefficients using actual polynomial convolution. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic", "Learning"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2163,21 +2163,21 @@ export const GAMES: Game[] = [
       "Multiply each term of the first polynomial with each term of the second. Exponents add; combine products with the same resulting exponent. Select a coefficient slot and its numeric value.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:polynomial-product-tiles:v1"
   },
   {
     "id": "complex-compass-plane",
     "name": "Complex Compass Plane",
     "tagline": "Rotate and scale a point by complex multiplication.",
-    "description": "Match target complex-plane points via actual complex multiplication.",
+    "description": "Match target complex-plane points via actual complex multiplication. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic", "Learning"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2201,21 +2201,21 @@ export const GAMES: Game[] = [
       "The initial complex number is a+bi. Choose the real and imaginary parts of the multiplier c+di. Products obey (ac−bd)+(ad+bc)i. Match the target point; multiplication combines rotation and scaling.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:complex-compass-plane:v1"
   },
   {
     "id": "balanced-ternary",
     "name": "Balanced Ternary",
     "tagline": "Represent signed values with powers of three.",
-    "description": "Explore the balanced ternary positional numeral system using actual weighted signed digits.",
+    "description": "Explore the balanced ternary positional numeral system using actual weighted signed digits. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic", "Learning"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2239,7 +2239,7 @@ export const GAMES: Game[] = [
       "Each digit cycles 0, +1, −1. Its place value is a power of three, shown above. Add the signed place values to reach the target exactly. This is balanced ternary, not ordinary base three.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:balanced-ternary:v1"
   },
   {
@@ -2284,14 +2284,14 @@ export const GAMES: Game[] = [
     "id": "triangulation-terrace",
     "name": "Triangulation Terrace",
     "tagline": "Triangulate convex shapes using the least total diagonal length.",
-    "description": "Solve optimal convex polygon triangulations with actual chord-crossing and geometric cost checks.",
+    "description": "Solve optimal convex polygon triangulations with actual chord-crossing and geometric cost checks. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2315,21 +2315,21 @@ export const GAMES: Game[] = [
       "Select diagonals that never cross another selected diagonal. A convex n-gon needs n−3 diagonals for triangulation. Each diagonal costs its rounded geometric length; minimize the total shown.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:triangulation-terrace:v1"
   },
   {
     "id": "markov-meadow",
     "name": "Markov Meadow",
     "tagline": "Transfer half-state probabilities to reach a target distribution.",
-    "description": "Choose sequences of true stochastic population transitions among three states.",
+    "description": "Choose sequences of true stochastic population transitions among three states. Choose Challenges for new deterministic puzzles with gradually increasing complexity; original campaign progress and separate challenge progress are saved locally.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2353,7 +2353,7 @@ export const GAMES: Game[] = [
       "Each transition mode transfers half the current mass of its named state to the next state in the cycle A→B→C→A. Other mass stays put. Choose the sequence of transitions to exactly match the target distribution.",
       "Solve each of the three challenges; reset or undo anytime."
     ],
-    "levels": "3 puzzles",
+    "levels": "3 original puzzles + replayable seeded challenges",
     "saveKey": "lja:markov-meadow:v1"
   },
   {
@@ -2828,14 +2828,14 @@ export const GAMES: Game[] = [
     "id": "grandfather-dial",
     "name": "Grandfather Dial",
     "tagline": "Build four circular foundations from different bases.",
-    "description": "Original compact clock-foundation patience with four suit dials and ranks A–6. Each dial begins at its shown rank and continues upward with wrap. Tableau builds down by one regardless of suit, one exposed card at a time.",
+    "description": "Original compact clock-foundation patience with four suit dials and ranks A–6. Each dial begins at its shown rank and continues upward with wrap. Tableau builds down by one regardless of suit, one exposed card at a time. Choose any of 1,027 numbered deals: the original three and 1,024 varied, individually verified solvable deals. Replay a deal or continue to the next one; hints trace a verified solution on its opening route.",
     "categories": [
       "Strategy",
       "Puzzle",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2860,21 +2860,21 @@ export const GAMES: Game[] = [
       "Use Undo or Reset if needed.",
       "The settings gear controls optional effects."
     ],
-    "levels": "Three compact deals",
+    "levels": "1,027 numbered deals: 3 originals + 1,024 verified replay deals",
     "saveKey": "lja:grandfather-dial:v1"
   },
   {
     "id": "simon-silk",
     "name": "Simon Silk",
     "tagline": "Build complete suited runs from mixed columns.",
-    "description": "Compact Simple Simon patience with four suits A–6. Tableau can build down regardless of suit, but only uninterrupted suited descending tails move together. Complete suited six-to-ace runs are removed.",
+    "description": "Compact Simple Simon patience with four suits A–6. Tableau can build down regardless of suit, but only uninterrupted suited descending tails move together. Complete suited six-to-ace runs are removed. Choose any of 1,027 numbered deals: the original three and 1,024 varied, individually verified solvable deals. Replay a deal or continue to the next one; hints trace a verified solution on its opening route.",
     "categories": [
       "Strategy",
       "Puzzle",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2899,21 +2899,21 @@ export const GAMES: Game[] = [
       "Use Undo or Reset if needed.",
       "The settings gear controls optional effects."
     ],
-    "levels": "Three compact deals",
+    "levels": "1,027 numbered deals: 3 originals + 1,024 verified replay deals",
     "saveKey": "lja:simon-silk:v1"
   },
   {
     "id": "labyrinth-lanes",
     "name": "Labyrinth Lanes",
     "tagline": "Play from either end of the dealt columns.",
-    "description": "Compact Labyrinth patience: aces start on suited foundations, deal rows into four columns and play the exposed first or last card of any column to its ascending foundation. Interior cards are inaccessible.",
+    "description": "Compact Labyrinth patience: aces start on suited foundations, deal rows into four columns and play the exposed first or last card of any column to its ascending foundation. Interior cards are inaccessible. Choose any of 1,027 numbered deals: the original three and 1,024 varied, individually verified solvable deals. Replay a deal or continue to the next one; hints trace a verified solution on its opening route.",
     "categories": [
       "Strategy",
       "Puzzle",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2938,21 +2938,21 @@ export const GAMES: Game[] = [
       "Use Undo or Reset if needed.",
       "The settings gear controls optional effects."
     ],
-    "levels": "Three compact deals",
+    "levels": "1,027 numbered deals: 3 originals + 1,024 verified replay deals",
     "saveKey": "lja:labyrinth-lanes:v1"
   },
   {
     "id": "four-seasons-cross",
     "name": "Four Seasons Cross",
     "tagline": "Build a shared-rank circle from five crossing columns.",
-    "description": "Compact Four Seasons patience with four suited circular foundations sharing a base rank, five tableau piles, stock and waste. Tableau builds downward regardless of suit with wrap. Empty piles accept any card.",
+    "description": "Compact Four Seasons patience with four suited circular foundations sharing a base rank, five tableau piles, stock and waste. Tableau builds downward regardless of suit with wrap. Empty piles accept any card. Choose any of 1,027 numbered deals: the original three and 1,024 varied, individually verified solvable deals. Replay a deal or continue to the next one; hints trace a verified solution on its opening route.",
     "categories": [
       "Strategy",
       "Puzzle",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -2977,7 +2977,7 @@ export const GAMES: Game[] = [
       "Use Undo or Reset if needed.",
       "The settings gear controls optional effects."
     ],
-    "levels": "Three compact deals",
+    "levels": "1,027 numbered deals: 3 originals + 1,024 verified replay deals",
     "saveKey": "lja:four-seasons-cross:v1"
   },
   {
@@ -10092,14 +10092,14 @@ export const GAMES: Game[] = [
     "id": "aces-kings-arch",
     "name": "Aces & Kings Arch",
     "tagline": "Build foundations upward and downward without suits.",
-    "description": "Compact Aces and Kings patience: two mini decks, ascending and descending foundations regardless of suit, exposed reserves and recyclable stock. Fill all eight foundations.",
+    "description": "Compact Aces and Kings patience: two mini decks, ascending and descending foundations regardless of suit, exposed reserves and recyclable stock. Fill all eight foundations. Choose any of 1,027 numbered deals: the original three and 1,024 varied, individually verified solvable deals. Replay a deal or continue to the next one; hints trace a verified solution on its opening route.",
     "categories": [
       "Strategy",
       "Puzzle",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -10124,21 +10124,21 @@ export const GAMES: Game[] = [
       "Use Undo or Reset if needed.",
       "The settings gear controls optional effects."
     ],
-    "levels": "Three compact deals",
+    "levels": "1,027 numbered deals: 3 originals + 1,024 verified replay deals",
     "saveKey": "lja:aces-kings-arch:v1"
   },
   {
     "id": "bristol-boughs",
     "name": "Bristol Boughs",
     "tagline": "Build downward and use three waste piles.",
-    "description": "Compact Bristol patience: build cards down regardless of suit and foundations up regardless of suit. Move exposed cards only, with three waste piles from stock; empty tableau columns stay empty.",
+    "description": "Compact Bristol patience: build cards down regardless of suit and foundations up regardless of suit. Move exposed cards only, with three waste piles from stock; empty tableau columns stay empty. Choose any of 1,027 numbered deals: the original three and 1,024 varied, individually verified solvable deals. Replay a deal or continue to the next one; hints trace a verified solution on its opening route.",
     "categories": [
       "Strategy",
       "Puzzle",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -10163,21 +10163,21 @@ export const GAMES: Game[] = [
       "Use Undo or Reset if needed.",
       "The settings gear controls optional effects."
     ],
-    "levels": "Three compact deals",
+    "levels": "1,027 numbered deals: 3 originals + 1,024 verified replay deals",
     "saveKey": "lja:bristol-boughs:v1"
   },
   {
     "id": "nestor-nook",
     "name": "Nestor Nook",
     "tagline": "Match equal ranks from open tops.",
-    "description": "Compact Nestor patience: remove matching ranks from exposed column tops and four individually available reserve cards. No stock or redeals. Clear every card.",
+    "description": "Compact Nestor patience: remove matching ranks from exposed column tops and four individually available reserve cards. No stock or redeals. Clear every card. Choose any of 1,027 numbered deals: the original three and 1,024 varied, individually verified solvable deals. Replay a deal or continue to the next one; hints trace a verified solution on its opening route.",
     "categories": [
       "Strategy",
       "Puzzle",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -10202,21 +10202,21 @@ export const GAMES: Game[] = [
       "Use Undo or Reset if needed.",
       "The settings gear controls optional effects."
     ],
-    "levels": "Three compact deals",
+    "levels": "1,027 numbered deals: 3 originals + 1,024 verified replay deals",
     "saveKey": "lja:nestor-nook:v1"
   },
   {
     "id": "crescent-cards",
     "name": "Crescent Cards",
     "tagline": "Build foundations from both ends and rotate piles.",
-    "description": "Compact Crescent patience: two decks of A–6, four ascending and four descending suited foundations. Move one exposed card onto the next or previous rank in suit, wrapping ends. Rotate pile bottoms to tops.",
+    "description": "Compact Crescent patience: two decks of A–6, four ascending and four descending suited foundations. Move one exposed card onto the next or previous rank in suit, wrapping ends. Rotate pile bottoms to tops. Choose any of 1,027 numbered deals: the original three and 1,024 varied, individually verified solvable deals. Replay a deal or continue to the next one; hints trace a verified solution on its opening route.",
     "categories": [
       "Strategy",
       "Puzzle",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -10241,7 +10241,7 @@ export const GAMES: Game[] = [
       "Use Undo or Reset if needed.",
       "The settings gear controls optional effects."
     ],
-    "levels": "Three compact deals",
+    "levels": "1,027 numbered deals: 3 originals + 1,024 verified replay deals",
     "saveKey": "lja:crescent-cards:v1"
   },
   {
@@ -19527,14 +19527,14 @@ export const GAMES: Game[] = [
     "id": "fern-word-hunt",
     "name": "Fern Word Hunt",
     "tagline": "Find hidden words across all eight compass directions.",
-    "description": "Find hidden words across all eight compass directions. Drag straight along letters in any direction, including diagonals and backwards. Find each listed word; lift to submit or tap endpoints then Check. Extra real words earn +10 bonus points each. Explore 66 themed boards with increasing grid sizes.",
+    "description": "Find hidden words across all eight compass directions. Drag straight along letters in any direction, including diagonals and backwards. Find each listed word; lift to submit or tap endpoints then Check. Extra real words earn +10 bonus points each. Explore 66 themed boards with increasing grid sizes. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19558,21 +19558,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Drag straight along letters in any direction, including diagonals and backwards. Find each listed word; lift to submit or tap endpoints then Check. Extra real words earn +10 bonus points each. Explore 66 themed boards with increasing grid sizes."
     ],
-    "levels": "66 original themed boards",
+    "levels": "66 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:fern-word-hunt:v1"
   },
   {
     "id": "atlas-letter-trails",
     "name": "Atlas Letter Trails",
     "tagline": "Follow coordinate-and-compass clues to uncover words.",
-    "description": "Follow coordinate-and-compass clues to uncover words. Every clue names a row letter and column number, a compass direction and distance. Locate that coordinate and follow the precise bearing to reveal the hidden word.",
+    "description": "Follow coordinate-and-compass clues to uncover words. Every clue names a row letter and column number, a compass direction and distance. Locate that coordinate and follow the precise bearing to reveal the hidden word. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19595,21 +19595,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Every clue names a row letter and column number, a compass direction and distance. Locate that coordinate and follow the precise bearing to reveal the hidden word."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:atlas-letter-trails:v1"
   },
   {
     "id": "mirror-garden-words",
     "name": "Mirror Garden Words",
     "tagline": "Match each word with its reflected twin.",
-    "description": "Match each word with its reflected twin. Find a listed word on the left of the mirror line, then trace its exact reflected path on the right. Both copies are needed; opposite reading directions are expected.",
+    "description": "Match each word with its reflected twin. Find a listed word on the left of the mirror line, then trace its exact reflected path on the right. Both copies are needed; opposite reading directions are expected. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19632,21 +19632,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Find a listed word on the left of the mirror line, then trace its exact reflected path on the right. Both copies are needed; opposite reading directions are expected."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:mirror-garden-words:v1"
   },
   {
     "id": "hearth-phrase-maze",
     "name": "Hearth Phrase Maze",
     "tagline": "Trace a whole phrase through a branching letter maze.",
-    "description": "Trace a whole phrase through a branching letter maze. Start at the glowing entrance tile. Step up, down, left or right through letters, never through a wall, to spell the printed phrase without revisiting a tile. End at the marked door.",
+    "description": "Trace a whole phrase through a branching letter maze. Start at the glowing entrance tile. Step up, down, left or right through letters, never through a wall, to spell the printed phrase without revisiting a tile. End at the marked door. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19669,21 +19669,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Start at the glowing entrance tile. Step up, down, left or right through letters, never through a wall, to spell the printed phrase without revisiting a tile. End at the marked door."
     ],
-    "levels": "5 original boards",
+    "levels": "5 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:hearth-phrase-maze:v1"
   },
   {
     "id": "knight-ink",
     "name": "Knight Ink",
     "tagline": "Spell words using only chess-knight leaps.",
-    "description": "Spell words using only chess-knight leaps. Pick the starting letter, then leap two squares one way and one square sideways, just like a chess knight. Tap each letter or swipe from landing to landing; spell a listed word and Check. No square repeats within one word.",
+    "description": "Spell words using only chess-knight leaps. Pick the starting letter, then leap two squares one way and one square sideways, just like a chess knight. Tap each letter or swipe from landing to landing; spell a listed word and Check. No square repeats within one word. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19706,21 +19706,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Pick the starting letter, then leap two squares one way and one square sideways, just like a chess knight. Tap each letter or swipe from landing to landing; spell a listed word and Check. No square repeats within one word."
     ],
-    "levels": "5 original boards",
+    "levels": "5 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:knight-ink:v1"
   },
   {
     "id": "bramble-word-thicket",
     "name": "Bramble Word Thicket",
     "tagline": "Discover six unlisted dictionary words by linking neighboring tiles.",
-    "description": "Discover six unlisted dictionary words by linking neighboring tiles. Build words of three or more letters using any of eight neighbors. No tile may repeat within a word. Our offline thicket dictionary accepts many common words; discover six distinct ones to finish each board. The word list stays hidden.",
+    "description": "Discover six unlisted dictionary words by linking neighboring tiles. Build words of three or more letters using any of eight neighbors. No tile may repeat within a word. Our offline thicket dictionary accepts many common words; discover six distinct ones to finish each board. The word list stays hidden. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19743,21 +19743,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Build words of three or more letters using any of eight neighbors. No tile may repeat within a word. Our offline thicket dictionary accepts many common words; discover six distinct ones to finish each board. The word list stays hidden."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:bramble-word-thicket:v1"
   },
   {
     "id": "word-quilt-patches",
     "name": "Word Quilt Patches",
     "tagline": "Partition every tile into a nonoverlapping word.",
-    "description": "Partition every tile into a nonoverlapping word. Trace each listed word using only neighboring side-adjacent squares. A sewn word permanently occupies its tiles until you undo it. Fit all words without overlap so every patch of the quilt is covered.",
+    "description": "Partition every tile into a nonoverlapping word. Trace each listed word using only neighboring side-adjacent squares. A sewn word permanently occupies its tiles until you undo it. Fit all words without overlap so every patch of the quilt is covered. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19780,21 +19780,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Trace each listed word using only neighboring side-adjacent squares. A sewn word permanently occupies its tiles until you undo it. Fit all words without overlap so every patch of the quilt is covered."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:word-quilt-patches:v1"
   },
   {
     "id": "sliding-script",
     "name": "Sliding Script",
     "tagline": "Slide letter tiles into a three-word mosaic.",
-    "description": "Slide letter tiles into a three-word mosaic. Slide one neighboring tile into the empty square. Rearrange the letters until all three printed words run across their rows. The bottom-right tile intentionally stays empty; its missing letter is shown in the key.",
+    "description": "Slide letter tiles into a three-word mosaic. Slide one neighboring tile into the empty square. Rearrange the letters until all three printed words run across their rows. The bottom-right tile intentionally stays empty; its missing letter is shown in the key. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19817,21 +19817,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Slide one neighboring tile into the empty square. Rearrange the letters until all three printed words run across their rows. The bottom-right tile intentionally stays empty; its missing letter is shown in the key."
     ],
-    "levels": "5 original boards",
+    "levels": "5 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:sliding-script:v1"
   },
   {
     "id": "column-cadence",
     "name": "Column Cadence",
     "tagline": "Rotate letter columns to restore the horizontal words.",
-    "description": "Rotate letter columns to restore the horizontal words. Tap any tile in a column to cycle the entire column down one row, bringing the bottom letter to the top. Align all columns until the words match the recipe, without moving individual letters.",
+    "description": "Rotate letter columns to restore the horizontal words. Tap any tile in a column to cycle the entire column down one row, bringing the bottom letter to the top. Align all columns until the words match the recipe, without moving individual letters. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19854,21 +19854,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Tap any tile in a column to cycle the entire column down one row, bringing the bottom letter to the top. Align all columns until the words match the recipe, without moving individual letters."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:column-cadence:v1"
   },
   {
     "id": "cross-letter-swap",
     "name": "Cross Letter Swap",
     "tagline": "Swap adjacent letters to assemble rows, without a blank.",
-    "description": "Swap adjacent letters to assemble rows, without a blank. Tap a letter and then one of its four side-neighbors to exchange the two. Every tile remains on the board. Use adjacent swaps to restore all printed words. A wrong or distant tap merely selects a new tile.",
+    "description": "Swap adjacent letters to assemble rows, without a blank. Tap a letter and then one of its four side-neighbors to exchange the two. Every tile remains on the board. Use adjacent swaps to restore all printed words. A wrong or distant tap merely selects a new tile. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19891,21 +19891,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Tap a letter and then one of its four side-neighbors to exchange the two. Every tile remains on the board. Use adjacent swaps to restore all printed words. A wrong or distant tap merely selects a new tile."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:cross-letter-swap:v1"
   },
   {
     "id": "word-crate-fits",
     "name": "Word Crate Fits",
     "tagline": "Fit all uneven printed letter crates into word-sized slots.",
-    "description": "Fit all uneven printed letter crates into word-sized slots. Choose a chunk from the rack; it must fit the next empty row slot without crossing a row boundary. Chunks stay whole. Fill every letter space in order to assemble the target words. Undo a crate to revise.",
+    "description": "Fit all uneven printed letter crates into word-sized slots. Choose a chunk from the rack; it must fit the next empty row slot without crossing a row boundary. Chunks stay whole. Fill every letter space in order to assemble the target words. Undo a crate to revise. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19928,21 +19928,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Choose a chunk from the rack; it must fit the next empty row slot without crossing a row boundary. Chunks stay whole. Fill every letter space in order to assemble the target words. Undo a crate to revise."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:word-crate-fits:v1"
   },
   {
     "id": "turning-ink-blocks",
     "name": "Turning Ink Blocks",
     "tagline": "Rotate 2×2 blocks to recover the printed words.",
-    "description": "Rotate 2×2 blocks to recover the printed words. Tap the top-left tile of any adjacent 2×2 block. The four letters rotate clockwise; overlapping turns let you untangle the board. The final rows must exactly match the word key.",
+    "description": "Rotate 2×2 blocks to recover the printed words. Tap the top-left tile of any adjacent 2×2 block. The four letters rotate clockwise; overlapping turns let you untangle the board. The final rows must exactly match the word key. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -19965,21 +19965,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Tap the top-left tile of any adjacent 2×2 block. The four letters rotate clockwise; overlapping turns let you untangle the board. The final rows must exactly match the word key."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:turning-ink-blocks:v1"
   },
   {
     "id": "letter-beacon-grid",
     "name": "Letter Beacon Grid",
     "tagline": "Deduce one hidden word using row choices and column totals.",
-    "description": "Deduce one hidden word using row choices and column totals. Select exactly one letter in each row. Read marked letters from top to bottom to answer the clue. The number above each column tells how many selections belong there. All column totals and the hidden word must agree.",
+    "description": "Deduce one hidden word using row choices and column totals. Select exactly one letter in each row. Read marked letters from top to bottom to answer the clue. The number above each column tells how many selections belong there. All column totals and the hidden word must agree. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -20002,21 +20002,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Select exactly one letter in each row. Read marked letters from top to bottom to answer the clue. The number above each column tells how many selections belong there. All column totals and the hidden word must agree."
     ],
-    "levels": "5 original boards",
+    "levels": "5 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:letter-beacon-grid:v1"
   },
   {
     "id": "phrase-sieve",
     "name": "Phrase Sieve",
     "tagline": "Filter extra letters from a hidden phrase in reading order.",
-    "description": "Filter extra letters from a hidden phrase in reading order. The printed phrase is buried inside a line of extra letters. Tap only the intruding letters to cross them out. Read survivors left to right, top to bottom, then Check. Order cannot change; multiple correct filters count.",
+    "description": "Filter extra letters from a hidden phrase in reading order. The printed phrase is buried inside a line of extra letters. Tap only the intruding letters to cross them out. Read survivors left to right, top to bottom, then Check. Order cannot change; multiple correct filters count. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -20039,21 +20039,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "The printed phrase is buried inside a line of extra letters. Tap only the intruding letters to cross them out. Read survivors left to right, top to bottom, then Check. Order cannot change; multiple correct filters count."
     ],
-    "levels": "5 original boards",
+    "levels": "5 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:phrase-sieve:v1"
   },
   {
     "id": "stencil-secrets",
     "name": "Stencil Secrets",
     "tagline": "Slide and rotate a numbered letter stencil to decode a clue.",
-    "description": "Slide and rotate a numbered letter stencil to decode a clue. A three-by-three stencil has numbered holes. Rotate it, then tap the upper-left corner of a three-by-three window. Read letters in hole-number order. Find the position and orientation whose hidden word answers the clue.",
+    "description": "Slide and rotate a numbered letter stencil to decode a clue. A three-by-three stencil has numbered holes. Rotate it, then tap the upper-left corner of a three-by-three window. Read letters in hole-number order. Find the position and orientation whose hidden word answers the clue. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -20076,21 +20076,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "A three-by-three stencil has numbered holes. Rotate it, then tap the upper-left corner of a three-by-three window. Read letters in hole-number order. Find the position and orientation whose hidden word answers the clue."
     ],
-    "levels": "5 original boards",
+    "levels": "5 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:stencil-secrets:v1"
   },
   {
     "id": "letter-stackhouse",
     "name": "Letter Stackhouse",
     "tagline": "Unstack letters in the precise order needed to spell three words.",
-    "description": "Unstack letters in the precise order needed to spell three words. Only the front tile of each of the three stacks is accessible. Choose a front letter matching the next required letter of the word key. Look ahead when duplicate letters are available: the wrong stack order may block progress, so undo freely.",
+    "description": "Unstack letters in the precise order needed to spell three words. Only the front tile of each of the three stacks is accessible. Choose a front letter matching the next required letter of the word key. Look ahead when duplicate letters are available: the wrong stack order may block progress, so undo freely. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -20113,21 +20113,21 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Only the front tile of each of the three stacks is accessible. Choose a front letter matching the next required letter of the word key. Look ahead when duplicate letters are available: the wrong stack order may block progress, so undo freely."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:letter-stackhouse:v1"
   },
   {
     "id": "acrostic-elevator",
     "name": "Acrostic Elevator",
     "tagline": "Rearrange whole word rows so their initials form the clue answer.",
-    "description": "Rearrange whole word rows so their initials form the clue answer. Swap any two whole word rows by tapping a letter in each. Read the first letter of each row from top to bottom. Arrange the rows until those initials spell the acrostic answer. Every word row moves as one piece.",
+    "description": "Rearrange whole word rows so their initials form the clue answer. Swap any two whole word rows by tapping a letter in each. Read the first letter of each row from top to bottom. Arrange the rows until those initials spell the acrostic answer. Every word row moves as one piece. Replay mode generates deterministic, solvable new boards from a chosen seed while keeping the original boards and saves separate.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -20150,7 +20150,7 @@ export const GAMES: Game[] = [
     "howToPlay": [
       "Swap any two whole word rows by tapping a letter in each. Read the first letter of each row from top to bottom. Arrange the rows until those initials spell the acrostic answer. Every word row moves as one piece."
     ],
-    "levels": "4 original boards",
+    "levels": "4 original boards + replay boards numbered 1–1,000,000",
     "saveKey": "lja:acrostic-elevator:v1"
   },
   {
@@ -36212,14 +36212,14 @@ export const GAMES: Game[] = [
     "id": "catnap-logic",
     "name": "Catnap Logic",
     "tagline": "Every cat deserves a quiet corner.",
-    "description": "Find a quiet spot for each curled-up cat in a cozy deduction puzzle. Each row, column, and pastel patterned room needs exactly one cat, and cats can’t touch, even diagonally. Play twenty unique puzzles from gentle 4×4 introductions up to 10×10, or try a daily catnap. No timers, accounts, or lives.",
+    "description": "Find a quiet spot for each curled-up cat in a cozy deduction puzzle. Each row, column, and pastel patterned room needs exactly one cat, and cats can’t touch, even diagonally. Play twenty unique puzzles from gentle 4×4 introductions up to 10×10, or try a daily catnap. No timers, accounts, or lives. Choose Challenges to explore 1,500 additional solver-verified unique boards, with separate challenge progress.",
     "categories": [
       "Puzzle",
       "Logic",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": true,
@@ -36245,14 +36245,14 @@ export const GAMES: Game[] = [
       "On desktop, use the same mouse gestures or arrows to move, Enter / Space / X to mark ×, and C to place or lift a cat.",
       "Hints highlight a safe placement or a misplaced cat. Undo or Reset whenever you like."
     ],
-    "levels": "20 puzzles · 4×4 to 10×10 · daily catnap",
+    "levels": "20 original puzzles · 1,500 unique challenges (5×5–10×10) · daily catnap",
     "saveKey": "lja:catnap-logic:v1"
   },
   {
     "id": "petal-parade",
     "name": "Petal Parade",
     "tagline": "Untangle the flowers. Grow a garden.",
-    "description": "A cozy portrait-first glass flower sorting puzzle. Grab a bloom and move everything hanging below it to another strand, collect full single-color bouquets in glossy glass pots, and reveal a celebratory bouquet. Sixteen verified-solvable gardens grow from gentle introductions to ten-color tangles.",
+    "description": "A cozy portrait-first glass flower sorting puzzle. Grab a bloom and move everything hanging below it to another strand, collect full single-color bouquets in glossy glass pots, and reveal a celebratory bouquet. Sixteen verified-solvable gardens grow from gentle introductions to ten-color tangles. Explore 1,500 additional selectable gardens across three difficulty tiers, each verified solvable and saved separately from the original campaign.",
     "categories": [
       "Puzzle",
       "Logic",
@@ -36260,7 +36260,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": true,
@@ -36287,7 +36287,7 @@ export const GAMES: Game[] = [
       "A full single-color strand collects into a matching pot on the shelf. Keep sorting until every pot is collected.",
       "Use Undo or Hint whenever you like. On desktop, Tab or arrows move between strands and Enter selects."
     ],
-    "levels": "16 gardens · 2–10 flower types · progressive unlocks",
+    "levels": "16 original gardens · 1,500 verified-solvable challenge gardens · 3 difficulty tiers",
     "saveKey": "lja:petal-parade:v1"
   },
   {

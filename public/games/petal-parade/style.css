@@ -22,3 +22,8 @@ button,select{font:inherit;cursor:pointer;touch-action:manipulation;border:1px s
 @media(min-height:451px){.board{height:clamp(215px,calc(100dvh - 240px),450px)}}
 
 .flower.hint-grab{outline:2px dashed #9368c7;outline-offset:-1px;border-radius:50%}
+
+.level-label{min-width:0}.level-label select{max-width:min(38vw,155px);min-width:0}.challenge-dialog{width:min(calc(100% - 22px),360px);max-height:calc(100dvh - 16px);overflow:auto;border:1px solid #e5a0c7;background:#fff7fb;color:#783560;padding:12px;border-radius:14px;box-shadow:0 10px 28px #9c347e88}.challenge-dialog::backdrop{background:#8d347077}.challenge-dialog form{display:grid;gap:7px}.challenge-dialog h2{font:800 24px/1 Georgia,serif;color:#9a3c76;margin:0}.challenge-dialog p{font-size:12px;line-height:1.25;margin:0;color:#8a4b76}.challenge-dialog label{font-size:12px;font-weight:800;display:grid;gap:3px}.challenge-dialog input,.challenge-dialog select,.challenge-dialog button{font:inherit;color:inherit;border:1px solid #df9bc2;border-radius:9px;background:#ffe5f2;padding:6px;min-height:36px;min-width:0;width:100%}.challenge-dialog button.primary{background:linear-gradient(#f58ebe,#cf4c99);color:#fff}.challenge-buttons{display:grid;grid-template-columns:1fr 1.4fr;gap:5px}
+/* Keep the entire control row in view inside a compact Arcade iframe. The
+   main board takes the remaining height instead of exceeding the viewport. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}.game{height:100%;max-height:720px;grid-template-rows:auto auto auto minmax(0,1fr) auto}.board{height:auto;min-height:0;max-height:450px}

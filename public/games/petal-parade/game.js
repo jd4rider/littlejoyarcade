@@ -1,22 +1,34 @@
 import {createEffects} from '../_effects/effects.mjs?fx=1';
 const effects=createEffects({host:document.querySelector('header')});
-import {FLOWERS,copy,last,runLength,legal,move,solve,readProgress,saveProgress} from './engine.js?v=1.3.0'
+import {FLOWERS,copy,last,runLength,legal,move,solve,readProgress,saveProgress} from './engine.js?v=1.5.0'
+import {CHALLENGE_TIERS,CHALLENGE_COUNT,challenge} from './challenges.js?v=1.5.0'
+import {readChallenges,saveChallenges,validState} from './challenge-progress.js?v=1.5.0'
 import {LEVELS} from './levels.js'
 import {flower,pot,bouquet,vase} from './art.js?v=1.1.0'
 const $=id=>document.getElementById(id),root=$('board'),storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)}
 let progress=readProgress(storage,LEVELS.length),index=0,level,board,collected,history,selection=null,hint=null,moves=0,colors=[],won=false
+let challenges=readChallenges(storage),challengeMode=challenges.mode==='challenge'
 let selectionStart=0,drag=null,moveOrigin=null,animationEpoch=0
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const say=t=>{$('instruction').textContent=t;$('announce').textContent=t}
+function rememberChallenge(){
+ challenges.mode=challengeMode?'challenge':'campaign';
+ if(challengeMode){if(won||board.every(a=>!a.length))delete challenges.active[level.key];else challenges.active[level.key]={board:copy(board),collected:collected.slice(),moves};}
+ saveChallenges(storage,challenges)
+}
 function selectLevels(){
  $('level').replaceChildren()
  LEVELS.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent='Level '+(i+1)+(progress.best[i+1]?' ✓':'');o.disabled=i+1>progress.unlocked;$('level').append(o)})
- $('level').value=String(index)
+ const current=new Option(CHALLENGE_TIERS[challenges.tier]+' #'+challenges.id,'challenge-current');current.hidden=!challengeMode;$('level').append(current,new Option('✨ 1,500 gardens…','browse'));
+ $('level').value=challengeMode?'challenge-current':String(index)
 }
-function start(i){
+function start(i,resume=false){
  stopFlights();if(drag){removeDrag(drag);drag=null}
- index=Math.max(0,Math.min(progress.unlocked-1,i));level=LEVELS[index];board=copy(level.board);colors=[...new Set(board.flat())].sort((a,b)=>a-b);collected=[];history=[];selection=null;hint=null;moves=0;won=false
- $('celebration').hidden=true;progress.selected=index+1;saveProgress(storage,progress);selectLevels();$('garden').textContent=level.name
+ if(!challengeMode)index=Math.max(0,Math.min(progress.unlocked-1,i))
+ level=challengeMode?challenge(challenges.tier,challenges.id):LEVELS[index];board=copy(level.board);colors=[...new Set(board.flat())].sort((a,b)=>a-b);collected=[];history=[];selection=null;hint=null;moves=0;won=false
+ if(challengeMode&&resume){const prior=challenges.active[level.key];if(validState(level,prior)&&prior.board.some(a=>a.length)){board=copy(prior.board);collected=prior.collected.slice();moves=prior.moves}}
+
+ $('celebration').hidden=true;if(!challengeMode){progress.selected=index+1;saveProgress(storage,progress)}rememberChallenge();selectLevels();$('garden').textContent=level.name
  root.style.setProperty('--cols',String(Math.ceil(board.length/(board.length>6?2:1))));root.style.setProperty('--rows',board.length>6?2:1)
  say('Grab a flower. Everything below it moves with it.');render()
 }
@@ -37,10 +49,10 @@ function render(fresh=[],focus=null){
   if(hint?.includes(i))b.classList.add('suggest')
   const hook=document.createElement('span');hook.className='vase-cap';hook.innerHTML=vase(a.length?a[0]:-1);b.append(hook)
   const stack=document.createElement('span');stack.className='flower-stack';b.append(stack)
-  a.forEach((c,k)=>{const f=document.createElement('span');f.className='flower'+(k===a.length-1?' free':'')+(selection===i&&k>=selectionStart?' pick':'');if(hint?.[0]===i&&k===a.length-runLength(a))f.classList.add('hint-grab');f.innerHTML=flower(c);stack.append(f)})
+  a.forEach((c,k)=>{const f=document.createElement('span');f.className='flower'+(k===a.length-1?' free':'')+(selection===i&&k>=selectionStart?' pick':'');if(hint?.[0]===i&&k===(hint[2]??a.length-runLength(a)))f.classList.add('hint-grab');f.innerHTML=flower(c);stack.append(f)})
   if(!a.length){const em=document.createElement('span');em.className='empty-mark';em.textContent='+';b.append(em)}
   const num=document.createElement('span');num.className='num';num.textContent=i+1;b.append(num)
-  b.onclick=e=>{if(e.detail===0)tap(i)};b.onkeydown=e=>{let j=null;const cols=Number(getComputedStyle(root).getPropertyValue('--cols'));if(e.key==='ArrowLeft')j=i-1;if(e.key==='ArrowRight')j=i+1;if(e.key==='ArrowUp')j=i-cols;if(e.key==='ArrowDown')j=i+cols;if(j!==null){e.preventDefault();root.querySelector('[data-index="'+Math.max(0,Math.min(board.length-1,j))+'"]')?.focus()}};root.append(b)
+  b.onclick=e=>{if(e.detail===0)tap(i,hint?.[0]===i?hint[2]:undefined)};b.onkeydown=e=>{if(selection===i&&['[',']'].includes(e.key)){e.preventDefault();selectionStart=Math.max(0,Math.min(a.length-1,selectionStart+(e.key==='['?-1:1)));say('Lift from flower '+(selectionStart+1)+' down.');render([],i);return}let j=null;const cols=Number(getComputedStyle(root).getPropertyValue('--cols'));if(e.key==='ArrowLeft')j=i-1;if(e.key==='ArrowRight')j=i+1;if(e.key==='ArrowUp')j=i-cols;if(e.key==='ArrowDown')j=i+cols;if(j!==null){e.preventDefault();root.querySelector('[data-index="'+Math.max(0,Math.min(board.length-1,j))+'"]')?.focus()}};root.append(b)
  });sizeFlowers();if(focus!==null)root.querySelector('[data-index="'+focus+'"]')?.focus({preventScroll:true})
 }
 function tap(i,start){
@@ -60,7 +72,7 @@ function tap(i,start){
  effects.emit(result.collected.length?'match':'select',destination);history.push({board:copy(board),collected:collected.slice(),moves});board=result.board;collected.push(...result.collected);moves++;selection=null;hint=null
  if(result.collected.length)say('Lovely! '+result.collected.map(c=>FLOWERS[c].name).join(' & ')+' bouquet collected.')
  else say('Nice move. Keep matching those free ends.')
- render(result.collected,i);const duration=animateMove(moving,i,color,result.collected.includes(color),slots,existing)
+ rememberChallenge();render(result.collected,i);const duration=animateMove(moving,i,color,result.collected.includes(color),slots,existing)
  if(board.every(a=>!a.length)){
   const epoch=animationEpoch;won=true
   if(duration)setTimeout(()=>{if(epoch===animationEpoch&&won)complete()},duration)
@@ -206,12 +218,25 @@ root.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},
 function complete(){
  effects.emit('complete',root);
  won=true
- const old=Number(progress.best[index+1])||Infinity;progress.best[index+1]=Math.min(old,moves);progress.unlocked=Math.max(progress.unlocked,Math.min(LEVELS.length,index+2));saveProgress(storage,progress);selectLevels()
- $('bouquet').innerHTML=bouquet(colors);$('result').textContent=colors.length+' pots collected · '+moves+' moves · best '+progress.best[index+1];$('continue').textContent=index===LEVELS.length-1?'Back to level 1':'Next garden';$('celebration').hidden=false;$('continue').focus({preventScroll:true});say('Garden complete! '+colors.length+' bouquets collected.')
+ let best
+ if(challengeMode){const old=Number(challenges.best[level.key])||Infinity;best=challenges.best[level.key]=Math.min(old,moves);rememberChallenge()}else{const old=Number(progress.best[index+1])||Infinity;best=progress.best[index+1]=Math.min(old,moves);progress.unlocked=Math.max(progress.unlocked,Math.min(LEVELS.length,index+2));saveProgress(storage,progress)}
+ selectLevels()
+ $('bouquet').innerHTML=bouquet(colors);$('result').textContent=colors.length+' pots collected · '+moves+' moves · best '+best;$('continue').textContent=challengeMode?'Next challenge':index===LEVELS.length-1?'Back to level 1':'Next garden';$('celebration').hidden=false;$('continue').focus({preventScroll:true});say('Garden complete! '+colors.length+' bouquets collected.')
 }
-$('undo').onclick=()=>{if(!history.length)return;stopFlights();const prev=history.pop();board=prev.board;collected=prev.collected;moves=prev.moves;selection=null;hint=null;won=false;$('celebration').hidden=true;say('Move undone.');render()}
-$('hint').onclick=()=>{if(won)return;stopFlights();const s=solve(board,level.cap);selection=null;if(!s||!s.length){hint=null;say('No solution from here. Undo a move or retry.')}else{hint=s[0];say('Hint: move the matching end group from '+(hint[0]+1)+' to '+(hint[1]+1)+'.')}render()}
-$('retry').onclick=()=>start(index);$('again').onclick=()=>start(index);$('continue').onclick=()=>start((index+1)%LEVELS.length);$('level').onchange=e=>start(Number(e.target.value))
+$('undo').onclick=()=>{if(!history.length)return;stopFlights();const prev=history.pop();board=prev.board;collected=prev.collected;moves=prev.moves;selection=null;hint=null;won=false;$('celebration').hidden=true;say('Move undone.');rememberChallenge();render()}
+function witnessHint(){
+ if(!challengeMode)return null;let b=copy(level.board),k=JSON.stringify(board)
+ for(const step of level.solution){if(JSON.stringify(b)===k)return step;const m=move(b,step[0],step[1],level.cap,step[2]);if(!m)return null;b=m.board}
+ return null
+}
+$('hint').onclick=()=>{if(won)return;stopFlights();const step=witnessHint()||solve(board,level.cap)?.[0];selection=null;if(!step){hint=null;say('No hint found from here. Undo a move or retry.')}else{hint=step;say('Hint: move the highlighted tail from '+(hint[0]+1)+' to '+(hint[1]+1)+'.')}render()}
+$('retry').onclick=()=>start(index);$('again').onclick=()=>start(index)
+$('continue').onclick=()=>{if(challengeMode){if(challenges.id===CHALLENGE_COUNT){challenges.id=1;challenges.tier=(challenges.tier+1)%CHALLENGE_TIERS.length}else challenges.id++;start(index,true)}else start((index+1)%LEVELS.length)}
+function closeChallenge(){$('challengeDialog').close();selectLevels()}
+$('level').onchange=e=>{if(e.target.value==='browse'||e.target.value==='challenge-current'){$('challengeTier').value=String(challenges.tier);$('challengeId').value=String(challenges.id);$('challengeDialog').showModal();return}challengeMode=false;start(Number(e.target.value))}
+$('challengeCancel').onclick=closeChallenge
+$('challengeDialog').addEventListener('cancel',e=>{e.preventDefault();closeChallenge()})
+$('challengeDialog').querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!$('challengeId').reportValidity())return;challenges.tier=+$('challengeTier').value;challenges.id=+$('challengeId').value;challengeMode=true;closeChallenge();start(index,true)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selection!==null){stopFlights();selection=null;hint=null;render();say('Selection cleared.')}})
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(sizeFlowers).observe(root);else window.addEventListener('resize',sizeFlowers)
-start(progress.selected-1)
+start(progress.selected-1,true)

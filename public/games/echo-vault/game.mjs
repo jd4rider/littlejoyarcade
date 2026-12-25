@@ -1,24 +1,29 @@
-import {LEVELS,SAVE,fresh,restore,next,step,cast,angleDiff} from './engine.mjs';
+import {LEVELS,SAVE,fresh,restore,next,step,cast,angleDiff,levelFor,isExpedition,expeditionNumber,EXPEDITION_SAVE,EXPEDITION_LIMIT} from './engine.mjs?v=2';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const $=id=>document.getElementById(id),scene=$('scene'),ctx=scene.getContext('2d',{alpha:false}),fx=createEffects({host:$('tools')});
-let s;try{s=restore(localStorage.getItem(SAVE))}catch{}s??=fresh();
+const MODE_KEY='lja:echo-vault:mode:v1';
+function load(exp){let state;try{state=restore(localStorage.getItem(exp?EXPEDITION_SAVE:SAVE))}catch{}return state&&isExpedition(state.level)===exp?state:fresh(exp?LEVELS.length:0)}
+let expeditionMode=false;try{expeditionMode=localStorage.getItem(MODE_KEY)==='expedition'}catch{}
+let s=load(expeditionMode);
 let paused=s.phase==='play',keys=new Set(),held=new Map(),look=0,drag=null,last=performance.now(),saveClock=0,raf=0;
-const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(s))}catch{}};
+const save=()=>{try{localStorage.setItem(isExpedition(s.level)?EXPEDITION_SAVE:SAVE,JSON.stringify(s));localStorage.setItem(MODE_KEY,isExpedition(s.level)?'expedition':'campaign')}catch{}};
 function clearInput(){keys.clear();held.clear();look=0;drag=null;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('held'))}
 function overlay(){
  const show=paused||s.phase!=='play';$('overlay').hidden=!show;$('pause').textContent=show?'▶':'Ⅱ';$('pause').setAttribute('aria-label',show?'Resume game':'Pause game');
- const l=LEVELS[s.level];$('overlay-tag').textContent='ECHO VAULT / '+(s.level+1).toString().padStart(2,'0')+'';
- if(s.phase==='won'){ $('overlay-title').textContent='Aurora restored!';$('overlay-text').textContent='All three relay stations online. Final score: '+s.score;$('primary').textContent='New run';}
+ const l=levelFor(s.level),exp=isExpedition(s.level);$('overlay-tag').textContent=exp?'EXPEDITION / '+expeditionNumber(s.level):'ECHO VAULT / '+(s.level+1).toString().padStart(2,'0');
+ if(s.phase==='won'){ $('overlay-title').textContent=exp?'Expedition complete!':'Aurora restored!';$('overlay-text').textContent=(exp?'All '+EXPEDITION_LIMIT.toLocaleString()+' expedition sectors cleared. Final score: ':'All three relay stations online. Final score: ')+s.score;$('primary').textContent='New run';}
  else if(s.phase==='lost'){$('overlay-title').textContent='Shield offline';$('overlay-text').textContent='Try this sector again. Watch for glowing drone charge rings.';$('primary').textContent='Retry sector';}
- else if(s.phase==='cleared'){$('overlay-title').textContent='Relay online';$('overlay-text').textContent='Next sector: '+LEVELS[s.level+1].name+'. Shield repaired by 40.';$('primary').textContent='Enter next sector';}
+ else if(s.phase==='cleared'){$('overlay-title').textContent='Relay online';$('overlay-text').textContent='Next sector: '+levelFor(s.level+1).name+'. Shield repaired by 40.';$('primary').textContent='Enter next sector';}
  else{$('overlay-title').textContent=l.name;$('overlay-text').textContent=s.time>.1?'Resume your recovered progress.':'Quiet the drones, then reach the bright cyan exit. Hold MOVE / TURN, or drag corridor to look. Hold PULSE to fire.';$('primary').textContent=s.time>.1?'Resume':'Enter vault';}
- $('restart').hidden=s.phase==='won';
+ $('restart').hidden=s.phase==='won';$('restart').textContent=exp?'Restart sector':'Restart mission';$('switch-mode').textContent=exp?'Campaign':'Expeditions';
 }
 function setPause(v){paused=v;clearInput();save();overlay()}
 $('pause').onclick=()=>{if(s.phase==='play')setPause(!paused)};
 $('tools').querySelector('lja-effects')?.shadowRoot?.querySelector('button')?.addEventListener('click',()=>{if(s.phase==='play'&&!paused)setPause(true)});
-$('primary').onclick=()=>{if(s.phase==='won')s=fresh();else if(s.phase==='lost')s=fresh(s.level,0);else if(s.phase==='cleared')s=next(s);setPause(false);scene.focus({preventScroll:true});fx.emit('select',scene)};
-$('restart').onclick=()=>{s=fresh();setPause(false);scene.focus({preventScroll:true})};
+$('primary').onclick=()=>{if(s.phase==='won')s=fresh(isExpedition(s.level)?LEVELS.length:0);else if(s.phase==='lost')s=fresh(s.level,0);else if(s.phase==='cleared')s=next(s);setPause(false);scene.focus({preventScroll:true});fx.emit('select',scene)};
+$('restart').onclick=()=>{s=fresh(isExpedition(s.level)?s.level:0);setPause(false);scene.focus({preventScroll:true})};
+$('switch-mode').onclick=()=>{let exp=!isExpedition(s.level);save();s=load(exp);setPause(true);updateHUD();render()};
+
 function btns(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('held',[...held.values()].includes(b.dataset.key)))}
 for(const b of document.querySelectorAll('nav button')){
  b.onpointerdown=e=>{e.preventDefault();if(paused||s.phase!=='play')return;b.setPointerCapture(e.pointerId);held.set(e.pointerId,b.dataset.key);btns()};
@@ -35,7 +40,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&s.phase===
 window.addEventListener('pagehide',save);
 const pressed=k=>keys.has(k)||[...held.values()].includes(k);
 function updateHUD(){
- $('sector').textContent=LEVELS[s.level].name;$('progress').textContent='Sector '+(s.level+1)+' / '+LEVELS.length;
+ $('sector').textContent=levelFor(s.level).name;$('progress').textContent=isExpedition(s.level)?'Route '+expeditionNumber(s.level)+' / '+EXPEDITION_LIMIT.toLocaleString():'Sector '+(s.level+1)+' / '+LEVELS.length;
  $('hp').textContent=Math.ceil(s.health);$('bar').style.width=s.health+'%';$('droneCount').textContent=s.enemies.filter(e=>!e.hp).length+'/'+s.enemies.length;$('score').textContent=s.score;
  $('notice').textContent=s.msgTime?s.message:'';
 }
@@ -65,7 +70,7 @@ function sprite(type,flash,charge,open=false){
 function render(){
  const r=scene.getBoundingClientRect(),w=Math.max(1,Math.min(640,Math.round(r.width))),h=Math.max(1,Math.round(r.height*w/Math.max(1,r.width)));
  if(scene.width!==w||scene.height!==h){scene.width=w;scene.height=h}
- let l=LEVELS[s.level], [dark,base,bright,accent]=l.palette,cy=h/2,focal=Math.min(w*.65,h*1.08),cos=Math.cos(s.a),sin=Math.sin(s.a),depth=new Float32Array(w);
+ let l=levelFor(s.level), [dark,base,bright,accent]=l.palette,cy=h/2,focal=Math.min(w*.65,h*1.08),cos=Math.cos(s.a),sin=Math.sin(s.a),depth=new Float32Array(w);
  let ceiling=ctx.createLinearGradient(0,0,0,cy);ceiling.addColorStop(0,'#060916');ceiling.addColorStop(1,dark);
  ctx.fillStyle=ceiling;ctx.fillRect(0,0,w,cy);let floor=ctx.createLinearGradient(0,cy,0,h);floor.addColorStop(0,dark);floor.addColorStop(1,'#080d18');ctx.fillStyle=floor;ctx.fillRect(0,cy,w,h-cy);
  // Perspective pavement/floor stripes converge at a vanishing line.

@@ -10,9 +10,31 @@ export const LEVELS=[
  mk('Amber Canopy','canopy',2390,[[0,300],[420,720],[835,1220],[1350,1630],[1740,2070],[2190,2390]],[[130,128,92],[320,145,70],[495,118,130],[755,136,58],[1015,120,140],[1242,144,80],[1445,112,110],[1650,143,65],[1875,128,105],[2090,142,75]],[570,1480],[[220,140,255],[540,455,680],[1080,890,1160],[1520,1395,1580],[1960,1800,2030],[2290,2225,2350]],890,[[105,153],[179,100],[252,155],[355,118],[455,155],[551,90],[665,154],[784,108],[882,156],[1080,92],[1190,154],[1280,117],[1410,156],[1500,83],[1680,115],[1795,155],[1930,100],[2118,114],[2320,155]]),
  mk('Aurora Works','works',2800,[[0,340],[460,790],[925,1280],[1425,1700],[1820,2160],[2310,2800]],[[105,124,100],[362,145,75],[535,116,130],[815,140,86],[1050,119,130],[1300,144,100],[1500,112,125],[1721,141,78],[1910,108,130],[2180,142,100],[2395,120,150],[2610,89,112]],[510,1545,2465],[[270,160,310],[610,500,730],[1100,980,1230],[1610,1475,1665],[1990,1875,2110],[2445,2350,2550],[2680,2590,2740]],980,[[140,96],[260,154],[398,118],[500,155],[590,87],[735,156],[852,113],[965,155],[1100,90],[1240,155],[1350,116],[1470,155],[1560,83],[1760,113],[1860,155],[1970,79],[2110,155],[2230,114],[2350,155],[2470,92],[2670,61],[2740,155]])
 ];
+// Deliberately bounded, seed-indexed routes; no campaign levels or save keys change.
+export const ROUTE_LIMIT=10000, ROUTE_KEY='lja:rocket-rabbit-rally:routes:v1';
+export function readRoutes(v){return {route:clamp(Math.floor(Number(v?.route)||1),1,ROUTE_LIMIT),record:Math.max(0,Math.floor(Number(v?.record)||0)),cleared:clamp(Math.floor(Number(v?.cleared)||0),0,ROUTE_LIMIT)}}
+export function routeLevel(n){
+ n=clamp(Math.floor(Number(n)||1),1,ROUTE_LIMIT);
+ let seed=(Math.imul(n,0x9e3779b1)^0x291ad70c)>>>0;
+ const pick=(a,b)=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return a+((seed>>>0)%(b-a+1))};
+ const tier=Math.min(4,Math.floor((n-1)/20)),islands=[],platforms=[],robots=[],crystals=[];
+ const count=4+Math.min(3,tier),theme=['coast','canopy','works'][pick(0,2)];
+ let x=0,checkpoint=0;
+ for(let i=0;i<count;i++){
+  const w=pick(340,470),a=x,b=x+w;islands.push([a,b]);
+  if(i===Math.floor(count/2))checkpoint=a+65;
+  // Elevated optional crystal ledges do not obstruct the ground route.
+  const px=a+pick(95,155),py=pick(104,136),pw=pick(70,95);
+  platforms.push([px,py,pw]);crystals.push([px+pw/2,py-24],[a+60,155],[b-65,155]);
+  if(i>0&&i<count-1&&pick(0,4)<2+tier)robots.push([a+200,a+145,b-85]);
+  x=b;
+  if(i<count-1){let gap=pick(68+tier*8,95+tier*7);crystals.push([b+gap/2,pick(96,116)]);x+=gap}
+ }
+ return mk('Route '+n,theme,x,islands,platforms,[],robots,checkpoint,crystals);
+}
 export function readSave(v){return {unlocked:clamp(Number(v?.unlocked)||1,1,LEVELS.length),best:Array.from({length:LEVELS.length},(_,i)=>Math.max(0,Math.floor(Number(v?.best?.[i])||0)))}}
-export function create(level=0){
- const l=LEVELS[level];return {level,l,player:{x:30,y:FLOOR-PLAYER_H,vx:0,vy:0,dir:1,grounded:true,coyote:.10,buffer:0,invuln:0,variableJump:false},health:3,score:0,crystals:l.crystals.map(c=>({...c,got:false})),robots:l.robots.map(r=>({...r})),pulses:[],cool:0,t:0,checkpoint:30,checkpointLit:false,status:'live',events:[],wasJump:false};
+export function create(level=0,route=0){
+ const l=route?routeLevel(route):LEVELS[level];return {level,route,l,player:{x:30,y:FLOOR-PLAYER_H,vx:0,vy:0,dir:1,grounded:true,coyote:.10,buffer:0,invuln:0,variableJump:false},health:3,score:0,crystals:l.crystals.map(c=>({...c,got:false})),robots:l.robots.map(r=>({...r})),pulses:[],cool:0,t:0,checkpoint:30,checkpointLit:false,status:'live',events:[],wasJump:false};
 }
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const rect=p=>({x:p.x,y:p.y,w:PLAYER_W,h:PLAYER_H});
