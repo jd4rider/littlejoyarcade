@@ -35,13 +35,15 @@ function newBoard(s){
  for(let iter=0;iter<100;iter++){const arr=[];for(let i=0;i<n*n;i++){let allowed=Array.from({length:s.level.k},(_,c)=>c);if(col(i,n)>=2&&arr[i-1].c===arr[i-2].c)allowed=allowed.filter(c=>c!==arr[i-1].c);if(row(i,n)>=2&&arr[i-n].c===arr[i-2*n].c)allowed=allowed.filter(c=>c!==arr[i-n].c);arr.push(gem(s,allowed[Math.floor(random(s)*allowed.length)]))}if(legalMoves(arr,n).length)return arr}
  throw Error('Unable to generate a playable board');
 }
-export function create(i=0){
- const level=LEVELS[i],s={level,rng:level.seed,uid:0,board:[],frost:Array(level.n**2).fill(0),score:0,moves:level.moves,counts:Array(6).fill(0),status:'live',cascade:0,reshuffles:0};
+function createFromLevel(level){
+ const s={level,rng:level.seed,uid:0,board:[],frost:Array(level.n**2).fill(0),score:0,moves:level.moves,counts:Array(6).fill(0),status:'live',cascade:0,reshuffles:0};
  s.board=newBoard(s);
  // Frost recipe targets form a fixed, balanced pattern across the board.
- if(level.goal.frost){let n=level.n;const inds=Array.from({length:n*n},(_,j)=>j).sort((a,b)=>((a*17+level.seed)% (n*n))-((b*17+level.seed)%(n*n)));for(let j of inds.slice(0,level.goal.frost))s.frost[j]=1}
+ if(level.goal.frost){let n=level.n;const inds=level.frostCells??Array.from({length:n*n},(_,j)=>j).sort((a,b)=>((a*17+level.seed)% (n*n))-((b*17+level.seed)%(n*n)));for(let j of inds.slice(0,level.goal.frost))s.frost[j]=1}
+ if(level.challenge)s.history=[];
  return s;
 }
+export function create(i=0){return createFromLevel(LEVELS[i])}
 export function goalLeft(s){
  let g=s.level.goal;return {score:g.score?Math.max(0,g.score-s.score):0,color:g.count?Math.max(0,g.count-s.counts[g.color]):0,frost:s.frost.reduce((a,b)=>a+b,0)};
 }
@@ -75,19 +77,48 @@ export function resolve(s,rs,trigger=[],preferred=[],frames=[]){
  return summary;
 }
 export function play(s,a,b){
+ if(s.level.challenge&&a>b)[a,b]=[b,a];
  if(s.status!=='live'||!adjacent(a,b,s.level.n))return {valid:false,frames:[]};
  const n=s.level.n,swap=()=>{[s.board[a],s.board[b]]=[s.board[b],s.board[a]]};
  swap();const frames=[snapshot(s,'swap',{a,b})];const rs=runs(s.board,n),trigger=[a,b].filter(i=>s.board[i].sp);
  if(!trigger.length&&!rs.some(r=>r.ids.includes(a)||r.ids.includes(b))){swap();frames.push(snapshot(s,'invalid',{a,b}));return{valid:false,frames}}
- s.moves--;const summary=resolve(s,rs,trigger,[b,a],frames);
+ s.moves--;const summary=resolve(s,rs,trigger,[b,a],frames);if(s.history)s.history.push([a,b]);
  s.status=won(s)?'won':s.moves<=0?'lost':'live';return{valid:true,frames,summary,status:s.status};
 }
 export function restoreSave(raw){return {unlocked:Math.max(1,Math.min(LEVELS.length,Math.floor(Number(raw?.unlocked)||1))),best:LEVELS.map((_,i)=>Math.max(0,Math.floor(Number(raw?.best?.[i])||0))),stars:LEVELS.map((_,i)=>Math.max(0,Math.min(3,Math.floor(Number(raw?.stars?.[i])||0))))}}
-export function clone(s){return {...s,board:s.board.map(g=>({...g})),frost:s.frost.slice(),counts:s.counts.slice()}}
+export function clone(s){return {...s,board:s.board.map(g=>({...g})),frost:s.frost.slice(),counts:s.counts.slice(),...(s.history?{history:s.history.map(x=>[...x])}:{})}}
 export function hint(s){
+ if(s.level.challenge&&s.history.every((p,i)=>{let w=s.level.witness[i];return w&&(p[0]===w[0]&&p[1]===w[1]||p[0]===w[1]&&p[1]===w[0])})){const next=s.level.witness[s.history.length];if(next)return [...next]}
  let moves=legalMoves(s.board,s.level.n);if(!moves.length)return null;
  let best=null,rank=-Infinity;const before=goalLeft(s);
  for(let [a,b] of moves){let q=clone(s),r=play(q,a,b),after=goalLeft(q);const value=(q.status==='won'?100000:0)+(before.frost-after.frost)*150+(before.color-after.color)*35+(before.score-after.score)*.15+(q.score-s.score)*.4+(r.summary?.specials||0)*30;
  if(value>rank){best=[a,b];rank=value}}
  return best;
 }
+
+// Seeded practice recipes: goals are derived from a real, reproducible
+// legal play-through. Frost does not affect refills, so the same witness
+// is valid in the final recipe. All recipes are replayable offline.
+export const MAX_CHALLENGE=1000000,CHALLENGE_KEY='lja:prism-patisserie:challenges:v1';
+export const challengeNumber=x=>Math.max(1,Math.min(MAX_CHALLENGE,Math.trunc(Number(x)||1)));
+const mix=x=>{x=(x^(x>>>16))>>>0;x=Math.imul(x,0x7feb352d)>>>0;x=(x^(x>>>15))>>>0;x=Math.imul(x,0x846ca68b)>>>0;return (x^(x>>>16))>>>0};
+const cache=new Map();
+export function challengeLevel(number){
+ number=challengeNumber(number);if(cache.has(number))return cache.get(number);
+ const tier=(number-1)%3,n=6+tier,k=tier===0?5:6,turns=7+tier*3,seed=mix(number+0x2a9f41);
+ const base={name:['Sweet discovery','Glazed adventure','Prism masterpiece'][tier],n,k,moves:turns+3,goal:{score:1e9},seed,i:-1};
+ let trial=createFromLevel(base),witness=[],cleared=new Set(),choice={rng:mix(number+0x345612)};
+ for(let i=0;i<turns;i++){
+  const legal=legalMoves(trial.board,n),p=legal[Math.floor(random(choice)*legal.length)];if(!p)throw Error('Recipe generator dead board');
+  const r=play(trial,...p);if(!r.valid)throw Error('Recipe witness invalid');witness.push(p);
+  for(const f of r.frames)if(f.type==='clear'){f.removed.forEach(x=>cleared.add(x));f.created.forEach(([x])=>cleared.add(x))}
+ }
+ let color=Array.from({length:k},(_,c)=>c).sort((a,b)=>trial.counts[b]-trial.counts[a])[0],variant=Math.floor((number-1)/3)%4;
+ const goal={};if(variant!==1)goal.score=Math.max(200,Math.floor(trial.score*.82/10)*10);
+ if(variant===1||variant===3){goal.color=color;goal.count=Math.max(3,Math.floor(trial.counts[color]*.85))}
+ let frostCells=[];if(variant===2||variant===3){const targets=[...cleared];for(let i=targets.length-1;i>0;i--){let j=Math.floor(random(choice)*(i+1));[targets[i],targets[j]]=[targets[j],targets[i]]}frostCells=targets.slice(0,Math.min(5+3*tier,Math.floor(targets.length*.7)));goal.frost=frostCells.length}
+ const out=Object.freeze({...base,goal:Object.freeze(goal),challenge:number,witness:Object.freeze(witness.map(p=>Object.freeze(p))),frostCells:Object.freeze(frostCells)});
+ cache.set(number,out);if(cache.size>32)cache.delete(cache.keys().next().value);return out;
+}
+export function createChallenge(number,history=[]){let s=createFromLevel(challengeLevel(number));if(!Array.isArray(history))return s;for(let p of history.slice(0,s.level.moves)){if(!Array.isArray(p)||p.length!==2||!play(s,...p).valid)break}return s}
+export function readChallenge(raw){let number=challengeNumber(raw?.number),history=Array.isArray(raw?.history)?raw.history:[];return{active:raw?.active===true,number,history,completed:Math.max(0,Math.min(MAX_CHALLENGE,Math.trunc(Number(raw?.completed)||0))),best:Math.max(0,Math.trunc(Number(raw?.best)||0))}}

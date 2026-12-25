@@ -1,3 +1,4 @@
+import{generatedDeal,hasDeals}from'../_patience-replay/deals.mjs';
 import{A,btn,clone,opp}from'./common.mjs';
 export const suits=['C','D','H','S'],rank=c=>Number(c?.slice(1))||0,suit=c=>c?.[0]||'',red=c=>['D','H'].includes(suit(c)),cardText=c=>c?({1:'A',11:'J',12:'Q',13:'K'}[rank(c)]??rank(c))+({C:'♣',D:'♦',H:'♥',S:'♠'}[suit(c)]??''):'';
 const base=(mode,ex={})=>({mode,turn:1,winner:0,ply:0,...ex}),deck=(rs=Array.from({length:13},(_,i)=>i+1))=>suits.flatMap(s=>rs.map(r=>s+r)),shuffle=(a,seed)=>{a=[...a];let n=seed>>>0;for(let i=a.length-1;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0;let j=n%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},deal=(d,n)=>{let h=[[],[],[]];for(let i=0;i<n;i++)for(let p=1;p<=2;p++)h[p].push(d.shift());return h},hi=c=>rank(c)===1?14:rank(c);
@@ -9,6 +10,7 @@ function cassDeal(s){if(s.stock.length)for(let i=0;i<4;i++)for(let p=1;p<=2&&s.s
 function gRefill(s){if(!s.stock.length&&s.waste.length>1){let t=s.waste.pop();s.stock=shuffle(s.waste,s.ply*53);s.waste=[t]}}
 const mv=c=>rank(c)===13?0:rank(c)>10?10:rank(c),gRank=c=>rank(c)<=10?rank(c)-1:-1;
 export function initCard(mode,l=0,seed=20261225){
+ if(hasDeals(mode)&&l>=3)return generatedDeal(mode,l,legalCard,stepCard);
 if(mode==='knockout'){let s=base(mode,{round:7,seed:seed+l,score:[0,0,0]});kDeal(s);return s}
 if(mode==='cassino'){let d=shuffle(deck(),seed+l),s=base(mode,{stock:d,table:d.splice(0,4).map(tableItem),hands:[[],[],[]],captured:[[],[],[]],sweeps:[0,0,0],score:[0,0,0],last:0});cassDeal(s);return s}
 if(mode==='garbage'){let d=shuffle(deck(),seed+l),cards=deal(d,10);return base(mode,{cards,shown:[[],Array(10).fill(false),Array(10).fill(false)],stock:d,waste:[d.shift()],phase:'draw',held:null})}
@@ -42,7 +44,7 @@ function labyrinth(s){let a=[];for(let x of avail(s,true)){let su=suit(x.c);if(r
 export function legalCard(s){if(s.winner)return[];return({knockout,cassino,garbage,memory,dial:patience,simon,labyrinth,seasons:patience})[s.mode](s)}
 function take(s,x){if(x.wi)return s.waste.pop();return s.cols[x.ci].splice(x.i,1)[0]}
 function trickWin(t,tr){let l=suit(t[0].c),v=c=>(suit(c)===tr?100:suit(c)===l?50:0)+hi(c);return v(t[1].c)>v(t[0].c)?t[1].p:t[0].p}
-export function stepCard(old,a){a=legalCard(old).find(x=>x.id===a.id);if(!a)return null;let s=clone(old),p=s.turn,q=opp(p);s.ply++;
+export function stepCard(old,a){a=legalCard(old).find(x=>x.id===a.id);if(!a)return null;let s=clone(old),p=s.turn,q=opp(p);s.ply++;if(Array.isArray(old.witness))s.route=!!old.route&&old.witness[old.ply]===a.id;
 switch(s.mode){
 case'knockout':{let c=s.hands[p].splice(a.i,1)[0];s.trick.push({p,c});if(s.trick.length===1){s.turn=q;break}let win=trickWin(s.trick,suit(s.trump));s.tricks[win]++;s.trick=[];s.turn=win;if(!s.hands[1].length&&!s.hands[2].length){s.score[1]+=s.tricks[1];s.score[2]+=s.tricks[2];if(!s.tricks[1]||!s.tricks[2])s.winner=s.tricks[1]?1:2;else{s.round--;kDeal(s)}}break}
 case'cassino':{let c=s.hands[p].splice(a.i,1)[0];if(a.kind==='lay')s.table.push(tableItem(c));else{let cards=a.ids.flatMap(i=>s.table[i].cards);s.table=s.table.filter((_,i)=>!a.ids.includes(i));if(a.kind==='build')s.table.push({cards:[c,...cards],value:a.target,owner:p,build:true});else{s.captured[p].push(c,...cards);s.last=p;if(!s.table.length&&(s.stock.length||s.hands[1].length||s.hands[2].length))s.sweeps[p]++}}s.turn=q;if(!s.hands[1].length&&!s.hands[2].length){if(s.stock.length)cassDeal(s);else finishCass(s)}break}

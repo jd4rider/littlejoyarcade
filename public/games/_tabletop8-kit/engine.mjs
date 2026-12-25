@@ -1,4 +1,5 @@
-import{initChess,legalChess,stepChess,chessBot,chessScore}from'./chess.mjs';import{boardModes,initBoard,legalBoard,stepBoard,boardScore}from'./board.mjs';import{initCard,legalCard,stepCard,cardScore,rank,suit}from'./cards.mjs';
+import{DEAL_COUNT,hasDeals,routeHint}from'../_patience-replay/deals.mjs';
+import{initChess,legalChess,stepChess,chessBot,chessScore}from'./chess.mjs';import{boardModes,initBoard,legalBoard,stepBoard,boardScore}from'./board.mjs';import{initCard,legalCard,stepCard,cardScore,rank,suit}from'./cards.mjs?v=2';
 const chess=s=>['shogi','xiangqi'].includes(s.mode),bm=s=>boardModes.includes(s.mode);
 export const initial=(g,l=0,seed=20261225)=>chess(g)?initChess(g.mode):bm(g)?initBoard(g.mode,l,seed):initCard(g.mode,l,seed),legal=s=>chess(s)?legalChess(s):bm(s)?legalBoard(s):legalCard(s),step=(s,a)=>chess(s)?stepChess(s,a):bm(s)?stepBoard(s,a):stepCard(s,a);
 const hi=c=>rank(c)===1?14:rank(c);
@@ -9,5 +10,5 @@ export function bot(s){if(chess(s))return chessBot(s);let a=legal(s);if(!a.lengt
  if(s.mode==='forecast'){if(s.phase==='bid'){let n=s.hands[p].filter(c=>hi(c)>=12||suit(c)===suit(s.trump)).length;return a.find(x=>x.i===Math.min(5,n))||a[0]}let h=s.hands[p],v=c=>hi(c)+(suit(c)===suit(s.trump)?20:0),want=s.tricks[p]<s.bids[p];return [...a].sort((x,y)=>want?v(h[y.i])-v(h[x.i]):v(h[x.i])-v(h[y.i]))[0]}
  if(s.mode==='lgame'&&a.some(x=>x.kind==='place'))a=a.filter(x=>x.kind==='place');
  let best=-Infinity,pick=a[0];for(let i=0;i<a.length;i++){let x=a[i],n=step(s,x);if(!n)continue;let v=bm(s)?boardScore(n,p):cardScore(n,p);if(s.mode==='dara'&&n.phase==='capture')v+=2;if(s.mode==='turkish'&&x.cap)v+=3;if(s.mode==='lgame'&&x.kind==='end')v-=.01;v+=(((Math.imul(i+11,1103515245)^Math.imul(s.ply+1,12345))>>>0)%101)/10000;if(v>best){best=v;pick=x}}return pick}
-export function hintMove(s){let a=legal(s);if(s.mode==='nestor')return a.find(x=>x.kind==='pair')||null;return a.find(x=>x.kind==='up')??a.find(x=>x.kind==='down')??a.find(x=>['draw','recycle','deal','rotate'].includes(x.kind))??a[0]??null}
-export function load(storage,g){try{let v=JSON.parse(storage.getItem('lja:'+g.id+':v1'));if(v?.state?.mode!==g.mode||![1,2].includes(v.state.turn)||!Number.isInteger(v.level)||v.level<0||v.level>2||!Number.isFinite(v.state.ply))return null;legal(v.state);return v}catch{return null}}
+export function hintMove(s){let witness=routeHint(s,legal);if(witness)return witness;let a=legal(s);if(s.mode==='nestor')return a.find(x=>x.kind==='pair')||null;return a.find(x=>x.kind==='up')??a.find(x=>x.kind==='down')??a.find(x=>['draw','recycle','deal','rotate'].includes(x.kind))??a[0]??null}
+export function load(storage,g){try{let v=JSON.parse(storage.getItem('lja:'+g.id+':v1'));if(v?.state?.mode!==g.mode||![1,2].includes(v.state.turn)||!Number.isInteger(v.level)||v.level<0||v.level>=(hasDeals(g.mode)?DEAL_COUNT:3)||!Number.isFinite(v.state.ply))return null;legal(v.state);return v}catch{return null}}

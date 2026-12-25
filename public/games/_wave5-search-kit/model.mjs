@@ -60,7 +60,7 @@ export function apply(g,l,previous,a){
           // A required word (including its reverse) never counts as a bonus.
           const rev=[...str].reverse().join(''),target=l.targets.some(t=>t.word===str||t.word===rev);
           if(target)return reject(s,'Already found that target.');
-          const known=bonusSets[l.name],word=known?.has(str)?str:known?.has(rev)?rev:null;
+          const known=l.practiceBonus?new Set(l.practiceBonus):bonusSets[l.name],word=known?.has(str)?str:known?.has(rev)?rev:null;
           if(word){
             if(s.bonusFound.includes(word))return reject(s,word+' already earned its bonus.');
             s.bonusFound.push(word);s.moves++;

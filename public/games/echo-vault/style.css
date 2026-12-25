@@ -3,3 +3,5 @@
    implicit body grid track on wide screens. */
 body{display:flex;align-items:center;justify-content:center}
 main{height:min(100dvh,820px);min-height:0;max-height:100%;flex:none}
+
+#switch-mode{margin-left:4px;font-size:11px;padding:5px 8px;min-height:34px;background:#203348}

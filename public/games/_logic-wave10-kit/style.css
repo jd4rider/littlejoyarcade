@@ -12,3 +12,4 @@ header{display:flex;align-items:center;gap:6px;flex:none}.brand{flex:1;min-width
 .controls .cell.sample{max-width:170px;text-align:center;white-space:normal}
 .cell.room{border:2px solid var(--cell-color,#91b3aa);font-size:calc(var(--tile)*.38)}.cell.room.filled{box-shadow:inset 0 0 0 2px #f6edc88a}
 .grid .cell.long-label{font-size:calc(var(--tile)*.33);letter-spacing:-.025em}
+#challenge-mode{border-color:var(--accent);color:#e9efdb;white-space:nowrap}

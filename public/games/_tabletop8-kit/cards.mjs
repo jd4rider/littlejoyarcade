@@ -1,3 +1,4 @@
+import{generatedDeal,hasDeals}from'../_patience-replay/deals.mjs';
 import {A,clone,opp} from './chess.mjs';
 export const suits=['C','D','H','S'],rank=c=>Number(c?.slice(1).split('#')[0])||0,suit=c=>c?.[0]||'',red=c=>['D','H'].includes(suit(c)),cardText=c=>c?({1:'A',11:'J',12:'Q',13:'K'}[rank(c)]??rank(c))+({C:'♣',D:'♦',H:'♥',S:'♠'}[suit(c)]??''):'';
 const btn=(kind,label,ex={})=>A(kind,null,null,{label,...ex}),base=(mode,ex={})=>({mode,turn:1,winner:0,ply:0,...ex}),deck=(rs=Array.from({length:13},(_,i)=>i+1))=>suits.flatMap(s=>rs.map(r=>s+r)),shuffle=(a,seed)=>{a=[...a];let n=seed>>>0;for(let i=a.length-1;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0;let j=n%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -6,6 +7,7 @@ const mini=[1,2,3,4,5,6],sr=[1,10,13,12,11],sv=c=>({1:5,10:4,13:3,12:2,11:1}[ran
 export const cardModes=['sixtysix','president','rummy','forecast','aceskings','bristol','nestor','crescent'];
 function forecastDeal(s){let d=shuffle(deck(),s.seed+s.round*97);s.hands=deal(d,5);s.trump=d.shift();s.trick=[];s.tricks=[0,0,0];s.bids=[null,null,null];s.phase='bid';s.turn=s.round%2?2:1}
 export function initCard(mode,level=0,seed=20261225){
+ if(hasDeals(mode)&&level>=3)return generatedDeal(mode,level,legalCard,stepCard);
  if(mode==='sixtysix'){let d=shuffle(deck(sr),seed+level),h=deal(d,5);return base(mode,{stock:d,hands:h,trump:d.at(-1),trick:[],score:[0,0,0],pending:[0,0,0],won:[0,0,0],married:[[],[],[]]})}
  if(mode==='president'){let d=shuffle(deck(mini),seed+level);return base(mode,{hands:deal(d,12),lead:null})}
  if(mode==='rummy'){let d=shuffle(deck(),seed+level),h=deal(d,7);return base(mode,{hands:h,stock:d,waste:[d.shift()],melds:[],phase:'draw'})}
@@ -31,7 +33,7 @@ function crescent(s){let a=[];for(let x of available(s)){let r=rank(x.c),su=suit
 export function legalCard(s){if(s.winner)return[];return({sixtysix,president,rummy,forecast,aceskings,bristol,nestor,crescent})[s.mode](s)}
 function take(s,x){if(x.wi)return s.waste.pop();if(x.wj!==undefined)return s.wastes[x.wj].pop();if(x.ri!==undefined){let c=s.reserve[x.ri];s.reserve[x.ri]=null;return c}return s.cols[x.ci].pop()}
 function trickWinner(trick,trump,value){let lead=suit(trick[0].c),v=c=>(suit(c)===trump?100:suit(c)===lead?50:0)+value(c);return v(trick[1].c)>v(trick[0].c)?trick[1].p:trick[0].p}
-export function stepCard(old,a){a=legalCard(old).find(x=>x.id===a.id);if(!a)return null;let s=clone(old),p=s.turn,q=opp(p);s.ply++;
+export function stepCard(old,a){a=legalCard(old).find(x=>x.id===a.id);if(!a)return null;let s=clone(old),p=s.turn,q=opp(p);s.ply++;if(Array.isArray(old.witness))s.route=!!old.route&&old.witness[old.ply]===a.id;
  switch(s.mode){
  case'sixtysix':{let c=s.hands[p].splice(a.i,1)[0];if(a.kind==='marry'){let su=suit(c),n=su===suit(s.trump)?40:20;s.married[p].push(su);if(s.won[p])s.score[p]+=n;else s.pending[p]+=n;if(s.score[p]>=66){s.winner=p;break}}s.trick.push({p,c});if(s.trick.length===1){s.turn=q;break}let win=trickWinner(s.trick,suit(s.trump),sv);s.score[win]+=s.trick.reduce((n,x)=>n+sp(x.c),0)+s.pending[win];s.pending[win]=0;s.won[win]++;s.trick=[];if(s.score[win]>=66){s.winner=win;break}if(s.stock.length){s.hands[win].push(s.stock.shift());s.hands[opp(win)].push(s.stock.shift())}else if(!s.hands[1].length&&!s.hands[2].length)s.winner=win;s.turn=win;break}
  case'president':if(a.kind==='pass'){s.lead=null;s.turn=q;break}s.hands[p]=s.hands[p].filter((_,i)=>!a.take.includes(i));s.lead={count:a.take.length,value:a.value,rank:a.value===14?'A':a.value};if(!s.hands[p].length)s.winner=p;else s.turn=q;break;

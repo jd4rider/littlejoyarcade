@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#332b48"><meta name="description" content="Give every cat a quiet square in a cozy, untimed logic puzzle. One cat per room, row, and column, with space between every pair.">
-<link rel="icon" href="../../favicon.svg"><link rel="canonical" href="https://littlejoyarcade.site/games/catnap-logic/"><link rel="stylesheet" href="./style.css?v=1.1.0"><title>Catnap Logic | Little Joy Arcade</title></head>
+<link rel="icon" href="../../favicon.svg"><link rel="canonical" href="https://littlejoyarcade.site/games/catnap-logic/"><link rel="stylesheet" href="./style.css?v=1.3.0"><title>Catnap Logic | Little Joy Arcade</title></head>
 <body><main>
 <header><svg class="mascot" viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="12" fill="#f0bca4"/><path d="M10 23V11l8 7h6l8-7v12c0 7-5 11-11 11s-11-4-11-11" fill="#fdf1db" stroke="#493550" stroke-width="2" stroke-linejoin="round"/><path d="M14 24q2 2 4 0m6 0q2 2 4 0m-9 3 2 2 2-2" fill="none" stroke="#493550" stroke-width="1.5" stroke-linecap="round"/></svg>
 <div class="heading"><p>LITTLE JOY ARCADE</p><h1>Catnap Logic</h1></div><button id="rules" type="button" aria-expanded="false">Rules</button></header>
@@ -19,4 +19,5 @@
 <p>Give every row, column, and patterned room exactly one cat. Cats need an empty buffer around them: no touching, even at a corner.</p>
 <p>Tap once to toggle an × mark. Drag across cells to mark a whole row or column; existing cats stay safe. Double-tap a square to place or lift a cat. × marks are just notes. On keyboard, use arrows to move, X or Enter/Space to mark ×, and C to place or lift a cat.</p>
 <button type="button" id="close">Back to puzzle</button></div>
-</main><script type="module" src="./game.mjs?v=1.1.0&fx=1"></script></body></html>
+<dialog id="challengeDialog" class="challenge-dialog"><form><h2>More quiet corners</h2><p>1,500 unique puzzles across six grid sizes, each checked to have exactly one solution. Choose any challenge.</p><label>Grid size <select id="challengeSize"><option value="5">5×5 · Cozy</option><option value="6">6×6 · Gentle</option><option value="7">7×7 · Steady</option><option value="8">8×8 · Tricky</option><option value="9">9×9 · Expert</option><option value="10">10×10 · Grand</option></select></label><label>Challenge (1–250) <input type="number" inputmode="numeric" id="challengeId" min="1" max="250" required></label><div class="challenge-buttons"><button type="button" id="challengeCancel">Back</button><button type="submit" id="challengeGo">Play challenge</button></div></form></dialog>
+</main><script type="module" src="./game.mjs?v=1.3.0&fx=1"></script></body></html>

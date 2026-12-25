@@ -2,8 +2,9 @@ import {createEffects} from '../_effects/effects.mjs?fx=1';
 const effects=createEffects({host:document.querySelector('header')});
 import {CAT,CROSS,analyze,solve} from './engine.mjs'
 import {campaign,daily} from './levels.mjs'
+import {CHALLENGE_SIZES,CHALLENGE_COUNT,challenge} from './challenges.mjs?v=1.3.0'
 const $=id=>document.getElementById(id)
-const ui=Object.fromEntries('rules pick count daily grid status undo hint reset explain close'.split(' ').map(id=>[id,$(id)]))
+const ui=Object.fromEntries('rules pick count daily grid status undo hint reset explain close challengeDialog challengeSize challengeId challengeGo challengeCancel'.split(' ').map(id=>[id,$(id)]))
 const key='lja:catnap-logic:v1'
 const catSvg='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffecd1" stroke="#4c3350" stroke-width="1.8" stroke-linejoin="round" d="M5 16V6l7 6h8l7-6v10c0 7-4.4 10-11 10S5 23 5 16Z"/><path fill="#e8a39b" d="M7 14V9l4 4zm18 0V9l-4 4z"/><path fill="none" stroke="#503753" stroke-width="1.25" stroke-linecap="round" d="M10 18q1.3 1.8 3 0m6 0q1.7 1.8 3 0m-7 2 1 1.5 1-1.5"/><path fill="none" stroke="#503753" stroke-width=".75" stroke-linecap="round" d="m8 20-3-1m3 3-3 1m19-3 3-1m-3 3 3 1"/></svg>'
 const crossSvg='<span class="cross" aria-hidden="true">×</span>'
@@ -12,20 +13,25 @@ let saved={maps:{}}
 try{const s=JSON.parse(localStorage.getItem(key)||'{}');if(s?.maps&&typeof s.maps==='object')saved=s}catch{}
 let index=Number.isInteger(saved.index)?Math.max(0,Math.min(campaign.length-1,saved.index)):0
 const roomNames=['peach dots','honey diagonals','fern stripes','sky stripes','violet diagonals','rose rings','lime checks','tangerine spots','jade diamonds','coral stitches']
+let challengeMode=saved.mode==='challenge', challengeSize=CHALLENGE_SIZES.includes(saved.challengeSize)?saved.challengeSize:5, challengeId=Number.isInteger(saved.challengeId)?Math.max(1,Math.min(CHALLENGE_COUNT,saved.challengeId)):1
 let dailyMode=false, b, grid, marks, undo=[], focused=0, highlight=-1, message='', full, gesture=null, lastTap=null
-const boardKey=()=>dailyMode?'daily:'+b.key:'puzzle:'+index
+const boardKey=()=>dailyMode?'daily:'+b.key:challengeMode?'challenge:'+b.key:'puzzle:'+index
+function selectCurrent(){
+ const opt=ui.pick.querySelector('option[value=challenge-current]');opt.hidden=!challengeMode;opt.textContent=challengeSize+'×'+challengeSize+' #'+challengeId;
+ ui.pick.value=challengeMode?'challenge-current':String(index)
+}
 function persist(){
- saved.index=index
+ saved.index=index;saved.mode=challengeMode?'challenge':'campaign';saved.challengeSize=challengeSize;saved.challengeId=challengeId
  saved.maps[boardKey()]=marks.slice()
  for(const k of Object.keys(saved.maps).filter(k=>k.startsWith('daily:')).sort().slice(0,-50))delete saved.maps[k]
  try{localStorage.setItem(key,JSON.stringify(saved))}catch{}
 }
 function load(reset=false,reFocus=false){
  lastTap=null;gesture=null
- b=dailyMode?daily():campaign[index]
+ b=dailyMode?daily():challengeMode?challenge(challengeSize,challengeId):campaign[index]
  const a=reset?null:saved.maps[boardKey()]
  marks=Array.from({length:b.n*b.n},(_,i)=>a?.[i]===CAT?CAT:a?.[i]===CROSS?CROSS:0)
- ui.grid.style.setProperty('--n',b.n);ui.pick.value=index
+ ui.grid.style.setProperty('--n',b.n);selectCurrent()
  ui.pick.disabled=dailyMode
  ui.daily.setAttribute('aria-pressed',String(dailyMode));ui.daily.textContent=dailyMode?'Puzzles':'Daily'
  grid=marks.map((_,i)=>{
@@ -36,7 +42,7 @@ function load(reset=false,reFocus=false){
  })
  ui.grid.replaceChildren(...grid)
  undo=[];focused=0;highlight=-1
- message=dailyMode?'Daily Catnap · '+b.key:''
+ message=dailyMode?'Daily Catnap · '+b.key:challengeMode?'Challenge '+challengeId+' / '+CHALLENGE_COUNT+' · '+challengeSize+'×'+challengeSize:''
  draw();persist()
  if(reFocus)grid[focused].focus({preventScroll:true})
 }
@@ -135,7 +141,7 @@ ui.grid.addEventListener('dblclick',e=>e.preventDefault())
 ui.undo.addEventListener('click',()=>{lastTap=null;if(undo.length){marks=undo.pop();highlight=-1;message='Last move undone.';draw();persist()}})
 ui.reset.addEventListener('click',()=>{
  lastTap=null
- if(full.won){if(dailyMode)dailyMode=false;else index=(index+1)%campaign.length;load(false,true)}
+ if(full.won){if(dailyMode)dailyMode=false;else if(challengeMode){if(challengeId===CHALLENGE_COUNT){challengeSize=CHALLENGE_SIZES[(CHALLENGE_SIZES.indexOf(challengeSize)+1)%CHALLENGE_SIZES.length];challengeId=1}else challengeId++}else index=(index+1)%campaign.length;load(false,true)}
  else if(marks.some(Boolean)){
   undo.push(marks.slice());marks=marks.map(()=>0);highlight=-1;message='Grid cleared. Undo is still available.';draw();persist()
  }
@@ -165,7 +171,15 @@ window.addEventListener('keydown',e=>{
 })
 ui.daily.addEventListener('click',()=>{dailyMode=!dailyMode;load()})
 campaign.forEach((x,i)=>ui.pick.add(new Option(`${i+1}. ${x.name} (${x.n}×${x.n})`,i)))
-ui.pick.addEventListener('change',()=>{index=+ui.pick.value;dailyMode=false;load()})
+const currentOption=new Option('Challenge','challenge-current');currentOption.hidden=true;ui.pick.add(currentOption)
+ui.pick.add(new Option('✨ Browse 1,500 challenges…','browse'))
+function browse(){ui.challengeSize.value=String(challengeSize);ui.challengeId.value=String(challengeId);ui.challengeDialog.showModal()}
+function closeChallenge(){ui.challengeDialog.close();selectCurrent()}
+ui.pick.addEventListener('change',()=>{if(ui.pick.value==='browse'||ui.pick.value==='challenge-current'){browse();return}index=+ui.pick.value;challengeMode=false;dailyMode=false;load()})
+ui.challengeCancel.addEventListener('click',closeChallenge)
+ui.challengeDialog.addEventListener('cancel',e=>{e.preventDefault();closeChallenge()})
+ui.challengeDialog.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!ui.challengeId.reportValidity())return;challengeSize=+ui.challengeSize.value;challengeId=+ui.challengeId.value;challengeMode=true;dailyMode=false;closeChallenge();load()})
+
 function rules(show){lastTap=null;ui.explain.hidden=!show;ui.rules.setAttribute('aria-expanded',String(show));if(show)ui.close.focus();else ui.rules.focus()}
 ui.rules.addEventListener('click',()=>rules(ui.explain.hidden));ui.close.addEventListener('click',()=>rules(false))
 ui.explain.addEventListener('keydown',e=>{if(e.key==='Escape')rules(false)})

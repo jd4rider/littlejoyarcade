@@ -1,23 +1,32 @@
-import {LEVELS,STEP,FLOOR,PLAYER_W,PLAYER_H,KEY,readSave,create,advance} from './engine.mjs?v=1';
+import {LEVELS,STEP,FLOOR,PLAYER_W,PLAYER_H,KEY,readSave,create,advance,ROUTE_LIMIT,ROUTE_KEY,readRoutes} from './engine.mjs?v=2';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const $=id=>document.getElementById(id),canvas=$('screen'),ctx=canvas.getContext('2d',{alpha:false}),fx=createEffects({host:document.querySelector('header')});
 let save=readSave(null);try{save=readSave(JSON.parse(localStorage.getItem(KEY)))}catch{}
-let selected=0,s=create(0),mode='menu',cam=0,W=320,H=224,scale=1,offsetY=0,last=0,accum=0;
+let routes=readRoutes(null);try{routes=readRoutes(JSON.parse(localStorage.getItem(ROUTE_KEY)))}catch{}
+let routeMode=false,selected=0,s=create(0),mode='menu',cam=0,W=320,H=224,scale=1,offsetY=0,last=0,accum=0;
 const actions=['left','right','jump','pulse'],touches=new Map(),keys=new Set(),buttons=[...document.querySelectorAll('[data-action]')];
 const keymap={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'jump',' ':'jump',w:'jump',W:'jump',x:'pulse',X:'pulse'};
 const states=()=>Object.fromEntries(actions.map(a=>[a,keys.has(a)||[...touches.values()].includes(a)]));
 function clear(){keys.clear();touches.clear();for(const b of buttons)b.classList.remove('active')}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch{}}
-function start(i=selected){selected=i;s=create(i);mode='live';cam=0;last=accum=0;clear();$('overlay').hidden=true;$('pause').textContent='II';$('pause').setAttribute('aria-label','Pause game');canvas.focus({preventScroll:true});hud()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));localStorage.setItem(ROUTE_KEY,JSON.stringify(routes))}catch{}}
+function start(i=selected,route=routeMode?routes.route:0){selected=i;routeMode=!!route;s=create(i,route);mode='live';cam=0;last=accum=0;clear();$('overlay').hidden=true;$('pause').textContent='II';$('pause').setAttribute('aria-label','Pause game');canvas.focus({preventScroll:true});hud()}
 function panel(state){mode=state;clear();last=accum=0;$('overlay').hidden=false;$('levels').replaceChildren();$('secondary').hidden=state==='menu';$('secondary').textContent='Level select';
- if(state==='menu'){s=create(selected);cam=0;$('title').textContent='Go, Rocket!';$('eyebrow').textContent='A POCKET ADVENTURE';$('message').textContent='Three colorful worlds, fast hops and a bubble-powered rabbit.';$('primary').textContent='Start adventure';LEVELS.forEach((l,i)=>{let b=document.createElement('button');b.textContent=['1 Coast','2 Canopy','3 Works'][i]+(i>=save.unlocked?' 🔒':'');b.disabled=i>=save.unlocked;b.setAttribute('aria-pressed',String(i===selected));b.onclick=()=>{selected=i;panel('menu')};$('levels').append(b)})}
+ if(state==='menu'){
+  s=create(selected,routeMode?routes.route:0);cam=0;
+  $('title').textContent=routeMode?'Wild routes':'Go, Rocket!';
+  $('eyebrow').textContent=routeMode?'SEEDED CHALLENGES':'A POCKET ADVENTURE';
+  $('message').textContent=routeMode?'Route '+routes.route+' / '+ROUTE_LIMIT.toLocaleString()+' · '+routes.cleared+' cleared · Best '+routes.record:'Three colorful worlds, or 10,000 new wild routes.';
+  $('primary').textContent=routeMode?'Run route '+routes.route:'Start adventure';
+  LEVELS.forEach((l,i)=>{let b=document.createElement('button');b.textContent=['1 Coast','2 Canopy','3 Works'][i]+(i>=save.unlocked?' 🔒':'');b.disabled=i>=save.unlocked;b.setAttribute('aria-pressed',String(i===selected&&!routeMode));b.onclick=()=>{routeMode=false;selected=i;panel('menu')};$('levels').append(b)});
+  let b=document.createElement('button');b.textContent='Routes';b.setAttribute('aria-pressed',String(routeMode));b.onclick=()=>{routeMode=true;panel('menu')};$('levels').append(b);
+ }
  else if(state==='paused'){$('title').textContent='Taking a breather';$('eyebrow').textContent='PAUSED';$('message').textContent='Your adventure is safe.';$('primary').textContent='Resume'}
- else if(state==='lost'){$('title').textContent='Try again, Rocket!';$('eyebrow').textContent='OUT OF HEARTS';$('message').textContent='You scored '+s.score+' points. Find the lantern to earn a heart.';$('primary').textContent='Retry world'}
- else {$('title').textContent=s.level===2?'Rally complete!':'World cleared!';$('eyebrow').textContent='✦ GREAT RUN ✦';$('message').textContent=s.score+' points · '+s.crystals.filter(c=>c.got).length+'/'+s.crystals.length+' crystals · Personal best '+save.best[s.level];$('primary').textContent=s.level===2?'Play again':'Next world'}
+ else if(state==='lost'){$('title').textContent='Try again, Rocket!';$('eyebrow').textContent='OUT OF HEARTS';$('message').textContent='You scored '+s.score+' points. Find the lantern to earn a heart.';$('primary').textContent=s.route?'Retry route':'Retry world'}
+ else {$('title').textContent=s.route?'Route cleared!':s.level===2?'Rally complete!':'World cleared!';$('eyebrow').textContent='✦ GREAT RUN ✦';$('message').textContent=s.score+' points · '+s.crystals.filter(c=>c.got).length+'/'+s.crystals.length+' crystals · Personal best '+(s.route?routes.record:save.best[s.level]);$('primary').textContent=s.route?(s.route===ROUTE_LIMIT?'Replay route':'Next route'):s.level===2?'Play again':'Next world'}
  $('pause').textContent='›';$('pause').setAttribute('aria-label','Resume game');hud();
 }
 function resume(){if(mode!=='paused')return;mode='live';last=accum=0;$('overlay').hidden=true;$('pause').textContent='II';$('pause').setAttribute('aria-label','Pause game');canvas.focus({preventScroll:true})}
-$('primary').onclick=()=>{if(mode==='paused')resume();else if(mode==='won')start(s.level===2?0:s.level+1);else start(selected)};
+$('primary').onclick=()=>{if(mode==='paused')resume();else if(mode==='won'){if(s.route){routes.route=Math.min(ROUTE_LIMIT,s.route+1);persist();start(0,routes.route)}else start(s.level===2?0:s.level+1,0)}else if(mode==='lost'&&s.route)start(0,s.route);else start(selected)};
 $('secondary').onclick=()=>panel('menu');$('pause').onclick=()=>mode==='live'?panel('paused'):mode==='paused'?resume():null;
 $('help').onclick=()=>{if(mode==='live')panel('paused');$('helpbox').showModal()};
 const gear=document.querySelector('lja-effects')?.shadowRoot?.querySelector('button');gear?.addEventListener('click',()=>{if(mode==='live')panel('paused')});
@@ -45,7 +54,7 @@ function draw(){
   // The main action remains in a wide world view, rather than an oversized crop.
   ctx.beginPath();ctx.moveTo(0,224);for(let i=-1;i<Math.ceil(w/100)+2;i++){const x=i*100-(cam*.09)%100;ctx.lineTo(x,112);ctx.quadraticCurveTo(x+50,top+55+(i%2)*15,x+100,112)}ctx.lineTo(w,224);ctx.closePath();ctx.fillStyle='#f5f5df36';ctx.fill();
   const mx=20,mw=w-40,my=top+Math.min(85,-top*.53);
-  box(mx,my-14,mw,50,'#183c5260',9);ctx.fillStyle='#ffffff';ctx.textAlign='left';ctx.font='700 8.5px system-ui';ctx.fillText('WORLD '+(s.level+1)+'  •  '+l.name.toUpperCase(),mx+8,my-2);
+  box(mx,my-14,mw,50,'#183c5260',9);ctx.fillStyle='#ffffff';ctx.textAlign='left';ctx.font='700 8.5px system-ui';ctx.fillText(s.route?'WILD ROUTE '+s.route:'WORLD '+(s.level+1)+'  •  '+l.name.toUpperCase(),mx+8,my-2);
   const trackX=mx+8,trackW=mw-16;box(trackX,my+8,trackW,5,'#203b607a',2);
   for(const b of l.solids.filter(b=>b.h>20))box(trackX+b.x/l.len*trackW,my+8,b.w/l.len*trackW,5,'#b8e8be',2);
   diamond(trackX+l.checkpoint/l.len*trackW,my+10,4,s.checkpointLit?'#fff8bc':'#d4edeb');diamond(trackX+l.exit/l.len*trackW,my+10,4,'#ffda92');oval(trackX+p.x/l.len*trackW,my+10,4.5,4.5,'#fff');
@@ -68,6 +77,6 @@ function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(2,devicePi
 new ResizeObserver(resize).observe(canvas);
 function tick(now){if(mode==='live'){let delta=last?Math.min(.062,(now-last)/1000):0;accum+=delta;let state=states();while(accum>=STEP&&s.status==='live'){advance(s,STEP,state);accum-=STEP;for(const e of s.events){let kind=e.type==='win'?'complete':e.type==='hurt'?'blocked':e.type==='collect'||e.type==='stun'||e.type==='checkpoint'?'match':'select';if(e.type!=='pulse')fx.emit(kind,{x:(e.x-cam)*scale/(devicePixelRatio||1),y:(e.y*scale+offsetY)/(devicePixelRatio||1)},{particles:kind!=='select'})}}
  let target=Math.max(0,Math.min(s.l.len-W/scale,s.player.x-W/scale*.34));cam+=(target-cam)*Math.min(1,delta*10);for(let b of buttons)b.classList.toggle('active',!!state[b.dataset.action]);hud();
- if(s.status!=='live'){save.best[s.level]=Math.max(save.best[s.level],s.score);if(s.status==='won')save.unlocked=Math.max(save.unlocked,Math.min(3,s.level+2));persist();panel(s.status)}
+ if(s.status!=='live'){if(s.route){routes.record=Math.max(routes.record,s.score);if(s.status==='won'){routes.cleared=Math.max(routes.cleared,s.route);routes.route=Math.min(ROUTE_LIMIT,s.route+1)}}else{save.best[s.level]=Math.max(save.best[s.level],s.score);if(s.status==='won')save.unlocked=Math.max(save.unlocked,Math.min(3,s.level+2))}persist();panel(s.status)}
  last=now}else last=0;draw();requestAnimationFrame(tick)}
 panel('menu');requestAnimationFrame(tick);

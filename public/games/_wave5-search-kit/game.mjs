@@ -1,9 +1,10 @@
 import {byId} from './data.mjs?v=1.2.0';
-import {answerActions,apply,createState,replay,restore,stencilPath,stringFor,traceModes,isFern,BONUS_POINTS} from './model.mjs?v=1.2.0';
+import {answerActions,apply,createState,replay,restore,stencilPath,stringFor,traceModes,isFern,BONUS_POINTS} from './model.mjs?v=1.3.0';
+import {practiceBoard,MAX_SEED,normalizeSeed} from './practice.mjs?v=1.3.0';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const g=byId[document.body.dataset.game],mode=g.mode,key='lja:'+g.id+':v1',fern=isFern(g);
 document.documentElement.style.setProperty('--accent',g.colors[0]);document.documentElement.style.setProperty('--bg',g.colors[1]);
-document.body.innerHTML='<main><header><span class="mark"></span><h1></h1><button id="help" aria-label="How to play">?</button></header><div class="nav"><label>Board <select id="level" aria-label="Puzzle board"></select></label><span id="bonus-score" class="done-count" hidden></span><span class="done-count" id="done"></span></div><div class="summary" id="summary"></div><div id="clue"></div><div class="stage"><div id="board" aria-label="Game board"></div><div class="path-line" id="path" aria-live="polite"></div></div><div class="toolbar"><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button><button id="rotate" hidden>Rotate</button><button id="check" class="primary" hidden>Check</button><button id="next" class="primary" hidden>Next</button><button id="restart">Restart</button></div><div id="status" role="status" aria-live="polite"></div></main><dialog id="dialog"><h2>How to play</h2><p id="rules"></p><p>Touch or tap the tiles, or focus and press Enter. Your board saves automatically on this device. Undo any move and use the gear to switch off sound or particles.</p><form method="dialog"><button>Close</button></form></dialog>';
+document.body.innerHTML='<main><header><span class="mark"></span><h1></h1><button id="help" aria-label="How to play">?</button></header><div class="nav"><label><span id="board-label">Board</span><select id="level" aria-label="Puzzle board"></select><input id="replay-seed" type="number" min="1" max="1000000" step="1" aria-label="Replay board number" inputmode="numeric" hidden></label><button id="replay-toggle" aria-pressed="false">Replay</button><span id="bonus-score" class="done-count" hidden></span><span class="done-count" id="done"></span></div><div class="summary" id="summary"></div><div id="clue"></div><div class="stage"><div id="board" aria-label="Game board"></div><div class="path-line" id="path" aria-live="polite"></div></div><div class="toolbar"><button id="undo">Undo</button><button id="clear">Clear</button><button id="hint">Hint</button><button id="rotate" hidden>Rotate</button><button id="check" class="primary" hidden>Check</button><button id="next" class="primary" hidden>Next</button><button id="restart">Restart</button></div><div id="status" role="status" aria-live="polite"></div></main><dialog id="dialog"><h2>How to play</h2><p id="rules"></p><p>Touch or tap the tiles, or focus and press Enter. Your board saves automatically on this device. Undo any move and use the gear to switch off sound or particles. Replay opens a separate set of seeded boards: enter a board number (1–1,000,000), solve it, or move to the next. Original boards and their saves remain separate.</p><form method="dialog"><button>Close</button></form></dialog>';
 const $=s=>document.querySelector(s), board=$('#board'),status=$('#status'),clue=$('#clue'),path=$('#path'),sel=$('#level');
 $('header .mark').textContent=g.emoji;$('h1').textContent=g.name;$('#summary').textContent=g.tagline;$('#rules').textContent=g.rules+(fern?' Extra dictionary words of 3+ letters earn +10 points each, once per board. Keep finding them even after finishing the target list.':'');
 if(fern)$('#summary').textContent='Find all target words · +10 points per extra word';
@@ -14,9 +15,46 @@ const fx=createEffects({host:$('header')});
 let raw;try{raw=localStorage.getItem(key)}catch{}let session=restore(g,raw),idx=session.level,l=g.levels[idx],s=session.state,actions=session.actions,done=session.done,hintCells=[],hintAction=null,transient='';
 let activePointer=null;
 let rounds=session.rounds,bonusScores=fern?g.levels.map((level,i)=>replay(g,level,rounds[i]).bonusFound.length*BONUS_POINTS):[];
-function save(){if(fern){rounds[idx]=actions;bonusScores[idx]=s.bonusFound.length*BONUS_POINTS}try{localStorage.setItem(key,JSON.stringify({level:idx,actions,done,...(fern?{rounds}: {})}))}catch{}}
-function commit(a,target=null){const next=apply(g,l,s,a);if(!next)return false;actions.push(a);s=next;hintCells=[];hintAction=null;transient='';if(s.won&&!done.includes(idx))done.push(idx);save();render();if(s.effect!=='select'||a.kind==='cell'&&s.path.length===1)fx.emit(s.effect,target||board,{particles:s.effect!=='select'});return true}
+const replayKey=key+':replay:v1',seedInput=$('#replay-seed'),toggle=$('#replay-toggle');
+const loadJSON=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
+const storeJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const replayMeta=loadJSON(replayKey,{seed:1,active:false,completed:{},bonuses:{},total:0});
+if(!replayMeta.completed||typeof replayMeta.completed!=='object')replayMeta.completed={};
+if(!replayMeta.bonuses||typeof replayMeta.bonuses!=='object')replayMeta.bonuses={};
+let practice=false,seed=normalizeSeed(replayMeta.seed);
+function save(){
+ if(practice){
+   if(s.won)replayMeta.completed[seed]=true;
+   if(fern)replayMeta.bonuses[seed]=s.bonusFound.length*BONUS_POINTS;
+   replayMeta.seed=seed;replayMeta.active=true;
+   storeJSON(replayKey+':'+seed,{actions});
+   storeJSON(replayKey,replayMeta);
+   return;
+ }
+ if(fern){rounds[idx]=actions;bonusScores[idx]=s.bonusFound.length*BONUS_POINTS}
+ storeJSON(key,{level:idx,actions,done,...(fern?{rounds}:{})})
+}
+function commit(a,target=null){const next=apply(g,l,s,a);if(!next)return false;actions.push(a);s=next;hintCells=[];hintAction=null;transient='';if(!practice&&s.won&&!done.includes(idx))done.push(idx);save();render();if(s.effect!=='select'||a.kind==='cell'&&s.path.length===1)fx.emit(s.effect,target||board,{particles:s.effect!=='select'});return true}
 function init(i,reset=false){idx=i;l=g.levels[i];actions=fern&&!reset?rounds[i].slice():[];s=actions.length?replay(g,l,actions):createState(l);hintCells=[];hintAction=null;transient='';save();render()}
+function practiceInit(n,reset=false){
+ seed=normalizeSeed(n);l=practiceBoard(g,seed);
+ const saved=loadJSON(replayKey+':'+seed,{actions:[]});
+ actions=!reset&&Array.isArray(saved.actions)?saved.actions.slice(0,4000).filter(a=>a&&typeof a.kind==='string'):[];
+ s=actions.length?replay(g,l,actions):createState(l);
+ hintCells=[];hintAction=null;transient='';save();render()
+}
+function switchPractice(){
+ if(!practice){save();practice=true;practiceInit(seed)}
+ else {
+   save();practice=false;replayMeta.active=false;storeJSON(replayKey,replayMeta);
+   let old;try{old=localStorage.getItem(key)}catch{}
+   let q=restore(g,old);idx=q.level;l=g.levels[idx];s=q.state;actions=q.actions;done=q.done;rounds=q.rounds;
+   hintCells=[];hintAction=null;transient='';render()
+ }
+}
+toggle.onclick=switchPractice;
+seedInput.onchange=()=>{if(practice)practiceInit(seedInput.value)};
+seedInput.onkeydown=e=>{if(e.key==='Enter'&&practice){practiceInit(seedInput.value);seedInput.blur()}};
 function btn(label,kind,i){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.kind=kind;b.dataset.index=i===undefined?'':String(i);if(kind==='cell')b.dataset.i=String(i);return b}
 function chip(text,cls=''){const span=document.createElement('span');span.className='chip '+cls;span.textContent=text;return span}
 function simpleText(str){const node=document.createElement('strong');node.className='target';node.textContent=str;clue.append(node)}
@@ -71,7 +109,10 @@ function buildRacks(){
 function fit(){const grid=$('#grid');if(!grid)return;const w=+grid.dataset.cols,h=+grid.dataset.rows,sz=Math.max(8,Math.floor(Math.min(50,(board.clientWidth-(w-1)*2-3)/w,(board.clientHeight-(h-1)*2-3)/h)));board.style.setProperty('--cell',sz+'px')}
 new ResizeObserver(fit).observe(board);
 function render(){
- sel.value=String(idx);$('#done').textContent=done.length+'/'+g.levels.length+' boards';const bonus=$('#bonus-score');bonus.hidden=!fern;if(fern){const total=bonusScores.reduce((a,b)=>a+b,0);bonus.textContent='✦ '+total+' pts';bonus.setAttribute('aria-label','Total bonus points: '+total);bonus.title='This board: '+bonusScores[idx]+' bonus points'}clue.replaceChildren();path.textContent='';
+ sel.hidden=practice;seedInput.hidden=!practice;toggle.textContent=practice?'Original':'Replay';toggle.setAttribute('aria-pressed',String(practice));$('#board-label').textContent=practice?'Replay':'Board';sel.value=String(idx);if(practice)seedInput.value=String(seed);
+ $('#summary').textContent=practice?l.name+(fern?' · +10 per extra word':''):fern?'Find all target words · +10 points per extra word':g.tagline;
+ $('#done').textContent=practice?Object.keys(replayMeta.completed).length+' cleared':done.length+'/'+g.levels.length+' boards';
+ const bonus=$('#bonus-score');bonus.hidden=!fern;if(fern){const total=practice?Object.values(replayMeta.bonuses).reduce((a,b)=>a+(Number(b)||0),0):bonusScores.reduce((a,b)=>a+b,0);bonus.textContent='✦ '+total+' pts';bonus.setAttribute('aria-label','Total bonus points: '+total);bonus.title='This board: '+(practice?s.bonusFound.length*BONUS_POINTS:bonusScores[idx])+' bonus points'}clue.replaceChildren();path.textContent='';
  if(traceModes.has(mode)){
    if(mode==='boggle'){simpleText('Find '+l.goal+' unique words · '+s.found.length+' found');for(let j of s.found)clue.append(chip(l.targets[j].word,'found'))}
    else for(let i=0;i<l.targets.length;i++){const t=l.targets[i];clue.append(chip(mode==='compass'&&s.found.includes(i)?t.word:t.label,s.found.includes(i)?'found':s.half===i?'pending':''))}
@@ -87,7 +128,7 @@ function render(){
  $('#check').hidden=!traceModes.has(mode)&&!['beacon','sieve','stencil'].includes(mode)||s.won&&!fern;
  $('#rotate').hidden=mode!=='stencil'||s.won;
  $('#clear').hidden=!traceModes.has(mode)&&!['beacon','sieve','stencil','swap','rails','chunks'].includes(mode)||s.won&&!fern;
- $('#next').hidden=!s.won||idx===g.levels.length-1;
+ $('#next').hidden=!s.won||(practice?seed===MAX_SEED:idx===g.levels.length-1);
  $('#undo').disabled=!actions.length;
  $('#hint').disabled=s.won;
  status.textContent=transient||currentText();status.className=s.won?'win':s.effect==='blocked'?'error':'';
@@ -118,7 +159,7 @@ board.addEventListener('pointerup',e=>{
 board.addEventListener('pointercancel',e=>{if(activePointer?.id===e.pointerId){activePointer=null;commit({kind:'clear'})}});
 $('#level').onchange=()=>init(+sel.value);
 $('#undo').onclick=()=>{if(!actions.length)return;actions.pop();s=replay(g,l,actions);hintCells=[];hintAction=null;transient='Last move undone.';save();render()};
-$('#restart').onclick=()=>init(idx,true);$('#next').onclick=()=>init(Math.min(idx+1,g.levels.length-1));
+$('#restart').onclick=()=>practice?practiceInit(seed,true):init(idx,true);$('#next').onclick=()=>practice?practiceInit(Math.min(seed+1,MAX_SEED)):init(Math.min(idx+1,g.levels.length-1));
 $('#clear').onclick=()=>commit({kind:'clear'});$('#check').onclick=()=>commit({kind:'check'});$('#rotate').onclick=()=>commit({kind:'rotate'});
 $('#help').onclick=()=>$('#dialog').showModal();
 $('#hint').onclick=()=>{
@@ -137,4 +178,4 @@ $('#hint').onclick=()=>{
  }
  render()
 };
-render();
+if(replayMeta.active){practice=true;practiceInit(seed)}else render();
