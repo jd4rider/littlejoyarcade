@@ -77,6 +77,17 @@ export default function Home() {
             </Link>
             <button type="button" onClick={surprise} className="btn btn-ghost px-4 py-3 text-sm">🎲 Surprise me</button>
           </div>
+          <nav aria-label="Quick game categories" className="flex flex-wrap gap-2">
+            {([
+              ['Action', '⚡ Action'],
+              ['Adventure', '🧭 Adventure'],
+              ['Learning', '🌱 Learning'],
+            ] as const).map(([category, label]) => (
+              <Link key={category} to={`/games?category=${encodeURIComponent(category)}`} className="pill hover:bg-white/10 text-white/80">
+                {label}
+              </Link>
+            ))}
+          </nav>
           <form onSubmit={e => { e.preventDefault(); navigate(query.trim() ? `/games?q=${encodeURIComponent(query.trim())}` : '/games') }} className="flex max-w-lg items-center gap-2">
             <label className="sr-only" htmlFor="home-game-search">Find a game</label>
             <input id="home-game-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Find mahjong, golf, Sudoku…" className="min-w-0 flex-1 rounded-full border border-white/15 bg-ink-900/60 px-4 py-3 text-sm text-cream placeholder:text-white/35 focus:border-joy-amber/60 focus:outline-none" />

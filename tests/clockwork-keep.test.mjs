@@ -1,0 +1,15 @@
+import {describe,it,expect} from 'vitest';
+import {LEVELS,createState,step,readProgress,writeProgress,saveKey,movingAt,guardAt,inAlcove} from '../public/games/clockwork-keep/engine.mjs';
+import {route} from './clockwork-keep-routes.mjs';
+describe('Clockwork Keep - fixed-step adventure',()=>{
+ for(let i=0;i<LEVELS.length;i++)it('all keys and escape gate reachable in '+LEVELS[i].name,()=>{const r=route(i);expect(r.state.status).toBe('won');expect(r.state.keys.every(Boolean)).toBe(true);expect(r.events.filter(e=>e==='key')).toHaveLength(LEVELS[i].keys.length);expect(r.events.lastIndexOf('won')).toBeGreaterThan(r.events.lastIndexOf('key'));expect(r.state.alert).toBeLessThan(100)});
+ it('cannot exit without collecting every key',()=>{const s=createState(0);s.x=LEVELS[0].exit.x;s.y=LEVELS[0].exit.y;step(s);expect(s.status).toBe('playing')});
+ it('walking straight into a pit fails without violence',()=>{const s=createState(1);for(let t=0;t<240&&s.status==='playing';t++)step(s,{right:true});expect(s.status).toBe('lost')});
+ it('guards trip the alarm when the player waits in their view',()=>{const s=createState(0);s.x=378;for(let i=0;i<800&&s.status==='playing';i++)step(s,{});expect(s.status).toBe('alarm');expect(s.alert).toBe(100)});
+ it('marked alcoves actually conceal and clear the alert',()=>{const s=createState(3);s.x=350;s.alert=75;expect(inAlcove(s)).toBe(true);for(let i=0;i<200;i++)step(s,{hide:true});expect(s.hidden).toBe(true);expect(s.alert).toBe(0);expect(s.status).toBe('playing')});
+ it('jump is edge-triggered and carries the player above the floor',()=>{const s=createState(0);step(s,{jump:true});const y=s.y;expect(y).toBeLessThan(156);expect(s.grounded).toBe(false);for(let i=0;i<90;i++)step(s,{jump:true});expect(s.y).toBe(156);expect(s.grounded).toBe(true)});
+ it('vertical lift and moving bridge have stable boarding windows and real movement',()=>{for(const l of [LEVELS[1],LEVELS[3]]){const m=l.moving[0],a=movingAt(m,0),b=movingAt(m,m.dwell-1),c=movingAt(m,m.period/2);expect(a).toEqual(b);expect(c[m.axis]).not.toBe(a[m.axis]);expect(movingAt(m,m.period)).toEqual(a)}});
+ it('guard reverses at patrol limits',()=>{const g=LEVELS[0].guards[0];let a=guardAt(g,0),b=guardAt(g,(g.hi-g.lo)/g.speed);expect(a.facing).not.toBe(b.facing);expect(a.x).toBeGreaterThanOrEqual(g.lo);expect(b.x).toBeLessThanOrEqual(g.hi)});
+ it('stage failure freezes simulation until restart',()=>{const s=createState(0);s.status='alarm';let tick=s.tick;expect(step(s,{right:true})).toEqual([]);expect(s.tick).toBe(tick)});
+ it('save data persists unlocked stages and best times, and clamps corrupt unlocks',()=>{let mem=new Map();let storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};expect(readProgress(storage)).toEqual({unlocked:1,best:{}});writeProgress(storage,{unlocked:3,best:{0:6.5}});expect(readProgress(storage)).toEqual({unlocked:3,best:{0:6.5}});mem.set(saveKey,JSON.stringify({unlocked:999,best:null}));expect(readProgress(storage)).toEqual({unlocked:4,best:{}})});
+});
