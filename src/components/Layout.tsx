@@ -24,7 +24,7 @@ function Logo() {
 const YEAR = new Date().getFullYear()
 
 const navLink = ({ isActive }: { isActive: boolean }) =>
-  `rounded-full px-3 py-1.5 text-sm font-medium transition ${
+  `whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition ${
     isActive ? 'bg-white/12 text-cream' : 'text-white/60 hover:bg-white/5 hover:text-cream'
   }`
 
@@ -142,6 +142,7 @@ export default function Layout() {
               </li>
               <li><a href="./discover/" className="hover:text-cream">Browser game catalogue</a></li>
               <li><a href="./blog/" className="hover:text-cream">Devlog</a></li>
+              <li><a href="./about/" className="hover:text-cream">About Little Joy Arcade</a></li>
               <li>
                 <NavLink to="/dashboard" className="hover:text-cream">
                   My arcade
@@ -158,19 +159,13 @@ export default function Layout() {
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-white/40">The fine print</h2>
             <ul className="space-y-2 text-sm text-white/65">
               <li>
-                <NavLink to="/privacy" className="hover:text-cream">
-                  Privacy
-                </NavLink>
+                <a href="./privacy/" className="hover:text-cream">Privacy</a>
               </li>
               <li>
-                <NavLink to="/terms" className="hover:text-cream">
-                  Terms
-                </NavLink>
+                <a href="./terms/" className="hover:text-cream">Terms</a>
               </li>
               <li>
-                <NavLink to="/support" className="hover:text-cream">
-                  Support
-                </NavLink>
+                <a href="./support/" className="hover:text-cream">Support</a>
               </li>
             </ul>
           </div>

@@ -14,7 +14,7 @@
       area = 'devlog'
       route = path
     } else if (/^\/discover(?:\/[a-z0-9-]+)?\/$/.test(path)) {
-      area = path === '/discover/' ? 'arcade' : 'game'
+      area = path === '/discover/' || path === '/discover/start-here/' ? 'arcade' : 'game'
       route = path
     } else if (path === '/' || path === '/index.html') {
       route = hashRoute || '#/'
