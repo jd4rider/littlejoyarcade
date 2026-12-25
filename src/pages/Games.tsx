@@ -46,7 +46,7 @@ export default function Games() {
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-joy-amber/85">The shelf</p>
         <h1 className="text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">All games</h1>
         <p className="mt-2 max-w-2xl text-white/60">
-          {GAMES.length} games, free in the browser. Find a favorite without ad breaks from the Arcade portal.
+          {GAMES.length.toLocaleString('en-US')} games, free in the browser. Find a favorite without ad breaks from the Arcade portal.
         </p>
       </header>
 
@@ -98,7 +98,7 @@ export default function Games() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
           <p className="text-sm text-white/50" role="status">
-            {results.length} game{results.length === 1 ? '' : 's'}
+            {results.length.toLocaleString('en-US')} game{results.length === 1 ? '' : 's'}
           </p>
           <label className="flex items-center gap-2 text-sm text-white/50">
             Sort

@@ -97,6 +97,3638 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "petal-penalties",
+    "name": "Petal Penalties",
+    "tagline": "Aim the penalty kick away from the moving goalkeeper.",
+    "description": "Choose the kick lane, then select a low drive or high chip. Kick while power is in the gold band, predicting the keeper’s movement during the ball’s flight. Score ten clean penalties.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/petal-penalties/",
+    "siteUrl": "https://littlejoyarcade.site/games/petal-penalties/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/petal-penalties",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d8e4a2",
+      "to": "#31495d",
+      "emoji": "⚽"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Choose the kick lane, then select a low drive or high chip. Kick while power is in the gold band, predicting the keeper’s movement during the ball’s flight. Score ten clean penalties.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 10 goals before 64 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 10 goals",
+    "saveKey": "lja:petal-penalties:v1"
+  },
+  {
+    "id": "frisbee-fox",
+    "name": "Frisbee Fox",
+    "tagline": "Keep a spinning disc afloat through drifting hoops.",
+    "description": "Spin the flying disc to restore its lift, then raise or lower its nose to adjust altitude. High spin slows the fall; tilt changes climb. Reach the golden hoop while the disc still has spin.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/frisbee-fox/",
+    "siteUrl": "https://littlejoyarcade.site/games/frisbee-fox/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/frisbee-fox",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#ded2a4",
+      "to": "#31495d",
+      "emoji": "🥏"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Spin the flying disc to restore its lift, then raise or lower its nose to adjust altitude. High spin slows the fall; tilt changes climb. Reach the golden hoop while the disc still has spin.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 9 goals before 65 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 9 goals",
+    "saveKey": "lja:frisbee-fox:v1"
+  },
+  {
+    "id": "moss-minecart",
+    "name": "Moss Minecart",
+    "tagline": "Share the crossing safely between two independent carts.",
+    "description": "Two minecarts roll toward a common intersection. Switch the junction to admit one cart, then wait until it has left the intersection before switching to the other. A cart waiting too long or switching under a cart costs a heart.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/moss-minecart/",
+    "siteUrl": "https://littlejoyarcade.site/games/moss-minecart/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/moss-minecart",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b6c99b",
+      "to": "#31495d",
+      "emoji": "🚃"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Two minecarts roll toward a common intersection. Switch the junction to admit one cart, then wait until it has left the intersection before switching to the other. A cart waiting too long or switching under a cart costs a heart.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 16 goals before 60 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 16 goals",
+    "saveKey": "lja:moss-minecart:v1"
+  },
+  {
+    "id": "dune-tunneler",
+    "name": "Dune Tunneler",
+    "tagline": "Dig through loose sand and bring each fossil back to the surface.",
+    "description": "Arrow moves excavate the next sand square, making a fragile tunnel. Reinforce the current square with a support if its ceiling begins to crumble. Collect the gold fossil and climb back to the surface; do not stand in collapsing sand.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/dune-tunneler/",
+    "siteUrl": "https://littlejoyarcade.site/games/dune-tunneler/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/dune-tunneler",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#dfbf94",
+      "to": "#31495d",
+      "emoji": "🪨"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Arrow moves excavate the next sand square, making a fragile tunnel. Reinforce the current square with a support if its ceiling begins to crumble. Collect the gold fossil and climb back to the surface; do not stand in collapsing sand.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 7 goals before 75 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 7 goals",
+    "saveKey": "lja:dune-tunneler:v1"
+  },
+  {
+    "id": "bonsai-bender",
+    "name": "Bonsai Bender",
+    "tagline": "Bend the two linked branch joints to the marked tip.",
+    "description": "Adjust the lower and upper joint of a flexible bonsai branch. The second branch angle is relative to the first, so both affect the tip. Match the gold endpoint without bending both joints to extreme angles.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/bonsai-bender/",
+    "siteUrl": "https://littlejoyarcade.site/games/bonsai-bender/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/bonsai-bender",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b6d6a7",
+      "to": "#31495d",
+      "emoji": "🌿"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Adjust the lower and upper joint of a flexible bonsai branch. The second branch angle is relative to the first, so both affect the tip. Match the gold endpoint without bending both joints to extreme angles.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 10 goals before 66 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 10 goals",
+    "saveKey": "lja:bonsai-bender:v1"
+  },
+  {
+    "id": "lemon-lever-lift",
+    "name": "Lemon Lever Lift",
+    "tagline": "Shift the counterweight to lift a lemon basket smoothly.",
+    "description": "Move the sliding counterweight inward or outward. Its torque turns the spring-supported lever. Use the brake to damp motion and settle the basket at its target height. Too large an angle tips the lever.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/lemon-lever-lift/",
+    "siteUrl": "https://littlejoyarcade.site/games/lemon-lever-lift/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lemon-lever-lift",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e7d6a0",
+      "to": "#31495d",
+      "emoji": "🍋"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Move the sliding counterweight inward or outward. Its torque turns the spring-supported lever. Use the brake to damp motion and settle the basket at its target height. Too large an angle tips the lever.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 9 goals before 66 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 9 goals",
+    "saveKey": "lja:lemon-lever-lift:v1"
+  },
+  {
+    "id": "poppy-popcorn",
+    "name": "Poppy Popcorn",
+    "tagline": "Keep the popcorn hot while releasing excess steam.",
+    "description": "Toggle the heat and vent. Heat rises when the burner is on; the vent lowers steam pressure and cools the pot faster. Pop kernels in the gold heat range without scorching or building too much pressure.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/poppy-popcorn/",
+    "siteUrl": "https://littlejoyarcade.site/games/poppy-popcorn/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/poppy-popcorn",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#efd7a1",
+      "to": "#31495d",
+      "emoji": "🍿"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Toggle the heat and vent. Heat rises when the burner is on; the vent lowers steam pressure and cools the pot faster. Pop kernels in the gold heat range without scorching or building too much pressure.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 15 goals before 63 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 15 goals",
+    "saveKey": "lja:poppy-popcorn:v1"
+  },
+  {
+    "id": "pocket-car-wash",
+    "name": "Pocket Car Wash",
+    "tagline": "Soap and rinse dirty panels in two passes.",
+    "description": "Swipe or tap grime-covered car panels to apply soap. Let the bubbles dwell briefly, then swipe them again to rinse. Yellow soap is ready to rinse; blue soap is still soaking. Clean every panel before the timer ends.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/pocket-car-wash/",
+    "siteUrl": "https://littlejoyarcade.site/games/pocket-car-wash/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pocket-car-wash",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#bdd9ee",
+      "to": "#31495d",
+      "emoji": "🚙"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Swipe or tap grime-covered car panels to apply soap. Let the bubbles dwell briefly, then swipe them again to rinse. Yellow soap is ready to rinse; blue soap is still soaking. Clean every panel before the timer ends.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 8 goals before 72 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 8 goals",
+    "saveKey": "lja:pocket-car-wash:v1"
+  },
+  {
+    "id": "wind-chute",
+    "name": "Wind Chute",
+    "tagline": "Steer a parachute into the landing meadow.",
+    "description": "Open the canopy to slow down, then steer against the crosswind. Closing it briefly makes you descend faster. Reach the gold meadow with an open canopy and horizontal speed under control.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/wind-chute/",
+    "siteUrl": "https://littlejoyarcade.site/games/wind-chute/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/wind-chute",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c6d8ec",
+      "to": "#31495d",
+      "emoji": "🪂"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Open the canopy to slow down, then steer against the crosswind. Closing it briefly makes you descend faster. Reach the gold meadow with an open canopy and horizontal speed under control.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 8 goals before 69 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 8 goals",
+    "saveKey": "lja:wind-chute:v1"
+  },
+  {
+    "id": "glassblower-glow",
+    "name": "Glassblower Glow",
+    "tagline": "Shape a little glass globe evenly while it is warm.",
+    "description": "Heat softens glass. Blow while warm to expand the globe toward the target radius. Turning reduces unevenness; rest to cool and set it. Too much heat or size ruins the piece.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/glassblower-glow/",
+    "siteUrl": "https://littlejoyarcade.site/games/glassblower-glow/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/glassblower-glow",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e7b5d9",
+      "to": "#31495d",
+      "emoji": "🔮"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Heat softens glass. Blow while warm to expand the globe toward the target radius. Turning reduces unevenness; rest to cool and set it. Too much heat or size ruins the piece.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 8 goals before 70 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 8 goals",
+    "saveKey": "lja:glassblower-glow:v1"
+  },
+  {
+    "id": "wool-wind-up",
+    "name": "Wool Wind-Up",
+    "tagline": "Wind an even layer of yarn along the spool.",
+    "description": "Move the yarn guide left or right and toggle the winding motor. Yarn builds up beneath the guide while the motor runs, and tension rises. Pause to release tension. Fill all five spool sections to 60–80%.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/wool-wind-up/",
+    "siteUrl": "https://littlejoyarcade.site/games/wool-wind-up/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/wool-wind-up",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c6b4e9",
+      "to": "#31495d",
+      "emoji": "🧶"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Move the yarn guide left or right and toggle the winding motor. Yarn builds up beneath the guide while the motor runs, and tension rises. Pause to release tension. Fill all five spool sections to 60–80%.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 7 goals before 72 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 7 goals",
+    "saveKey": "lja:wool-wind-up:v1"
+  },
+  {
+    "id": "tidepool-ripple-ride",
+    "name": "Tidepool Ripple Ride",
+    "tagline": "Send traveling ripples to move a floating shell to its dock.",
+    "description": "Launch a wave from the left or right bank. It takes time to reach the shell, then pushes it in that direction. Opposite ripples slow the shell. Settle in the gold docking pool without washing onto either bank.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/tidepool-ripple-ride/",
+    "siteUrl": "https://littlejoyarcade.site/games/tidepool-ripple-ride/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/tidepool-ripple-ride",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a4d8dc",
+      "to": "#31495d",
+      "emoji": "🐚"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Launch a wave from the left or right bank. It takes time to reach the shell, then pushes it in that direction. Opposite ripples slow the shell. Settle in the gold docking pool without washing onto either bank.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 9 goals before 65 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 9 goals",
+    "saveKey": "lja:tidepool-ripple-ride:v1"
+  },
+  {
+    "id": "sticker-squeegee",
+    "name": "Sticker Squeegee",
+    "tagline": "Push trapped air bubbles to the sticker’s corner vents.",
+    "description": "Swipe from an air bubble through adjacent empty squares to a gold corner vent. You may also tap a bubble then neighboring squares. Bubbles cannot overlap. Clear three air bubbles from each sticker before it sets.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/sticker-squeegee/",
+    "siteUrl": "https://littlejoyarcade.site/games/sticker-squeegee/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sticker-squeegee",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#cfb9ec",
+      "to": "#31495d",
+      "emoji": "🏷"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Swipe from an air bubble through adjacent empty squares to a gold corner vent. You may also tap a bubble then neighboring squares. Bubbles cannot overlap. Clear three air bubbles from each sticker before it sets.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 8 goals before 70 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 8 goals",
+    "saveKey": "lja:sticker-squeegee:v1"
+  },
+  {
+    "id": "clockwork-switchboard",
+    "name": "Clockwork Switchboard",
+    "tagline": "Set logical switches to route the next light pulse.",
+    "description": "Toggle the three input switches. Output A uses the first two with AND, B uses the last two with OR, and C uses first and last with XOR. Match the three gold outputs before the next pulse arrives.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/clockwork-switchboard/",
+    "siteUrl": "https://littlejoyarcade.site/games/clockwork-switchboard/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/clockwork-switchboard",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#bed6ac",
+      "to": "#31495d",
+      "emoji": "🔌"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Toggle the three input switches. Output A uses the first two with AND, B uses the last two with OR, and C uses first and last with XOR. Match the three gold outputs before the next pulse arrives.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 12 goals before 62 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 12 goals",
+    "saveKey": "lja:clockwork-switchboard:v1"
+  },
+  {
+    "id": "lightstep-labyrinth",
+    "name": "Lightstep Labyrinth",
+    "tagline": "Remember the revealed maze and find the exit in the dark.",
+    "description": "The lantern reveals the maze briefly, then the walls disappear. Use arrows to move toward the gold exit from memory. You have two extra flashes per maze to reveal the walls again. A wall collision costs a heart.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/lightstep-labyrinth/",
+    "siteUrl": "https://littlejoyarcade.site/games/lightstep-labyrinth/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lightstep-labyrinth",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b5b9ed",
+      "to": "#31495d",
+      "emoji": "🔦"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "The lantern reveals the maze briefly, then the walls disappear. Use arrows to move toward the gold exit from memory. You have two extra flashes per maze to reveal the walls again. A wall collision costs a heart.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 9 goals before 72 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 9 goals",
+    "saveKey": "lja:lightstep-labyrinth:v1"
+  },
+  {
+    "id": "clocktower-tumbler",
+    "name": "Clocktower Tumbler",
+    "tagline": "Turn the heavy dial to its target notch and stop it.",
+    "description": "Nudge the heavy dial clockwise or counterclockwise. Its inertia keeps it moving, so use the brake to slow it. Lock only when the target notch is aligned and the dial has nearly stopped.",
+    "categories": [
+      "Arcade",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/clocktower-tumbler/",
+    "siteUrl": "https://littlejoyarcade.site/games/clocktower-tumbler/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/clocktower-tumbler",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e1c7a3",
+      "to": "#31495d",
+      "emoji": "🕰"
+    },
+    "highlights": [
+      "A distinct timed skill challenge",
+      "Independent optional sound and particle settings",
+      "Touch and keyboard, local high scores"
+    ],
+    "howToPlay": [
+      "Nudge the heavy dial clockwise or counterclockwise. Its inertia keeps it moving, so use the brake to slow it. Lock only when the target notch is aligned and the dial has nearly stopped.",
+      "Tap the onscreen controls or numbered squares; keyboard number/arrow keys also work. Pause with Escape.",
+      "Clear 11 goals before 71 seconds and keep at least one heart."
+    ],
+    "levels": "Timed skill round · 11 goals",
+    "saveKey": "lja:clocktower-tumbler:v1"
+  },
+  {
+    "id": "alder-worker-duel",
+    "name": "Alder Worker Duel",
+    "tagline": "Claim resource sites before the owl and build a balanced collection.",
+    "description": "Five days of shared worker placement. Choose one resource site and collect its shown yield. Owl then claims the highest remaining yield, with +1 priority for its least stocked resource; ties go left to right. Finish with at least two units of every resource and total resources at least the owl’s.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/alder-worker-duel/",
+    "siteUrl": "https://littlejoyarcade.site/games/alder-worker-duel/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/alder-worker-duel",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c3d69d",
+      "to": "#5a6e4f",
+      "emoji": "🦊"
+    },
+    "highlights": [
+      "Claim resource sites before the owl and build a balanced collection.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Five days of shared worker placement. Choose one resource site and collect its shown yield. Owl then claims the highest remaining yield, with +1 priority for its least stocked resource; ties go left to right. Finish with at least two units of every resource and total resources at least the owl’s.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:alder-worker-duel:v1"
+  },
+  {
+    "id": "hazelnut-shared-draft",
+    "name": "Hazelnut Shared Draft",
+    "tagline": "Draft a balanced woodland basket before the squirrel claims a card.",
+    "description": "Choose one card from a three-card market. Squirrel immediately takes a remaining card with the most of its preferred resource (ties left first). Both are replaced by the next deck cards. You have four drafts to reach two or more of every resource.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/hazelnut-shared-draft/",
+    "siteUrl": "https://littlejoyarcade.site/games/hazelnut-shared-draft/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/hazelnut-shared-draft",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e8c99a",
+      "to": "#6b5f4b",
+      "emoji": "🌰"
+    },
+    "highlights": [
+      "Draft a balanced woodland basket before the squirrel claims a card.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Choose one card from a three-card market. Squirrel immediately takes a remaining card with the most of its preferred resource (ties left first). Both are replaced by the next deck cards. You have four drafts to reach two or more of every resource.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:hazelnut-shared-draft:v1"
+  },
+  {
+    "id": "bramble-meadow-majorities",
+    "name": "Bramble Meadow Majorities",
+    "tagline": "Allocate six helpers to win weighted meadow majorities.",
+    "description": "Place one blue helper in a meadow every round. Red rival responds, preferring a move that creates a majority, then a tie, then higher value and fewer own helpers. At the end, each meadow scores its shown stars only for the side with more helpers. Tied meadows score zero. Beat the rival.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/bramble-meadow-majorities/",
+    "siteUrl": "https://littlejoyarcade.site/games/bramble-meadow-majorities/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/bramble-meadow-majorities",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#dbe1a5",
+      "to": "#63734e",
+      "emoji": "🌻"
+    },
+    "highlights": [
+      "Allocate six helpers to win weighted meadow majorities.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Place one blue helper in a meadow every round. Red rival responds, preferring a move that creates a majority, then a tie, then higher value and fewer own helpers. At the end, each meadow scores its shown stars only for the side with more helpers. Tied meadows score zero. Beat the rival.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:bramble-meadow-majorities:v1"
+  },
+  {
+    "id": "dove-borough-builder",
+    "name": "Dove Borough Builder",
+    "tagline": "Grow a tiny borough using spatially productive buildings.",
+    "description": "Place four buildings in the given order on empty squares. After every placement farms beside the pond make three food (otherwise one), shops beside forest make three wood (otherwise one), and each home consumes one food. End with the visible food and wood targets, without shortages.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/dove-borough-builder/",
+    "siteUrl": "https://littlejoyarcade.site/games/dove-borough-builder/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/dove-borough-builder",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c0d9ba",
+      "to": "#526858",
+      "emoji": "🏘️"
+    },
+    "highlights": [
+      "Grow a tiny borough using spatially productive buildings.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Place four buildings in the given order on empty squares. After every placement farms beside the pond make three food (otherwise one), shops beside forest make three wood (otherwise one), and each home consumes one food. End with the visible food and wood targets, without shortages.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:dove-borough-builder:v1"
+  },
+  {
+    "id": "pigeon-post-relay",
+    "name": "Pigeon Post Relay",
+    "tagline": "Dispatch two messengers with different speed and carrying capacity.",
+    "description": "Swift carries size-one parcels at two distance units/hour. Cart carries size-one or size-two at one distance unit/hour. Jobs show release, deadline, distance and size. Assign available jobs to free messengers, then advance one concurrent travel hour. Finish all jobs on time.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/pigeon-post-relay/",
+    "siteUrl": "https://littlejoyarcade.site/games/pigeon-post-relay/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pigeon-post-relay",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c1d7e8",
+      "to": "#586f80",
+      "emoji": "🕊️"
+    },
+    "highlights": [
+      "Dispatch two messengers with different speed and carrying capacity.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Swift carries size-one parcels at two distance units/hour. Cart carries size-one or size-two at one distance unit/hour. Jobs show release, deadline, distance and size. Assign available jobs to free messengers, then advance one concurrent travel hour. Finish all jobs on time.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:pigeon-post-relay:v1"
+  },
+  {
+    "id": "wren-survey-reserve",
+    "name": "Wren Survey Reserve",
+    "tagline": "Identify three nesting sites using only four wildlife counts.",
+    "description": "The hidden board has exactly three nests. Use up to four observation zones. Each zone lists numbered cells and reports how many nests lie inside. Deduce and mark exactly three cells, then submit your survey. The zone numbers use row-major cells 1–9.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/wren-survey-reserve/",
+    "siteUrl": "https://littlejoyarcade.site/games/wren-survey-reserve/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/wren-survey-reserve",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c4d8ab",
+      "to": "#647454",
+      "emoji": "🔭"
+    },
+    "highlights": [
+      "Identify three nesting sites using only four wildlife counts.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "The hidden board has exactly three nests. Use up to four observation zones. Each zone lists numbered cells and reports how many nests lie inside. Deduce and mark exactly three cells, then submit your survey. The zone numbers use row-major cells 1–9.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:wren-survey-reserve:v1"
+  },
+  {
+    "id": "mulberry-compost-cycle",
+    "name": "Mulberry Compost Cycle",
+    "tagline": "Mix and mature two or three abstract compost batches.",
+    "description": "Fictional process model, not composting advice. Each bin batch needs exactly two brown units and one green unit. Starting cure matures after two shifts. Empty mature bins into stock to free them. Each add, cure, empty or wait action advances every curing batch. Complete the requested output.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/mulberry-compost-cycle/",
+    "siteUrl": "https://littlejoyarcade.site/games/mulberry-compost-cycle/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/mulberry-compost-cycle",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c9d7a1",
+      "to": "#5d6e50",
+      "emoji": "🍂"
+    },
+    "highlights": [
+      "Mix and mature two or three abstract compost batches.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Fictional process model, not composting advice. Each bin batch needs exactly two brown units and one green unit. Starting cure matures after two shifts. Empty mature bins into stock to free them. Each add, cure, empty or wait action advances every curing batch. Complete the requested output.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:mulberry-compost-cycle:v1"
+  },
+  {
+    "id": "sunrise-solar-cooperative",
+    "name": "Sunrise Solar Cooperative",
+    "tagline": "Share energy between three households before each evening’s loads.",
+    "description": "Each day collects local solar energy into batteries (capacity five). Select a sending household and transfer two units to deliver one unit to another household. At most two transfers per day. Then pay mandatory house loads. Meet all three days without any battery becoming negative.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/sunrise-solar-cooperative/",
+    "siteUrl": "https://littlejoyarcade.site/games/sunrise-solar-cooperative/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sunrise-solar-cooperative",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f0d69b",
+      "to": "#6e6d4d",
+      "emoji": "☀️"
+    },
+    "highlights": [
+      "Share energy between three households before each evening’s loads.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Each day collects local solar energy into batteries (capacity five). Select a sending household and transfer two units to deliver one unit to another household. At most two transfers per day. Then pay mandatory house loads. Meet all three days without any battery becoming negative.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:sunrise-solar-cooperative:v1"
+  },
+  {
+    "id": "chestnut-habitat-corridor",
+    "name": "Chestnut Habitat Corridor",
+    "tagline": "Restore two separate habitat corridors between marked nests.",
+    "description": "Two green nests need a continuous green corridor and two violet nests need a continuous violet corridor. Mark empty restoration plots green or violet, or remove them. Connections are orthogonal and the two habitats cannot share a square. Connect both pairs within budget, with each connected habitat at least four squares including its nests.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/chestnut-habitat-corridor/",
+    "siteUrl": "https://littlejoyarcade.site/games/chestnut-habitat-corridor/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/chestnut-habitat-corridor",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b9d6a2",
+      "to": "#577054",
+      "emoji": "🌳"
+    },
+    "highlights": [
+      "Restore two separate habitat corridors between marked nests.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Two green nests need a continuous green corridor and two violet nests need a continuous violet corridor. Mark empty restoration plots green or violet, or remove them. Connections are orthogonal and the two habitats cannot share a square. Connect both pairs within budget, with each connected habitat at least four squares including its nests.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:chestnut-habitat-corridor:v1"
+  },
+  {
+    "id": "briar-resource-locks",
+    "name": "Briar Resource Locks",
+    "tagline": "Allocate shared workshop tools without deadlocking the jobs.",
+    "description": "Each active job already holds some wood and thread tools. It needs the remaining quantities shown before finishing. Grant one available tool to a selected job. A completed job releases all tools it holds. Some grant orders strand unfinished jobs with no free tools. Complete every job.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/briar-resource-locks/",
+    "siteUrl": "https://littlejoyarcade.site/games/briar-resource-locks/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/briar-resource-locks",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#decea5",
+      "to": "#676450",
+      "emoji": "🧰"
+    },
+    "highlights": [
+      "Allocate shared workshop tools without deadlocking the jobs.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Each active job already holds some wood and thread tools. It needs the remaining quantities shown before finishing. Grant one available tool to a selected job. A completed job releases all tools it holds. Some grant orders strand unfinished jobs with no free tools. Complete every job.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:briar-resource-locks:v1"
+  },
+  {
+    "id": "marigold-bench-layout",
+    "name": "Marigold Bench Layout",
+    "tagline": "Arrange four workshop stations to reduce material handling distance.",
+    "description": "Each pair of stations has a listed number of trips. A trip’s cost is the Manhattan distance between stations (row/column steps). Select two stations to swap positions in the 2×2 workshop. Reach the total weighted travel target.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/marigold-bench-layout/",
+    "siteUrl": "https://littlejoyarcade.site/games/marigold-bench-layout/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/marigold-bench-layout",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#dfc49d",
+      "to": "#6c6151",
+      "emoji": "🛠️"
+    },
+    "highlights": [
+      "Arrange four workshop stations to reduce material handling distance.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Each pair of stations has a listed number of trips. A trip’s cost is the Manhattan distance between stations (row/column steps). Select two stations to swap positions in the 2×2 workshop. Reach the total weighted travel target.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:marigold-bench-layout:v1"
+  },
+  {
+    "id": "hazel-trail-improvements",
+    "name": "Hazel Trail Improvements",
+    "tagline": "Choose two trail upgrades to shorten the community’s walks.",
+    "description": "Each trail lists travel cost and its improved cost. Select at most two upgrades. Travelers always take the shortest available route between their endpoints, possibly via other stops. Reach the total shortest-path cost target for all three trips.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/hazel-trail-improvements/",
+    "siteUrl": "https://littlejoyarcade.site/games/hazel-trail-improvements/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/hazel-trail-improvements",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c1d7a6",
+      "to": "#506e58",
+      "emoji": "🥾"
+    },
+    "highlights": [
+      "Choose two trail upgrades to shorten the community’s walks.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Each trail lists travel cost and its improved cost. Select at most two upgrades. Travelers always take the shortest available route between their endpoints, possibly via other stops. Reach the total shortest-path cost target for all three trips.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:hazel-trail-improvements:v1"
+  },
+  {
+    "id": "rainy-day-shelter-assignment",
+    "name": "Rainy Day Shelter Assignment",
+    "tagline": "Guide four groups into comfortable shelters with short walking distances.",
+    "description": "Each group has a size and three possible walking distances. Assign the whole group to one shelter with enough remaining space. Walking cost equals group size times its distance. Seat all groups and keep combined walking cost within the target.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/rainy-day-shelter-assignment/",
+    "siteUrl": "https://littlejoyarcade.site/games/rainy-day-shelter-assignment/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rainy-day-shelter-assignment",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b8d5e7",
+      "to": "#50667a",
+      "emoji": "☔"
+    },
+    "highlights": [
+      "Guide four groups into comfortable shelters with short walking distances.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Each group has a size and three possible walking distances. Assign the whole group to one shelter with enough remaining space. Walking cost equals group size times its distance. Seat all groups and keep combined walking cost within the target.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:rainy-day-shelter-assignment:v1"
+  },
+  {
+    "id": "golden-fair-adaptive-crew",
+    "name": "Golden Fair Adaptive Crew",
+    "tagline": "Hire a crew that adapts to three possible fairground forecasts.",
+    "description": "Permanent A/B helpers cost one fictional token; flexible helpers cost two. First hire within budget, then lock staffing. For each forecast, assign flexible helpers to A or B to meet both demand counts (unused helpers are allowed). Permanent hires stay fixed. All three forecasts must succeed.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/golden-fair-adaptive-crew/",
+    "siteUrl": "https://littlejoyarcade.site/games/golden-fair-adaptive-crew/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/golden-fair-adaptive-crew",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#ebcca3",
+      "to": "#74634b",
+      "emoji": "🎪"
+    },
+    "highlights": [
+      "Hire a crew that adapts to three possible fairground forecasts.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Permanent A/B helpers cost one fictional token; flexible helpers cost two. First hire within budget, then lock staffing. For each forecast, assign flexible helpers to A or B to meet both demand counts (unused helpers are allowed). Permanent hires stay fixed. All three forecasts must succeed.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:golden-fair-adaptive-crew:v1"
+  },
+  {
+    "id": "maple-parcel-consolidation",
+    "name": "Maple Parcel Consolidation",
+    "tagline": "Consolidate seven outgoing parcels into fewer well-timed trips.",
+    "description": "Each parcel has release day, destination A/B and due day. Choose a small trip (up to two parcels, one credit), a large trip (up to three, two credits), or wait. One departure per day, earliest due parcels for its destination ship first. Deliver all seven within the trip-credit budget.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/maple-parcel-consolidation/",
+    "siteUrl": "https://littlejoyarcade.site/games/maple-parcel-consolidation/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/maple-parcel-consolidation",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#ddc2a3",
+      "to": "#6c6052",
+      "emoji": "🚚"
+    },
+    "highlights": [
+      "Consolidate seven outgoing parcels into fewer well-timed trips.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Each parcel has release day, destination A/B and due day. Choose a small trip (up to two parcels, one credit), a large trip (up to three, two credits), or wait. One departure per day, earliest due parcels for its destination ship first. Deliver all seven within the trip-credit budget.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:maple-parcel-consolidation:v1"
+  },
+  {
+    "id": "tansy-research-grants",
+    "name": "Tansy Research Grants",
+    "tagline": "Fund a connected research tree to unlock three capability goals.",
+    "description": "Each fictional research node has token cost, prerequisite node(s) and three capability gains. Unlock only available nodes within the shared budget. Complete all three capability targets, choosing efficient downstream nodes. No financial transactions.",
+    "categories": [
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/tansy-research-grants/",
+    "siteUrl": "https://littlejoyarcade.site/games/tansy-research-grants/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/tansy-research-grants",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d8d0e4",
+      "to": "#675c76",
+      "emoji": "📚"
+    },
+    "highlights": [
+      "Fund a connected research tree to unlock three capability goals.",
+      "Three untimed authored challenges",
+      "Local resume and optional sound and particles"
+    ],
+    "howToPlay": [
+      "Each fictional research node has token cost, prerequisite node(s) and three capability gains. Unlock only available nodes within the shared budget. Complete all three capability targets, choosing efficient downstream nodes. No financial transactions.",
+      "Tap controls or use Tab/Enter. Retry any round."
+    ],
+    "levels": "Three rounds",
+    "saveKey": "lja:tansy-research-grants:v1"
+  },
+  {
+    "id": "hash-probe-harbor",
+    "name": "Hash Probe Harbor",
+    "tagline": "Resolve collisions using the next free hash slot.",
+    "description": "Build a toy open-addressed hash table with genuine cyclic linear probing.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/hash-probe-harbor/",
+    "siteUrl": "https://littlejoyarcade.site/games/hash-probe-harbor/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/hash-probe-harbor",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a5ccd1",
+      "to": "#4d6977",
+      "emoji": "⚓"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Home slot is the key modulo the table size (indices start at 0). If occupied, advance one slot at a time, wrapping around the end, until the first empty slot. Tap that slot to insert the key.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:hash-probe-harbor:v1"
+  },
+  {
+    "id": "bloom-filter-grove",
+    "name": "Bloom Filter Grove",
+    "tagline": "Classify queries using a two-hash bit filter.",
+    "description": "Explore genuine Bloom filter insertion, definite absence and possible false positives.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/bloom-filter-grove/",
+    "siteUrl": "https://littlejoyarcade.site/games/bloom-filter-grove/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/bloom-filter-grove",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b9d39c",
+      "to": "#4e6b76",
+      "emoji": "🌿"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "For each entry, mark positions h1 = key mod m and h2 = (3×key+1) mod m (indices start at 0). A query is definitely absent if either bit is clear; if both are set, it may be present. Mark the filter, then classify every query.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:bloom-filter-grove:v1"
+  },
+  {
+    "id": "recency-cache-cottage",
+    "name": "Recency Cache Cottage",
+    "tagline": "Evict only the least recently accessed cached page.",
+    "description": "Simulate a true least-recently-used cache through a sequence of toy requests.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/recency-cache-cottage/",
+    "siteUrl": "https://littlejoyarcade.site/games/recency-cache-cottage/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/recency-cache-cottage",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#dcc092",
+      "to": "#556c71",
+      "emoji": "🏡"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Tap a matching cached page on a hit. On a miss, tap an empty slot if available; otherwise evict the page with the oldest last-access number. Every access updates its timestamp.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:recency-cache-cottage:v1"
+  },
+  {
+    "id": "interval-window",
+    "name": "Interval Window",
+    "tagline": "Calculate exact bounds for uncertain input ranges.",
+    "description": "Solve interval arithmetic bounds using true endpoint extrema, including negative products.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/interval-window/",
+    "siteUrl": "https://littlejoyarcade.site/games/interval-window/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/interval-window",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b9c9dc",
+      "to": "#5c687c",
+      "emoji": "🪟"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Each input may be any number in its shown closed interval. Find the smallest and largest possible result of the indicated operation. For products, compare all four endpoint combinations.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:interval-window:v1"
+  },
+  {
+    "id": "xor-stripe-repair",
+    "name": "XOR Stripe Repair",
+    "tagline": "Recover an erased data stripe from column parity.",
+    "description": "Reconstruct a missing block using actual bitwise XOR erasure parity.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/xor-stripe-repair/",
+    "siteUrl": "https://littlejoyarcade.site/games/xor-stripe-repair/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/xor-stripe-repair",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a8c9c1",
+      "to": "#596680",
+      "emoji": "🩹"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "The saved parity row is the bitwise XOR of the three data rows. One row was erased. Toggle its bits until each column’s exclusive-OR (odd number of ones) equals the saved parity bit.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:xor-stripe-repair:v1"
+  },
+  {
+    "id": "sorting-network-studio",
+    "name": "Sorting Network Studio",
+    "tagline": "Build comparators that correctly sort every input pattern.",
+    "description": "Synthesize real small sorting networks with complete zero-one-principle validation.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/sorting-network-studio/",
+    "siteUrl": "https://littlejoyarcade.site/games/sorting-network-studio/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sorting-network-studio",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d1bdd9",
+      "to": "#526d7c",
+      "emoji": "🔀"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Each comparator orders two chosen lanes, smaller value first. Build a sequence within the gate budget. The zero-one principle certifies a network by testing every binary input pattern. All patterns must emerge sorted.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:sorting-network-studio:v1"
+  },
+  {
+    "id": "increasing-trail",
+    "name": "Increasing Trail",
+    "tagline": "Find the longest increasing subsequence in original order.",
+    "description": "Solve genuine longest-increasing-subsequence challenges with exact dynamic-programming optima.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/increasing-trail/",
+    "siteUrl": "https://littlejoyarcade.site/games/increasing-trail/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/increasing-trail",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b5d19c",
+      "to": "#486d75",
+      "emoji": "🌱"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Tap numbers from left to right, skipping any you wish. Each selected number must exceed the previous one. Find the longest possible strictly increasing subsequence; undo to change your route.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:increasing-trail:v1"
+  },
+  {
+    "id": "critical-bridge-watch",
+    "name": "Critical Bridge Watch",
+    "tagline": "Identify edges whose removal disconnects a graph.",
+    "description": "Find actual graph-theoretic bridges using connected-component tests.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/critical-bridge-watch/",
+    "siteUrl": "https://littlejoyarcade.site/games/critical-bridge-watch/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/critical-bridge-watch",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c3b995",
+      "to": "#536f76",
+      "emoji": "🌉"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Select an edge to inspect the graph if that edge is removed. If removal increases the number of connected components, mark it as a bridge. Identify every true bridge and no other edges.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:critical-bridge-watch:v1"
+  },
+  {
+    "id": "broadcast-center",
+    "name": "Broadcast Center",
+    "tagline": "Minimize the farthest hop distance in a network.",
+    "description": "Find minimax graph centers using real breadth-first shortest-path distances.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/broadcast-center/",
+    "siteUrl": "https://littlejoyarcade.site/games/broadcast-center/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/broadcast-center",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b1cbd9",
+      "to": "#4f6478",
+      "emoji": "📡"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Every edge takes one hop. Choose a starting vertex; its eccentricity is the largest shortest-path distance to another vertex. Find a vertex whose largest distance is as small as possible.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:broadcast-center:v1"
+  },
+  {
+    "id": "cycle-cut-studio",
+    "name": "Cycle Cut Studio",
+    "tagline": "Remove the fewest arrows to break every directed cycle.",
+    "description": "Find minimum feedback-edge sets using actual topological graph validation.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/cycle-cut-studio/",
+    "siteUrl": "https://littlejoyarcade.site/games/cycle-cut-studio/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cycle-cut-studio",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d8b5d0",
+      "to": "#536c76",
+      "emoji": "✂️"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Arrows point from prerequisites to dependents. A directed cycle cannot be completed. Toggle edges to remove them; make the graph acyclic using the smallest possible number of cuts.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:cycle-cut-studio:v1"
+  },
+  {
+    "id": "polynomial-product-tiles",
+    "name": "Polynomial Product Tiles",
+    "tagline": "Combine powers into exact product coefficients.",
+    "description": "Build coefficients using actual polynomial convolution.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/polynomial-product-tiles/",
+    "siteUrl": "https://littlejoyarcade.site/games/polynomial-product-tiles/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/polynomial-product-tiles",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c3c6e0",
+      "to": "#596a7a",
+      "emoji": "🔣"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Multiply each term of the first polynomial with each term of the second. Exponents add; combine products with the same resulting exponent. Select a coefficient slot and its numeric value.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:polynomial-product-tiles:v1"
+  },
+  {
+    "id": "complex-compass-plane",
+    "name": "Complex Compass Plane",
+    "tagline": "Rotate and scale a point by complex multiplication.",
+    "description": "Match target complex-plane points via actual complex multiplication.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/complex-compass-plane/",
+    "siteUrl": "https://littlejoyarcade.site/games/complex-compass-plane/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/complex-compass-plane",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b2cfd5",
+      "to": "#5d5e7c",
+      "emoji": "🧭"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "The initial complex number is a+bi. Choose the real and imaginary parts of the multiplier c+di. Products obey (ac−bd)+(ad+bc)i. Match the target point; multiplication combines rotation and scaling.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:complex-compass-plane:v1"
+  },
+  {
+    "id": "balanced-ternary",
+    "name": "Balanced Ternary",
+    "tagline": "Represent signed values with powers of three.",
+    "description": "Explore the balanced ternary positional numeral system using actual weighted signed digits.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/balanced-ternary/",
+    "siteUrl": "https://littlejoyarcade.site/games/balanced-ternary/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/balanced-ternary",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#dfc38e",
+      "to": "#5c6c72",
+      "emoji": "⚖️"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Each digit cycles 0, +1, −1. Its place value is a power of three, shown above. Add the signed place values to reach the target exactly. This is balanced ternary, not ordinary base three.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:balanced-ternary:v1"
+  },
+  {
+    "id": "eratosthenes-garden",
+    "name": "Eratosthenes Garden",
+    "tagline": "Cross out multiples to reveal all prime numbers.",
+    "description": "Carry out the actual sieve algorithm in three small number gardens.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/eratosthenes-garden/",
+    "siteUrl": "https://littlejoyarcade.site/games/eratosthenes-garden/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/eratosthenes-garden",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b3d19d",
+      "to": "#4c6f6e",
+      "emoji": "🌼"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "The current base prime is shown. Cross out every larger multiple not already crossed. Then advance to the next prime. Once bases through √n are processed, all remaining numbers are prime.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:eratosthenes-garden:v1"
+  },
+  {
+    "id": "triangulation-terrace",
+    "name": "Triangulation Terrace",
+    "tagline": "Triangulate convex shapes using the least total diagonal length.",
+    "description": "Solve optimal convex polygon triangulations with actual chord-crossing and geometric cost checks.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/triangulation-terrace/",
+    "siteUrl": "https://littlejoyarcade.site/games/triangulation-terrace/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/triangulation-terrace",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d9b791",
+      "to": "#576b7d",
+      "emoji": "🔺"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Select diagonals that never cross another selected diagonal. A convex n-gon needs n−3 diagonals for triangulation. Each diagonal costs its rounded geometric length; minimize the total shown.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:triangulation-terrace:v1"
+  },
+  {
+    "id": "markov-meadow",
+    "name": "Markov Meadow",
+    "tagline": "Transfer half-state probabilities to reach a target distribution.",
+    "description": "Choose sequences of true stochastic population transitions among three states.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/markov-meadow/",
+    "siteUrl": "https://littlejoyarcade.site/games/markov-meadow/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/markov-meadow",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a9c8b0",
+      "to": "#566c78",
+      "emoji": "🌾"
+    },
+    "highlights": [
+      "Three original solvable challenges",
+      "Touch controls, undo and local progression",
+      "Optional Arcade sound effects and particles"
+    ],
+    "howToPlay": [
+      "Each transition mode transfers half the current mass of its named state to the next state in the cycle A→B→C→A. Other mass stays put. Choose the sequence of transitions to exactly match the target distribution.",
+      "Solve each of the three challenges; reset or undo anytime."
+    ],
+    "levels": "3 puzzles",
+    "saveKey": "lja:markov-meadow:v1"
+  },
+  {
+    "id": "twin-push-gardens",
+    "name": "Twin Push Gardens",
+    "tagline": "One move sets the direction for the other board.",
+    "description": "Compact two-board linked-push strategy inspired by Shobu. Move a stone passively one or two spaces on one board; repeat the same direction and distance aggressively on the other, pushing at most one opponent. Clear a rival board to win.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/twin-push-gardens/",
+    "siteUrl": "https://littlejoyarcade.site/games/twin-push-gardens/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/twin-push-gardens",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8ba28d",
+      "to": "#23372e",
+      "emoji": "◩"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose a passive move that has a matching aggressive move. Then repeat its direction and distance on the other board. Pushing a rival off is allowed only in the aggressive step.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:twin-push-gardens:v1"
+  },
+  {
+    "id": "ruby-shove-court",
+    "name": "Ruby Shove Court",
+    "tagline": "Shove neutral rubies out of the marble court.",
+    "description": "Compact neutral-marble pushing strategy inspired by Kuba. Push a continuous straight row from an accessible own marble. Rival stones or neutral rubies can fall off; never eject your own. Capture five rubies or immobilize the rival.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/ruby-shove-court/",
+    "siteUrl": "https://littlejoyarcade.site/games/ruby-shove-court/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/ruby-shove-court",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b7807f",
+      "to": "#23372e",
+      "emoji": "🔴"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Tap an own marble with space behind it, then a neighboring direction. Push the whole line one square. A capture grants another turn.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:ruby-shove-court:v1"
+  },
+  {
+    "id": "four-form-forum",
+    "name": "Four Form Forum",
+    "tagline": "Place four shapes without an opposing duplicate.",
+    "description": "Original four-shape placement duel: a shape may not share a row, column or 2×2 room with the opponent’s same shape. Each side has two of each shape. Completing four different shapes in a unit wins.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/four-form-forum/",
+    "siteUrl": "https://littlejoyarcade.site/games/four-form-forum/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/four-form-forum",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#937dab",
+      "to": "#23372e",
+      "emoji": "◇"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Select a shape and place it in a legal square. Respect opposing shapes in row, column and room. Four distinct forms in any unit wins.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:four-form-forum:v1"
+  },
+  {
+    "id": "column-crown-laska",
+    "name": "Column Crown Laska",
+    "tagline": "Capture top stones and command whole columns.",
+    "description": "Compact Lasca/Laska column draughts on seven-by-seven dark squares. Jump a rival column, take only its top stone to the bottom of yours, and reveal the new controlling top. Crowns move diagonally both ways.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/column-crown-laska/",
+    "siteUrl": "https://littlejoyarcade.site/games/column-crown-laska/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/column-crown-laska",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#9c9470",
+      "to": "#23372e",
+      "emoji": "♛"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Move a controlled column diagonally. Jump when a capture exists, putting the captured top underneath your column. Reach the far row to crown.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:column-crown-laska:v1"
+  },
+  {
+    "id": "hare-hound-trail",
+    "name": "Hare & Hound Trail",
+    "tagline": "Slip past the advancing hounds or trap the hare.",
+    "description": "Traditional Hare and Hounds on eleven points. Three hounds move forward or vertically, never backward; the hare may move in any linked direction. Hare wins by passing the hounds or ten consecutive vertical hound moves.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/hare-hound-trail/",
+    "siteUrl": "https://littlejoyarcade.site/games/hare-hound-trail/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/hare-hound-trail",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#82a18a",
+      "to": "#23372e",
+      "emoji": "🐇"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Hounds advance right or vertically. Hare moves on any marked edge. Hounds trap the hare; hare escapes to their left or forces ten vertical moves.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:hare-hound-trail:v1"
+  },
+  {
+    "id": "rank-jump-keep",
+    "name": "Rank Jump Keep",
+    "tagline": "Command warriors, captains and one chief.",
+    "description": "Original compact ranked-jump game inspired by traditional Dablot. Pieces step along the board lines; a jump may capture only equal or lower rank. Captures are mandatory. Capture the opposing chief or block all moves.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/rank-jump-keep/",
+    "siteUrl": "https://littlejoyarcade.site/games/rank-jump-keep/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rank-jump-keep",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#aa926b",
+      "to": "#23372e",
+      "emoji": "⚑"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Select an own piece and destination. A jump can take a rival of equal or lower rank, never a higher one. Continue available jumps.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:rank-jump-keep:v1"
+  },
+  {
+    "id": "triangle-truce",
+    "name": "Triangle Truce",
+    "tagline": "Color links without completing your own triangle.",
+    "description": "Classic Sim on six points with fifteen possible edges. Alternately color an unused link. Completing a triangle of three own links loses immediately; a full six-point graph cannot avoid one.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/triangle-truce/",
+    "siteUrl": "https://littlejoyarcade.site/games/triangle-truce/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/triangle-truce",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#779fb1",
+      "to": "#23372e",
+      "emoji": "△"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Select two different points joined by an unused link. Avoid closing a triangle in your own color.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:triangle-truce:v1"
+  },
+  {
+    "id": "rooted-branch-duel",
+    "name": "Rooted Branch Duel",
+    "tagline": "Cut branches while keeping your rival short of moves.",
+    "description": "Compact red-blue-green Hackenbush-inspired rooted-tree game. Cut a neutral edge or one of your color. Any edge disconnected from the ground falls. A player with no legal edge loses.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/rooted-branch-duel/",
+    "siteUrl": "https://littlejoyarcade.site/games/rooted-branch-duel/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rooted-branch-duel",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#88a36e",
+      "to": "#23372e",
+      "emoji": "🌿"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Tap a neutral or own-color branch edge. Everything above a disconnected edge falls. Leave your rival with no legal cut.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:rooted-branch-duel:v1"
+  },
+  {
+    "id": "knockout-whist-nook",
+    "name": "Knockout Whist Nook",
+    "tagline": "Survive smaller and smaller trick hands.",
+    "description": "Two-player Knockout Whist practice: start with seven-card hands and a visible trump. Each round shrinks by one card; a player who wins no trick is knocked out. Last survivor wins, no wagering.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/knockout-whist-nook/",
+    "siteUrl": "https://littlejoyarcade.site/games/knockout-whist-nook/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/knockout-whist-nook",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#9a8da9",
+      "to": "#23372e",
+      "emoji": "🃏"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Follow the led suit if possible; trump beats other suits. Take at least one trick to survive the round.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:knockout-whist-nook:v1"
+  },
+  {
+    "id": "cassino-counter",
+    "name": "Cassino Counter",
+    "tagline": "Capture sums or build a future capture.",
+    "description": "Compact Cassino with a 52-card deck, four-card hands and table. Capture matching ranks or number sums, or build a simple total using a held future capture card. Score cards, spades, aces, diamond ten, spade two and sweeps. No wagering.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/cassino-counter/",
+    "siteUrl": "https://littlejoyarcade.site/games/cassino-counter/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cassino-counter",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b08e70",
+      "to": "#23372e",
+      "emoji": "♦️"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose a hand card, then a capture, simple build, or lay option. Build only a value you still hold another card to capture. Highest score wins.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:cassino-counter:v1"
+  },
+  {
+    "id": "garbage-garden-cards",
+    "name": "Garbage Garden Cards",
+    "tagline": "Reveal ten numbered slots through chain draws.",
+    "description": "Traditional Garbage card race: each player has ten hidden slots A–10. Draw and place cards in matching slots, continuing with the displaced card. Kings are wild; jacks/queens and unusable cards end the turn. First all ten visible wins.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/garbage-garden-cards/",
+    "siteUrl": "https://littlejoyarcade.site/games/garbage-garden-cards/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/garbage-garden-cards",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#99ab79",
+      "to": "#23372e",
+      "emoji": "🪴"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Draw stock or discard. Put A–10 in their slot, king in any hidden slot. Continue with the displaced card; discard if no legal slot.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:garbage-garden-cards:v1"
+  },
+  {
+    "id": "pocket-memory-cards",
+    "name": "Pocket Memory Cards",
+    "tagline": "Remember four hidden cards and swap toward a low score.",
+    "description": "Original compact memory-card duel: peek at two own cards, then draw, secretly replace or discard. Certain ranks give peek or swap powers. Knock for a final rival turn; low total wins. No betting.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/pocket-memory-cards/",
+    "siteUrl": "https://littlejoyarcade.site/games/pocket-memory-cards/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pocket-memory-cards",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8f9eb8",
+      "to": "#23372e",
+      "emoji": "🂠"
+    },
+    "highlights": [
+      "Local two-player and computer opponent",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Peek twice, then cover. Draw and replace a hidden card, or discard (7/8 peek own; 9/10 peek rival; J/Q swap). Knock when you believe your four-card score is low.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Replayable matches",
+    "saveKey": "lja:pocket-memory-cards:v1"
+  },
+  {
+    "id": "grandfather-dial",
+    "name": "Grandfather Dial",
+    "tagline": "Build four circular foundations from different bases.",
+    "description": "Original compact clock-foundation patience with four suit dials and ranks A–6. Each dial begins at its shown rank and continues upward with wrap. Tableau builds down by one regardless of suit, one exposed card at a time.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/grandfather-dial/",
+    "siteUrl": "https://littlejoyarcade.site/games/grandfather-dial/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/grandfather-dial",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b3976b",
+      "to": "#23372e",
+      "emoji": "🕰️"
+    },
+    "highlights": [
+      "Three solvable compact deals",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Select exposed tableau cards and their suit foundation when the next dial rank fits. Stack down one rank with wrap, or use an empty column. Clear every card.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Three compact deals",
+    "saveKey": "lja:grandfather-dial:v1"
+  },
+  {
+    "id": "simon-silk",
+    "name": "Simon Silk",
+    "tagline": "Build complete suited runs from mixed columns.",
+    "description": "Compact Simple Simon patience with four suits A–6. Tableau can build down regardless of suit, but only uninterrupted suited descending tails move together. Complete suited six-to-ace runs are removed.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/simon-silk/",
+    "siteUrl": "https://littlejoyarcade.site/games/simon-silk/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/simon-silk",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#7eaa97",
+      "to": "#23372e",
+      "emoji": "🕸️"
+    },
+    "highlights": [
+      "Three solvable compact deals",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Select a same-suit descending tail and move onto a card one rank higher, or an empty column. Finish all four complete suited runs.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Three compact deals",
+    "saveKey": "lja:simon-silk:v1"
+  },
+  {
+    "id": "labyrinth-lanes",
+    "name": "Labyrinth Lanes",
+    "tagline": "Play from either end of the dealt columns.",
+    "description": "Compact Labyrinth patience: aces start on suited foundations, deal rows into four columns and play the exposed first or last card of any column to its ascending foundation. Interior cards are inaccessible.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/labyrinth-lanes/",
+    "siteUrl": "https://littlejoyarcade.site/games/labyrinth-lanes/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/labyrinth-lanes",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a48aa6",
+      "to": "#23372e",
+      "emoji": "🌀"
+    },
+    "highlights": [
+      "Three solvable compact deals",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Deal a row, then use either exposed end that continues a suit foundation. Deal more rows if needed. Build all ace-through-six foundations.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Three compact deals",
+    "saveKey": "lja:labyrinth-lanes:v1"
+  },
+  {
+    "id": "four-seasons-cross",
+    "name": "Four Seasons Cross",
+    "tagline": "Build a shared-rank circle from five crossing columns.",
+    "description": "Compact Four Seasons patience with four suited circular foundations sharing a base rank, five tableau piles, stock and waste. Tableau builds downward regardless of suit with wrap. Empty piles accept any card.",
+    "categories": [
+      "Strategy",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/four-seasons-cross/",
+    "siteUrl": "https://littlejoyarcade.site/games/four-seasons-cross/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/four-seasons-cross",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a89d72",
+      "to": "#23372e",
+      "emoji": "🍂"
+    },
+    "highlights": [
+      "Three solvable compact deals",
+      "Touch-first controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Build each foundation from the shown base upward with wrap. Move exposed cards down one rank, or draw from stock. Clear all twenty-four cards.",
+      "Use Undo or Reset if needed.",
+      "The settings gear controls optional effects."
+    ],
+    "levels": "Three compact deals",
+    "saveKey": "lja:four-seasons-cross:v1"
+  },
+  {
+    "id": "rotation-recall-tiles",
+    "name": "Rotation Recall Tiles",
+    "tagline": "Remember a pattern and rotate it in your mind.",
+    "description": "Remember a pattern and rotate it in your mind. Study the highlighted 3×3 pattern. Hide it, then recreate the pattern after one clockwise quarter-turn (the top-left cell moves to the top-right). Peek resets your attempt. No timer.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/rotation-recall-tiles/",
+    "siteUrl": "https://littlejoyarcade.site/games/rotation-recall-tiles/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rotation-recall-tiles",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#89a8a0",
+      "to": "#344f45",
+      "emoji": "🔄"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Study the highlighted 3×3 pattern. Hide it, then recreate the pattern after one clockwise quarter-turn (the top-left cell moves to the top-right). Peek resets your attempt. No timer.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:rotation-recall-tiles:v1"
+  },
+  {
+    "id": "rule-switchboard",
+    "name": "Rule Switchboard",
+    "tagline": "Switch between two kinds of comparisons.",
+    "description": "Switch between two kinds of comparisons. For each card, follow the printed rule: compare the two numbers for larger/smaller, or compare the polygon side counts for more/fewer sides. Choose the correct side and move to the next card. No timer.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/rule-switchboard/",
+    "siteUrl": "https://littlejoyarcade.site/games/rule-switchboard/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rule-switchboard",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8a9ec0",
+      "to": "#354464",
+      "emoji": "🔀"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "For each card, follow the printed rule: compare the two numbers for larger/smaller, or compare the polygon side counts for more/fewer sides. Choose the correct side and move to the next card. No timer.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:rule-switchboard:v1"
+  },
+  {
+    "id": "claim-compass",
+    "name": "Claim Compass",
+    "tagline": "Distinguish recorded claims, forecasts and preferences.",
+    "description": "Distinguish recorded claims, forecasts and preferences. Read each fictional statement. A recorded claim can be checked against a record; a forecast concerns an outcome not yet observed; a preference depends on a person’s taste. Choose the type and suitable assessment.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/claim-compass/",
+    "siteUrl": "https://littlejoyarcade.site/games/claim-compass/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/claim-compass",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a8a57b",
+      "to": "#4d4934",
+      "emoji": "🧭"
+    },
+    "highlights": [
+      "9 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Read each fictional statement. A recorded claim can be checked against a record; a forecast concerns an outcome not yet observed; a preference depends on a person’s taste. Choose the type and suitable assessment.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "9 original puzzles",
+    "saveKey": "lja:claim-compass:v1"
+  },
+  {
+    "id": "continuity-cabin",
+    "name": "Continuity Cabin",
+    "tagline": "Repair a story’s conflicting detail.",
+    "description": "Repair a story’s conflicting detail. Read the two established fictional facts. Select the one later sentence that contradicts them, then select a replacement that restores consistency. Other story details may be new but must not conflict.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/continuity-cabin/",
+    "siteUrl": "https://littlejoyarcade.site/games/continuity-cabin/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/continuity-cabin",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b69b88",
+      "to": "#543e31",
+      "emoji": "🏚️"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Read the two established fictional facts. Select the one later sentence that contradicts them, then select a replacement that restores consistency. Other story details may be new but must not conflict.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:continuity-cabin:v1"
+  },
+  {
+    "id": "spanish-signpost-trail",
+    "name": "Spanish Signpost Trail",
+    "tagline": "Navigate a board using written Spanish directions.",
+    "description": "Navigate a board using written Spanish directions. Follow the signposts in order. Arriba = up, abajo = down, izquierda = left, derecha = right. Tap the corresponding arrow or use the arrow keys to move one cell. Visual language practice, no spoken audio.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/spanish-signpost-trail/",
+    "siteUrl": "https://littlejoyarcade.site/games/spanish-signpost-trail/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/spanish-signpost-trail",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a9b279",
+      "to": "#465238",
+      "emoji": "🪧"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Follow the signposts in order. Arriba = up, abajo = down, izquierda = left, derecha = right. Tap the corresponding arrow or use the arrow keys to move one cell. Visual language practice, no spoken audio.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:spanish-signpost-trail:v1"
+  },
+  {
+    "id": "haiku-line-loom",
+    "name": "Haiku Line Loom",
+    "tagline": "Build an original English 5–7–5 verse.",
+    "description": "Build an original English 5–7–5 verse. Choose one original line in each group. The first and third lines need five syllables; the middle line needs seven. This is an English-language 5–7–5 counting exercise, not a complete guide to traditional Japanese haiku.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/haiku-line-loom/",
+    "siteUrl": "https://littlejoyarcade.site/games/haiku-line-loom/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/haiku-line-loom",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8ea58a",
+      "to": "#394e3d",
+      "emoji": "🍃"
+    },
+    "highlights": [
+      "6 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Choose one original line in each group. The first and third lines need five syllables; the middle line needs seven. This is an English-language 5–7–5 counting exercise, not a complete guide to traditional Japanese haiku.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "6 original puzzles",
+    "saveKey": "lja:haiku-line-loom:v1"
+  },
+  {
+    "id": "rhyme-scheme-studio",
+    "name": "Rhyme Scheme Studio",
+    "tagline": "Mark the end-rhyme pattern in original little verses.",
+    "description": "Mark the end-rhyme pattern in original little verses. Read the last words of four original lines. Label the first rhyme A, the next different rhyme B, and repeat the same letter when the line ends in a matching rhyme. Read the original text verse; optional non-musical gameplay feedback only.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/rhyme-scheme-studio/",
+    "siteUrl": "https://littlejoyarcade.site/games/rhyme-scheme-studio/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rhyme-scheme-studio",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a693ba",
+      "to": "#473954",
+      "emoji": "🖋️"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Read the last words of four original lines. Label the first rhyme A, the next different rhyme B, and repeat the same letter when the line ends in a matching rhyme. Read the original text verse; optional non-musical gameplay feedback only.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:rhyme-scheme-studio:v1"
+  },
+  {
+    "id": "pie-chart-pantry",
+    "name": "Pie Chart Pantry",
+    "tagline": "Read fractional pie-chart shares as exact counts.",
+    "description": "Read fractional pie-chart shares as exact counts. The pie is a complete fictional survey. Each colored sector has a printed fraction of the total. Multiply the total by each fraction and enter the category count.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/pie-chart-pantry/",
+    "siteUrl": "https://littlejoyarcade.site/games/pie-chart-pantry/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pie-chart-pantry",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#bba17c",
+      "to": "#554632",
+      "emoji": "🥧"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "The pie is a complete fictional survey. Each colored sector has a printed fraction of the total. Multiply the total by each fraction and enter the category count.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:pie-chart-pantry:v1"
+  },
+  {
+    "id": "box-plot-bench",
+    "name": "Box Plot Bench",
+    "tagline": "Calculate a five-number summary from a data set.",
+    "description": "Calculate a five-number summary from a data set. The numbers are sorted. Enter minimum, lower quartile, median, upper quartile and maximum. For these odd-sized samples, exclude the overall median when taking the medians of the lower and upper halves.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/box-plot-bench/",
+    "siteUrl": "https://littlejoyarcade.site/games/box-plot-bench/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/box-plot-bench",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#83a9ba",
+      "to": "#2e4e5a",
+      "emoji": "📦"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "The numbers are sorted. Enter minimum, lower quartile, median, upper quartile and maximum. For these odd-sized samples, exclude the overall median when taking the medians of the lower and upper halves.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:box-plot-bench:v1"
+  },
+  {
+    "id": "order-operation-orchard",
+    "name": "Order Operation Orchard",
+    "tagline": "Reduce a parenthesized expression one legal operation at a time.",
+    "description": "Reduce a parenthesized expression one legal operation at a time. Tap an operation only when both of its operands are already numbers. Inner parentheses resolve before outer operations. Different independent subexpressions may be solved in either order. Continue until one number remains.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/order-operation-orchard/",
+    "siteUrl": "https://littlejoyarcade.site/games/order-operation-orchard/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/order-operation-orchard",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b59a77",
+      "to": "#544132",
+      "emoji": "🍎"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Tap an operation only when both of its operands are already numbers. Inner parentheses resolve before outer operations. Different independent subexpressions may be solved in either order. Continue until one number remains.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:order-operation-orchard:v1"
+  },
+  {
+    "id": "scientific-notation-station",
+    "name": "Scientific Notation Station",
+    "tagline": "Normalize tiny and large decimals with powers of ten.",
+    "description": "Normalize tiny and large decimals with powers of ten. Choose a coefficient from 1 inclusive to 10 exclusive, and choose a power of ten. Their product must exactly represent the displayed decimal. Negative exponents move the decimal toward zero.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/scientific-notation-station/",
+    "siteUrl": "https://littlejoyarcade.site/games/scientific-notation-station/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/scientific-notation-station",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#849ec1",
+      "to": "#354764",
+      "emoji": "🔬"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Choose a coefficient from 1 inclusive to 10 exclusive, and choose a power of ten. Their product must exactly represent the displayed decimal. Negative exponents move the decimal toward zero.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:scientific-notation-station:v1"
+  },
+  {
+    "id": "dimensions-dock",
+    "name": "Dimensions Dock",
+    "tagline": "Combine the powers of length, mass and time.",
+    "description": "Combine the powers of length, mass and time. Each quantity is expressed as powers of length L, mass M and time T. For multiplication add the matching exponents; for division subtract the second exponents from the first. Enter the resulting three powers.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/dimensions-dock/",
+    "siteUrl": "https://littlejoyarcade.site/games/dimensions-dock/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/dimensions-dock",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#7ea5ab",
+      "to": "#2d4f52",
+      "emoji": "⚓"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Each quantity is expressed as powers of length L, mass M and time T. For multiplication add the matching exponents; for division subtract the second exponents from the first. Enter the resulting three powers.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:dimensions-dock:v1"
+  },
+  {
+    "id": "interval-workshop",
+    "name": "Interval Workshop",
+    "tagline": "Find the bounds of a result when measurements vary.",
+    "description": "Find the bounds of a result when measurements vary. Each input can lie anywhere in its closed interval. For addition, add the two lower bounds and the two upper bounds. For subtraction, subtract the largest second value from the smallest first, and the smallest second from the largest first.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/interval-workshop/",
+    "siteUrl": "https://littlejoyarcade.site/games/interval-workshop/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/interval-workshop",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a3a377",
+      "to": "#464a31",
+      "emoji": "📏"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Each input can lie anywhere in its closed interval. For addition, add the two lower bounds and the two upper bounds. For subtraction, subtract the largest second value from the smallest first, and the smallest second from the largest first.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:interval-workshop:v1"
+  },
+  {
+    "id": "common-window-calendar",
+    "name": "Common Window Calendar",
+    "tagline": "Find a meeting that fits three fictional schedules.",
+    "description": "Find a meeting that fits three fictional schedules. Each timeline shows half-hour free slots from 9:00 to 17:00. Choose a start where all three schedules are free for the full meeting duration. These are fictional calendars, not real bookings.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/common-window-calendar/",
+    "siteUrl": "https://littlejoyarcade.site/games/common-window-calendar/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/common-window-calendar",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8ea4bc",
+      "to": "#35485d",
+      "emoji": "🗓️"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Each timeline shows half-hour free slots from 9:00 to 17:00. Choose a start where all three schedules are free for the full meeting duration. These are fictional calendars, not real bookings.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:common-window-calendar:v1"
+  },
+  {
+    "id": "stem-leaf-studio",
+    "name": "Stem Leaf Studio",
+    "tagline": "Build a stem-and-leaf plot without losing any values.",
+    "description": "Build a stem-and-leaf plot without losing any values. Each two-digit number has a tens stem and an ones leaf. Tap a value card then its stem row. Leaves appear in sorted order and repeated values must all be assigned.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/stem-leaf-studio/",
+    "siteUrl": "https://littlejoyarcade.site/games/stem-leaf-studio/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/stem-leaf-studio",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b7a482",
+      "to": "#514536",
+      "emoji": "🍂"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Each two-digit number has a tens stem and an ones leaf. Tap a value card then its stem row. Leaves appear in sorted order and repeated values must all be assigned.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:stem-leaf-studio:v1"
+  },
+  {
+    "id": "form-field-foundry",
+    "name": "Form Field Foundry",
+    "tagline": "Extract the right information into a fictional form.",
+    "description": "Extract the right information into a fictional form. Read the original fictional note. Select each labeled field and then the corresponding value card. Two extra cards are distractors. No actual personal records, forms or submissions are used.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/form-field-foundry/",
+    "siteUrl": "https://littlejoyarcade.site/games/form-field-foundry/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/form-field-foundry",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8fa6ba",
+      "to": "#354957",
+      "emoji": "📝"
+    },
+    "highlights": [
+      "8 original learning challenges",
+      "Touch and keyboard play",
+      "Local progress and optional existing sound/particle feedback"
+    ],
+    "howToPlay": [
+      "Read the original fictional note. Select each labeled field and then the corresponding value card. Two extra cards are distractors. No actual personal records, forms or submissions are used.",
+      "Check your work and move on when solved."
+    ],
+    "levels": "8 original puzzles",
+    "saveKey": "lja:form-field-foundry:v1"
+  },
+  {
+    "id": "table-shim-leveler",
+    "name": "Table Shim Leveler",
+    "tagline": "Level four uneven table legs with finite wooden shims.",
+    "description": "Level four uneven table legs with finite wooden shims. Drag a shim beneath a table leg. Each shim raises that leg by its printed thickness. All four legs must reach the exact common plane without overshooting. Use only the supplied shims.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/table-shim-leveler/",
+    "siteUrl": "https://littlejoyarcade.site/games/table-shim-leveler/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/table-shim-leveler",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e7c79c",
+      "to": "#554e43",
+      "emoji": "🪑"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Drag a shim beneath a table leg. Each shim raises that leg by its printed thickness. All four legs must reach the exact common plane without overshooting. Use only the supplied shims."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:table-shim-leveler:v1"
+  },
+  {
+    "id": "folio-pagination-press",
+    "name": "Folio Pagination Press",
+    "tagline": "Nest printed folios for correct booklet page order.",
+    "description": "Nest printed folios for correct booklet page order. Choose a folio, optionally flip it end-for-end, then drag it into its outer-to-inner nesting position. Front and back page pairs must read in the printed imposition order; every sheet belongs once.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/folio-pagination-press/",
+    "siteUrl": "https://littlejoyarcade.site/games/folio-pagination-press/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/folio-pagination-press",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e2d0a8",
+      "to": "#4f515a",
+      "emoji": "📚"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose a folio, optionally flip it end-for-end, then drag it into its outer-to-inner nesting position. Front and back page pairs must read in the printed imposition order; every sheet belongs once."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:folio-pagination-press:v1"
+  },
+  {
+    "id": "typeset-kerning-rail",
+    "name": "Typeset Kerning Rail",
+    "tagline": "Set measured gaps between fixed-width printing glyphs.",
+    "description": "Set measured gaps between fixed-width printing glyphs. Drag a spacer width into each glyph-pair gap. Each pair has its own allowable optical spacing. The whole line, including letters and gaps, must equal the reference width.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/typeset-kerning-rail/",
+    "siteUrl": "https://littlejoyarcade.site/games/typeset-kerning-rail/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/typeset-kerning-rail",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e8d2a4",
+      "to": "#4c4d62",
+      "emoji": "🔠"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Drag a spacer width into each glyph-pair gap. Each pair has its own allowable optical spacing. The whole line, including letters and gaps, must equal the reference width."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:typeset-kerning-rail:v1"
+  },
+  {
+    "id": "map-fold-patchwork",
+    "name": "Map Fold Patchwork",
+    "tagline": "Fold a whole two-dimensional paper map into a compact patchwork.",
+    "description": "Fold a whole two-dimensional paper map into a compact patchwork. Swipe or tap a fold arrow. The corresponding half folds over its opposite half; positions reflect and layer order reverses. Make exactly two half-folds to match the reference dimensions and top-face colors.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/map-fold-patchwork/",
+    "siteUrl": "https://littlejoyarcade.site/games/map-fold-patchwork/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/map-fold-patchwork",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d6e1ad",
+      "to": "#435a54",
+      "emoji": "🗺️"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Swipe or tap a fold arrow. The corresponding half folds over its opposite half; positions reflect and layer order reverses. Make exactly two half-folds to match the reference dimensions and top-face colors."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:map-fold-patchwork:v1"
+  },
+  {
+    "id": "connected-ink-garden",
+    "name": "Connected Ink Garden",
+    "tagline": "Flood connected color regions from a single corner.",
+    "description": "Flood connected color regions from a single corner. Choose a new ink color. Only the connected same-color region at the top-left corner changes; matching neighboring regions then join it. Flood the entire garden to one color within its pour budget.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/connected-ink-garden/",
+    "siteUrl": "https://littlejoyarcade.site/games/connected-ink-garden/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/connected-ink-garden",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c8dfb9",
+      "to": "#415a55",
+      "emoji": "🌷"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose a new ink color. Only the connected same-color region at the top-left corner changes; matching neighboring regions then join it. Flood the entire garden to one color within its pour budget."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:connected-ink-garden:v1"
+  },
+  {
+    "id": "pivot-wiper-arc",
+    "name": "Pivot Wiper Arc",
+    "tagline": "Sweep a pivoting blade through safe wet sectors.",
+    "description": "Sweep a pivoting blade through safe wet sectors. Choose blade length one to three rings. Drag clockwise from a sector mark to another. Every wet spot within the blade radius is cleaned along the swept arc, but protected dry spots must remain untouched.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/pivot-wiper-arc/",
+    "siteUrl": "https://littlejoyarcade.site/games/pivot-wiper-arc/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pivot-wiper-arc",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b8dce8",
+      "to": "#405960",
+      "emoji": "🧽"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose blade length one to three rings. Drag clockwise from a sector mark to another. Every wet spot within the blade radius is cleaned along the swept arc, but protected dry spots must remain untouched."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:pivot-wiper-arc:v1"
+  },
+  {
+    "id": "depth-stop-drill",
+    "name": "Depth Stop Drill",
+    "tagline": "Set a precise stop collar and drill pilot and countersink holes.",
+    "description": "Set a precise stop collar and drill pilot and countersink holes. Choose pilot or countersink and set the stop depth. Tap the required hole. A countersink needs an existing pilot to at least that depth; no bit may exceed the marked target. Finish all holes.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/depth-stop-drill/",
+    "siteUrl": "https://littlejoyarcade.site/games/depth-stop-drill/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/depth-stop-drill",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d7d3aa",
+      "to": "#515c52",
+      "emoji": "🪛"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose pilot or countersink and set the stop depth. Tap the required hole. A countersink needs an existing pilot to at least that depth; no bit may exceed the marked target. Finish all holes."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:depth-stop-drill:v1"
+  },
+  {
+    "id": "repeat-command-plotter",
+    "name": "Repeat Command Plotter",
+    "tagline": "Program a miniature pen plotter using repeatable commands.",
+    "description": "Program a miniature pen plotter using repeatable commands. Queue forward, left, right, or multi-step forward commands, then Run. The pen only moves when the program runs. Match the ordered reference route without leaving the paper and within the command budget.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/repeat-command-plotter/",
+    "siteUrl": "https://littlejoyarcade.site/games/repeat-command-plotter/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/repeat-command-plotter",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c0d7e7",
+      "to": "#454e61",
+      "emoji": "🤖"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Queue forward, left, right, or multi-step forward commands, then Run. The pen only moves when the program runs. Match the ordered reference route without leaving the paper and within the command budget."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:repeat-command-plotter:v1"
+  },
+  {
+    "id": "scaled-pantograph-trace",
+    "name": "Scaled Pantograph Trace",
+    "tagline": "Trace a miniature outline with a two-times pantograph.",
+    "description": "Trace a miniature outline with a two-times pantograph. Drag the small tracing stylus between pegs. Every move is copied to the larger sheet at exactly double scale. Keep the original start point and match the enlarged reference route in order.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/scaled-pantograph-trace/",
+    "siteUrl": "https://littlejoyarcade.site/games/scaled-pantograph-trace/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/scaled-pantograph-trace",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e5c5bc",
+      "to": "#5c4957",
+      "emoji": "✏️"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Drag the small tracing stylus between pegs. Every move is copied to the larger sheet at exactly double scale. Keep the original start point and match the enlarged reference route in order."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:scaled-pantograph-trace:v1"
+  },
+  {
+    "id": "glaze-firing-studio",
+    "name": "Glaze Firing Studio",
+    "tagline": "Set firing heat, hold and cooling to achieve a clay glaze finish.",
+    "description": "Set firing heat, hold and cooling to achieve a clay glaze finish. Choose peak temperature, hold duration and cooling finish on three sliders. Heat exposure is temperature × hold; cooling gives matte, satin or gloss. Fire when both target properties agree.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/glaze-firing-studio/",
+    "siteUrl": "https://littlejoyarcade.site/games/glaze-firing-studio/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/glaze-firing-studio",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#ebc6b1",
+      "to": "#614c47",
+      "emoji": "🏺"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose peak temperature, hold duration and cooling finish on three sliders. Heat exposure is temperature × hold; cooling gives matte, satin or gloss. Fire when both target properties agree."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:glaze-firing-studio:v1"
+  },
+  {
+    "id": "magnetic-pickup-path",
+    "name": "Magnetic Pickup Path",
+    "tagline": "Guide a magnetic collector safely through a small workshop.",
+    "description": "Guide a magnetic collector safely through a small workshop. Drag the magnet one neighboring square at a time. Nuts on that square or its four side-neighbors attach instantly. Never bring the field near protected pins. Collect all nuts and return to the home peg.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/magnetic-pickup-path/",
+    "siteUrl": "https://littlejoyarcade.site/games/magnetic-pickup-path/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/magnetic-pickup-path",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c6d8bc",
+      "to": "#46574e",
+      "emoji": "🧲"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Drag the magnet one neighboring square at a time. Nuts on that square or its four side-neighbors attach instantly. Never bring the field near protected pins. Collect all nuts and return to the home peg."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:magnetic-pickup-path:v1"
+  },
+  {
+    "id": "pastry-layer-lamination",
+    "name": "Pastry Layer Lamination",
+    "tagline": "Fold and roll a pastry to an exact number of flaky layers.",
+    "description": "Fold and roll a pastry to an exact number of flaky layers. Choose a half, letter or book fold to multiply layer count and thickness by two, three or four. Roll thin between folds; another fold is legal only at thickness one. Reach the exact layer count and final thickness.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/pastry-layer-lamination/",
+    "siteUrl": "https://littlejoyarcade.site/games/pastry-layer-lamination/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pastry-layer-lamination",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#edce9b",
+      "to": "#635343",
+      "emoji": "🥐"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose a half, letter or book fold to multiply layer count and thickness by two, three or four. Roll thin between folds; another fold is legal only at thickness one. Reach the exact layer count and final thickness."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:pastry-layer-lamination:v1"
+  },
+  {
+    "id": "drawer-opening-clearance",
+    "name": "Drawer Opening Clearance",
+    "tagline": "Arrange three drawer modules while reserving their opening clearance.",
+    "description": "Arrange three drawer modules while reserving their opening clearance. Drag a drawer module into the floor plan by its upper-left square. Its full footprint must fit; the row immediately in front must stay clear for opening. Fit all modules without occupying another drawer’s clearance.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/drawer-opening-clearance/",
+    "siteUrl": "https://littlejoyarcade.site/games/drawer-opening-clearance/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/drawer-opening-clearance",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e0c79d",
+      "to": "#5b5044",
+      "emoji": "🗄️"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Drag a drawer module into the floor plan by its upper-left square. Its full footprint must fit; the row immediately in front must stay clear for opening. Fit all modules without occupying another drawer’s clearance."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:drawer-opening-clearance:v1"
+  },
+  {
+    "id": "crayon-texture-rubbing",
+    "name": "Crayon Texture Rubbing",
+    "tagline": "Rub raised texture into a precise two-color print.",
+    "description": "Rub raised texture into a precise two-color print. Choose crayon color and a pressure threshold. Drag a straight rubbing pass. Only raised squares at or above that pressure threshold take the color; later passes overwrite eligible texture. Match the reference in three passes.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/crayon-texture-rubbing/",
+    "siteUrl": "https://littlejoyarcade.site/games/crayon-texture-rubbing/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/crayon-texture-rubbing",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e9bbd5",
+      "to": "#56455b",
+      "emoji": "🖍️"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose crayon color and a pressure threshold. Drag a straight rubbing pass. Only raised squares at or above that pressure threshold take the color; later passes overwrite eligible texture. Match the reference in three passes."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:crayon-texture-rubbing:v1"
+  },
+  {
+    "id": "bezier-handle-studio",
+    "name": "Bézier Handle Studio",
+    "tagline": "Shape a smooth cubic curve by moving two control handles.",
+    "description": "Shape a smooth cubic curve by moving two control handles. Drag either control handle to a free peg. The endpoints stay fixed; the resulting cubic curve changes continuously. Match the three target sample positions by shaping the handles, not by tracing the curve.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/bezier-handle-studio/",
+    "siteUrl": "https://littlejoyarcade.site/games/bezier-handle-studio/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/bezier-handle-studio",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#c4d7ec",
+      "to": "#4d5265",
+      "emoji": "〰️"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Drag either control handle to a free peg. The endpoints stay fixed; the resulting cubic curve changes continuously. Match the three target sample positions by shaping the handles, not by tracing the curve."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:bezier-handle-studio:v1"
+  },
+  {
+    "id": "optical-focus-bench",
+    "name": "Optical Focus Bench",
+    "tagline": "Slide a virtual lens to bring an object into sharp focus.",
+    "description": "Slide a virtual lens to bring an object into sharp focus. Choose one of three focal lengths and drag the lens between the object and screen. The thin-lens relation requires f × screen distance = object-to-lens distance × lens-to-screen distance. Focus the image precisely.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/optical-focus-bench/",
+    "siteUrl": "https://littlejoyarcade.site/games/optical-focus-bench/",
+    "bundled": true,
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/optical-focus-bench",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d3e3bb",
+      "to": "#425b51",
+      "emoji": "🔍"
+    },
+    "highlights": [
+      "Three original untimed challenges",
+      "Touch drag or tap controls and local resume",
+      "Optional sound and particle effects"
+    ],
+    "howToPlay": [
+      "Choose one of three focal lengths and drag the lens between the object and screen. The thin-lens relation requires f × screen distance = object-to-lens distance × lens-to-screen distance. Focus the image precisely."
+    ],
+    "levels": "3 original boards",
+    "saveKey": "lja:optical-focus-bench:v1"
+  },
+  {
     "id": "chalk-constellation",
     "name": "Chalk Constellation",
     "tagline": "Remember the numbered path and redraw it from memory.",

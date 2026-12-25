@@ -1,0 +1,65 @@
+import {GAMES} from './content.mjs';import {init,move,judge,readyPaths} from './engine.mjs';import {createEffects} from '../_effects/effects.mjs?v=1';
+const game=GAMES.find(g=>g.id===document.body.dataset.game);if(!game)throw Error('Unknown game');
+const {kind,rounds}=game,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.title=game.name+' · Little Joy Arcade';document.documentElement.style.setProperty('--accent',game.theme[0]);document.documentElement.style.setProperty('--deep',game.theme[1]);
+const key='lja:'+game.id+':v1';let progress={level:0,solved:[]};try{const x=JSON.parse(localStorage.getItem(key));if(x&&Number.isInteger(x.level)&&x.level>=0&&x.level<rounds.length&&Array.isArray(x.solved))progress={level:x.level,solved:x.solved.filter(i=>Number.isInteger(i)&&i>=0&&i<rounds.length)}}catch{}
+let r=rounds[progress.level],s=init(r,kind),won=false;const effects=createEffects({host:$('header')});
+const btn=(label,type,i,extra='',selected=false,body=null)=>'<button type="button" class="tile'+(selected?' selected':'')+'" data-act="'+type+'" '+(i!==undefined?'data-i="'+i+'"':'')+' '+extra+' aria-pressed="'+(selected?'true':'false')+'">'+(body??esc(label))+'</button>';
+$('header .identity').innerHTML='<span class="icon">'+game.icon+'</span><div><h1>'+esc(game.name)+'</h1><small>'+esc(game.tagline)+'</small></div>';$('#help').onclick=()=>$('#rules').showModal();$('#rules p').textContent=game.rules;
+const msg=t=>$('#feedback').textContent=t,prompt=()=>'<div class="prompt">'+esc(r.prompt)+'</div>',row=(a,cls='choices')=>'<div class="'+cls+'">'+a.join('')+'</div>';
+const slot=(label,g,opts)=>'<div class="slot"><label>'+esc(label)+'</label><div class="slot-options">'+opts.map((v,i)=>btn(v,'slot',i,'data-g="'+g+'"',s.slots[g]===i)).join('')+'</div></div>';
+const pad=()=>'<div class="digit-pad">'+Array.from({length:10},(_,i)=>btn(i,'digit',i)).join('')+btn('⌫','back')+'</div>';
+const stepper=(label,i,v)=>'<div class="stepper"><b>'+esc(label)+'</b>'+btn('−','step',i,'data-delta="-1" aria-label="Decrease '+esc(label)+'"')+'<strong>'+v+'</strong>'+btn('+','step',i,'data-delta="1" aria-label="Increase '+esc(label)+'"')+'</div>';
+const directions=[['↑','arriba'],['←','izquierda'],['↓','abajo'],['→','derecha']];
+const shape=['','','','▲','■','⬟','⬡'];
+const pieColors=['#e5a176','#92cbb0','#a1b9e8'];
+const time=i=>String(9+Math.floor(i/2))+':'+(i%2?'30':'00');
+const dims=x=>'L'+x[0]+' · M'+x[1]+' · T'+x[2];
+function pieSvg(){let offset=0;return '<svg class="pie-image" role="img" aria-label="Three fractional sectors of the fictional survey" viewBox="0 0 100 100"><circle cx="50" cy="50" r="28" fill="none" stroke="#43505b" stroke-width="32"/>'+r.parts.map(([a,b],i)=>{let p=a/b*100,html='<circle cx="50" cy="50" r="28" fill="none" stroke="'+pieColors[i]+'" stroke-width="32" pathLength="100" stroke-dasharray="'+p+' '+(100-p)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 50 50)"/>';offset+=p;return html}).join('')+'<circle cx="50" cy="50" r="12" fill="#243d43"/></svg>'}
+function boxSvg(){const v=s.fields.map(Number),a=v[0],b=v[4],x=n=>12+(n-a)*242/Math.max(1,b-a);return '<svg class="box-image" role="img" aria-label="Completed box plot with five-number summary" viewBox="0 0 270 80"><path d="M'+x(v[0])+' 40H'+x(v[4])+'" stroke="#c1e5d7" stroke-width="2"/><rect x="'+x(v[1])+'" y="22" width="'+Math.max(2,x(v[3])-x(v[1]))+'" height="36" fill="#78ae9c" stroke="#e1f2df"/><path d="M'+x(v[0])+' 25V55M'+x(v[2])+' 22V58M'+x(v[4])+' 25V55" stroke="#fff5d0" stroke-width="2"/>'+v.map((n,i)=>'<text x="'+x(n)+'" y="'+(i%2?14:72)+'" text-anchor="middle" fill="#fff" font-size="10">'+n+'</text>').join('')+'</svg>'}
+function exprHtml(e,path=''){if(typeof e==='number')return '<span class="operand">'+e+'</span>';let p=path||'root';return '<span class="paren">(</span>'+exprHtml(e[1],path+'L')+btn(e[0],'op',undefined,'data-value="'+p+'"',false)+exprHtml(e[2],path+'R')+'<span class="paren">)</span>'}
+function render(){let html=prompt();switch(kind){
+ case'rotation':
+  html+='<div class="recall-grid">'+Array.from({length:9},(_,i)=>s.phase?btn(s.pick.includes(i)?'●':'·','cell',i,'aria-label="Cell '+(i+1)+'"',s.pick.includes(i)):'<span class="'+(r.pattern.includes(i)?'filled':'')+'">'+(r.pattern.includes(i)?'●':'·')+'</span>').join('')+'</div>'+btn(s.phase?'Peek & restart':'Hide and rotate clockwise',s.phase?'peek':'hide');break;
+ case'rules':{
+  const c=r.cards[s.pos];if(c){html+='<div class="rule-banner">'+esc(c.rule.toUpperCase())+'</div><div class="rule-cards">'+[c.left,c.right].map(([n,x],i)=>btn('', 'side',i,'aria-label="'+(i?'Right':'Left')+' number '+n+', '+x+' sides"',false,'<strong>'+n+'</strong><span>'+shape[x]+'</span><small>'+x+' sides</small>')).join('')+'</div>'}else html+='<div class="large-value">✓ All cards complete</div>';html+='<div class="meter">'+s.pos+'/'+r.cards.length+' cards complete</div>';break}
+ case'claims':html+='<div class="wordline passage">'+esc(r.statement)+'</div><div class="slots reading-slots">'+slot('Type',0,r.groups[0])+slot('Assess',1,r.groups[1])+'</div>';break;
+ case'continuity':
+  html+='<div class="story-facts">'+r.facts.map(v=>'<p>'+esc(v)+'</p>').join('')+'</div>';
+  if(s.row<0)html+='<div class="sentence-cards">'+r.lines.map((v,i)=>btn(v,'row',i,'',false)).join('')+'</div>';
+  else html+='<div class="wordline">Repair: '+esc(r.lines[s.row])+'</div><div class="sentence-cards">'+r.replacements.map((v,i)=>btn(v,'replacement',i,'',s.value===i)).join('')+'</div>'+btn('↶ Choose another line','undo');break;
+ case'spanish':
+  html+='<div class="wordline">Sign '+(Math.min(s.pos+1,r.commands.length))+'/'+r.commands.length+': <b>'+esc(r.commands[s.pos]||'¡Listo!')+'</b></div><div class="sign-grid">'+Array.from({length:25},(_,i)=>'<span class="'+(i===s.point?'here':'')+'">'+(i===s.point?'🚶':i===r.start?'⌂':'·')+'</span>').join('')+'</div><div class="direction-keys">'+directions.map(([v,d])=>btn(v,'dir',undefined,'data-value="'+d+'" aria-label="'+v+'"')).join('')+'</div>';break;
+ case'haiku':{
+  const g=s.active;html+='<div class="verse-tabs">'+[5,7,5].map((v,i)=>btn(v+' syllables'+(s.slots[i]>=0?' ✓':''),'verse',i,'',g===i)).join('')+'</div><div class="poem-preview">'+r.groups.map((a,i)=>'<span>'+esc(s.slots[i]>=0?a[s.slots[i]].text:'…')+'</span>').join('')+'</div><div class="sentence-cards">'+r.groups[g].map((v,i)=>btn(v.text,'slot',i,'data-g="'+g+'"',s.slots[g]===i)).join('')+'</div>';break}
+ case'rhyme':
+  html+='<div class="rhyme-lines">'+r.lines.map((v,i)=>'<div><span>'+esc(v)+'</span>'+['A','B'].map((x,j)=>btn(x,'slot',j,'data-g="'+i+'"',s.slots[i]===j)).join('')+'</div>').join('')+'</div>';break;
+ case'pie':
+  html+='<div class="pie-top">'+pieSvg()+'<div class="pie-legend"><b>Total '+r.total+'</b>'+r.parts.map(([a,b],i)=>'<span><i style="background:'+pieColors[i]+'"></i>'+String.fromCharCode(65+i)+' = '+a+'/'+b+'</span>').join('')+'</div></div><div class="answer-fields">'+r.parts.map((v,i)=>'<div><label>Count '+String.fromCharCode(65+i)+'</label>'+btn(s.fields[i]||'·','field',i,'',s.field===i)+'</div>').join('')+'</div>'+pad();break;
+ case'box':
+  if(won)html+=boxSvg()+'<div class="wordline">'+s.fields.join(' · ')+'</div>';
+  else html+='<div class="data-strip">'+r.values.map(v=>'<span>'+v+'</span>').join('')+'</div><div class="answer-fields summary-fields">'+['Min','Q1','Median','Q3','Max'].map((v,i)=>'<div><label>'+v+'</label>'+btn(s.fields[i]||'·','field',i,'aria-label="'+v+'"',s.field===i)+'</div>').join('')+'</div>'+pad();break;
+ case'operations':
+  html+='<div class="expression">'+exprHtml(s.expr)+'</div><div class="meter">'+(typeof s.expr==='number'?'One value remains':'Tap any operation whose two operands are numbers')+'</div>';break;
+ case'notation':
+  html+='<div class="formula">'+esc(r.text)+'</div><div class="wordline result">'+(s.slots[0]<0?'?':r.coeffs[s.slots[0]])+' × 10<sup>'+(s.slots[1]<0?'?':s.slots[1]-6)+'</sup></div>'+row(r.coeffs.map((v,i)=>btn(v,'slot',i,'data-g="0"',s.slots[0]===i)),'choices cards')+'<div class="exponents">'+Array.from({length:13},(_,i)=>btn(i-6,'slot',i,'data-g="1"',s.slots[1]===i)).join('')+'</div>';break;
+ case'dimensions':
+  html+='<div class="dimension-operands"><div><b>'+esc(r.a)+'</b><span>'+dims(r.u)+'</span></div><strong>'+r.op+'</strong><div><b>'+esc(r.b)+'</b><span>'+dims(r.v)+'</span></div></div>'+['Length L','Mass M','Time T'].map((v,i)=>stepper(v,i,s.vector[i])).join('');break;
+ case'interval':
+  html+='<div class="formula interval-formula">['+r.a.join(', ')+'] '+r.op+' ['+r.b.join(', ')+']</div><div class="slots">'+slot('Minimum',0,r.groups[0])+slot('Maximum',1,r.groups[1])+'</div>';break;
+ case'window':
+  html+='<div class="timeline-label">9:00 <span>13:00</span> 17:00 · '+r.duration*30+' min</div><div class="agenda-grid">'+r.cal.map((ranges,g)=>'<div><b>'+String.fromCharCode(65+g)+'</b>'+Array.from({length:16},(_,i)=>{const free=ranges.some(([a,b])=>i>=a&&i<b);return '<span class="'+(free?'free':'busy')+(s.value>=0&&i>=s.value&&i<s.value+r.duration?' marked':'')+'" title="'+time(i)+' '+(free?'free':'busy')+'" aria-label="'+time(i)+' '+(free?'free':'busy')+'">'+(free?'✓':'·')+'</span>'}).join('')+'</div>').join('')+'</div><div class="meter">Green = free · dark = busy</div><div class="start-grid">'+Array.from({length:16},(_,i)=>btn(time(i),'start',i,'',s.value===i)).join('')+'</div>';break;
+ case'stem':
+  html+='<div class="stem-rows">'+r.stems.map(v=>btn('', 'stem',v,'aria-label="Stem '+v+'"',false,'<b>'+v+'</b><span>│</span><strong>'+r.values.map((x,i)=>s.slots[i]===v?x%10:null).filter(x=>x!==null).sort((a,b)=>a-b).join(' ')+'</strong>')).join('')+'</div>'+row(r.values.map((v,i)=>btn(v+(s.slots[i]>=0?' ✓':''),'card',i,'',s.active===i)),'choices cards')+'<div class="meter">'+s.slots.filter(x=>x>=0).length+'/'+r.values.length+' assigned</div>';break;
+ case'forms':
+  html+='<div class="wordline passage">'+esc(r.note)+'</div><div class="form-fields">'+r.fields.map((v,i)=>btn('', 'field',i,'aria-label="'+v+'"',s.active===i,'<small>'+v+'</small><b>'+esc(s.slots[i]>=0?r.cards[s.slots[i]]:'·')+'</b>')).join('')+'</div>'+row(r.cards.map((v,i)=>btn(v,'card',i,'',s.slots.includes(i))),'choices cards');break;
+ }
+ $('#board').innerHTML=html;$('#level').textContent=(progress.level+1)+'/'+rounds.length;$('#count').textContent=progress.solved.length+' ★';$('#check').disabled=won;$('#next').hidden=!won;$('#clear').disabled=won}
+function save(){try{localStorage.setItem(key,JSON.stringify(progress))}catch{}}
+function load(i){progress.level=i;r=rounds[i];s=init(r,kind);won=false;save();msg(game.rules);render()}
+function update(a,el){if(won)return;const n=move(r,kind,s,a);if(n===s){msg(kind==='rules'?'Check the displayed rule and choose the matching side.':kind==='spanish'?'Re-read the current Spanish direction.':kind==='operations'?'Solve inner operands first.':'That move is unavailable.');effects.emit('blocked',el);return}const focused=document.activeElement===el,ds=el?.dataset,rect=el?.getBoundingClientRect(),ident=ds?.act?{...ds}:null;s=n;msg('');render();if(focused&&ident){const q=[...$('#board').querySelectorAll('[data-act]')].find(x=>Object.entries(ident).every(([k,v])=>x.dataset[k]===v));q?.focus({preventScroll:true})}effects.emit('select',rect?{x:rect.x+rect.width/2,y:rect.y+rect.height/2}:el,{particles:false})}
+$('#board').onclick=e=>{const el=e.target.closest('[data-act]');if(el)update({type:el.dataset.act,i:Number(el.dataset.i),g:Number(el.dataset.g),value:el.dataset.value,delta:Number(el.dataset.delta)},el)};
+$('#check').onclick=()=>{if(won)return;const ans=judge(r,kind,s);if(ans.ok){won=true;if(!progress.solved.includes(progress.level))progress.solved.push(progress.level);save();msg(progress.solved.length===rounds.length?'Excellent! All puzzles solved.':'Well done! Puzzle solved.');render();effects.emit('complete',$('#board'))}else{msg(ans.why);effects.emit('blocked',$('#check'))}};
+$('#clear').onclick=()=>{s=init(r,kind);msg(game.rules);render()};$('#next').onclick=()=>load((progress.level+1)%rounds.length);$('#prev-level').onclick=()=>load((progress.level-1+rounds.length)%rounds.length);$('#next-level').onclick=()=>load((progress.level+1)%rounds.length);
+window.addEventListener('keydown',e=>{if(won||$('#rules').open||document.querySelector('lja-effects')?.shadowRoot?.querySelector('dialog')?.open||e.ctrlKey||e.metaKey||e.altKey)return;if(['pie','box'].includes(kind)&&/^\d$/.test(e.key)){e.preventDefault();update({type:'digit',i:Number(e.key)},$('#board'))}else if(['pie','box'].includes(kind)&&e.key==='Backspace'){e.preventDefault();update({type:'back'},$('#board'))}else if(kind==='spanish'&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();update({type:'dir',value:{ArrowUp:'arriba',ArrowDown:'abajo',ArrowLeft:'izquierda',ArrowRight:'derecha'}[e.key]},$('#board'))}else if(e.key==='Enter'&&e.target===document.body){e.preventDefault();$('#check').click()}});
+msg(game.rules);render();

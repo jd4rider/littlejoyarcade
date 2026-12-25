@@ -130,7 +130,7 @@ await page({
   measure: false,
   body: `<article><p class="eyebrow">An independent arcade</p><h1>Small games. Big little joys.</h1>
   <p class="lede">Little Joy Arcade is Jonathan Forrider’s collection of free browser games, built for a few quiet minutes of fun on a phone or computer.</p>
-  <p>The catalogue lists ${games.length} playable browser games, with puzzle, logic, strategy, skill and physics challenges. No account is required for a bundled browser game. Many bundled games save progress locally; some standalone games also support cloud progress or desktop downloads.</p>
+  <p>The catalogue lists ${games.length.toLocaleString('en-US')} playable browser games, with puzzle, logic, strategy, skill and physics challenges. No account is required for a bundled browser game. Many bundled games save progress locally; some standalone games also support cloud progress or desktop downloads.</p>
   <h2>How we choose and test games</h2><p>We develop distinct ideas, test gameplay with touch and keyboard controls, and improve them when players report a bug. The current collection includes a classic tile-matching game, a manual-aim basketball challenge, a bridge-building puzzle, and a side-view golf platformer.</p>
   <p><a href="../discover/jade-mahjong/">Jade Mahjong</a> · <a href="../discover/skyline-shots/">Skyline Shots</a> · <a href="../discover/creek-crossing/">Creek Crossing</a> · <a href="../discover/pocket-puttworks/">Pocket Puttworks</a></p>
   <h2>Meet the developer</h2><p>Jonathan Forrider develops Little Joy Arcade independently. You can see the project source and report suggestions on <a href="https://github.com/jd4rider/littlejoyarcade">GitHub</a>, read the <a href="../blog/">devlog</a>, or visit <a href="../support/">Support</a>. Optional contributions help cover the domain and development costs. Thank you for playing.</p>
@@ -149,6 +149,12 @@ const milestone = {
   description: 'Fifty newly released games bring Little Joy Arcade past its first 100-title goal. Find a few new favorites and see what free play means for the arcade.',
   date: '2026-12-24',
 }
+const thousand = {
+  path: '/blog/1000-games-no-ad-breaks/',
+  title: '1,000 games, still no Arcade ad breaks',
+  description: 'Little Joy Arcade reaches 1,000 free browser games. Discover new favorites, word puzzles, classic tabletop games and more.',
+  date: '2026-12-25',
+}
 const articleBody = await readFile(new URL('../content/devlog/keeping-the-arcade-ready-to-play.html', import.meta.url), 'utf8')
 const breadcrumb = (href, title) => `<p class="eyebrow"><a href="${href}">${title}</a></p>`
 
@@ -158,6 +164,8 @@ await page({
   description: 'Updates from Little Joy Arcade on browser games, the work behind the scenes, and what we’re building next.',
   body: `<p class="eyebrow">Behind the games</p><h1>Little Joy Arcade devlog</h1>
   <p class="lede">What we’re building, what we’ve fixed, and what we’re learning along the way.</p>
+  ${games.length >= 1000 ? `<div class="card"><time datetime="${thousand.date}">December 25, 2026</time>
+  <h2><a href="./1000-games-no-ad-breaks/">${escape(thousand.title)}</a></h2><p>${escape(thousand.description)}</p></div>` : ''}
   <div class="card"><time datetime="${milestone.date}">December 24, 2026</time>
   <h2><a href="./114-games-no-ad-breaks/">${escape(milestone.title)}</a></h2>
   <p>${escape(milestone.description)}</p></div>
@@ -181,6 +189,15 @@ await page({
     datePublished: milestone.date, author: { '@type': 'Organization', name: 'Little Joy Arcade', url: origin }, mainEntityOfPage: origin + milestone.path, image: origin + '/showcase/arcade-social.jpg' },
   body: `<article>${breadcrumb('../', 'Devlog')}<h1>${escape(milestone.title)}</h1><p class="byline"><time datetime="${milestone.date}">December 24, 2026</time> · Little Joy Arcade</p>${milestoneBody}</article>`,
 })
+if (games.length >= 1000) {
+  const thousandBody = await readFile(new URL('../content/devlog/1000-games-no-ad-breaks.html', import.meta.url), 'utf8')
+  await page({
+    ...thousand, title: `${thousand.title} | Little Joy Arcade Devlog`, type: 'article', lastmod: thousand.date,
+    schema: { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: thousand.title, description: thousand.description,
+      datePublished: thousand.date, author: { '@type': 'Organization', name: 'Little Joy Arcade', url: origin }, mainEntityOfPage: origin + thousand.path, image: origin + '/showcase/arcade-social.jpg' },
+    body: `<article>${breadcrumb('../', 'Devlog')}<h1>${escape(thousand.title)}</h1><p class="byline"><time datetime="${thousand.date}">December 25, 2026</time> · Little Joy Arcade</p>${thousandBody}</article>`,
+  })
+}
 const picks = [
   ['jade-mahjong','Relax with a classic'],
   ['pocket-puttworks','Try some physics'],
@@ -190,25 +207,44 @@ const picks = [
   ['reef-rescue','Try a skill game'],
   ['shadow-stamp','Match a shadow'],
   ['orchard-islands','Solve a number island'],
+  ['word-grove','Guess a daily word'],
+  ['fern-word-hunt','Hunt words and bonus points'],
+  ['letter-ladle','Stir up a crossword'],
 ]
 await page({
   path: '/discover/start-here/', title: 'Start Here: Free Games Without Arcade Ad Breaks | Little Joy Arcade',
-  description: 'New to Little Joy Arcade? Try these eight hand-picked browser games. No Arcade-imposed ad breaks, no installation, and no account required to try the bundled games.',
-  body: `<p class="eyebrow">Start here</p><h1>Pick your next little joy.</h1><p class="lede">Play free, and stay in the game. These eight bundled browser games work without an account; progress is stored on your device.</p>
+  description: 'New to Little Joy Arcade? Try these hand-picked browser games. No Arcade-imposed ad breaks, no installation, and no account required to try the bundled games.',
+  body: `<p class="eyebrow">Start here</p><h1>Pick your next little joy.</h1><p class="lede">Play free, and stay in the game. These ${picks.length} bundled browser games work without an account; progress is stored on your device.</p>
   <ul class="grid starter-grid">${picks.map(([slug, mood]) => {
     const g = games.find(x => x.id === slug)
     if (!g) return ''
     return `<li class="card starter-card"><a href="../${slug}/"><img src="../../showcase/${slug}.jpg" width="390" height="640" loading="lazy" alt="Actual ${escape(g.name)} gameplay"></a><p class="eyebrow">${escape(mood)}</p><h2><a href="../${slug}/">${escape(g.name)}</a></h2><p>${escape(g.tagline)}</p><p><a class="button" href="../../?catalog=${revision}#/play/${slug}">Play free ▶</a></p></li>`
-  }).join('')}</ul><p><a href="../">Browse all ${games.length} games</a></p>`,
+  }).join('')}</ul><p><a href="../">Browse all ${games.length.toLocaleString('en-US')} games</a></p>`,
 })
 
+const categories = [...new Set(games.flatMap(game=>game.categories))].sort()
+const categorySlug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const categoryLinks = categories.map(category => {
+  const count = games.filter(g=>g.categories.includes(category)).length
+  return `<a class="button" href="./category/${categorySlug(category)}/">${escape(category)} · ${count.toLocaleString('en-US')}</a>`
+}).join(' ')
+for (const category of categories) {
+  const group = games.filter(game=>game.categories.includes(category))
+  await page({
+    path: `/discover/category/${categorySlug(category)}/`,
+    title: `Free ${category} Browser Games | Little Joy Arcade`,
+    description: `Explore ${group.length} free ${category.toLowerCase()} browser games. Find a favorite, read how to play, and jump into the game without Arcade ad breaks.`,
+    body: `${breadcrumb('../../', 'Browse games')}<h1>Free ${escape(category)} games</h1><p class="lede">${group.length.toLocaleString('en-US')} games to explore. No Arcade-imposed ad breaks.</p><p><a class="button" href="../../../?catalog=${revision}#/games?category=${encodeURIComponent(category)}">Browse in the arcade</a></p><ul class="grid">${group.map(game=>`<li class="card"><h2><a href="../../${game.id}/">${escape(game.name)}</a></h2><p>${escape(game.tagline)}</p></li>`).join('')}</ul>`,
+  })
+}
 await page({
   path: '/discover/',
   title: 'Free Browser Puzzle & Arcade Games | Little Joy Arcade',
   description: 'Find free browser games at Little Joy Arcade: puzzle, logic, sorting, physics and more. Read how to play and jump into a game.',
   body: `<p class="eyebrow">The game catalogue</p><h1>Free browser games</h1>
-  <p class="lede">Browse puzzle, logic and arcade games. Find something you like and play without installing anything. No Arcade-imposed ad breaks.</p>
-  <p><a class="button" href="./start-here/">Not sure where to start? Try eight picks.</a></p>
+  <p class="lede">Browse puzzle, logic and arcade games. Find something you like and play without installing anything. No Arcade-imposed ad breaks. Browse ${games.length.toLocaleString('en-US')} games.</p>
+  <p>${categoryLinks}</p>
+  <p><a class="button" href="./start-here/">Not sure where to start? Try our hand-picked games.</a></p>
   <ul class="grid">${games.map((game) => `<li class="card">
     <h2><a href="./${game.id}/">${escape(game.name)}</a></h2><p>${escape(game.tagline)}</p>
     <p class="tags">${game.categories.map(escape).join(' · ')}</p>
