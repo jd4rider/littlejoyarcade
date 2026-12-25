@@ -1,0 +1,9 @@
+import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs'
+const levels=[{r:[1],c:[0,3]},{r:[0,3],c:[2]},{r:[1,4],c:[0,3]}]
+const size=5
+function dirty(l){let d=levels[l];return Array.from({length:25},(_,i)=>d.r.includes(Math.floor(i/5))||d.c.includes(i%5))}
+export default {id:'window-wish',name:'Window Wish',icon:'🪟',accent:'#a9dbdf',tone:'#526b74',levels:3,intro:'Clean all the dust using the fewest squeegee passes.',instructions:'A horizontal or vertical pass cleans the entire selected row or column. Choose passes wisely: you have exactly enough to wash the original dusty pattern. Clean all glass before running out.',
+ create:l=>({l,dirty:dirty(l),left:levels[l].r.length+levels[l].c.length,passes:[]}),
+ render:s=>{const cell=i=>`<div style="height:24px;border:1px solid #7baeae;background:${s.dirty[i]?'repeating-linear-gradient(35deg,#b59c7e77 0 3px,#8e796699 3px 5px)':'linear-gradient(155deg,#89d3d7,#d5f4ef)'};border-radius:3px;text-align:center;color:#435e54;font-size:.7rem">${s.dirty[i]?'⋰':'✧'}</div>`;return card(grid(btn('','↘',{disabled:true})+Array.from({length:size},(_,c)=>btn('c'+c,'↓',{disabled:s.left===0,cls:'cell',title:'Sweep column '+(c+1)})).join('')+Array.from({length:size},(_,r)=>btn('r'+r,'→',{disabled:s.left===0,cls:'cell',title:'Sweep row '+(r+1)})+Array.from({length:size},(_,c)=>cell(r*size+c)).join('')).join(''),6))+`<div class="tiny">${s.left} passes left · ${s.dirty.filter(Boolean).length} dusty squares</div>`},
+ step(s,a){if(!/^[rc][0-4]$/.test(a)||s.left<=0)return;const n=+a[1];s.dirty=s.dirty.map((d,i)=>d&&((a[0]==='r'?Math.floor(i/5):i%5)!==n));s.left--;s.passes.push(a);if(!s.dirty.some(Boolean))win(s,100+s.left*10,'The glass is spotless!');else say(s,s.left?'Squeegee pass made.':'Out of passes. Retry the window.')},
+ solution:l=>[...levels[l].r.map(x=>'r'+x),...levels[l].c.map(x=>'c'+x)]}

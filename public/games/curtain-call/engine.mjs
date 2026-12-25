@@ -1,0 +1,17 @@
+import {rng,shuffled} from '../_casual-100-kit/common.mjs';
+export const ROWS=4,COLS=7;
+export const names=['Family','Friends','Club','Duo','Guests'];
+export const colors=['#d89a72','#9cbd84','#a5b6df','#e2bb77','#cda2c8'];
+export const rowName=r=>'ABCD'[r];
+const seats=(r,start,size)=>Array.from({length:size},(_,j)=>r*COLS+start+j);
+export function candidates(group,blocked,occupied){let out=[];for(let r=0;r<ROWS;r++){if(group.row!==null&&group.row!==r)continue;for(let start=0;start<=COLS-group.size;start++){if(group.aisle&&start!==0&&start+group.size!==COLS)continue;let a=seats(r,start,group.size);if(a.every(i=>!blocked.includes(i)&&!occupied.includes(i)))out.push({r,start})}}return out}
+export const levels=Array.from({length:12},(_,level)=>{let random=rng(984+level*103),groups=[],witness=[],occupied=[];let sizes=level<4?[3,2,2,3]:level<8?[3,2,3,2,2]:[4,3,2,2,3];for(let i=0;i<sizes.length;i++){let size=sizes[(i+level)%sizes.length],group={name:names[i],size,row:null,aisle:i===0||i===3&&level>=4};let options=candidates(group,[],occupied);if(!options.length){group.aisle=false;options=candidates(group,[],occupied)}if(!options.length)throw Error('Could not place group');let p=options[Math.floor(random()*options.length)];if(i===1||i===2&&level>=5)group.row=p.r;groups.push(group);witness.push(p);occupied.push(...seats(p.r,p.start,size))}let blocked=shuffled(Array.from({length:ROWS*COLS},(_,i)=>i).filter(i=>!occupied.includes(i)),random).slice(0,level<4?7:level<8?8:10);return {groups,blocked,witness}})
+export function create(level=0){return {level,placements:Array(levels[level].groups.length).fill(null),selected:0,history:[],moves:0}}
+export function occupiedSeats(l,placements,ignore=-1){return placements.flatMap((p,i)=>p&&i!==ignore?seats(p.r,p.start,l.groups[i].size):[])}
+export function valid(l,placements,i,r,start){if(!l.groups[i]||r<0||r>=ROWS||start<0||start>=COLS)return false;return candidates(l.groups[i],l.blocked,occupiedSeats(l,placements,i)).some(p=>p.r===r&&p.start===start)}
+export function place(s,r,start){let l=levels[s.level],i=s.selected;if(!valid(l,s.placements,i,r,start))return s;let placements=[...s.placements];placements[i]={r,start};let next=placements.findIndex(p=>p===null);return {...s,placements,selected:next>=0?next:i,history:[...s.history,{placements:s.placements,selected:s.selected,moves:s.moves}],moves:s.moves+1}}
+export function undo(s){return s.history.length?{...s,...s.history.at(-1),history:s.history.slice(0,-1)}:s}
+export function remove(s,i){if(!s.placements[i])return s;let placements=[...s.placements];placements[i]=null;return {...s,placements,selected:i,history:[...s.history,{placements:s.placements,selected:s.selected,moves:s.moves}],moves:s.moves+1}}
+export function solution(l,placements=Array(l.groups.length).fill(null)){let base=placements.map(p=>p?{...p}:null);for(let i=0;i<base.length;i++)if(base[i]&&!valid(l,base,i,base[i].r,base[i].start))return null;function visit(a){let i=a.findIndex(p=>!p);if(i<0)return a;for(let p of candidates(l.groups[i],l.blocked,occupiedSeats(l,a))){let next=[...a];next[i]=p;let found=visit(next);if(found)return found}return null}return visit(base)}
+export const won=s=>s.placements.every(Boolean)&&s.placements.every((p,i)=>valid(levels[s.level],s.placements,i,p.r,p.start));
+export function occupant(l,s,r,col){return s.placements.findIndex((p,i)=>p&&p.r===r&&col>=p.start&&col<p.start+l.groups[i].size)}

@@ -1,0 +1,6 @@
+const N=9;export function initial(){return{b:Array(81).fill(0),turn:1,end:false,winner:0}}
+export const actions=s=>s.end?[]:s.b.flatMap((v,i)=>v?[]:[{to:i}]);
+export function win(b,i,p){return [[1,0],[0,1],[1,1],[1,-1]].some(([dx,dy])=>{let count=1;for(let sign of [-1,1])for(let j=1;j<5;j++){let x=i%N+dx*j*sign,y=(i/N|0)+dy*j*sign;if(x<0||x>=N||y<0||y>=N||b[y*N+x]!==p)break;count++}return count>=5})}
+export function apply(s,a){if(s.end||s.b[a.to]!==0)return null;let b=s.b.slice();b[a.to]=s.turn;let winner=win(b,a.to,s.turn)?s.turn:0;return {b,turn:3-s.turn,end:!!winner||b.every(Boolean),winner}}
+export function ai(s){let list=actions(s);return list.sort((a,b)=>rank(b)-rank(a))[0];function rank(a){let i=a.to,b=s.b.slice();b[i]=s.turn;if(win(b,i,s.turn))return 100;b[i]=3-s.turn;if(win(b,i,3-s.turn))return 90;let score=0;for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){let x=i%9+dx,y=(i/9|0)+dy;if(x>=0&&x<9&&y>=0&&y<9&&s.b[y*9+x])score+=3-Math.max(Math.abs(dx),Math.abs(dy))}return score-(Math.abs(i%9-4)+Math.abs((i/9|0)-4))*.15}}
+export function view(s){return{cols:9,cells:s.b.map((v,i)=>({id:i,text:v===1?'●':v===2?'●':'',cls:v?'mark'+v:'empty'})),status:s.end?(s.winner?'Player '+s.winner+' connects five!':'Draw!'):'Player '+s.turn+' · place a stone',score:'Stones '+s.b.filter(Boolean).length}}

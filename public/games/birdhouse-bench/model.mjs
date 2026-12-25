@@ -1,0 +1,11 @@
+import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs'
+const tools=['🔧 Fit','🪛 Screw','🖌 Paint']
+const projects=[
+[['Base',0,[]],['Sides',1,[0]],['Front',1,[0,1]],['Roof',0,[1,2]],['Trim',2,[3]]],
+[['Base',0,[]],['Back',1,[0]],['Sides',1,[0]],['Front',1,[1,2]],['Roof',0,[3]],['Trim',2,[4]]],
+[['Base',0,[]],['Posts',0,[0]],['Back',1,[1]],['Walls',1,[1]],['Roof',0,[2,3]],['Perch',1,[3]],['Trim',2,[4,5]]]]
+export default {id:'birdhouse-bench',name:'Birdhouse Bench',icon:'🪚',accent:'#e5c08b',tone:'#6f5a49',levels:3,intro:'Choose a hand tool, then attach a part whose supports are ready.',instructions:'Each part has a tool and required supports. Check the labels, select Fit Screw or Paint, then choose the part. All listed supports must be attached first. Complete the entire birdhouse.',
+ create:l=>({l,tool:0,built:[],mistakes:0}),
+ render:s=>{const p=projects[s.l];return card(`<div class="row"><span class="metric">${s.built.length}/${p.length}</span><svg viewBox="0 0 90 78" width="102" height="54" role="img" aria-label="Birdhouse build progress"><path d="M12 70h66" stroke="#e8d0a6" stroke-width="6"/>${s.built.length>1?'<rect x="24" y="30" width="42" height="39" rx="3" fill="#b98151"/>':''}${s.built.length>2?'<circle cx="45" cy="46" r="11" fill="#554234"/>':''}${s.built.length>3?'<path d="M13 32L45 5 77 32Z" fill="#e2b770"/>':''}${s.built.length===p.length?'<path d="M36 62h18" stroke="#e6c491" stroke-width="4"/>':''}</svg><span class="tiny">Build<br>progress</span></div>`)+grid(tools.map((t,i)=>btn('tool'+i,t,{selected:s.tool===i})).join(''),3)+grid(p.map(([name,t,dep],i)=>btn('part'+i,`<b>${s.built.includes(i)?'✓ ':''}${name}</b><br><small>${tools[t].slice(3)} · ${dep.length?dep.map(j=>p[j][0]).join('+'):'start'}</small>`,{disabled:s.built.includes(i),cls:'cell',style:'font-size:.65rem;padding:2px;min-height:29px'})).join(''),2)},
+ step(s,a){let p=projects[s.l];if(a.startsWith('tool'))s.tool=+a.slice(4);else if(a.startsWith('part')){let i=+a.slice(4),x=p[i];if(!x||s.built.includes(i))return;if(x[1]!==s.tool||!x[2].every(j=>s.built.includes(j))){s.mistakes++;say(s,'Check the required tool and supports.')}else{s.built.push(i);say(s,x[0]+' attached.');if(s.built.length===p.length)win(s,Math.max(10,100-s.mistakes*10),'A new birdhouse is ready!')}}},
+ solution:l=>projects[l].flatMap((p,i)=>['tool'+p[1],'part'+i])}

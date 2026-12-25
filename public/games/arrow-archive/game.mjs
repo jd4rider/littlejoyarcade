@@ -1,0 +1,12 @@
+import{btn,grid}from'../logic-100-kit/runner.mjs'
+import{range,adj,neighbors,pathMoves}from'../logic-100-kit/math.mjs'
+const raw=[
+ ['Library door',['######','#S>..#','#.#v##','#K.DX#','######']],
+ ['Secret stack',['#######','#S..v #','#.###.#','#K.>D.X','#######']],
+ ['Moon archive',['#######','#S>..K#','#.#v#.#','#...D.#','#..#DX#','#######']],
+ ['Final shelf',['#######','#S...K#','#v#.#.#','#..>D.#','#.#.#X#','#######']]
+]
+const dir={'^':-1,'v':1,'<':-1,'>':1}
+function move(s,a,l){if(!Number.isInteger(a)||a<0||a>=l.a.length||!adj(a,s.p,l.w)||l.a[a]==='#'||l.a[a]==='D'&&!s.key)return;let c=l.a[s.p];if(dir[c]!==undefined){let d=c==='^'||c==='v'?dir[c]*l.w:dir[c];if(a-s.p!==d)return}if(l.a[a]==='K')s.key=true;s.p=a;return s}
+const levels=raw.map(([name,rows])=>{let w=rows[0].length,h=rows.length,a=rows.join(''),l={name,w,h,a,start:a.indexOf('S'),exit:a.indexOf('X')};l.path=pathMoves({p:l.start,key:false},s=>s.p===l.exit&&s.key,s=>neighbors(s.p,w,h),(s,a)=>move(s,a,l));return l})
+export const model={id:'arrow-archive',name:'Arrow Archive',tagline:'Follow one-way corridors and unlock the hidden exit.',description:'Navigate one-way arrow gates in a miniature library maze. Pick up the key, use it to pass locked doors, and plan around forced exits.',theme:['#d7bc9b','#514659','#33283d'],emoji:'🗝️',rules:'Tap an adjacent open floor square to move. On arrow tiles you may leave only in the indicated direction. Pick up the key to unlock every marked door, then reach the exit. You may walk back through ordinary floor, but one-way tiles can force a detour. Restart or undo any wrong choices.',tip:'Follow the arrows, find a key, then unlock the exit.',how:['Tap neighboring floor squares to walk.','Leave arrow squares only in the pointed direction.','Collect the key and reach the golden exit.'],highlights:['Four directional-gate mazes','Real one-way movement and key-locked doors'],levels,init:l=>({p:l.start,key:false}),valid:(s,l)=>s&&Number.isInteger(s.p)&&s.p>=0&&s.p<l.a.length,apply:move,isWin:(s,l)=>s.p===l.exit&&s.key,solutionMoves:l=>l.path,status:s=>s.key?'Key collected! Find the exit.':'Find the brass key before reaching the exit.',draw:(s,l)=>grid(l.h,l.w,range(l.a.length).map(i=>{let c=l.a[i];if(c==='#')return'<div class="wall">▦</div>';let v=s.p===i?'✦':c==='K'&&!s.key?'⚿':c==='D'?(s.key?'□':'▣'):c==='X'?'◎':({'^':'↑','v':'↓','<':'←','>':'→'}[c]||'·');return btn(i,v,'cell '+(c==='X'?'filled ':adj(i,s.p,l.w)?'active':'') ,'Square '+(i+1)+', '+v)}).join(''))}

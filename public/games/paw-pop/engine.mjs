@@ -1,0 +1,10 @@
+import {W,H,clamp,basic,tick,burst,finish,gradient,dotField,circle,rect,line,text,meter} from '../_action-100-kit/helpers.mjs'
+const pos=k=>({x:48+(k%4)*88,y:116+Math.floor(k/4)*88})
+function target(s){s.mouse=Math.floor(s.rng()*16);s.decoy=(s.mouse+1+Math.floor(s.rng()*15))%16;s.life=Math.max(.7,1.65-s.score*.02)}
+export function create(seed){let s={...basic(seed),cursor:5,clock:38,life:0,mouse:-1,decoy:-1,keyDir:'',flash:0};target(s);return s}
+export function step(s,i,dt){if(s.done)return;tick(s,dt);s.clock-=dt;s.life-=dt;s.flash=Math.max(0,s.flash-dt);if(s.life<=0){target(s)}
+ const key=i.left?'l':i.right?'r':i.up?'u':i.down?'d':'';if(key&&key!==s.keyDir){let x=s.cursor%4,y=Math.floor(s.cursor/4);if(key==='l')x--;if(key==='r')x++;if(key==='u')y--;if(key==='d')y++;s.cursor=clamp(y,0,3)*4+clamp(x,0,3)}s.keyDir=key
+ if(i.pressed){let k=i.action?s.cursor:-1;if(!i.action){for(let j=0;j<16;j++){let p=pos(j);if(Math.abs(i.x-p.x)<40&&Math.abs(i.y-p.y)<40)k=j}}if(k===s.mouse){s.score++;s.clock=Math.min(40,s.clock+.4);let p=pos(k);burst(s,p.x,p.y,'#ffe2aa',13);target(s)}else if(k===s.decoy){s.clock-=3;s.flash=.4;target(s)}}
+ if(s.score>=25)finish(s,true,'A splendid paw patrol');else if(s.clock<=0)finish(s,false,'The mice got away')
+}
+export function draw(c,s){gradient(c,'#e0a9af','#906b89');for(let k=0;k<16;k++){let p=pos(k);rect(c,p.x-38,p.y-38,76,76,13,k%2?'#d6a6a7':'#cf9aab','#f4ccc6');circle(c,p.x,p.y+2,23,'#855d78','#f3c6bf',3);if(k===s.cursor)rect(c,p.x-39,p.y-39,78,78,14,null,'#ffe7a2');if(k===s.mouse){let y=p.y-7;circle(c,p.x-12,y-12,9,'#e2bda4','#fff0db',1.5);circle(c,p.x+12,y-12,9,'#e2bda4','#fff0db',1.5);circle(c,p.x,y,17,'#d7b9a9','#fff2d7',1.5);circle(c,p.x-5,y-3,2,'#54434a');circle(c,p.x+5,y-3,2,'#54434a');circle(c,p.x,y+3,3,'#ed8e99')}else if(k===s.decoy){rect(c,p.x-9,p.y-20,18,32,9,'#82b487','#d7edbd');line(c,p.x-15,p.y-8,p.x-15,p.y+2,'#8ed18f',5);line(c,p.x+15,p.y-14,p.x+15,p.y-3,'#8ed18f',5);rect(c,p.x-13,p.y+8,26,10,4,'#de986f')}}meter(c,'TIME',s.clock,40,'#fce8ae');text(c,'Caught '+s.score+'/25',345,23,12,'#fff5da','right');text(c,s.flash?'Oops, cactus!':'Catch the mice, skip the cactus',180,434,13,'#fff4e3','center')}
