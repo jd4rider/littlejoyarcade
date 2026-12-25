@@ -1,0 +1,11 @@
+import {W,H,clamp,basic,tick,burst,finish,gradient,dotField,circle,rect,line,text,meter,approach,rngRange} from '../_action-100-kit/helpers.mjs'
+export function create(seed){return {...basic(seed),tilt:0,target:0,next:.3,fruit:[],caught:null,flying:[],miss:0,clock:45}}
+export function step(s,i,dt){if(s.done)return;tick(s,dt);s.clock-=dt;let d=i.hold||i.pressed&&!i.action?Math.sign(i.x-180):Number(i.right)-Number(i.left);if(d)s.target=d;s.tilt=approach(s.tilt,s.target,6*dt)
+ if(s.caught&&s.target===-s.caught.side&&s.tilt*s.target>.65){let o=s.caught;s.flying.push({x:180+o.side*112,y:294,vx:-o.side*205,vy:-270,age:0,side:o.side});s.caught=null}
+ s.next-=dt;if(s.next<=0&&s.fruit.length<2){let side=s.rng()<.5?-1:1;s.fruit.push({x:180+side*112,y:50,side,v:115+s.score*2});s.next=1.85}
+ for(let o of s.fruit){o.y+=o.v*dt;let land=292+o.side*s.tilt*29;if(o.y>=land&&!o.hit){o.hit=true;if(!s.caught&&s.tilt*o.side>.48){s.caught={side:o.side};burst(s,o.x,land,'#f7dfa6',7)}else{s.miss++;burst(s,o.x,o.y,'#f6afa0',8)}}}
+ s.fruit=s.fruit.filter(o=>!o.hit);for(const o of s.flying){o.age+=dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.vy+=360*dt;if(o.age>=1.10&&!o.hit){o.hit=true;s.score++;s.clock+=.8;burst(s,180-o.side*112,215,'#eaffb4',18)}}s.flying=s.flying.filter(o=>!o.hit);
+ if(s.score>=15)finish(s,true,'Baskets filled');else if(s.miss>=5||s.clock<=0)finish(s,false,'Too many apples rolled away')
+}
+function apple(c,x,y){circle(c,x,y,12,'#ed7969','#ffc8a1',1.7);line(c,x,y-10,x+3,y-18,'#745342',3);circle(c,x+8,y-13,4,'#8fbb73')}
+export function draw(c,s){gradient(c,'#f8d7a0','#8cb285');for(let j=0;j<5;j++){let x=20+j*78;line(c,x,0,x,130,'#805a3d',7);circle(c,x,76,39,'#a8bf78');circle(c,x,98,30,'#8aa76a')}for(let side of[-1,1]){let x=180+side*112;rect(c,x-29,202,58,27,8,'#b77b49','#ffe0a3');for(let k=0;k<4;k++)line(c,x-23+k*15,210,x-23+k*15,225,'#f9c982',3)}c.beginPath();c.moveTo(163,390);c.lineTo(180,291);c.lineTo(197,390);c.closePath();c.fillStyle='#946446';c.fill();line(c,53,292-29*s.tilt,307,292+29*s.tilt,'#6a4c3c',17);line(c,53,289-29*s.tilt,307,289+29*s.tilt,'#d7ab77',9);if(s.caught)apple(c,180+s.caught.side*112,274+s.caught.side*s.tilt*29);for(const o of [...s.fruit,...s.flying])apple(c,o.x,o.y);meter(c,'TIME',s.clock,45,'#f9db91');text(c,'Miss '+s.miss+'/5',345,23,13,'#63433d','right');text(c,'LOWER ↓         FLIP ↑',180,425,13,'#4b5447','center')}

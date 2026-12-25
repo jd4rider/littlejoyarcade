@@ -1,0 +1,8 @@
+const valid=i=>i>=0&&i<49&&((i%7>=2&&i%7<=4)||(i/7|0)>=2&&(i/7|0)<=4),dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+export function initial(){let b=Array(49).fill(0);for(let i=0;i<49;i++)if(valid(i)&&(i/7|0)<3)b[i]=2;b[24]=1;return {b,turn:1,end:false,winner:0}}
+function neighbors(i){let x=i%7,y=i/7|0;return dirs.filter(([dx,dy])=>!dx||!dy||(x+y)%2===0).map(([dx,dy])=>[x+dx,y+dy,dx,dy]).filter(([a,b])=>a>=0&&a<7&&b>=0&&b<7&&valid(b*7+a))}
+function raw(s){return s.b.flatMap((p,i)=>p!==s.turn?[]:neighbors(i).flatMap(([x,y,dx,dy])=>{let j=y*7+x;if(!s.b[j])return[{from:i,to:j}];let a=x+dx,b=y+dy,k=b*7+a;return p===1&&s.b[j]===2&&a>=0&&a<7&&b>=0&&b<7&&valid(k)&&!s.b[k]?[{from:i,to:k,capture:j}]:[]}))}
+export const actions=s=>s.end?[]:raw(s);
+export function apply(s,a){let m=actions(s).find(v=>v.from===a.from&&v.to===a.to);if(!m)return null;let b=s.b.slice();b[m.from]=0;b[m.to]=s.turn;if(m.capture!=null)b[m.capture]=0;let n={b,turn:3-s.turn,end:false,winner:0};if(b.filter(v=>v===2).length<4){n.end=true;n.winner=1}else if(!raw(n).length){n.end=true;n.winner=s.turn}return n}
+export function ai(s){return actions(s).sort((a,b)=>rank(b)-rank(a))[0];function rank(a){let n=apply(s,a);return (n.winner===s.turn?100:0)+(a.capture!=null?10:0)+(s.turn===2?-raw(n).length:raw({...n,turn:1}).length)}}
+export function view(s){return{cols:7,cells:s.b.map((v,i)=>({id:i,text:v===1?'🦊':v===2?'🪿':valid(i)?'·':'',cls:valid(i)?(v?'mark'+v:'empty'):'dead'})),status:s.end?(s.winner===1?'Fox wins!':'Geese trap the fox!'):(s.turn===1?'Fox':'Geese')+' to move',score:'Geese left '+s.b.filter(v=>v===2).length}}

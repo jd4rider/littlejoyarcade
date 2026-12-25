@@ -1,0 +1,7 @@
+const corners=[0,6,42,48],throne=24,dirs=[[1,0],[-1,0],[0,1],[0,-1]],owner=v=>v===3?1:v;
+export function initial(){let b=Array(49).fill(0);[3,10,21,22,26,27,38,45].forEach(i=>b[i]=2);[17,23,25,31].forEach(i=>b[i]=1);b[24]=3;return{b,turn:1,end:false,winner:0}}
+const at=(x,y)=>x>=0&&x<7&&y>=0&&y<7?y*7+x:-1;
+function raw(s){return s.b.flatMap((v,i)=>{if(owner(v)!==s.turn)return[];let out=[];for(let [dx,dy]of dirs)for(let n=1;n<7;n++){let j=at(i%7+dx*n,(i/7|0)+dy*n);if(j<0||s.b[j])break;if(v!==3&&(corners.includes(j)||j===throne))continue;out.push({from:i,to:j})}return out})}
+export const actions=s=>s.end?[]:raw(s);
+export function apply(s,a){if(!actions(s).some(v=>v.from===a.from&&v.to===a.to))return null;let b=s.b.slice(),piece=b[a.from],p=s.turn;b[a.from]=0;b[a.to]=piece;for(let [dx,dy]of dirs){let j=at(a.to%7+dx,(a.to/7|0)+dy),k=at(a.to%7+2*dx,(a.to/7|0)+2*dy);if(j>=0&&k>=0&&b[j]&&b[j]!==3&&owner(b[j])===3-p&&(owner(b[k])===p||!b[k]&&corners.includes(k)))b[j]=0}let king=b.indexOf(3),win=corners.includes(king)?1:dirs.every(([dx,dy])=>{let k=at(king%7+dx,(king/7|0)+dy);return k<0||b[k]===2})?2:0;let n={b,turn:3-p,end:!!win,winner:win};if(!n.end&&!raw(n).length){n.end=true;n.winner=p}return n}
+export function view(s){return{cols:7,cells:s.b.map((v,i)=>({id:i,text:v===3?'♚':v?'●':corners.includes(i)?'⚑':i===throne?'◇':'',cls:v?'mark'+owner(v):'tile empty'})),status:s.end?(s.winner===1?'King escapes!':'Attackers win!'):(s.turn===1?'Defenders':'Attackers')+' to move',score:'King → any corner'}}

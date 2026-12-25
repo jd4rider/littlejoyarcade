@@ -1,0 +1,5 @@
+export const initial=()=>({b:Array(9).fill(0),turn:1,end:false,winner:0});export const actions=s=>s.end?[]:s.b.flatMap((v,i)=>v?[]:[{to:i}]);
+export function won(b,p){let n=b.flatMap((v,i)=>v===p?[i+1]:[]);for(let i=0;i<n.length;i++)for(let j=i+1;j<n.length;j++)for(let k=j+1;k<n.length;k++)if(n[i]+n[j]+n[k]===15)return true;return false}
+export function apply(s,a){if(s.end||s.b[a.to]!==0)return null;let b=s.b.slice();b[a.to]=s.turn;let winner=won(b,s.turn)?s.turn:0;return{b,turn:3-s.turn,end:!!winner||b.every(Boolean),winner}}
+export function ai(s){return actions(s).sort((a,b)=>rank(b)-rank(a))[0];function rank(a){let b=s.b.slice();b[a.to]=s.turn;if(won(b,s.turn))return 100;b[a.to]=3-s.turn;if(won(b,3-s.turn))return 90;return 5-Math.abs(a.to-4)}}
+export function view(s){return{cols:3,cells:[...s.b].map((v,i)=>({id:i,text:String(i+1),cls:v?'tile mark'+v:'tile'})),status:s.end?(s.winner?'Player '+s.winner+' collects fifteen!':'Draw!'):'Player '+s.turn+' · claim a number',score:'Green: '+s.b.flatMap((v,i)=>v===1?[i+1]:[]).join(',')+' · Gold: '+s.b.flatMap((v,i)=>v===2?[i+1]:[]).join(',')}}

@@ -1,0 +1,7 @@
+const N=7;export function initial(){return{b:Array(49).fill(0),turn:1,end:false,winner:0}}
+export const actions=s=>s.end?[]:s.b.flatMap((v,i)=>v?[]:[{to:i}]);
+export function neighbors(i){let x=i%N,y=i/N|0;return [[x+1,y],[x-1,y],[x,y+1],[x,y-1],[x+1,y-1],[x-1,y+1]].filter(([x,y])=>x>=0&&y>=0&&x<N&&y<N).map(([x,y])=>y*N+x)}
+export function won(b,p){let q=b.flatMap((v,i)=>v===p&&(p===1?i<N:i%N===0)?[i]:[]),seen=new Set(q);for(let i of q){if(p===1?i>=N*(N-1):i%N===N-1)return true;for(let j of neighbors(i))if(b[j]===p&&!seen.has(j)){seen.add(j);q.push(j)}}return false}
+export function apply(s,a){if(s.end||s.b[a.to]!==0)return null;let b=s.b.slice();b[a.to]=s.turn;let winner=won(b,s.turn)?s.turn:0;return {b,turn:3-s.turn,end:!!winner,winner}}
+export function ai(s){return actions(s).sort((a,b)=>rank(b)-rank(a))[0];function rank({to:i}){let b=s.b.slice();b[i]=s.turn;if(won(b,s.turn))return 100;b[i]=3-s.turn;if(won(b,3-s.turn))return 80;return neighbors(i).filter(j=>s.b[j]===s.turn).length*4+neighbors(i).filter(j=>s.b[j]===3-s.turn).length-Math.abs(i%N-3)*.1}}
+export function view(s){return{cols:N,style:'width:min(88%,55vh,400px);aspect-ratio:1.1',cells:s.b.map((v,i)=>({id:i,text:v===1?'●':v===2?'●':'',cls:'hex '+(v?'mark'+v:'empty'),style:'transform:translateX('+((i/N|0)*5)+'%)'})),status:s.end?(s.winner===1?'Blue connects north to south!':'Amber connects west to east!'):(s.turn===1?'Blue · join top to bottom':'Amber · join left to right'),score:'Blue ↕ · Amber ↔'}}
