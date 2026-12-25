@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import { X,Y,SIZE,DECK_Y,WATER,STEP,NODES,STAGES,cost,placement,createTrial,tick,sameMember } from './engine.js?v=1'
 const get=id=>document.getElementById(id)
 const canvas=get('field'), ctx=canvas.getContext('2d',{alpha:false}), joints=get('joints')
@@ -83,7 +85,7 @@ function choose(id) {
     }else{
       const check=placement(pieces(),selected,id,tool,current().budget)
       if(check.member){
-        editMemory([...pieces(),check.member]); selected=null;say('Piece placed',editingHint())
+        effects.emit('select',buttons[id]);editMemory([...pieces(),check.member]); selected=null;say('Piece placed',editingHint())
       }else{
         say(check.error?'Can’t place':'Already connected',check.error||'Use Erase to remove the existing piece.')
       }
@@ -255,7 +257,7 @@ function frame(now){
   draw()
   if(!trial.result)raf=requestAnimationFrame(frame)
   else if(lastResult!==trial.result){
-    lastResult=trial.result
+    lastResult=trial.result;effects.emit(trial.result==='pass'?'complete':'blocked',canvas)
     get('report').removeAttribute('aria-live')
     const peak=Math.round(Math.max(0,...trial.members.map(m=>m.peak))*100)
     say(trial.result==='pass'?'Crossed!':'Trial failed',trial.reason+' Peak load '+peak+'%.',trial.result)

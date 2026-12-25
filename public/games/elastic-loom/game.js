@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Rose Thread',anchors:[90,175],target:[165,152]},{name:'Moon Thread',anchors:[210,75],target:[175,157]},{name:'Jade Thread',anchors:[215,224],target:[169,244]}];
 const left=52,right=288;
 export function init(i){return {i,l:levels[i],anchors:[150,150],x:170,y:218,vx:0,vy:0,moves:0,hold:0,sel:0,won:false,drag:false}}

@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,background,glow} from '../physics-kit/kit.js';
+import {clamp,circle,line,box,text,background,glow} from '../physics-kit/kit.js?fx=1';
 export const levels=[{name:'Garden Door',weights:[1,2,3,5],goal:6},{name:'Workshop Lift',weights:[2,4,6,7,3],goal:11},{name:'Tower Hatch',weights:[3,5,7,9,6,2],goal:16}];
 const base=285;
 export function init(i){return {i,l:levels[i],selected:levels[i].weights.map(()=>false),height:base,vy:0,moves:0,focus:0,won:false,hold:0}}

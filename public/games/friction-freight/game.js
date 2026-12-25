@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 const G=340,coatings=[{name:'FELT',mu:.38,color:'#b9a6bd'},{name:'WOOD',mu:.20,color:'#bb9870'},{name:'SLICK',mu:.10,color:'#94c2c4'}];
 export const levels=[{name:'Loading Bay',target:244,w:38},{name:'Market Ramp',target:286,w:36},{name:'Depot Floor',target:205,w:30}];
 export function init(i){return {i,l:levels[i],coat:1,h:90,x:40,y:324-90,dist:0,v:0,phase:'ready',attempts:0,won:false,miss:0,drag:false}}

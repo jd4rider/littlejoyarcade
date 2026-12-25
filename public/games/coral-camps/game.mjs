@@ -1,4 +1,4 @@
-import{btn,grid}from'../logic-kit/runner.mjs'
+import{btn,grid}from'../logic-kit/runner.mjs?fx=1'
 const raw=[
  ['Driftwood camp',5,[1,8,15,23],[0,9,20,24]],
  ['Fern coast',5,[5,3,15,13],[0,4,20,14]],

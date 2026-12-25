@@ -1,4 +1,4 @@
-import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const pigments=[['Coral',[230,83,72]],['Lemon',[244,205,67]],['Indigo',[65,103,178]],['Ivory',[249,239,210]]],recipes=[[2,1,0,1],[0,2,2,1],[1,0,3,2]]
 const mix=a=>{const n=a.reduce((s,x)=>s+x,0);return n?Array.from({length:3},(_,c)=>Math.round(a.reduce((t,x,i)=>t+x*pigments[i][1][c],0)/n)):[75,85,81]}
 const rgb=c=>'rgb('+c.join(',')+')'

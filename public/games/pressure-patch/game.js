@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Light Box',goal:225,load:.12},{name:'Bookcase',goal:175,load:.23},{name:'Heavy Cabinet',goal:145,load:.28}];
 export function init(i){return {i,l:levels[i],pressure:0,control:0,y:333,vy:0,hold:0,started:false,won:false,time:0}}
 export function valve(s,n){s.control=clamp(n,-1,1);if(n!==0)s.started=true}

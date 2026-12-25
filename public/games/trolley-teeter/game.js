@@ -1,4 +1,4 @@
-import {W,H,clamp,circle,line,box,text,background,glow} from '../physics-kit/kit.js';
+import {W,H,clamp,circle,line,box,text,background,glow} from '../physics-kit/kit.js?fx=1';
 export const levels=[{name:'Orchard Road',length:325,scale:.46,waves:1},{name:'Mill Lane',length:360,scale:.55,waves:1.5},{name:'Hill Market',length:390,scale:.62,waves:2}];
 export function init(i){return {i,l:levels[i],distance:0,load:0,target:0,angle:0,av:0,start:false,won:false,fail:0,danger:0,attempts:0,held:0}}
 export function slope(s,x=s.distance){return s.l.scale*Math.sin(x/s.l.length*Math.PI*2*s.l.waves)}

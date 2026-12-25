@@ -1,4 +1,4 @@
-import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const cols=['#e7b281','#d58b98','#a0c6b6','#b6acd7'],names=['Honey','Rose','Mint','Lilac'],designs=[[[0,2],[1,1],[2,2]],[[3,1],[2,3],[0,2]],[[1,2],[3,1],[0,1],[2,2]]]
 const tower=a=>`<div style="height:93px;display:flex;flex-direction:column-reverse;justify-content:flex-start;border:1px solid #f6e4bd77;border-radius:8px 8px 5px 5px;overflow:hidden;background:#22252b;margin:3px auto;width:62px">${a.map(([c,n])=>`<div style="height:${n*13}px;background:${cols[c]};color:#352d33;text-align:center;font-size:.69rem;border-top:1px solid #fff4">${n}</div>`).join('')}</div>`
 export default {id:'candle-cove',name:'Candle Cove',icon:'🕯️',accent:'#eec6a4',tone:'#795e55',levels:3,intro:'Match each layer from bottom to top; cool wax between pours.',instructions:'The target candle shows each layer thickness and color. Select a color, adjust the pour thickness, and Pour. You must cool each layer before the next. Peel a cooled mistaken layer back if needed.',

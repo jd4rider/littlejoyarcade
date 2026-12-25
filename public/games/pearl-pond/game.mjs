@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{adj,range,neighbors,connected}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{adj,range,neighbors,connected}from'../logic-100-kit/math.mjs?fx=1'
 const ek=(x,y)=>x<y?x+':'+y:y+':'+x
 function expand(n,corners){let p=[];for(let i=0;i<corners.length;i++){let a=corners[i],b=corners[(i+1)%corners.length],d=a<n*n&&b<n*n?(Math.floor(a/n)===Math.floor(b/n)?Math.sign(b-a):Math.sign(b-a)*n):0;for(let j=a;j!==b;j+=d)p.push(j)}return p}
 function turn(a,b,c,n){return Math.floor(a/n)!==Math.floor(c/n)&&a%n!==c%n}

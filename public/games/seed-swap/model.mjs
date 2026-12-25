@@ -1,4 +1,4 @@
-import {btn,row,grid,card,win,say} from '../cozy-100-kit/kit.mjs'
+import {btn,row,grid,card,win,say} from '../cozy-100-kit/kit.mjs?fx=1'
 const levels=[{parents:['RR','Rr','rr','Rr'],goal:50,pair:[1,2]},{parents:['rr','RR','Rr','RR'],goal:100,pair:[0,1]},{parents:['Rr','rr','Rr','RR'],goal:75,pair:[0,2]}]
 const probabilities=(a,b)=>[...a].flatMap(x=>[...b].map(y=>x+y))
 export default {id:'seed-swap',name:'Seed Swap',icon:'🌷',accent:'#dca1ad',tone:'#506d56',levels:3,intro:'Choose two parents for the requested offspring rate.',instructions:'This model uses R as a dominant petal allele: RR and Rr produce rose petals, rr produces cream. Choose two different flowers, then cross them. Each square shows one equally likely combination. Match the requested rose percentage.',

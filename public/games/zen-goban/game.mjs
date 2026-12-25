@@ -1,10 +1,12 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
 import * as E from './engine.mjs';
 const $=id=>document.getElementById(id),h=(tag,cls,text='')=>{let e=document.createElement(tag);e.className=cls||'';e.textContent=text;return e};
+const effects=createEffects({host:document.querySelector('header')});
 const key=document.body.dataset.key,init=()=>E.initial(),clone=x=>JSON.parse(JSON.stringify(x));
 let x={s:init(),history:[],mode:E.ai?'solo':'two'},selected=null,timer=0;
 try{let v=JSON.parse(localStorage.getItem(key));if(v?.s&&Array.isArray(v.history)&&v.mode)x=v}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(x))}catch{}}
-function commit(a,record=true){let next=E.apply(x.s,a);if(!next)return;if(record)x.history.push(clone(x.s));if(x.history.length>200)x.history.shift();x.s=next;selected=null;render()}
+function commit(a,record=true){let next=E.apply(x.s,a);if(!next)return;if(record)x.history.push(clone(x.s));if(x.history.length>200)x.history.shift();x.s=next;const target=a.to!=null?Array.from($('board').querySelectorAll('[data-cell]')).find(el=>el.dataset.cell===String(a.to)):null;effects.emit(next.end?'complete':'select',target||$('board'));selected=null;render()}
 let mode=h('select');mode.setAttribute('aria-label','Match type');if(E.ai){let o=h('option','','Solo vs computer');o.value='solo';mode.append(o)}let o=h('option','','Pass & play');o.value='two';mode.append(o);mode.value=x.mode;mode.onchange=()=>{x={s:init(),history:[],mode:mode.value};selected=null;render()};$('controls').append(mode,h('span','',''));$('controls').lastChild.id='score';
 function render(){clearTimeout(timer);let s=x.s,acts=s.end?[]:E.actions(s),v=E.view(s),busy=x.mode==='solo'&&s.turn===2&&!s.end&&!!E.ai;save();$('undo').disabled=!x.history.length;$('score').textContent=v.score||'';$('status').textContent=v.status+(busy?' · thinking…':'');let g=h('div','boardgrid '+(v.cls||''));g.style.setProperty('--cols',v.cols);if(v.style)g.style.cssText+=';'+v.style;
 let src=new Set(acts.filter(a=>a.from!=null).map(a=>String(a.from))),targets=acts.filter(a=>a.to!=null&&(a.from==null||String(a.from)===selected));if(selected!=null&&!src.has(selected)){selected=null;targets=acts.filter(a=>a.to!=null&&a.from==null)}

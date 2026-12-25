@@ -1,4 +1,4 @@
-import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,grid,card,row,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const colors=['#e0b06f','#a1d5b7','#a4b9e4','#db96ae']
 const plans=[['L','U'],['R','D'],['U','L','R']]
 const paper=l=>Array.from({length:4},(_,r)=>Array.from({length:4},(_,c)=>({layers:[(r*3+c+l)%4]})))

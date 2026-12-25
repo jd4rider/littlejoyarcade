@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[
 {name:'Studio',start:[0,0],exit:[0,3],walls:[[1,1],[2,1],[4,1],[4,2],[1,4],[2,4],[3,4],[5,4]]},
 {name:'Gallery',start:[0,1],exit:[5,4],walls:[[0,3],[1,3],[3,2],[4,2],[5,2],[2,4],[4,4],[5,5]]},

@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range,cyclic,row,col,neighbors,groups}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,cyclic,row,col,neighbors,groups}from'../logic-100-kit/math.mjs?fx=1'
 const defs=[['Morning tea',4,[0,2,1,3],[1,7,8,14]],['Tea house',4,[1,3,0,2],[0,6,9,15]],['Jasmine',5,[0,2,4,1,3],[0,7,9,11,18,20,24]],['Evening leaves',5,[3,1,4,0,2],[1,4,8,10,17,19,21]]]
 const levels=defs.map(([name,n,shifts,blocked])=>{let clean=cyclic(n,shifts);let target=range(n*n).map(i=>blocked.includes(i)?1:0),nums=[...clean];for(let i of blocked){let j=range(n).map(x=>Math.floor(i/n)*n+x).find(j=>j!==i&&!blocked.includes(j));nums[i]=clean[j]}return{name,n,nums,target,blocked}})
 function repeats(s,l){let bad=new Set();for(let i=0;i<s.length;i++)if(s[i]!==1){for(let j=i+1;j<s.length;j++)if(s[j]!==1&&l.nums[i]===l.nums[j]&&(Math.floor(i/l.n)===Math.floor(j/l.n)||i%l.n===j%l.n)){bad.add(i);bad.add(j)}}return bad}

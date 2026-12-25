@@ -1,5 +1,5 @@
-import{btn}from'../logic-100-kit/runner.mjs'
-import{connected}from'../logic-100-kit/math.mjs'
+import{btn}from'../logic-100-kit/runner.mjs?fx=1'
+import{connected}from'../logic-100-kit/math.mjs?fx=1'
 const raw=[
  ['Four coves',[[0,0],[2,0],[0,2],[2,2]],[[0,1,2],[0,2,1],[1,3,1],[2,3,2]]],
  ['Long bay',[[0,0],[2,0],[4,0],[0,2],[2,2],[4,2]],[[0,1,1],[1,2,2],[0,3,1],[1,4,1],[2,5,1],[3,4,2],[4,5,1]]],

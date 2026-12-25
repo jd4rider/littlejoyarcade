@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-100-kit/common.mjs';
+import {rng,shuffled} from '../_casual-100-kit/common.mjs?fx=1';
 const raw=[
 [['🍪','🍋','🍪','🍋','🍪'],'🍋',['🍎','🍪','🍐'],'Alternating cookies and lemons'],
 [['●','▲','■','●','▲'],'■',['●','▲','◆'],'A repeating three-shape cycle'],

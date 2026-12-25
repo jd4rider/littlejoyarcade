@@ -1,4 +1,4 @@
-import {W,H,clamp,dist,circle,line,box,text,background,glow} from '../physics-kit/kit.js';
+import {W,H,clamp,dist,circle,line,box,text,background,glow} from '../physics-kit/kit.js?fx=1';
 export const levels=[{name:'Canopy',anchors:[[62,171],[163,162],[270,172]],len:82},{name:'High Rise',anchors:[[60,239],[167,217],[279,195]],len:88},{name:'Cloud Trail',anchors:[[53,179],[146,155],[235,168],[300,139]],len:83}];
 const G=300;
 export function init(i){return {i,l:levels[i],index:0,angle:-1.03,av:0,flight:null,won:false,leaps:0,miss:0}}

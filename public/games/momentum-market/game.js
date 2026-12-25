@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Small Delivery',target:255,w:40,mass:2},{name:'Produce Stall',target:295,w:37,mass:4},{name:'Book Depot',target:238,w:29,mass:3}];
 const masses=[1,2,4],drag=72;
 export function init(i){return {i,l:levels[i],mass:1,push:40,x:37,y:159,v:0,u:0,attempts:0,phase:'ready',won:false,miss:0,dragging:false}}

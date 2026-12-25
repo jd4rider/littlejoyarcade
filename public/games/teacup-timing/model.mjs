@@ -1,4 +1,4 @@
-import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const shifts=[[['Mint',2,4],['Oolong',3,8],['Berry',2,11]],[['Jasmine',3,4],['Chai',4,9],['White',2,12]],[['Earl Grey',4,5],['Rooibos',3,8],['Sencha',2,11],['Mint',2,14]]]
 export default {id:'teacup-timing',name:'Teacup Timing',icon:'🫖',accent:'#e5c186',tone:'#536e5c',levels:3,intro:'Choose an order to start steeping.',instructions:'Brew one tea at a time. Wait advances the clock by one minute; serve once the exact steep time is reached. There is no real-time pressure. Avoid oversteeping and missing deadlines.',
  create:l=>({t:0,active:-1,start:0,served:[],misses:0,l}),

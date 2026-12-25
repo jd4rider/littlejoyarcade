@@ -1,4 +1,4 @@
-import {W,H,clamp,dist,circle,line,box,text,background,glow} from '../physics-kit/kit.js';
+import {W,H,clamp,dist,circle,line,box,text,background,glow} from '../physics-kit/kit.js?fx=1';
 export const levels=[
 {name:'Birch Mill',start:[42,63],key:[285,127],exit:[292,394],walls:[[12,154,220,14],[108,295,220,14]],gate:[232,154,96,14],route:[[280,70],[285,127],[285,220],[58,220],[58,354],[292,394]]},
 {name:'Spiral Works',start:[43,49],key:[291,207],exit:[46,393],walls:[[99,12,15,294],[217,130,15,220],[114,130,103,15]],gate:[12,350,87,14],route:[[47,335],[160,377],[285,377],[291,207],[291,377],[160,377],[46,393]]},

@@ -1,5 +1,5 @@
-import{btn}from'../logic-100-kit/runner.mjs'
-import{range,pathMoves}from'../logic-100-kit/math.mjs'
+import{btn}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,pathMoves}from'../logic-100-kit/math.mjs?fx=1'
 const raw=[['Apprentice',[8,5,3],[8,0,0],[4,4,0]],['Herbalist',[9,6,4],[9,0,0],[5,0,4]],['Wizard’s scale',[10,7,3],[10,0,0],[5,5,0]],['Grand alchemist',[12,7,5],[12,0,0],[6,6,0]]]
 function pour(v,[a,b],cap){if(a===b||!v[a]||v[b]===cap[b])return;let n=Math.min(v[a],cap[b]-v[b]);v[a]-=n;v[b]+=n;return v}
 const levels=raw.map(([name,cap,start,target])=>{let path=pathMoves(start,s=>s.every((v,i)=>v===target[i]),()=>range(cap.length).flatMap(i=>range(cap.length).filter(j=>i!==j).map(j=>[i,j])),(s,a)=>pour(s,a,cap));return{name,cap,start,target,path}})

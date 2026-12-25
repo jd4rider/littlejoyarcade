@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {fresh,move,choose,pits} from './engine.mjs'
 const $=id=>document.getElementById(id),ui=Object.fromEntries('mode top bottom north south ns ss status undo restart rules help close'.split(' ').map(x=>[x,$(x)]))
 const key='lja:moss-and-marbles:v1'
@@ -43,7 +45,7 @@ function draw(){
 function updated(i){
  const previous=state,next=move(state,i)
  if(next===state)return false
- state=next
+ effects.emit(next.done?'complete':next.captured?'match':'select',document.querySelector('[data-pit=+i+]')||ui.status);state=next
  notice=next.captured?`Captured ${next.captured}!`:!next.done&&previous.turn===next.turn?'Extra turn!':''
  persist();draw();return true
 }

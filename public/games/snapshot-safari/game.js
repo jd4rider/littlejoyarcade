@@ -1,3 +1,5 @@
+
+let effects=null;if(typeof document!=='undefined')import('../_effects/effects.mjs?fx=1').then(({createEffects})=>{effects=createEffects({host:document.querySelector('header')})}).catch(()=>{});
 "use strict";
 const $=id=>document.getElementById(id), cv=$("stage"),ctx=cv.getContext("2d");
 const W=360,H=340,KEY="lja.snapshot-safari.best.v1", names=["Fox","Owl","Deer","Frog"];
@@ -29,8 +31,8 @@ function act(){
  if(ot>0)return;
  film--;
  const p=details(), slow=Math.abs(p[0].x-180), overlap=p.slice(1).some(q=>Math.abs(q.x-p[0].x)<38&&Math.abs(q.y-p[0].y)<38);
- if(slow<44&&!overlap){const pts=slow<13?3:1;score+=pts;line=pts===3?"Perfect portrait +3":"Good shot +1";best=Math.max(score,best);try{localStorage.setItem(KEY,String(best));}catch{}}
- else line=overlap&&slow<44?"Photobomb!":"Subject out of frame";
+ if(slow<44&&!overlap){effects?.emit('match',cv);const pts=slow<13?3:1;score+=pts;line=pts===3?"Perfect portrait +3":"Good shot +1";best=Math.max(score,best);try{localStorage.setItem(KEY,String(best));}catch{}}
+ else {effects?.emit('blocked',cv);line=overlap&&slow<44?"Photobomb!":"Subject out of frame";}
  flash=.17;ot=.7;sync(line);
 }
 function update(dt){

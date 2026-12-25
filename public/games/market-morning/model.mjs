@@ -1,4 +1,4 @@
-import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const goods=['🍎 Apples','🍐 Pears','🍓 Berries'],days=[{stock:[5,4,3],base:[6,5,5],sensitivity:[1,2,1],minSold:10},{stock:[7,4,5],base:[8,7,6],sensitivity:[2,2,3],minSold:13},{stock:[6,7,5],base:[8,9,6],sensitivity:[2,3,1],minSold:15}]
 const sales=(d,p)=>p.map((v,i)=>Math.min(d.stock[i],Math.max(0,d.base[i]-(v-1)*d.sensitivity[i])))
 const total=a=>a.reduce((x,y)=>x+y,0)

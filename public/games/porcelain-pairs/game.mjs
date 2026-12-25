@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{adj,range}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{adj,range}from'../logic-100-kit/math.mjs?fx=1'
 function level(name,max,w,pairMap){const pieces=[];for(let a=0;a<=max;a++)for(let b=a;b<=max;b++)pieces.push([a,b]);let h=pieces.length*2/w,nums=Array(w*h),pairs=pairMap||range(h).flatMap(r=>range(w/2).map(c=>[r*w+2*c,r*w+2*c+1]));for(let i=0;i<pairs.length;i++){let [a,b]=pairs[i],p=pieces[(i*5+1)%pieces.length];if(new Set(pieces.map((_,i)=>(i*5+1)%pieces.length)).size!==pieces.length)p=pieces[i];nums[a]=p[0];nums[b]=p[1]}return{name,w,h,max,nums,pairs,pieces}}
 const levels=[level('Three plates',1,2),level('Cottage set',2,4,[[0,4],[1,2],[3,7],[5,6],[8,9],[10,11]]),level('Tea service',2,3,[[0,1],[2,5],[3,6],[4,7],[8,11],[9,10]]),level('Grand service',3,4)]
 const pkey=(a,b)=>Math.min(a,b)+':'+Math.max(a,b),pairKey=(l,a,b)=>pkey(l.nums[a],l.nums[b])

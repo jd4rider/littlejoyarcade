@@ -1,4 +1,4 @@
-import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const targets=[[2,3,4,4,2],[3,2,2,4,3],[2,4,5,3,2]],initial=[3,3,3,3,3]
 const sum=a=>a.reduce((x,y)=>x+y,0)
 function vessel(a,col,dashed=false){return a.map((v,i)=>`<rect x="${60-v*8}" y="${8+i*16}" width="${v*16}" height="15" rx="3" fill="${dashed?'none':col}" stroke="${dashed?'#fff2c3':'#704837'}" ${dashed?'stroke-dasharray="3 2"':''}/>`).join('')}

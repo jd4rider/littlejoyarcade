@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background} from '../physics-100-kit/kit.js?fx=1';
 export const levels=[{name:'Meadow Glow',rings:[[112,320],[225,230],[164,117]],wind:6},{name:'Cliff Air',rings:[[245,328],[110,245],[250,133]],wind:-8},{name:'Evening Lanterns',rings:[[92,329],[248,250],[105,170],[238,92]],wind:11}];
 export function init(i){return {i,l:levels[i],x:170,y:395,vx:0,vy:0,heat:.34,burn:false,steer:0,started:false,won:false,passed:0,time:0,keys:new Set()}}
 export function control(s,burn,steer=0){s.burn=burn;s.steer=clamp(steer,-1,1);s.started=true}

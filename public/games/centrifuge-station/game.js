@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js?fx=1';
 const TAU=Math.PI*2;
 export const levels=[{name:'Spindle',fixed:[2,0,1,0,0,0,0,0],mass:[1,1,1,1,2,1,1,1]},{name:'Laboratory',fixed:[0,2,0,1,0,0,0,0],mass:[1,1,1,1,1,2,1,1]},{name:'Precision Rotor',fixed:[1,0,0,2,0,1,0,0],mass:[1,1,1,1,1,1,1,2]}];
 export function init(i){return {i,l:levels[i],slots:Array(8).fill(false),angle:0,wobble:0,v:0,moves:0,sel:0,hold:0,won:false}}

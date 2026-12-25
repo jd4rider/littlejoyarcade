@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range,neighbors}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,neighbors}from'../logic-100-kit/math.mjs?fx=1'
 const raw=[['Porch lights',3,[0,4,8]],['Lantern rack',4,[0,5,7,12]],['Twilight wall',4,[1,2,6,9,14]],['Star chamber',5,[2,6,8,12,16,18,22]]]
 function flip(s,i,n){for(let j of[i,...neighbors(i,n)])s[j]=1-s[j];return s}
 const levels=raw.map(([name,n,moves])=>({name,n,moves,start:moves.reduce((s,i)=>flip(s,i,n),Array(n*n).fill(0))}))

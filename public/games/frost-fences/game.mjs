@@ -1,4 +1,4 @@
-import{btn,grid}from'../logic-kit/runner.mjs'
+import{btn,grid}from'../logic-kit/runner.mjs?fx=1'
 const defs=[['Ice floe',3,[0,1,4,7]],['Moon ice',3,[0,3,4,5,8]],['Glacier bay',4,[0,1,2,4,8,9,10,14]],['Snow lantern',4,[1,2,5,6,7,9,10,13]]]
 const ek=(a,b)=>a<b?a+':'+b:b+':'+a
 function shape(n,inside){let all=new Map();for(let i=0;i<n*n;i++){let r=Math.floor(i/n),c=i%n,v=r*(n+1)+c,edges=[ek(v,v+1),ek(v+1,v+n+2),ek(v+n+1,v+n+2),ek(v,v+n+1)];if(inside.includes(i))for(let k of edges)all.set(k,(all.get(k)||0)+1)}return[...all].filter(([,v])=>v===1).map(([k])=>k)}

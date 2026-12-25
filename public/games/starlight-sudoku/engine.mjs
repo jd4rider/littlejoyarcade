@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-kit/common.mjs';
+import {rng,shuffled} from '../_casual-kit/common.mjs?fx=1';
 const dims=n=>n===4?[2,2]:n===6?[2,3]:[3,3];
 export function peers(i,n){let [h,w]=dims(n),r=Math.floor(i/n),c=i%n;return Array.from({length:n*n},(_,j)=>j).filter(j=>j!==i&&(Math.floor(j/n)===r||j%n===c||(Math.floor(Math.floor(j/n)/h)===Math.floor(r/h)&&Math.floor((j%n)/w)===Math.floor(c/w))))}
 export function candidates(board,i,n){let used=new Set(peers(i,n).map(j=>board[j]));return Array.from({length:n},(_,j)=>j+1).filter(v=>!used.has(v))}

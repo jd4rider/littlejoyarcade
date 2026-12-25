@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {plans,start,step,SAVE_KEY} from './traffic.mjs';
 const $=s=>document.querySelector(s), trams=$('#trams'), gates=$('#gates'), overlay=$('#overlay');
 const colors=['#a8e9aa','#ffd170','#a9bcff'], labels=['Swiss','Cheddar','Blue'], signs=['▲','■','●'];
@@ -57,7 +59,7 @@ function render(){
  }
 }
 function beat(){
- step(r);
+ step(r);if(r.events.includes('delivered'))effects.emit(r.phase!=='play'?'complete':'match',trams);else if(r.events.some(e=>['collision','overflow','wrong'].includes(e)))effects.emit('blocked',trams);
  if(r.events.includes('collision'))message='Two trams met on the shared track. Hold one entrance until the junction is clear.';
  else if(r.events.includes('overflow'))message='Five trams queued up. Open an entrance sooner to clear the backlog.';
  else if(r.events.includes('wrong'))message='Wrong cheese platform! Follow the shape on the tram.';

@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range,cyclic,latin,keyPad,numsInit,numsMoves,numsApply,numsValid}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,cyclic,latin,keyPad,numsInit,numsMoves,numsApply,numsValid}from'../logic-100-kit/math.mjs?fx=1'
 const raw=[
  ['Cupboard',3,[0,2,1],[[0,1],[2,5],[3,4],[6,7,8]]],
  ['Workshop',3,[2,0,1],[[0,3],[1,2],[4,5],[6],[7,8]]],

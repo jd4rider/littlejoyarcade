@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import { WORLD, GATE_WIDTH, createFlight, flap, step } from './engine.js?v=1'
 const get = id => document.getElementById(id)
 const canvas = get('sky'), ctx = canvas.getContext('2d', { alpha: false })
@@ -13,7 +15,7 @@ let audio, bg, retryAt = 0, last = 0, raf = 0, idle = 0, stamp = 0
 let flight = createFlight('welcome'), mode = 'menu'
 function save() { try { localStorage.setItem(KEY, JSON.stringify({ best, sound: soundOn })) } catch { /* Guest play works without storage. */ } }
 function chime(notes) {
-  if (!soundOn) return
+  if (!soundOn||!effects.soundEnabled()) return
   try {
     audio ??= new (window.AudioContext || window.webkitAudioContext)()
     if (audio.state === 'suspended') void audio.resume().catch(() => {})
@@ -63,6 +65,7 @@ function stop() {
   say('Flight paused')
 }
 function crash(reason) {
+  effects.emit('blocked',canvas,{sound:false})
   mode = 'crashed'; retryAt = performance.now() + 240; button.disabled = true; pause.disabled = true
   const tip = reason === 'gate' ? 'Aim between the cream bars at each open window.' : reason === 'roof'
     ? 'Leave room below the striped top border. One tap at a time is enough.' : 'Tap again before drifting down into the rooftops.'
@@ -70,6 +73,7 @@ function crash(reason) {
   say('Flight ended. ' + flight.score + ' delivered.'); chime([220,174])
 }
 function score(point) {
+  effects.emit('match',canvas,{sound:false})
   if (point > best) { best = point; save() }
   stats()
   if (!reduce.matches) stamp = .58

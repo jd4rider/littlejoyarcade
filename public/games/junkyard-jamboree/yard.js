@@ -1,4 +1,6 @@
 'use strict';
+let effects=null;if(typeof document!=='undefined')import('../_effects/effects.mjs?fx=1').then(({createEffects})=>{effects=createEffects({host:document.querySelector('header')})}).catch(()=>{});
+
 const {Engine, Bodies, Body, Composite} = Matter;
 const $=s=>document.querySelector(s), cv=$('canvas'), ctx=cv.getContext('2d'), yard=$('#yard');
 const W=360,G=540, PAD=182, edge=160, height=$('#height'), lives=$('#lives');
@@ -25,7 +27,7 @@ function held(){
  const auto=PAD+Math.sin(a)*149;
  return {x:Math.max(35,Math.min(W-35,auto+offset)),y:cam+82+Math.cos(a)*16,a};
 }
-function tone(f=115){if(muted)return;try{sound||=new AudioContext(); sound.resume();const o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(32,t+.17);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(sound.destination);o.start(t);o.stop(t+.19);}catch{}}
+function tone(f=115){if(muted||effects?.soundEnabled()===false)return;try{sound||=new AudioContext(); sound.resume();const o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(32,t+.17);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(sound.destination);o.start(t);o.stop(t+.19);}catch{}}
 function drop(){if(falling||ended)return;
  const v=items[index], p=held(), x=p.x, y=p.y+18+v[2]/2, cfg={friction:.89,frictionStatic:1.45,restitution:.055,chamfer:{radius:4},density:v[4]==='washer'?.0023:.0016};
  if(v[4]==='tire'||v[4]==='rim')falling=Bodies.circle(x,y,v[1]/2,{...cfg,chamfer:null,friction:.95});
@@ -39,7 +41,7 @@ function contact(){Matter.Events.on(engine,'collisionStart',e=>{
  if(!falling||falling.hit)return;
  if(e.pairs.some(({bodyA,bodyB})=>[bodyA,bodyB].some(x=>x===falling||x.parent===falling))){
   falling.hit=true;tone(125+Math.min(200,turns*7));
-  for(let i=0;i<14;i++)sparks.push([falling.position.x,falling.bounds.max.y,(Math.random()-.5)*5,-Math.random()*4,19+Math.random()*18]);
+  if(effects?.particlesEnabled()!==false)for(let i=0;i<14;i++)sparks.push([falling.position.x,falling.bounds.max.y,(Math.random()-.5)*5,-Math.random()*4,19+Math.random()*18]);
  }
 })}
 function shiftEnd(){ended=true;$('#finish').hidden=false;$('#summary').textContent='Tallest stack: '+(peak/33).toFixed(1)+' m • '+turns+' drops';$('#again').focus()}
@@ -116,7 +118,7 @@ function draw(){
   art(items[index],p.x,p.y+18+items[index][2]/2,p.a*.32);
  }
  rect(p.x-17,p.y-2,34,20,5,'#2a3738');rect(p.x-17,p.y-2,34,12,5,falling?'#97634c':'#ee7951');rect(p.x-10,p.y,20,3,1,'#ffd695');
- for(const s of sparks){s[0]+=s[2];s[1]+=s[3];s[3]+=.18;s[4]--;ellipse(s[0],s[1],1.4,1.4,'#ffe49a');}sparks=sparks.filter(s=>s[4]>0);
+ for(const s of sparks){s[0]+=s[2];s[1]+=s[3];s[3]+=.18;s[4]--;if(effects?.particlesEnabled()!==false)ellipse(s[0],s[1],1.4,1.4,'#ffe49a');}sparks=sparks.filter(s=>s[4]>0);
  ctx.restore();
 }
 function loop(t){if(!tick)tick=t;let n=0;while(t-tick>=1000/60&&n++<5){physics();tick+=1000/60;}if(n>=5)tick=t;draw();requestAnimationFrame(loop)}

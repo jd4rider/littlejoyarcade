@@ -1,5 +1,5 @@
-import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs?v=1.0.1';
-import {create,flip} from './engine.mjs';
+import {shell,buttons,board,label,save,restore,seed} from '../_casual-kit/common.mjs?v=1.0.1&fx=1';
+import {create,flip} from './engine.mjs?fx=1';
 const key='lja:postcard-pairs:v1',ui=shell('Postcard Pairs','The travel desk','Tap two postcards · match the same destinations');let s=restore(key,()=>create(seed()));
 function reset(n=s.n){s=create(seed(),n);draw()}function play(i){s=flip(s,i);draw()}
 function draw(){save(key,s);ui.stat.textContent=s.turns+' turns';let won=s.matched.length===s.cards.length;ui.status.textContent=won?'All postcards collected! ✨':s.open.length===2?'Not quite a pair. Pick another postcard.':s.matched.length/2+' / '+s.cards.length/2+' matches';ui.status.className='status '+(won?'won':'');buttons(ui.controls,[['New deck',()=>reset()],['Pocket 4×4',()=>reset(4),s.n===4],['Grand 6×6',()=>reset(6),s.n===6]]);

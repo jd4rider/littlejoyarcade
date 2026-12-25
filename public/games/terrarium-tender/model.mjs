@@ -1,4 +1,4 @@
-import {btn,grid,card,meter,clamp,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,grid,card,meter,clamp,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const weather=[[[0,-1],[-2,1],[-1,0],[-2,1]],[[1,-1],[-2,1],[-2,0],[0,-2]],[[-2,2],[-1,1],[1,-2],[-2,0]]]
 export default {id:'terrarium-tender',name:'Terrarium Tender',icon:'🌿',accent:'#a7cd87',tone:'#315d49',levels:3,intro:'Keep moisture 4–6 and light 4–6 after each forecast.',instructions:'Each day, adjust moisture and light with the controls. Advancing a day applies the weather drift shown. Both must end from 4 through 6 for a healthy growth day. Finish all four healthy days.',
  create:l=>({l,day:0,water:5,light:5,growth:0,effort:0}),

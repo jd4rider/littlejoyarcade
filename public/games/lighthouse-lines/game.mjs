@@ -1,4 +1,4 @@
-import {btn,grid} from '../logic-kit/runner.mjs'
+import {btn,grid} from '../logic-kit/runner.mjs?fx=1'
 const defs=[
  ['Harbor',5,[7,17],[0,4,12,21,23]],
  ['Pier lights',5,[2,12,22,10,14],[0,4,6,8,16,18,20,24]],

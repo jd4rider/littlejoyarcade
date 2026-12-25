@@ -1,4 +1,4 @@
-import {W,H,clamp,circle,line,box,text,background,glow} from '../physics-kit/kit.js';
+import {W,H,clamp,circle,line,box,text,background,glow} from '../physics-kit/kit.js?fx=1';
 const directions=[[1,0],[0,1],[-1,0],[0,-1]],ox=33,oy=65,size=45;
 export const levels=[
  {name:'Bud Walk',path:[[0,0],[1,0],[2,0],[2,1],[2,2],[3,2],[4,2],[4,3]],loose:[1,2,4,5,6]},

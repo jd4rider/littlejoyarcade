@@ -1,4 +1,4 @@
-import{btn,grid}from'../logic-kit/runner.mjs'
+import{btn,grid}from'../logic-kit/runner.mjs?fx=1'
 // Four unique Nurikabe solutions, checked by exhaustive enumeration of
 // candidate land cells with the required total island size.
 const raw=[

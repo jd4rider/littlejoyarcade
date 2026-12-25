@@ -1,4 +1,4 @@
-import {shell,buttons,board,label,save,restore,seed,tapOrSwipe} from '../_casual-kit/common.mjs?v=1.0.1';import {create,slide,stuck} from './engine.mjs';
+import {shell,buttons,board,label,save,restore,seed,tapOrSwipe} from '../_casual-kit/common.mjs?v=1.0.1&fx=1';import {create,slide,stuck} from './engine.mjs?fx=1';
 const key='lja:number-nook:v1',ui=shell('Number Nook','The midnight study','Swipe anywhere on the grid or use arrow keys');let s=restore(key,()=>create(seed())),past=null;
 function move(d){let n=slide(s,d);if(n!==s){past=s;s=n;draw()}}function reset(){let best=s.best;s={...create(seed()),best};past=null;draw()}
 function draw(){save(key,s);ui.stat.textContent='Best '+s.best;ui.status.textContent=stuck(s)?'No more moves. Try again!':'Score '+s.score+' · Largest '+Math.max(...s.tiles);buttons(ui.controls,[['New',reset],['Undo',()=>{let best=s.best;s={...past,best};past=null;draw()},!past],['←',()=>move('left')],['↑',()=>move('up')],['↓',()=>move('down')],['→',()=>move('right')]]);

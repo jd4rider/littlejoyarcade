@@ -1,4 +1,6 @@
 'use strict';
+let effects=null;if(typeof document!=='undefined')import('../_effects/effects.mjs?fx=1').then(({createEffects})=>{effects=createEffects({host:document.querySelector('header')})}).catch(()=>{});
+
 const W=5,H=5,SAVE_KEY='littlejoyarcade.boo-and-breakfast.v1';
 const dishes=[['☕','Moon cocoa'],['🥞','Midnight pancakes'],['🥣','Pumpkin porridge']];
 const levels=[
@@ -72,8 +74,8 @@ function boot(){
   for(const id of path){const b=cells[id];b.dataset.tray=dishes[food][0];b.classList.add('flight');if(speed)await new Promise(r=>setTimeout(r,speed));b.classList.remove('flight')}
   const miss=result==='block'?'That tray hit furniture.':result==='exit'?'The tray slid out of the inn.':food!==l.food?'Right ghost, wrong dish.':!hush&&path.length>l.heat?'Brr! That tray arrived cold.':'';
   busy=false;
-  if(!miss){served++;if(idx===levels.length-1){end(true);return}idx++;next();status('Served hot! Next order: '+dishes[level().food][1]+'.');return}
-  attempts++;if(!hush&&++strikes===3){end(false);return}draw();status(miss+' '+(attempts>=1?l.hint:''));
+  if(!miss){effects?.emit(idx===levels.length-1?'complete':'match',cells[l.ghost]);served++;if(idx===levels.length-1){end(true);return}idx++;next();status('Served hot! Next order: '+dishes[level().food][1]+'.');return}
+  effects?.emit('blocked',cells[l.ghost]);attempts++;if(!hush&&++strikes===3){end(false);return}draw();status(miss+' '+(attempts>=1?l.hint:''));
  };
  draw();status('First order: Moon cocoa. Hatch 2 sends it straight to the guest.');
 }

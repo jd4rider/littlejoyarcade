@@ -1,4 +1,4 @@
-import {rng,shuffled} from '../_casual-100-kit/common.mjs';
+import {rng,shuffled} from '../_casual-100-kit/common.mjs?fx=1';
 const neg=v=>v.map(x=>-x),str=v=>v.join(','),dirs=[[1,0],[-1,0],[0,1],[0,-1]];
 // Each tile has an orthonormal frame: right, down, outward normal.
 // Folding across each connected edge rotates that frame by exactly 90 degrees.

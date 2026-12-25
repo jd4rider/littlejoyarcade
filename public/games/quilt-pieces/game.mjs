@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range}from'../logic-100-kit/math.mjs?fx=1'
 const raw=[['Three scraps',5,3,[[0,1,2,3,7],[4,8,9,13,14],[5,6,10,11,12]]],['Patchwork scarf',5,3,[[0,1,2,5,10],[3,4,6,7,8],[9,11,12,13,14]]],['Cozy blanket',5,4,[[0,5,10,11,12],[1,2,3,6,7],[4,8,9,14,19],[13,15,16,17,18]]],['Garden quilt',5,4,[[0,1,2,3,6],[4,9,13,14,19],[5,10,11,15,16],[7,8,12,17,18]]]]
 const norm=p=>{let x=Math.min(...p.map(q=>q[0])),y=Math.min(...p.map(q=>q[1]));return p.map(([a,b])=>[a-x,b-y])}
 function rotate(p,rot,flip){p=p.map(([x,y])=>[flip?-x:x,y]);for(let i=0;i<rot;i++)p=p.map(([x,y])=>[-y,x]);return norm(p)}

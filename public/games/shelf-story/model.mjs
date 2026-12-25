@@ -1,4 +1,4 @@
-import {btn,grid,card,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,grid,card,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const books=['🌙 Moon','🪴 Fern','🐚 Shell','☀ Sun','☁ Cloud'];const sets=[
 {clues:['Moon is at the far left.','Fern is next to Moon.','Sun is immediately right of Shell.','Cloud is at the far right.'],test:b=>[b[0]===0,b.indexOf(1)===1,b.indexOf(3)===b.indexOf(2)+1,b[4]===4],goal:[0,1,2,3,4]},
 {clues:['Cloud is in the middle.','Moon is immediately right of Cloud.','Shell is far left.','Fern is left of Sun.'],test:b=>[b[2]===4,b[3]===0,b[0]===2,b.indexOf(1)<b.indexOf(3)],goal:[2,1,4,0,3]},

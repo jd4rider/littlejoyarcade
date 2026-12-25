@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {CAT,CROSS,analyze,solve} from './engine.mjs'
 import {campaign,daily} from './levels.mjs'
 const $=id=>document.getElementById(id)
@@ -59,7 +61,7 @@ function refresh(i){
 }
 function changed(before){return before.some((v,i)=>v!==marks[i])}
 function commit(before){
- if(changed(before)){undo.push(before);persist()}
+ if(changed(before)){const after=analyze(b,marks),was=analyze(b,before);effects.emit(after.won&&!was.won?'complete':after.conflicts.size>was.conflicts.size?'blocked':'select',grid[focused]);undo.push(before);persist()}
  draw()
 }
 function place(i,value){

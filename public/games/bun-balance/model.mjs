@@ -1,4 +1,4 @@
-import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs'
+import {btn,row,grid,card,say,win} from '../cozy-100-kit/kit.mjs?fx=1'
 const recipes=[{name:'Butter buns',base:[3,1,2],mult:2},{name:'Tea biscuits',base:[4,2,1],mult:3},{name:'Market cookies',base:[5,2,3],mult:2}],names=['🌾 Flour','🍬 Sugar','🧈 Butter']
 export default {id:'bun-balance',name:'Bun Balance',icon:'🥐',accent:'#e7c17b',tone:'#86624a',levels:3,intro:'Read the card and scale all three ingredients.',instructions:'The recipe card lists scoops for one batch. The customer requests two or three batches. Increase or decrease each ingredient and Bake when all the quantities are correctly scaled.',
  create:l=>({l,amounts:[0,0,0],errors:0}),

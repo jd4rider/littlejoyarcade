@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import { WIDTH,FLOOR,STEP,DURATION,ITEMS,KEYS,ROUTES,place,createDrive,tick } from './engine.js?v=1'
 const get=id=>document.getElementById(id)
 const canvas=get('field'),ctx=canvas.getContext('2d',{alpha:false}),columnArea=get('columns')
@@ -89,7 +91,7 @@ function clickColumn(col){
     else if(straps.includes(null)){selected={kind:'strap',id:straps.indexOf(null)};notePacking()}
     else say('Ready to roll.','Watch what the crates do when you hit a crater.')
   }
-  tip=false;persist();sync();draw()
+  effects.emit('select',slots[col]);tip=false;persist();sync();draw()
 }
 for(let col=0;col<WIDTH;col++){
   const b=document.createElement('button')
@@ -284,7 +286,7 @@ function frame(time){
   else{
     if(drive.delivered>best[route]){best[route]=drive.delivered;persist()}
     const peak=Math.round(Math.max(0,...drive.straps.map(s=>s.peak))*100)
-    resultText=drive.delivered===3?'All three delivered!':drive.delivered+' of 3 delivered.'
+    effects.emit(drive.delivered===3?'complete':'blocked',canvas);resultText=drive.delivered===3?'All three delivered!':drive.delivered+' of 3 delivered.'
     get('report').removeAttribute('aria-live')
     sync();say(resultText,drive.delivered===3?'Peak strap tension '+peak+'%. Try a rougher route.':'Center the straps over the load and try again.',drive.delivered===3?'pass':'fail')
   }

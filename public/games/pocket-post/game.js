@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {tilt, solved, solution} from './engine.js'
 import {campaign, dailyBoard} from './levels.js'
 
@@ -70,8 +72,8 @@ function move(dir){
  if(solved(state))return
  const result=tilt(level,state,dir)
  hint=null
- if(result.state===state){guidance='Nothing moved. Try a different direction.';show();return}
- history.push(state);state=result.state
+ if(result.state===state){effects.emit('blocked',q.board);guidance='Nothing moved. Try a different direction.';show();return}
+ history.push(state);state=result.state;effects.emit(solved(state)?'complete':result.delivered.length?'match':'select',q.board)
  if(solved(state)){
   if(best()===null||history.length<best()){book[recordKey()]=history.length;save()}
   guidance=`Delivery complete in ${history.length} ${history.length===1?'tilt':'tilts'}.`

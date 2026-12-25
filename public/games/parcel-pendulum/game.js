@@ -1,4 +1,4 @@
-import {W,H,clamp,circle,line,box,text,background,glow} from '../physics-kit/kit.js';
+import {W,H,clamp,circle,line,box,text,background,glow} from '../physics-kit/kit.js?fx=1';
 export const levels=[{name:'West Depot',x:75,w:84,len:140},{name:'East Depot',x:260,w:69,len:150},{name:'Narrow Mail',x:165,w:48,len:158}];
 const ax=170,ay=57,floor=370,gravity=390;
 export function init(i){return {i,l:levels[i],angle:-.85,av:0,t:0,fall:null,attempts:0,won:false,miss:0}}

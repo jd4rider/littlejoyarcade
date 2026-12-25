@@ -1,7 +1,9 @@
-import {h,$,load,save,clone}from './ui.mjs';import{initial,move,moving,draw}from './engine.mjs';import{rank,suit,red,label,suits}from './cards.mjs';
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
+import {h,$,load,save,clone}from './ui.mjs?fx=1';import{initial,move,moving,draw}from './engine.mjs';import{rank,suit,red,label,suits}from './cards.mjs';
 const key='lja:postcard-solitaire:v1',freecell=false;
 let x=load(key,()=>initial(true)),sel=null,message='';
-function act(n){if(!n){message='That destination does not fit.';render();return false}x.history.push(clone(x.state));if(x.history.length>200)x.history.shift();x.state=n;sel=null;message='';render();return true}
+function act(n){if(!n){effects.emit('blocked',document.getElementById('board'));message='That destination does not fit.';render();return false}x.history.push(clone(x.state));if(x.history.length>200)x.history.shift();effects.emit(n.end?'complete':'select',document.activeElement?.closest('#board')?document.activeElement:document.getElementById('board'));x.state=n;sel=null;message='';render();return true}
 function select(from,to){if(sel&&to){let n=move(x.state,sel,to);if(n){act(n);return}}if(from&&moving(x.state,from).length){sel=from;message='Choose a destination.'}else message='That destination does not fit.';render()}
 function card(c,cb,selected=false,hidden=false,empty=''){return h('button',{class:'card'+(c!==null&&red(c)?' red':'')+(selected?' selected':'')+(hidden?' back':'')+(c===null&&!hidden?' empty':''),disabled:hidden,'aria-label':hidden?'Face down':c===null?empty:label(c),click:cb},hidden?'':c===null?empty:label(c))}
 function wrap(c,t){let w=h('div');w.append(c,h('div',{class:'cardlabel'},t));return w}

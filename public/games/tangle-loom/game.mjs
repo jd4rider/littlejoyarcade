@@ -1,4 +1,4 @@
-import{btn}from'../logic-kit/runner.mjs'
+import{btn}from'../logic-kit/runner.mjs?fx=1'
 const defs=[
  ['Silk ring',5,[0,2,1,4,3]],
  ['Holiday knot',6,[2,0,4,1,5,3]],

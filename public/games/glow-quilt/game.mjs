@@ -1,3 +1,5 @@
+import {createEffects} from '../_effects/effects.mjs?fx=1';
+const effects=createEffects({host:document.querySelector('header')});
 import {campaign,daily,colors,complete,counters,modes,partners} from './engine.mjs'
 const $=id=>document.getElementById(id)
 const ui=Object.fromEntries('route daily board counter name rule palette prompt undo hint reset next pick guide how'.split(' ').map(id=>[id,$(id)]))
@@ -76,7 +78,7 @@ function paint(i){
  if(same&&fixed!==undefined){alert='Pinned stitches stay in place.';draw();return}
  history.push(a.slice())
  group.forEach(j=>{if(b.clues[j]<0)a[j]=same?-1:selected})
- alert='';draw();persist()
+ effects.emit('select',cells[i]);alert='';draw();persist()
 }
 ui.palette.addEventListener('click',e=>{const choice=e.target.closest('[data-fabric]');if(choice)color(+choice.dataset.fabric)})
 ui.board.addEventListener('keydown',e=>{
@@ -104,7 +106,7 @@ ui.next.addEventListener('click',()=>{
   else index=(index+1)%campaign.length
   boot(false,true);return
  }
- if(complete(b,a)){done=true;alert='✦ Beautiful work. Quilt complete!';persist()}
+ if(complete(b,a)){effects.emit('complete',ui.board);done=true;alert='✦ Beautiful work. Quilt complete!';persist()}
  else if(a.includes(-1)){alert='A few patches are still empty.'}
  else {alert='Some stitches miss their color totals. Check the outlined patches.';showErrors=true}
  draw()

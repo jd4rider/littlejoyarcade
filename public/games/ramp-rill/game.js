@@ -1,4 +1,4 @@
-import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js';
+import {clamp,circle,line,box,text,glow,background,dist} from '../physics-100-kit/kit.js?fx=1';
 const G=360,ax=44,ay=138,bx=200,floor=382,R=8;
 export const levels=[{name:'Courtyard',cup:263,w:60},{name:'Upper Terrace',cup:295,w:47},{name:'Workshop',cup:235,w:43}];
 export function init(i){return {i,l:levels[i],end:218,x:ax,y:88,vx:0,vy:0,speed:0,along:0,phase:'ready',attempts:0,won:false,miss:0,drag:false}}

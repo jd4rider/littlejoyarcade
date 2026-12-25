@@ -1,5 +1,5 @@
-import{btn,grid}from'../logic-100-kit/runner.mjs'
-import{range,adj,neighbors,pathMoves}from'../logic-100-kit/math.mjs'
+import{btn,grid}from'../logic-100-kit/runner.mjs?fx=1'
+import{range,adj,neighbors,pathMoves}from'../logic-100-kit/math.mjs?fx=1'
 const raw=[
  ['Library door',['######','#S>..#','#.#v##','#K.DX#','######']],
  ['Secret stack',['#######','#S..v #','#.###.#','#K.>D.X','#######']],

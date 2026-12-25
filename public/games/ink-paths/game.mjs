@@ -1,4 +1,4 @@
-import{btn}from'../logic-kit/runner.mjs'
+import{btn}from'../logic-kit/runner.mjs?fx=1'
 // Graphs contain exactly the listed path edges, with no duplicate undirected edge.
 const defs=[
  ['Butterfly',[[18,22],[50,45],[82,22],[82,78],[18,78]], [0,1,2,3,1,4,0]],

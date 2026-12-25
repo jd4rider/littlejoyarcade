@@ -1,4 +1,4 @@
-import{btn,grid}from'../logic-kit/runner.mjs'
+import{btn,grid}from'../logic-kit/runner.mjs?fx=1'
 const defs=[
  ['Dawn glass',3,[0,1,0,1,2,1,0,1,0],[['r',0],['c',1]]],
  ['Sunroom',3,[1,0,1,0,2,0,1,0,1],[['r',1],['c',0],['r',2]]],

@@ -1,4 +1,4 @@
-import {btn,grid} from '../logic-kit/runner.mjs'
+import {btn,grid} from '../logic-kit/runner.mjs?fx=1'
 const raw=[
  ['Crescent',[[0,0,0],[0,2,5],[0,7,1]]],
  ['Moonrise',[[0,0,0,0],[0,4,6,1],[0,2,1,9]]],
