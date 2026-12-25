@@ -28,11 +28,17 @@ const SHOWCASE = [
   { id: 'reef-rescue', mood: 'One-thumb action' },
 ]
 const PICKS = ['jade-mahjong', 'skyline-shots', 'petal-parade', 'orchard-islands', 'shadow-stamp', 'catnap-logic']
+const WORD_CORNER = [
+  { id: 'word-grove', mood: 'One new word every day' },
+  { id: 'fern-word-hunt', mood: '66 themed word searches' },
+  { id: 'letter-ladle', mood: 'Swipe-to-connect crosswords' },
+]
 
 export default function Home() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const playable = GAMES.filter(game => game.status === 'live')
+  const liveCount = playable.length.toLocaleString('en-US')
   const hero = gamesById.get('jade-mahjong') ?? featuredGames[0] ?? playable[0]
   if (!hero) return null
   const shelf = PICKS.map(id => gamesById.get(id)).filter((game): game is Game => Boolean(game && game.status === 'live'))
@@ -48,8 +54,9 @@ export default function Home() {
         <div className="space-y-6">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/75">
             <span className="h-1.5 w-1.5 rounded-full bg-joy-mint" aria-hidden="true" />
-            {playable.length} games · free to play · no install needed
+            {liveCount} games · free to play · no install needed
           </p>
+          {playable.length >= 1000 && <a href="./blog/1000-games-no-ad-breaks/" className="inline-flex ml-2 items-center gap-1 text-xs font-semibold text-joy-amber hover:underline">🎉 1,000-game milestone</a>}
           <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-cream sm:text-5xl lg:text-6xl">
             Play, don’t wait.
             <br />
@@ -66,7 +73,7 @@ export default function Home() {
               Play {hero.name} ▶
             </Link>
             <Link to="/games" className="btn btn-ghost px-5 py-3 text-base">
-              Browse all {playable.length} games
+              Browse all {liveCount} games
             </Link>
             <button type="button" onClick={surprise} className="btn btn-ghost px-4 py-3 text-sm">🎲 Surprise me</button>
           </div>
@@ -78,7 +85,7 @@ export default function Home() {
           <dl className="grid max-w-lg grid-cols-3 gap-3 pt-2">
             {[
               { label: 'Cost to play', value: '$0' },
-              { label: 'Games listed', value: `${playable.length}` },
+              { label: 'Games listed', value: liveCount },
               { label: 'Arcade ad breaks', value: '0' },
             ].map((stat) => (
               <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-3">
@@ -130,6 +137,21 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="word-corner-heading" className="pt-12">
+        <SectionHeading eyebrow="Cozy word puzzles" title="A little word time" action={{ label: 'Find word games', to: '/games?q=word' }} />
+        <h2 id="word-corner-heading" className="sr-only">Word game favorites</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {WORD_CORNER.map(({ id, mood }) => {
+            const game = gamesById.get(id)
+            if (!game || game.status !== 'live') return null
+            return <Link to={`/play/${id}`} key={id} className="card card-hover flex items-center gap-3 p-3 sm:flex-col sm:items-start">
+              <img src={`./showcase/${id}.jpg`} width={390} height={640} alt={`Actual ${game.name} gameplay`} loading="lazy" className="h-28 w-20 shrink-0 rounded-xl border border-white/10 object-cover object-top sm:h-40 sm:w-full" />
+              <div className="min-w-0"><p className="text-xs font-semibold text-joy-amber">{mood}</p><p className="mt-1 font-semibold text-cream">{game.name}</p><p className="mt-1 text-xs leading-relaxed text-white/55">{game.tagline}</p><span className="mt-2 inline-block text-xs font-semibold text-joy-mint">Play free ▶</span></div>
+            </Link>
+          })}
+        </div>
+      </section>
+
       <section aria-labelledby="categories-heading" className="pt-12">
         <SectionHeading eyebrow="Find your mood" title="Browse by category" />
         <h2 id="categories-heading" className="sr-only">
@@ -137,7 +159,7 @@ export default function Home() {
         </h2>
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((category) => {
-            const count = GAMES.filter((game) => game.categories.includes(category)).length
+            const count = playable.filter((game) => game.categories.includes(category)).length
             return (
               <Link
                 key={category}
@@ -145,7 +167,7 @@ export default function Home() {
                 className="card card-hover flex items-center gap-2 px-4 py-2 text-sm text-white/75 hover:text-cream"
               >
                 {category}
-                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[0.65rem] text-white/60">{count}</span>
+                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[0.65rem] text-white/60">{count.toLocaleString('en-US')}</span>
               </Link>
             )
           })}
