@@ -1,0 +1,106 @@
+{
+  "privacy": {
+    "title": "Privacy",
+    "intro": "The short version: games work without an account, progress stays on your device unless you sign in, and we do not sell data.",
+    "sections": [
+      {
+        "heading": "What we store without an account",
+        "body": [
+          "Game progress, your guest display name, favorites and history may be stored in your browser’s local storage. Bundled browser games use local saves. Our aggregate pageview counter is described below.",
+          "You can export or delete all of it from My arcade at any time."
+        ]
+      },
+      {
+        "heading": "What we store with an account",
+        "body": [
+          "If you sign in, we store your email address, a display name, your favorite games, and the progress and achievements your games send to the arcade backend. Authentication is handled by Supabase; we never store passwords ourselves.",
+          "The browser may retain authentication session information in provider-managed browser storage so you can stay signed in. Sign out on shared devices."
+        ]
+      },
+      {
+        "heading": "Analytics and advertising",
+        "body": [
+          "Our first-party analytics count public arcade, game and devlog views by day. The counter stores totals, not cookies, visitor IDs or full URLs, and skips browsers that send Global Privacy Control or Do Not Track.",
+          "The arcade retains its Google AdSense ownership verification and authorized seller listing. The play portal and bundled browser games do not load Google display advertising code. If advertising is added to separate browse or editorial pages later, Google and its advertising partners may use cookies, local storage, IP addresses, device information and other identifiers to deliver, measure and prevent abuse of advertising. See Google’s explanation of how it uses information from partner sites.",
+          "We keep advertising outside active gameplay. Before enabling advertising placements we will review consent requirements and age-related protections. Use the privacy controls provided by your browser and by advertising providers to manage your choices. Separately hosted games may have their own privacy practices."
+        ]
+      },
+      {
+        "heading": "Children",
+        "body": [
+          "Little Joy Arcade is family-friendly, but accounts are intended for users aged 13 and over. We do not knowingly collect personal information from children. If you believe a child has created an account, contact support and we will remove it."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "body": [
+          "You can request a copy or deletion of your account data through the support page. Local data can be exported or erased instantly in My arcade."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of use",
+    "intro": "Plain-language terms for playing games on Little Joy Arcade.",
+    "sections": [
+      {
+        "heading": "Playing the games",
+        "body": [
+          "Games are provided free of charge for personal, non-commercial entertainment. You may not resell, redistribute or repackage them as your own.",
+          "Source code for each game is available on GitHub under the licence stated in its repository."
+        ]
+      },
+      {
+        "heading": "Accounts",
+        "body": [
+          "You are responsible for activity on your account and for keeping access to your email secure. Do not share accounts or attempt to access another player’s data."
+        ]
+      },
+      {
+        "heading": "Purchases",
+        "body": [
+          "Paid products are one-time purchases that grant an entitlement such as ad-free play. Purchases are verified server-side; a browser redirect alone is never treated as payment.",
+          "The arcade itself does not currently offer a functioning checkout. Optional support links may take you to a separate provider, with its own terms and privacy practices."
+        ]
+      },
+      {
+        "heading": "Availability",
+        "body": [
+          "Games and the arcade are provided “as is”, without warranty. Features may change, and a game may be marked as coming soon or retired. Progress is preserved on your device wherever possible."
+        ]
+      },
+      {
+        "heading": "Acceptable use",
+        "body": [
+          "Do not attempt to break, overload, scrape or reverse-engineer the service in ways that affect other players. Security research is welcome — please report it privately first."
+        ]
+      }
+    ]
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Something not loading, a save that vanished, an accessibility problem? Start here.",
+    "sections": [
+      {
+        "heading": "Quick fixes",
+        "body": [
+          "If a game shows a blank frame, use “Open in new tab” in the play bar — some browsers block embedded pages.",
+          "If progress looks missing, check that you are on the same browser profile and that private browsing is off; private windows discard local saves when they close.",
+          "On a phone, rotate to landscape for games with wide boards, and use the browser’s full-screen control."
+        ]
+      },
+      {
+        "heading": "Report a problem",
+        "body": [
+          "Open an issue on the game’s GitHub repository, or on the arcade repository for anything about the site itself. Include the game name, your browser, and what you expected to happen."
+        ]
+      },
+      {
+        "heading": "Account and data requests",
+        "body": [
+          "For account deletion or a copy of your cloud data, contact the owner using the GitHub profile below. Local data can be exported or erased in My arcade. Do not include email addresses, passwords, tokens or other private data in a public issue."
+        ]
+      }
+    ]
+  }
+}

@@ -12,11 +12,14 @@ export default function Games() {
   const category = params.get('category') ?? ''
   const sort = (params.get('sort') as Sort | null) ?? 'featured'
   const onlyFavorites = params.get('favorites') === '1'
+  const count = Number(params.get('shown'))
+  const shown = Math.min(GAMES.length, Number.isSafeInteger(count) && count >= 36 ? count : 36)
   const { favorites } = useFavorites()
   const favoriteSet = useMemo(() => new Set(favorites), [favorites])
 
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params)
+    if (key !== 'shown') next.delete('shown')
     if (value) next.set(key, value)
     else next.delete(key)
     setParams(next, { replace: true })
@@ -27,11 +30,8 @@ export default function Games() {
     return GAMES.filter((game) => {
       const matchesCategory = !category || game.categories.includes(category as never)
       const matchesFavorites = !onlyFavorites || favoriteSet.has(game.id)
-      const matchesQuery =
-        !needle ||
-        `${game.name} ${game.tagline} ${game.description} ${game.categories.join(' ')}`
-          .toLowerCase()
-          .includes(needle)
+      const haystack = `${game.name} ${game.tagline} ${game.description} ${game.categories.join(' ')}`.toLowerCase()
+      const matchesQuery = !needle || needle.split(/\s+/).every(word => haystack.includes(word))
       return matchesCategory && matchesFavorites && matchesQuery
     }).sort((a, b) => {
       if (sort === 'newest') return b.updated.localeCompare(a.updated)
@@ -46,7 +46,7 @@ export default function Games() {
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-joy-amber/85">The shelf</p>
         <h1 className="text-3xl font-extrabold tracking-tight text-cream sm:text-4xl">All games</h1>
         <p className="mt-2 max-w-2xl text-white/60">
-          {GAMES.length} games, all playable in the browser. Desktop installers are linked on the games that have them.
+          {GAMES.length} games, free in the browser. Find a favorite without ad breaks from the Arcade portal.
         </p>
       </header>
 
@@ -134,11 +134,19 @@ export default function Games() {
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((game) => (
+          {results.slice(0, shown).map((game) => (
             <GameCard key={game.id} game={game} />
           ))}
         </div>
       )}
+      {shown < results.length ? (
+        <div className="mt-7 flex flex-col items-center gap-2">
+          <p className="text-sm text-white/55">Showing {shown} of {results.length} games</p>
+          <button type="button" className="btn btn-ghost px-6 py-3" onClick={() => update('shown', String(shown + 36))}>
+            Show {Math.min(36, results.length - shown)} more games
+          </button>
+        </div>
+      ) : null}
     </div>
   )
 }

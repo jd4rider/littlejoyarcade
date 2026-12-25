@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import FeedbackForm from '../components/FeedbackForm'
+import ShareGame from '../components/ShareGame'
 import { Cover, FavoriteButton, GameCard } from '../components/ui'
 import { gamesById, relatedGames } from '../data/games'
 import { recordLaunch } from '../lib/arcade'
@@ -16,8 +17,8 @@ export default function GameDetail() {
         ← All games
       </Link>
 
-      <div className="mt-4 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="space-y-6">
+      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="min-w-0 space-y-6">
           <div className="card overflow-hidden">
             <Cover game={game} className="h-56 w-full sm:h-72" animated />
             <div className="space-y-4 p-5 sm:p-6">
@@ -41,6 +42,7 @@ export default function GameDetail() {
                   Play now ▶
                 </Link>
                 <FavoriteButton game={game} withLabel className="px-5 py-3" />
+                <ShareGame game={game} />
                 <a href={game.siteUrl} target="_blank" rel="noreferrer" className="btn btn-ghost px-5 py-3">
                   Game site ↗
                 </a>
@@ -83,7 +85,7 @@ export default function GameDetail() {
           <FeedbackForm gameId={game.id} gameName={game.name} gameVersion={game.version} />
         </div>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <section className="card p-5" aria-labelledby="details-heading">
             <h2 id="details-heading" className="text-sm font-semibold uppercase tracking-[0.16em] text-white/40">
               Details
@@ -122,7 +124,7 @@ export default function GameDetail() {
               </ul>
             ) : (
               <p className="mt-3 text-sm leading-relaxed text-white/55">
-                This one is browser-only for now. The web build is the full game — nothing is held back.
+                This one is browser-only for now. Play directly in your browser.
               </p>
             )}
             {game.releasesUrl ? (
@@ -143,10 +145,8 @@ export default function GameDetail() {
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2 text-xs text-white/70">
               <li className="pill">Browser</li>
-              <li className="pill">macOS</li>
-              <li className="pill">Windows</li>
-              <li className="pill">Linux</li>
-              <li className="pill">Touch &amp; mouse</li>
+              {[...new Set(game.downloads.map(download => download.platform))].map(platform => <li className="pill" key={platform}>{platform} installer</li>)}
+              {game.bundled ? <li className="pill">Touch &amp; mouse</li> : null}
             </ul>
             <p className="mt-3 text-xs leading-relaxed text-white/40">
               Cloud saves and arcade achievements arrive for this game once it is wired to the Little Joy SDK.
@@ -167,7 +167,7 @@ export default function GameDetail() {
             </a>
             {game.saveKey ? (
               <p className="mt-2 text-xs leading-relaxed text-white/40">
-                Save format: <code className="rounded bg-white/10 px-1 py-0.5">{game.saveKey}</code>
+                Save format: <code className="break-all rounded bg-white/10 px-1 py-0.5">{game.saveKey}</code>
               </p>
             ) : (
               <p className="mt-2 text-xs leading-relaxed text-white/40">
