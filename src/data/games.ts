@@ -97,6 +97,47 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "funnel-and-pail-math",
+    "name": "Funnel & Pail Math",
+    "tagline": "Catch the falling math before the colorful pails fill up.",
+    "description": "An original portrait-friendly tribute to the 1984 arithmetic arcade classic. Solve falling equations in four animated funnel lanes, keep their buckets from filling, and build your streak as the challenge speeds up. Choose from six speeds and mixed or individual addition, subtraction, multiplication, and exact division.",
+    "categories": [
+      "Arcade",
+      "Brain Training",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-25",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/funnel-and-pail-math/",
+    "siteUrl": "https://littlejoyarcade.site/games/funnel-and-pail-math/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/funnel-and-pail-math",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#72d9bd",
+      "to": "#345b77",
+      "emoji": "🪣"
+    },
+    "highlights": [
+      "Four animated funnel lanes with filling pails",
+      "Six starting speeds and five operation settings",
+      "Large touch keypad, keyboard, pause/resume",
+      "Escalating math challenge and local best scores",
+      "Optional independent sound and particle effects"
+    ],
+    "howToPlay": [
+      "Pick a starting speed and arithmetic operation.",
+      "Type the answer to any falling equation and tap Enter before it reaches the bucket. If several share an answer, the one due to land first is cleared.",
+      "Missed equations fill their pails. Four misses close a pail, and all four full ends the round.",
+      "Every eight correct answers raises the level and speeds up new equations. Use the gear for optional sound and particles."
+    ],
+    "levels": "Six starting speeds, 12 escalating levels, endless high-score arithmetic practice",
+    "saveKey": "lja:funnel-and-pail-math:v1"
+  },
+  {
     "id": "petal-penalties",
     "name": "Petal Penalties",
     "tagline": "Aim the penalty kick away from the moving goalkeeper.",
