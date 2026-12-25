@@ -3891,7 +3891,7 @@ export const GAMES: Game[] = [
     "Relaxing"
   ],
   "runtime": "DOM 2D",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "updated": "2026-12-25",
   "status": "live",
   "bundled": true,

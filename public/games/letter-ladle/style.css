@@ -16,3 +16,6 @@ dialog{max-width:calc(100% - 20px);max-height:calc(100% - 16px);width:320px;over
 @media(max-height:410px){main{padding:4px 6px;gap:3px}header>button{min-height:29px}nav button{height:27px;min-height:27px}.recipe strong{font-size:12px}.recipe small{font-size:9px}.bowl-column{gap:2px}#preview{height:15px;line-height:15px}.actions button{min-height:24px}#message{height:14px;line-height:14px}footer{min-height:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-height:410px){.play{flex-direction:row;justify-content:space-between;gap:5px}.bowl-column{width:48%;height:100%;flex:none}.actions{gap:3px;flex-wrap:wrap}.actions button{padding:2px 3px;font-size:11px}.actions button span{display:none}.actions #submit{max-width:80px;flex:2}.actions #hint,.actions #shuffle{max-width:33px}.tile{font-size:clamp(10px,3vh,16px)}}
+
+/* Fixed document lock for embedded mobile browsers, including older WebKit. */
+html{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;height:100%;width:100%;min-height:0;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:none}main{overflow:hidden;overscroll-behavior:none}.play,#bowl,.letter{touch-action:none;overscroll-behavior:none}

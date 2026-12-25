@@ -26,16 +26,69 @@ function submit(){if(complete(round,level)||!path.length)return;const word=wordF
 function hit(x,y,start=false){let best=-1,nearest=Infinity;for(let i=0;i<buttonEls.length;i++){const r=buttonEls[i].getBoundingClientRect(),distance=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2),radius=Math.min(r.width,r.height)*(start ? .60 : .40);if(distance<=radius&&distance<nearest){best=i;nearest=distance}}return best}
 function local(x,y){const r=bowl.getBoundingClientRect();return [Math.min(100,Math.max(0,(x-r.left-bowl.clientLeft)/bowl.clientWidth*100)),Math.min(100,Math.max(0,(y-r.top-bowl.clientTop)/bowl.clientHeight*100))]}
 function append(i){if(i<0)return;let before=path;path=extendPath(path,i);if(before!==path)fx.emit('select',buttonEls[i],{particles:false})}
-bowl.addEventListener('pointerdown',e=>{if(tracking||complete(round,level)||e.button!==0)return;let i=hit(e.clientX,e.clientY,true);if(i<0)return;e.preventDefault();if(path.length&&path.includes(i)){path=path.at(-1)===i?path.slice(0,-1):[i]}else append(i);tracking={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,start:i};try{bowl.setPointerCapture(e.pointerId)}catch{}renderPath()});
-bowl.addEventListener('pointermove',e=>{if(!tracking||e.pointerId!==tracking.id)return;e.preventDefault();const t=tracking,dx=e.clientX-t.x,dy=e.clientY-t.y;if(Math.hypot(dx,dy)>5)t.moved=true;if(t.moved){
- // Interpolate coalesced input only near real letter hits; prevents missing a
- // letter during fast but continuous movement across the bowl.
- const dist=Math.hypot(dx,dy),steps=Math.min(40,Math.max(1,Math.ceil(dist/6)));
- for(let s=1;s<=steps;s++)append(hit(t.x+dx*s/steps,t.y+dy*s/steps));t.x=e.clientX;t.y=e.clientY;renderPath(local(e.clientX,e.clientY))
- }});
-bowl.addEventListener('pointerup',e=>{if(!tracking||e.pointerId!==tracking.id)return;e.preventDefault();const moved=tracking.moved;tracking=null;if(moved){append(hit(e.clientX,e.clientY));submit()}else renderPath();try{bowl.releasePointerCapture(e.pointerId)}catch{}});
-function canceled(e){if(tracking&&e.pointerId===tracking.id){tracking=null;path=[];renderPath()}}
+// Safari/WebKit may begin native scrolling before pointer capture takes hold
+// inside an iframe. Handle touchscreen gestures directly with non-passive
+// touch events, and reserve Pointer Events for mouse/pen. This also avoids a
+// second synthetic mouse gesture after the finger lifts.
+function begin(id,x,y,kind,allowBlank=false){
+ if(tracking||complete(round,level))return false;
+ const i=hit(x,y,true);if(i<0&&!allowBlank)return false;
+ if(i<0)path=[];
+ else if(path.length&&path.includes(i))path=path.at(-1)===i?path.slice(0,-1):[i];
+ else append(i);
+ tracking={id,x,y,moved:false,start:i,kind};renderPath();return true;
+}
+function advance(x,y){
+ const t=tracking;if(!t)return;
+ const dx=x-t.x,dy=y-t.y;
+ if(Math.hypot(dx,dy)>5)t.moved=true;
+ if(t.moved){
+  const dist=Math.hypot(dx,dy),steps=Math.min(40,Math.max(1,Math.ceil(dist/6)));
+  for(let s=1;s<=steps;s++)append(hit(t.x+dx*s/steps,t.y+dy*s/steps));
+  t.x=x;t.y=y;renderPath(local(x,y));
+ }
+}
+function finish(x,y){
+ if(!tracking)return;
+ const moved=tracking.moved;tracking=null;
+ if(moved){append(hit(x,y));submit()}else renderPath();
+}
+function cancelGesture(){tracking=null;path=[];renderPath()}
+bowl.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'||e.button!==0)return;
+ if(!begin(e.pointerId,e.clientX,e.clientY,'pointer'))return;
+ e.preventDefault();try{bowl.setPointerCapture(e.pointerId)}catch{}
+});
+bowl.addEventListener('pointermove',e=>{if(tracking?.kind==='pointer'&&e.pointerId===tracking.id){e.preventDefault();advance(e.clientX,e.clientY)}});
+bowl.addEventListener('pointerup',e=>{if(tracking?.kind==='pointer'&&e.pointerId===tracking.id){e.preventDefault();finish(e.clientX,e.clientY);try{bowl.releasePointerCapture(e.pointerId)}catch{}}});
+function canceled(e){if(tracking?.kind==='pointer'&&e.pointerId===tracking.id)cancelGesture()}
 bowl.addEventListener('pointercancel',canceled);bowl.addEventListener('lostpointercapture',canceled);
+const touchOptions={capture:true,passive:false};
+const trackedTouch=list=>[...list].find(t=>t.identifier===tracking?.id);
+bowl.addEventListener('touchstart',e=>{
+ if(e.cancelable)e.preventDefault();
+ if(tracking||complete(round,level))return;
+ const t=e.changedTouches[0];if(t)begin(t.identifier,t.clientX,t.clientY,'touch',true);
+},touchOptions);
+document.addEventListener('touchmove',e=>{
+ // Lock the whole game, even when the finger wanders beyond the soup bowl.
+ // Let the help/settings dialogs scroll if their content needs it.
+ const gearOpen=document.querySelector('lja-effects')?.shadowRoot?.querySelector('dialog')?.open;
+ if(tracking?.kind==='touch'){
+  if(e.cancelable)e.preventDefault();const t=trackedTouch(e.touches);
+  if(t)advance(t.clientX,t.clientY);
+ }else if(!$('info').open&&!gearOpen&&document.querySelector('main').contains(e.target)){
+  if(e.cancelable)e.preventDefault();
+ }
+},touchOptions);
+document.addEventListener('touchend',e=>{
+ if(tracking?.kind!=='touch')return;const t=trackedTouch(e.changedTouches);if(!t)return;
+ if(e.cancelable)e.preventDefault();finish(t.clientX,t.clientY);
+},touchOptions);
+document.addEventListener('touchcancel',e=>{
+ if(tracking?.kind==='touch'&&trackedTouch(e.changedTouches)){if(e.cancelable)e.preventDefault();cancelGesture()}
+},touchOptions);
+window.addEventListener('blur',()=>{if(tracking)cancelGesture()});
 $('submit').onclick=submit;$('clear').onclick=()=>{path=[];renderPath()};$('shuffle').onclick=()=>{if(complete(round,level))return;path=[];let next=shuffled(letters.join(''));if(next.join('')===letters.join(''))next.push(next.shift());letters=next;buildBowl();render('Soup stirred!');layout();fx.emit('select',bowl)};$('hint').onclick=()=>{let c=revealHint(round,level);if(c){persist();render('A little clue!',[c.x+':'+c.y]);fx.emit('match',tileEls.get(c.x+':'+c.y))}else render('All letters visible. Serve the remaining words!')};$('prev').onclick=()=>load(index-1);$('next').onclick=$('continue').onclick=()=>load(index+1);$('replay').onclick=()=>load(index,true);$('help').onclick=()=>$('info').showModal();
 window.addEventListener('keydown',e=>{if($('info').open||document.querySelector('lja-effects')?.shadowRoot?.querySelector('dialog')?.open||e.ctrlKey||e.altKey||e.metaKey||complete(round,level))return;if(e.key==='Enter'&&e.target instanceof HTMLButtonElement)return;if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Backspace'){e.preventDefault();path=path.slice(0,-1);renderPath()}else if(e.key==='Escape'){path=[];renderPath()}else if(/^[a-zA-Z]$/.test(e.key)){let i=letters.findIndex((ch,i)=>ch===e.key.toUpperCase()&&!path.includes(i));if(i>=0){e.preventDefault();append(i);renderPath()}}});
 new ResizeObserver(layout).observe(play);load(index);
