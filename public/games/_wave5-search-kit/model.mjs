@@ -1,5 +1,5 @@
-import {byId} from './data.mjs';
-import {BONUS_WORDS,BONUS_POINTS} from '../fern-word-hunt/bonus.mjs?v=1';
+import {byId} from './data.mjs?v=1.2.0';
+import {BONUS_WORDS,BONUS_POINTS} from '../fern-word-hunt/bonus.mjs?v=1.2.0';
 export {BONUS_POINTS};
 const bonusSets=Object.fromEntries(Object.entries(BONUS_WORDS).map(([name,words])=>[name,new Set(words)]));
 export const isFern=g=>g.id==='fern-word-hunt';

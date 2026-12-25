@@ -53,3 +53,33 @@ describe('Fern Word Hunt bonus scoring',()=>{
   const other=byId['atlas-letter-trails'];expect(restore(other,null).rounds).toBeNull();expect(replay(other,other.levels[0],answerActions(other,other.levels[0])).bonusFound).toEqual([])
  })
 })
+
+import {createHash} from 'node:crypto';
+describe('Fern 60-board expansion',()=>{
+ const g=byId['fern-word-hunt'],original=g.levels.slice(0,6),added=g.levels.slice(6);
+ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+ it('keeps the original six boards and bonus word sets unchanged and in place',()=>{
+  expect(g.levels).toHaveLength(66);
+  expect(hash(original)).toBe('6b058d0d43cd8c4b8e0e500801e613b0177ef2c4fecf5f9ea6f849f7b238d536');
+  expect(hash(Object.fromEntries(original.map(l=>[l.name,BONUS_WORDS[l.name]])))).toBe('ba6d5948a36b35bf5d3e4601f12b1cede7ed36001450659ac56d536070dd48ec');
+  expect(new Set(g.levels.map(l=>l.name)).size).toBe(66);
+  expect(added.slice(0,20).every(l=>l.w===8&&l.h===8&&l.targets.length===6)).toBe(true);
+  expect(added.slice(20,40).every(l=>l.w===9&&l.h===9&&l.targets.length===7)).toBe(true);
+  expect(added.slice(40).every(l=>l.w===10&&l.h===10&&l.targets.length===8)).toBe(true)
+ })
+ it('all 420 appended targets are uniquely placed and every board has multiple directions and extra words',()=>{
+  let count=0;
+  for(const l of added){const dirs=new Set(),counts=new Map();for(let i=0;i<l.cells.length;i++)for(let j=0;j<l.cells.length;j++){const p=straightPath(l,i,j);if(p?.length>=3){const w=p.map(k=>l.cells[k]).join('');counts.set(w,(counts.get(w)||0)+1)}}for(const target of l.targets){
+   count++;expect(straightPath(l,target.path[0],target.path.at(-1))).toEqual(target.path);
+   expect(target.path.map(i=>l.cells[i]).join('')).toBe(target.word);
+   const a=target.path[0],b=target.path[1];dirs.add([Math.sign(b%l.w-a%l.w),Math.sign(Math.floor(b/l.w)-Math.floor(a/l.w))].join(','));
+   expect(counts.get(target.word)).toBe(1)
+  }expect(dirs.size).toBeGreaterThanOrEqual(4);expect(BONUS_WORDS[l.name].length).toBeGreaterThanOrEqual(20)}
+  expect(count).toBe(420)
+ })
+ it('preserves old progress and bonus records while extending saved round slots',()=>{
+  const l=g.levels[0],oldActions=answerActions(g,l);
+  const restored=restore(g,JSON.stringify({level:0,actions:oldActions,done:[0,1],rounds:[oldActions,[],[],[],[],[]]}));
+  expect(restored.level).toBe(0);expect(restored.done).toEqual([0,1]);expect(restored.state.won).toBe(true);expect(restored.rounds).toHaveLength(66);expect(restored.rounds[65]).toEqual([])
+ })
+})

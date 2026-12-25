@@ -4547,14 +4547,14 @@ export const GAMES: Game[] = [
     "id": "fern-word-hunt",
     "name": "Fern Word Hunt",
     "tagline": "Find hidden words across all eight compass directions.",
-    "description": "Find hidden words across all eight compass directions. Drag straight along letters in any direction, including diagonals and backwards. Find each listed word; lift to submit or tap endpoints then Check. Extra real words earn +10 bonus points each.",
+    "description": "Find hidden words across all eight compass directions. Drag straight along letters in any direction, including diagonals and backwards. Find each listed word; lift to submit or tap endpoints then Check. Extra real words earn +10 bonus points each. Explore 66 themed boards with increasing grid sizes.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-25",
     "status": "live",
     "featured": false,
@@ -4570,15 +4570,15 @@ export const GAMES: Game[] = [
       "emoji": "🌿"
     },
     "highlights": [
-      "6 original untimed boards",
+      "66 original untimed themed boards (8×8, 9×9, 10×10)",
       "Phone touch and desktop keyboard or click",
       "Local saves, hints and optional sound/particles",
       "Earn 10 points per extra dictionary word"
     ],
     "howToPlay": [
-      "Drag straight along letters in any direction, including diagonals and backwards. Find each listed word; lift to submit or tap endpoints then Check. Extra real words earn +10 bonus points each."
+      "Drag straight along letters in any direction, including diagonals and backwards. Find each listed word; lift to submit or tap endpoints then Check. Extra real words earn +10 bonus points each. Explore 66 themed boards with increasing grid sizes."
     ],
-    "levels": "6 original boards",
+    "levels": "66 original themed boards",
     "saveKey": "lja:fern-word-hunt:v1"
   },
   {
