@@ -14,3 +14,27 @@ describe('Letter Ladle',()=>{
  it('hints reveal but do not serve a word',()=>{const l=LEVELS[0],r=fresh();const c=revealHint(r,l);expect(revealed(r,l).has(c.x+':'+c.y)).toBe(true);expect(r.found).toEqual([]);expect(complete(r,l)).toBe(false)})
  it('safely restores past round state',()=>{const l=LEVELS[0],r=restoreRound({found:['SOUP','ZZZ','SOUP'],bonus:['FAKE'],hints:['0:200']},l);expect(r).toEqual({found:['SOUP'],bonus:[],hints:[]});expect(shuffled('PEPPER',()=>0).sort().join('')).toBe([...('PEPPER')].sort().join(''))})
 })
+
+import {readFileSync} from 'node:fs'
+describe('Letter Ladle touch lock integration',()=>{
+ it('locks the embedded document and opts out of native pan gestures',()=>{
+  const css=readFileSync(new URL('../public/games/letter-ladle/style.css',import.meta.url),'utf8')
+  const game=readFileSync(new URL('../public/games/letter-ladle/game.mjs',import.meta.url),'utf8')
+  expect(css).toMatch(/body\{position:fixed;inset:0;[^}]*overflow:hidden/)
+  expect(css).toMatch(/\.play,#bowl,\.letter\{touch-action:none/)
+  expect(game).toContain("e.pointerType==='touch'")
+  expect(game).toMatch(/touchOptions=\{capture:true,passive:false\}/)
+  expect(game).toContain("bowl.addEventListener('touchstart'")
+  expect(game).toContain("document.addEventListener('touchmove'")
+  expect(game).toContain("document.addEventListener('touchcancel'")
+ })
+ it('scopes the outer fixed-document lock to Letter Ladle and removes it on exit',()=>{
+  const portal=readFileSync(new URL('../src/pages/Play.tsx',import.meta.url),'utf8')
+  const css=readFileSync(new URL('../src/index.css',import.meta.url),'utf8')
+  expect(portal).toContain("game?.id === 'letter-ladle'")
+  expect(portal).toContain("document.documentElement.dataset.ljaLockPlay = 'true'")
+  expect(portal).toContain("delete document.documentElement.dataset.ljaLockPlay")
+  expect(portal).toContain("scrolling={lockLetterLadle ? 'no' : undefined}")
+  expect(css).toMatch(/html\[data-lja-lock-play="true"\] body \{ position: fixed; inset: 0;/)
+ })
+})

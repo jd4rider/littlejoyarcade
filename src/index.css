@@ -522,3 +522,8 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Only the opted-in gesture game locks the outer browser document. */
+html[data-lja-lock-play="true"] { height: 100%; width: 100%; overflow: hidden; overscroll-behavior: none; scroll-behavior: auto; }
+html[data-lja-lock-play="true"] body { position: fixed; inset: 0; height: 100%; width: 100%; min-height: 0; overflow: hidden; overscroll-behavior: none; }
+html[data-lja-lock-play="true"] #root { height: 100%; width: 100%; overflow: hidden; overscroll-behavior: none; }
