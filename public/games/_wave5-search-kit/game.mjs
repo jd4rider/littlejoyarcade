@@ -1,5 +1,5 @@
-import {byId} from './data.mjs';
-import {answerActions,apply,createState,replay,restore,stencilPath,stringFor,traceModes,isFern,BONUS_POINTS} from './model.mjs?v=1.1.0';
+import {byId} from './data.mjs?v=1.2.0';
+import {answerActions,apply,createState,replay,restore,stencilPath,stringFor,traceModes,isFern,BONUS_POINTS} from './model.mjs?v=1.2.0';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const g=byId[document.body.dataset.game],mode=g.mode,key='lja:'+g.id+':v1',fern=isFern(g);
 document.documentElement.style.setProperty('--accent',g.colors[0]);document.documentElement.style.setProperty('--bg',g.colors[1]);
@@ -7,7 +7,9 @@ document.body.innerHTML='<main><header><span class="mark"></span><h1></h1><butto
 const $=s=>document.querySelector(s), board=$('#board'),status=$('#status'),clue=$('#clue'),path=$('#path'),sel=$('#level');
 $('header .mark').textContent=g.emoji;$('h1').textContent=g.name;$('#summary').textContent=g.tagline;$('#rules').textContent=g.rules+(fern?' Extra dictionary words of 3+ letters earn +10 points each, once per board. Keep finding them even after finishing the target list.':'');
 if(fern)$('#summary').textContent='Find all target words · +10 points per extra word';
-g.levels.forEach((l,i)=>sel.append(new Option((i+1)+'. '+l.name,String(i))));
+if(fern){
+ const groups=new Map();g.levels.forEach((l,i)=>{const key=l.difficulty||'Original boards';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key+(l.difficulty?' · '+l.w+'×'+l.h:'');groups.set(key,group);sel.append(group)}groups.get(key).append(new Option((i+1)+'. '+l.name,String(i)))});
+}else g.levels.forEach((l,i)=>sel.append(new Option((i+1)+'. '+l.name,String(i))));
 const fx=createEffects({host:$('header')});
 let raw;try{raw=localStorage.getItem(key)}catch{}let session=restore(g,raw),idx=session.level,l=g.levels[idx],s=session.state,actions=session.actions,done=session.done,hintCells=[],hintAction=null,transient='';
 let activePointer=null;

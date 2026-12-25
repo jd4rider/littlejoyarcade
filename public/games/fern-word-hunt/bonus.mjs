@@ -1,5 +1,6 @@
+import {FERN_EXTRA_BONUS} from './bonus-extra.mjs?v=1.2.0';
 // Valid 3+ letter straight-line extras for the existing six boards. See WORD-LIST-LICENSE.txt.
-export const BONUS_WORDS = {
+const ORIGINAL_BONUS_WORDS = {
   "Woodland": [
     "AIR",
     "AIRS",
@@ -340,4 +341,5 @@ export const BONUS_WORDS = {
     "YES"
   ]
 };
+export const BONUS_WORDS={...ORIGINAL_BONUS_WORDS,...FERN_EXTRA_BONUS};
 export const BONUS_POINTS=10;
