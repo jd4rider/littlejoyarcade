@@ -3472,13 +3472,13 @@ export const GAMES: Game[] = [
     "id": "copper-chess",
     "name": "Copper Chess",
     "tagline": "Find your own winning line.",
-    "description": "Classic chess with real legal moves, checkmate and stalemate, castling, en passant and promotion.",
+    "description": "Classic chess with distinct ivory and charcoal pieces, four computer difficulty levels, animated moves, and legal castling, en passant and promotion.",
     "categories": [
       "Strategy",
       "Puzzle"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-25",
     "status": "live",
     "bundled": true,
@@ -3495,6 +3495,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Legal moves and check detection",
       "Castling, en passant, all promotions",
+      "Four computer difficulties, from Novice to Expert",
+      "Animated moves, optional sounds and particles",
       "Solo or local play"
     ],
     "howToPlay": [
