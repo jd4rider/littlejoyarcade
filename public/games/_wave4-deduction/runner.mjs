@@ -18,26 +18,54 @@ export function bfs(initial,actions,apply,win,limit=100000){let queue=[{s:initia
 export function define(o){return {...o,levels:o.levels.map((l,i)=>({...l,name:l.name||'Puzzle '+(i+1)}))}}
 export function mount(m){
  const q=s=>document.querySelector(s), board=q('#board'),root=q('main'),sel=q('#level'),status=q('#status'),dialog=q('dialog');
- let i=0,state=m.init(m.levels[0]),history=[],done=[];
  const key='lja:'+m.id+':v1';
- try{const s=JSON.parse(localStorage.getItem(key));if(s&&Number.isInteger(s.i)&&m.levels[s.i]&&s.state&&m.validate?.(s.state,m.levels[s.i])!==false){i=s.i;state=s.state;history=Array.isArray(s.history)?s.history.filter(h=>m.validate?.(h,m.levels[i])!==false).slice(-80):[];done=Array.isArray(s.done)?[...new Set(s.done.filter(n=>Number.isInteger(n)&&m.levels[n]))]:[]}}catch{}
+ const countFor=mode=>mode==='campaign'?m.levels.length:m.challengeCount;
+ const levelAt=(mode,i)=>mode==='campaign'?m.levels[i]:m.challenge(i);
+ const fresh=(mode,i=0)=>({i,state:m.init(levelAt(mode,i)),history:[],done:[]});
+ function restore(raw,mode){
+  if(!raw||!Number.isInteger(raw.i)||raw.i<0||raw.i>=countFor(mode)||!raw.state)return null;
+  try{const l=levelAt(mode,raw.i);if(m.validate?.(raw.state,l)===false)return null;
+   return {i:raw.i,state:raw.state,history:Array.isArray(raw.history)?raw.history.filter(h=>m.validate?.(h,l)!==false).slice(-80):[],done:Array.isArray(raw.done)?[...new Set(raw.done.filter(n=>Number.isInteger(n)&&n>=0&&n<countFor(mode)))]:[]};
+  }catch{return null}
+ }
+ let campaign=fresh('campaign'),challenge=null,mode='campaign';
+ try{const saved=JSON.parse(localStorage.getItem(key));campaign=restore(saved,'campaign')||campaign;
+  challenge=restore(saved?.challenge,'challenge');if(challenge&&saved?.mode==='challenge')mode='challenge';
+ }catch{}
+ let {i,state,history,done}=mode==='challenge'?challenge:campaign;
+ let cached=null;
+ function current(){if(mode==='campaign')return m.levels[i];if(!cached||cached.i!==i)cached={i,level:m.challenge(i)};return cached.level}
+ function snapshot(){const entry={i,state,history,done};if(mode==='campaign')campaign=entry;else challenge=entry}
+ function save(){snapshot();try{localStorage.setItem(key,JSON.stringify({...campaign,mode,...(challenge?{challenge}:{})}))}catch{}}
  root.style.setProperty('--a',m.theme[0]);root.style.setProperty('--b',m.theme[1]);root.style.setProperty('--c',m.theme[2]);document.body.style.background=m.theme[1];
- q('#rules').textContent=m.rules;sel.innerHTML=m.levels.map((l,n)=>'<option value="'+n+'">'+(n+1)+' · '+esc(l.name)+'</option>').join('');
+ q('#rules').textContent=m.rules+' Use Challenges to play additional verified boards. Return to Campaign to resume your original puzzles; both modes save progress independently.';
+ sel.innerHTML=m.levels.map((l,n)=>'<option value="'+n+'">'+(n+1)+' · '+esc(l.name)+'</option>').join('');
+ const input=document.createElement('input');input.id='challenge-number';input.type='number';input.inputMode='numeric';input.min='1';input.max=String(m.challengeCount);input.step='1';input.setAttribute('aria-label','Challenge number');
+ const go=document.createElement('button');go.type='button';go.id='challenge-go';go.textContent='Go';go.setAttribute('aria-label','Open challenge number');
+ sel.after(input,go);
+ const switchButton=document.createElement('button');switchButton.type='button';switchButton.id='challenge-mode';q('footer').append(switchButton);
+ function jump(){const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>m.challengeCount){input.value=String(i+1);status.textContent='Choose a challenge from 1 to '+m.challengeCount+'.';return}if(n-1!==i)reset(n-1)}
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();jump()}});
+ go.onclick=jump;
+ switchButton.onclick=()=>{snapshot();mode=mode==='challenge'?'campaign':'challenge';if(mode==='challenge'&&!challenge)challenge=fresh('challenge');
+  ({i,state,history,done}=mode==='challenge'?challenge:campaign);cached=null;active='';render(mode==='challenge'?'Challenge mode · choose any numbered board.':'Original campaign restored.');
+ };
  const effects=createEffects({host:q('header')});
  let active='';
  function render(msg=''){
-  let l=m.levels[i],won=m.win(state,l);
+  let l=current(),won=m.win(state,l);
   if(won&&!done.includes(i))done.push(i);
-  q('#progress').textContent=done.length+'/'+m.levels.length+' solved';sel.value=String(i);
+  q('#progress').textContent=done.length+'/'+countFor(mode)+' solved';sel.value=String(i);
+  sel.hidden=mode==='challenge';input.hidden=go.hidden=mode==='campaign';input.value=String(i+1);switchButton.textContent=mode==='challenge'?'Campaign':'Challenges';switchButton.setAttribute('aria-label',mode==='challenge'?'Return to original campaign':'Open challenge mode');
   board.innerHTML=m.draw(state,l);board.classList.toggle('won',won);
-  q('#next').hidden=!won||i===m.levels.length-1;
+  q('#next').hidden=!won||i===countFor(mode)-1;
   q('#undo').disabled=!history.length;
   status.textContent=won?'✦ Beautiful work! Puzzle solved.':msg||m.status?.(state,l)||m.tip||'Tap the board to play.';
-  try{localStorage.setItem(key,JSON.stringify({i,state,history,done}))}catch{}
+  save();
   if(active){let b=[...board.querySelectorAll('[data-action]')].find(x=>x.dataset.action===active);b?.focus({preventScroll:true})}
  }
- function reset(n){if(!m.levels[n])return;i=n;history=[];state=m.init(m.levels[i]);active='';render()}
- function apply(b){let l=m.levels[i];if(m.win(state,l))return;let rect=b.getBoundingClientRect(),point={x:rect.x+rect.width/2,y:rect.y+rect.height/2};let prev=state,action=JSON.parse(b.dataset.action),n=m.apply(clone(state),action,l);if(!n||same(n,state)){effects.emit('blocked',point);status.textContent=m.blocked||'That move is not available.';return}
+ function reset(n){if(!Number.isInteger(n)||n<0||n>=countFor(mode))return;i=n;history=[];state=m.init(current());active='';render()}
+ function apply(b){let l=current();if(m.win(state,l))return;let rect=b.getBoundingClientRect(),point={x:rect.x+rect.width/2,y:rect.y+rect.height/2};let prev=state,action=JSON.parse(b.dataset.action),n=m.apply(clone(state),action,l);if(!n||same(n,state)){effects.emit('blocked',point);status.textContent=m.blocked||'That move is not available.';return}
  history.push(state);history=history.slice(-80);state=n;active=document.activeElement===b?b.dataset.action:'';let won=m.win(state,l);render();effects.emit(won?'complete':m.effect?.(state,l,prev,action)||'select',point);
  let t=[...board.querySelectorAll('[data-action]')].find(x=>x.dataset.action===b.dataset.action);if(t&&!matchMedia('(prefers-reduced-motion: reduce)').matches){t.classList.add('pop');t.addEventListener('animationend',()=>t.classList.remove('pop'),{once:true})}
  }

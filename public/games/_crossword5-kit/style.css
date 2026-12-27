@@ -2,3 +2,5 @@
 @media(max-height:410px){main{gap:3px;padding:3px 6px}header{min-height:30px}#meta{font-size:10px}#message{font-size:10px;min-height:14px;line-height:14px}#keyboard{gap:2px}#keyboard button{min-height:24px;font-size:11px}#clues{min-height:24px}#clues button{min-height:22px}#clue{min-height:24px;font-size:10px;padding:2px 4px}#actions button{min-height:24px;font-size:10px}#grid{gap:1.5px}#grid button{font-size:clamp(11px,3.9vh,17px)}.seq-card{padding:5px}.letters span{width:19px;height:24px;font-size:14px}.seq-card strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #clues[hidden]{display:none!important}
+
+#puzzle-dialog form{display:grid;gap:6px;margin:8px 0}#puzzle-dialog>button{margin:4px 0}#challenge-number{font:inherit;padding:8px;color:#23382d;background:#f7eed6;border:1px solid white;border-radius:6px;width:100%}#puzzle-picker{font-size:11px;min-width:51px}

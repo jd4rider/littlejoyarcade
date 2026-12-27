@@ -10,3 +10,8 @@
 @media(max-height:430px){.grid.text:not(.full):not(.longrows):not(.edge-list){width:min(98cqw,calc(63cqh * var(--cols)/var(--rows)));max-height:65cqh}}
 .graph .node{background:color-mix(in srgb,var(--b) 88%,#fff);box-shadow:0 2px 5px #0004}.graph .node.filled{background:var(--a);color:var(--b)}.graph .node.gold{background:#eab26e;color:#392b23}.graph .node.purple{background:#b8a8ee;color:#2d2548}
 .slant-wrap{position:relative;width:min(82cqw,78cqh);aspect-ratio:1;flex:0 0 auto}.slant-wrap .grid{width:100%;height:100%;max-height:none;gap:1px}.slash-grid .tile{font-size:clamp(21px,12cqw,46px);border-radius:4px}.vertex{pointer-events:none;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(15px,5cqw,21px);height:clamp(15px,5cqw,21px);border-radius:50%;background:#18232e;border:1px solid #fff8;color:#fff;font-size:clamp(9px,2.8cqw,12px);font-weight:850;z-index:2}.tile small{font-size:clamp(8px,2.5cqw,13px)}
+/* Numbered challenges stay compact alongside the original campaign controls. */
+.bar input{font:inherit;font-size:16px;min-width:0;width:0;flex:1;background:var(--b);color:inherit;touch-action:manipulation}
+.bar input:focus-visible{outline:2px solid #ffda91;outline-offset:2px}
+.bar #challenge-go{flex-shrink:0}
+#challenge-mode{background:color-mix(in srgb,var(--a) 22%,var(--b));color:#fff}

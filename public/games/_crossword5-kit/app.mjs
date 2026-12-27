@@ -1,14 +1,19 @@
-import {byId,slots} from './data.mjs';
-import {coordinates,letter,numbers,fixed,initial,expected,pool,apply,fillSlot,swapCells,solved,hint,progress,loadState} from './engine.mjs';
+import {byId,slots} from './data.mjs?v=2';
+import {coordinates,letter,numbers,fixed,initial,expected,pool,apply,fillSlot,swapCells,solved,hint,progress,loadState} from './engine.mjs?v=2';
+import {extraBoards} from './challenges.mjs?v=2';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const id=document.body.dataset.game,g=byId[id],$=id=>document.getElementById(id);
 document.documentElement.style.setProperty('--accent',g.color);
-let saved=loadState(localStorage,g),level=saved?.level??0,cells=saved?.cells??initial(g,g.boards[level]),selected=null,activeSlot=null,swapFirst=null,draft='',entry=0,history=[];
+const challengeGame={...g,id:g.id+':challenge',boards:extraBoards(g.mode).map(b=>({...b,challenge:true}))};
+let isChallenge=false;
+try{isChallenge=localStorage.getItem('lja:'+id+':active')==='challenge'&&challengeGame.boards.length>0}catch{}
+const activeGame=()=>isChallenge?challengeGame:g;
+let saved=loadState(localStorage,activeGame()),level=saved?.level??0,cells=saved?.cells??initial(g,activeGame().boards[level]),selected=null,activeSlot=null,swapFirst=null,draft='',entry=0,history=[];
 const effects=createEffects({host:document.querySelector('header')});
 $('title').textContent=g.name;$('help-text').textContent=g.instruction;
 $('help').onclick=()=>$('rules').showModal();
-const board=()=>g.boards[level], exp=()=>expected(g,board()), mode=g.mode,seq=()=>!board().rows;
-function persist(){try{localStorage.setItem('lja:'+id+':v1',JSON.stringify({level,cells}))}catch{}}
+const board=()=>activeGame().boards[level], exp=()=>expected(g,board()), mode=g.mode,seq=()=>!board().rows;
+function persist(){try{localStorage.setItem('lja:'+activeGame().id+':v1',JSON.stringify({level,cells}));localStorage.setItem('lja:'+id+':active',isChallenge?'challenge':'campaign')}catch{}}
 function msg(t){$('message').textContent=t}
 function announce(t,kind,target){msg(t);if(kind)effects.emit(kind,target??$('board'))}
 function chooseFirst(){const b=board();if(seq()){entry=b.entries.findIndex((e,i)=>cells[i]!==e.answer);if(entry<0)entry=0;draft='';return}selected=Object.keys(exp()).find(k=>!(k in fixed(g,b))&&!cells[k])??Object.keys(exp())[0];activeSlot=slots(b).find(s=>s.cells.includes(selected))?.id??null;swapFirst=null}
@@ -68,10 +73,25 @@ function renderSeq(){const b=board(),win=solved(g,b,cells),e=b.entries[entry];$(
  $('clue').textContent=win?'All clues solved!':mode==='acrostic'?'Hidden theme: '+b.theme:mode==='spooner'?'Swap initial letters; enter both words.':g.instruction;
  keyboard(alpha([{text:'OK',value:'Enter'}]));
 }
-function render(){const win=solved(g,board(),cells);$('level').textContent='Puzzle '+(level+1)+' / '+g.boards.length;$('progress').textContent=(seq()?Object.keys(cells).filter(k=>cells[k]===exp()[k]).length:progress(g,board(),cells))+'/'+Object.keys(exp()).length+' correct';if(seq())renderSeq();else renderGrid();$('next').hidden=!win;$('undo').disabled=!history.length;$('hint').disabled=win;if(win){$('message').textContent='Puzzle solved! ✦';$('keyboard').querySelectorAll('button').forEach(b=>b.disabled=true)}}
-$('next').onclick=()=>{level=(level+1)%g.boards.length;cells=initial(g,board());history=[];chooseFirst();persist();msg('New puzzle');render()};
+function render(){const win=solved(g,board(),cells);$('level').textContent=(isChallenge?'Challenge ':'Puzzle ')+(level+1)+' / '+activeGame().boards.length;$('progress').textContent=(seq()?Object.keys(cells).filter(k=>cells[k]===exp()[k]).length:progress(g,board(),cells))+'/'+Object.keys(exp()).length+' correct';if(seq())renderSeq();else renderGrid();$('next').hidden=!win;$('undo').disabled=!history.length;$('hint').disabled=win;if(win){$('message').textContent='Puzzle solved! ✦';$('keyboard').querySelectorAll('button').forEach(b=>b.disabled=true)}}
+$('next').onclick=()=>{level=(level+1)%activeGame().boards.length;cells=initial(g,board());history=[];chooseFirst();persist();msg('New puzzle');render()};
 $('reset').onclick=()=>{history=[];cells=initial(g,board());chooseFirst();persist();msg('Puzzle reset');render()};
 $('undo').onclick=()=>{if(history.length){cells=history.pop();persist();chooseFirst();msg('Undone');render()}};
 $('hint').onclick=()=>{if(solved(g,board(),cells))return;const next=hint(g,board(),cells);if(next){draft='';history.push(cells);cells=next;chooseFirst();persist();render();announce(solved(g,board(),cells)?'Puzzle solved!':'One clue revealed.','match')}};
-window.addEventListener('keydown',e=>{if(e.target instanceof HTMLButtonElement&&(e.key===' '||e.key==='Enter'))return;if(e.ctrlKey||e.metaKey||e.altKey||$('rules').open||document.querySelector('lja-effects')?.shadowRoot?.querySelector('dialog')?.open)return;const k=e.key.length===1?e.key.toUpperCase():e.key;if(k==='Enter'||k==='Backspace'||/^[A-Z]$/.test(k)){e.preventDefault();input(k)}});
+window.addEventListener('keydown',e=>{if(e.target instanceof HTMLButtonElement&&(e.key===' '||e.key==='Enter'))return;if(e.ctrlKey||e.metaKey||e.altKey||($('rules').open||$('puzzle-dialog')?.open)||document.querySelector('lja-effects')?.shadowRoot?.querySelector('dialog')?.open)return;const k=e.key.length===1?e.key.toUpperCase():e.key;if(k==='Enter'||k==='Backspace'||/^[A-Z]$/.test(k)){e.preventDefault();input(k)}});
+// The campaign and challenge progress each use their own unchanged-format save.
+const picker=document.createElement('button');picker.textContent='Puzzles';picker.id='puzzle-picker';picker.setAttribute('aria-label','Choose campaign or numbered challenge');document.querySelector('header').insertBefore(picker,$('help'));
+const puzzleDialog=document.createElement('dialog');puzzleDialog.id='puzzle-dialog';
+puzzleDialog.innerHTML='<h2>Choose a puzzle</h2><p>Campaign progress is saved separately from challenge progress.</p><button id="campaign-resume" type="button">Resume campaign</button><button id="challenge-resume" type="button">Resume challenges</button><form id="challenge-form"><label for="challenge-number">Numbered challenge</label><input id="challenge-number" type="number" inputmode="numeric" min="1" step="1" required><button type="submit">Start challenge</button></form><form method="dialog"><button>Close</button></form>';
+document.body.append(puzzleDialog);
+const challengeNumber=$('challenge-number');challengeNumber.max=challengeGame.boards.length;challengeNumber.placeholder='1–'+challengeGame.boards.length;
+$('challenge-resume').textContent='Resume challenges ('+challengeGame.boards.length+')';
+function useMode(challenge,index=null){
+ persist();isChallenge=challenge;const state=loadState(localStorage,activeGame());level=index===null?(state?.level??0):index;
+ cells=state?.level===level?state.cells:initial(g,board());history=[];chooseFirst();persist();render();msg(solved(g,board(),cells)?'Puzzle solved!':isChallenge?'New challenge':'Campaign puzzle');puzzleDialog.close();
+}
+picker.onclick=()=>{challengeNumber.value=isChallenge?String(level+1):String((loadState(localStorage,challengeGame)?.level??0)+1);puzzleDialog.showModal()};
+$('campaign-resume').onclick=()=>useMode(false);
+$('challenge-resume').onclick=()=>useMode(true);
+$('challenge-form').onsubmit=e=>{e.preventDefault();const n=Number(challengeNumber.value);if(Number.isInteger(n)&&n>=1&&n<=challengeGame.boards.length)useMode(true,n-1)};
 chooseFirst();persist();render();msg(solved(g,board(),cells)?'Puzzle solved!':g.tagline);

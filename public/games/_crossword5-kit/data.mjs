@@ -1,3 +1,4 @@
+import {extraClues} from './challenges.mjs?v=2';
 // Original puzzle boards, clues and phrases for 17 different word games.
 const clue={
  BALL:'Round toy',AREA:'Measured space',LEAD:'Guide someone',LADY:'Woman, politely',CARE:'Look after',REAR:'Back side',EARN:'Gain through work',CAT:'Purring pet',ARE:'Plural form of be',TEA:'Steeped drink',DOG:'Barking pet',ORE:'Metal-bearing rock',GET:'Receive',CAR:'Road vehicle',RED:'Rose color',CAN:'Metal container',NEW:'Recently made',BAT:'Night-flying mammal',TEN:'Two fives',BAR:'Long rigid strip',PAN:'Shallow cooking vessel',NET:'Mesh for catching',EYE:'Sight organ',TOP:'Highest point',PET:'Animal companion',EAR:'Hearing organ',ART:'Creative expression',RAT:'Long-tailed rodent',PIN:'Small fastener',ICE:'Frozen water',FAN:'Air-moving device',
@@ -111,7 +112,7 @@ export function slots(board){
  if(!valid(r,c)||valid(r-dr,c-dc)&&!bars.has((r-dr)+','+(c-dc)))continue;
  let cells=[],rr=r,cc=c;
  while(valid(rr,cc)){cells.push(rr+','+cc);if(bars.has(rr+','+cc))break;rr+=dr;cc+=dc}
- if(cells.length>1){const word=cells.map(k=>{const [y,x]=k.split(',').map(Number);return rows[y][x]}).join('');out.push({id:direction[0]+r+'-'+c,direction,cells,word,clue:clue[word]||('Word of '+word.length+' letters')})}
+ if(cells.length>1){const word=cells.map(k=>{const [y,x]=k.split(',').map(Number);return rows[y][x]}).join('');out.push({id:direction[0]+r+'-'+c,direction,cells,word,clue:board.challenge ? (extraClues[word]||clue[word]||('Word of '+word.length+' letters')) : clue[word]||('Word of '+word.length+' letters')})}
  }
  }
  return out;
