@@ -146,7 +146,7 @@ export const GAMES: Game[] = [
     "id": "banana-skyline",
     "name": "Banana Skyline",
     "tagline": "Arc a banana over the rooftops and splash your rival.",
-    "description": "An original retro-inspired rooftop banana toss duel. Two cheeky monkey rivals trade fruit lobs over a colorful sunset city. Adjust angle and power, account for playful wind and building heights, and score three splashes to win. Play against a Friendly or Expert computer, pass-and-play with a friend, or take on the shared UTC Daily skyline. Explore 10,000 numbered solo skyline seeds, with local progress, optional sound and particles, thumb-friendly sliders and keyboard support. Original graphics; no downloads or ad breaks.",
+    "description": "An original retro-inspired rooftop banana toss duel. Two cheeky monkey rivals trade fruit lobs over a colorful sunset city. Adjust angle and power, account for playful wind and building heights, and score three splashes to win. Rooftop impacts carve rounded, persistent craters out of buildings; future bananas travel through the missing pieces until a point resets the skyline. Small reinforced perches keep the rivals standing. Play against a Friendly or Expert computer, pass-and-play with a friend, or take on the shared UTC Daily skyline. Explore 10,000 numbered solo skyline seeds, with local progress, optional sound and particles, thumb-friendly sliders and keyboard support. Original graphics; no downloads or ad breaks.",
     "categories": [
       "Arcade",
       "Physics",
@@ -154,7 +154,7 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-27",
     "status": "live",
     "bundled": true,
@@ -168,19 +168,8 @@ export const GAMES: Game[] = [
       "to": "#6250a1",
       "emoji": "🍌"
     },
-    "highlights": [
-      "Original colorful rooftop city and animated monkey rivals",
-      "Manual angle and power; wind, roof collisions and banana splashes",
-      "Friendly and Expert computer rivals, local two-player and UTC Daily modes",
-      "10,000 numbered solo skyline seeds; new rooftop layout after each point",
-      "Touch and keyboard controls, local progress and optional sound/particle effects"
-    ],
-    "howToPlay": [
-      "Adjust angle and power using the two sliders, then tap Toss to lob a banana.",
-      "Watch the wind and rooftop heights; a banana that lands on the rival scores a point.",
-      "Take turns: first to three banana splashes wins the duel. Try a new numbered skyline or Daily.",
-      "Keyboard: left/right angle, up/down power, Space toss, Escape pause."
-    ],
+    "highlights": ["Original colorful rooftop city and animated monkey rivals","Manual angle and power; wind, roof collisions and banana splashes","Rounded rooftop craters change later flight paths; damage persists between turns","Friendly and Expert computer rivals, local two-player and UTC Daily modes","10,000 numbered solo skyline seeds; new rooftop layout after each point","Touch and keyboard controls, local progress and optional sound/particle effects"],
+    "howToPlay": ["Adjust angle and power using the two sliders, then tap Toss to lob a banana.","Watch the wind and rooftop heights; a banana that lands on the rival scores a point.","A rooftop collision carves away a rounded chunk. Use the opening on later turns; each point refreshes the skyline.","Take turns: first to three banana splashes wins the duel. Try a new numbered skyline or Daily.","Keyboard: left/right angle, up/down power, Space toss, Escape pause."],
     "levels": "10,000 numbered solo skylines · daily challenge · 2-player duels",
     "saveKey": "lja:banana-skyline:v1"
   },
