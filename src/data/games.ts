@@ -101,6 +101,47 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "citrus-splash",
+    "name": "Citrus Splash",
+    "tagline": "Swipe through a flying harvest and build juicy combos.",
+    "description": "An original mobile-first fruit-slicing arcade game. Swipe through hand-drawn watermelons, oranges, kiwis, plums, apples and lemons as they arc across the orchard. Cut several fruits in a quick chain for bonus points, avoid prickly burrs, and chase a personal best in endless Classic or Zen, 60-second Rush, or a deterministic UTC daily challenge. No ad breaks; optional sound and particle effects, desktop mouse and keyboard support, and local best scores.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-27",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/citrus-splash/",
+    "siteUrl": "https://littlejoyarcade.site/games/citrus-splash/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/citrus-splash",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f8c861",
+      "to": "#237457",
+      "emoji": "🍉"
+    },
+    "highlights": [
+      "Six original glossy fruit designs with falling sliced halves and juice droplets",
+      "Continuous swipe collision with combo bonuses and prickly burr hazards",
+      "Endless Classic and Zen, 60-second Rush, and seeded daily play",
+      "Touch-locked playfield with mouse and keyboard alternatives",
+      "Local mode best scores; separately toggleable sounds and particles"
+    ],
+    "howToPlay": [
+      "Swipe or drag across fruit while they fly; one long swipe can cut multiple fruit.",
+      "Keep slicing within a short interval to build a combo. Avoid prickly burrs.",
+      "Classic has three hearts; Rush and Daily last 60 seconds; Zen has no hazards or lives.",
+      "Keyboard: arrows steer the cursor; hold Space while moving to slice. Escape pauses."
+    ],
+    "levels": "Endless waves · 4 modes · daily seeded challenge",
+    "saveKey": "lja:citrus-splash:v1"
+  },
+  {
     "id": "rocket-rabbit-rally",
     "name": "Rocket Rabbit Rally",
     "tagline": "Dash, bounce, and bubble-blast through three colorful worlds.",
