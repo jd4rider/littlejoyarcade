@@ -101,6 +101,131 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "banner-biplane",
+    "name": "Banner Biplane",
+    "tagline": "Take off, collect pennants, and glide home across vintage skies.",
+    "description": "An original Sopwith-inspired, noncombat biplane arcade rally. Take off from a grassy strip, climb and dive through side-scrolling meadows, coastlines and ridgelines, collect pennants, turn back for any you miss, then land gently at the far airstrip. Three themed missions and 10,000 deterministic routes; heart-based checkpoint recovery, high scores, optional effects, large multitouch controls, and keyboard play. No copied original art, code or audio.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Physics",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-27",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/banner-biplane/",
+    "siteUrl": "https://littlejoyarcade.site/games/banner-biplane/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/banner-biplane",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f4d791",
+      "to": "#426f89",
+      "emoji": "✈️"
+    },
+    "highlights": [
+      "Vintage original biplane illustration, side-scrolling valleys and pennants",
+      "Three themed missions and 10,000 numbered seeded routes",
+      "Climb, descend, turn, slow and speed up with touch or keyboard",
+      "All pennants become checkpoints; collect every one, then land gently",
+      "Saved mission unlocks, personal bests and optional sound/particle effects"
+    ],
+    "howToPlay": [
+      "Hold Climb to take off. Release to fly level; Descend lowers the plane.",
+      "Guide the plane through all glowing pennants. Turn around if you miss one.",
+      "After collecting all pennants, hold Slow and Descend over the far runway to land.",
+      "Keyboard: Up/Down, T or Space to turn, Left slows, Right speeds up, Esc pauses."
+    ],
+    "levels": "3 themed missions · 10,000 seeded routes",
+    "saveKey": "lja:banner-biplane:v1"
+  },
+  {
+    "id": "banana-skyline",
+    "name": "Banana Skyline",
+    "tagline": "Arc a banana over the rooftops and splash your rival.",
+    "description": "An original retro-inspired rooftop banana toss duel. Two cheeky monkey rivals trade fruit lobs over a colorful sunset city. Adjust angle and power, account for playful wind and building heights, and score three splashes to win. Play against a Friendly or Expert computer, pass-and-play with a friend, or take on the shared UTC Daily skyline. Explore 10,000 numbered solo skyline seeds, with local progress, optional sound and particles, thumb-friendly sliders and keyboard support. Original graphics; no downloads or ad breaks.",
+    "categories": [
+      "Arcade",
+      "Physics",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-27",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/banana-skyline/",
+    "siteUrl": "https://littlejoyarcade.site/games/banana-skyline/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/banana-skyline",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f3bc78",
+      "to": "#6250a1",
+      "emoji": "🍌"
+    },
+    "highlights": [
+      "Original colorful rooftop city and animated monkey rivals",
+      "Manual angle and power; wind, roof collisions and banana splashes",
+      "Friendly and Expert computer rivals, local two-player and UTC Daily modes",
+      "10,000 numbered solo skyline seeds; new rooftop layout after each point",
+      "Touch and keyboard controls, local progress and optional sound/particle effects"
+    ],
+    "howToPlay": [
+      "Adjust angle and power using the two sliders, then tap Toss to lob a banana.",
+      "Watch the wind and rooftop heights; a banana that lands on the rival scores a point.",
+      "Take turns: first to three banana splashes wins the duel. Try a new numbered skyline or Daily.",
+      "Keyboard: left/right angle, up/down power, Space toss, Escape pause."
+    ],
+    "levels": "10,000 numbered solo skylines · daily challenge · 2-player duels",
+    "saveKey": "lja:banana-skyline:v1"
+  },
+  {
+    "id": "nibble-circuit",
+    "name": "Nibble Circuit",
+    "tagline": "Nine numbers. Growing snake. Endless maze runs.",
+    "description": "A retro-inspired growing-snake arcade game. Steer through a grid maze and eat glowing numbered pellets 1–9 in order; each nibble grows your snake, so mind walls and your own tail. Journey mode gives three hearts, Practice offers unlimited retries, and three speed options make both relaxed and challenging play possible. Choose any of 10,000 deterministic numbered stages or keep advancing, with local best scores and optional sound and particle effects.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-27",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/nibble-circuit/",
+    "siteUrl": "https://littlejoyarcade.site/games/nibble-circuit/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/nibble-circuit",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#193141",
+      "to": "#397c59",
+      "emoji": "🐍"
+    },
+    "highlights": [
+      "Classic numbered pellets 1–9 with genuine tail growth and maze collision",
+      "10,000 selectable deterministic stage IDs with progressive speed and maze density",
+      "Journey with three hearts, unlimited-retry Practice and three speed settings",
+      "Swipe the playfield, tap the D-pad or play via arrow keys/WASD",
+      "Saved best score and settings, no gameplay ad breaks"
+    ],
+    "howToPlay": [
+      "Collect glowing numbers from 1 through 9 to clear the maze and advance.",
+      "Swipe or tap the arrows to steer; on desktop use arrows or WASD.",
+      "Avoid the walls and your growing tail. You cannot reverse directly into it.",
+      "Choose Journey for three hearts or Practice for unlimited retries. Pause any time."
+    ],
+    "levels": "10,000 numbered seeded stages; 9 pellets per stage; 3 speeds",
+    "saveKey": "lja:nibble-circuit:v1"
+  },
+  {
     "id": "citrus-splash",
     "name": "Citrus Splash",
     "tagline": "Swipe through a flying harvest and build juicy combos.",
@@ -153,8 +278,8 @@ export const GAMES: Game[] = [
       "Adventure"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.1.1",
+    "updated": "2026-12-27",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/rocket-rabbit-rally/",
@@ -196,8 +321,8 @@ export const GAMES: Game[] = [
       "Adventure"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.0.1",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -236,8 +361,8 @@ export const GAMES: Game[] = [
       "Adventure"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.1.1",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": true,
     "playUrl": "https://littlejoyarcade.site/games/echo-vault/",
@@ -278,8 +403,8 @@ export const GAMES: Game[] = [
       "Adventure"
     ],
     "runtime": "WebGL",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.0.1",
+    "updated": "2026-12-27",
     "status": "live",
     "bundled": true,
     "featured": true,
@@ -4490,8 +4615,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.0.1",
+    "updated": "2026-12-27",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/stamp-pad-sprint/",
@@ -15497,8 +15622,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.0.1",
+    "updated": "2026-12-27",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/feather-fanfare/",
@@ -36421,8 +36546,8 @@ export const GAMES: Game[] = [
       "Casual", "Action"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.2.0",
-    "updated": "2026-12-25",
+    "version": "1.2.1",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": true,
     "playUrl": "https://littlejoyarcade.site/games/skyline-shots/",

@@ -24,3 +24,6 @@ canvas:focus-visible{outline:3px solid #ffce80;outline-offset:-3px}
 .aim output{font-size:13px;color:#ffd295;font-weight:850}
 .feedback{top:10%;font-size:12px}.hint{font-size:11px;line-height:1.25}
 @media(max-height:450px){.court{height:max(175px,calc(100dvh - 145px))}.hint{font-size:10px}.feedback{font-size:10px}}
+
+/* Restrict iOS long-press and selection suppression to play controls. */
+#court,#field{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}

@@ -1,3 +1,4 @@
+import {protectHold} from '../_controls/hold-safety.mjs?v=1';
 import {SAVE_KEY,REGIONS,REGION_ORDER,SPELLS,newState,restore,step,nearby,allObjects,interact,cast,currentWard,objective,level,maxFocus,regionUnlocked,hasRelic,collectedCount} from './engine.mjs';
 import {Diorama,worldPos} from './renderer.mjs';
 import {createEffects} from '../_effects/effects.mjs?v=1';
@@ -13,7 +14,8 @@ $('#renderer').textContent=renderer.mode==='webgl'?'WEBGL 3D':'3D PROJECTED';
 $('#renderer').setAttribute('aria-label',renderer.mode==='webgl'?'WebGL 3D renderer':'Canvas 2D projected 3D geometry renderer');
 let pendingCelebration=false;
 let visual={x:state.x,z:state.z},animation=null,dir='down',labels=[],lastRender=-Infinity,lastMove=0,frame=0,hold=null,holdTimer=null,holdInterval=null;
-const dialogOpen=()=>dialog.open||journal.open;
+const gearDialog=()=>document.querySelector('lja-effects')?.shadowRoot?.querySelector('dialog');
+const dialogOpen=()=>dialog.open||journal.open||!!gearDialog()?.open;
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch{}}
 function status(s){$('#status').textContent=s}
 function animatePosition(snap=false){
@@ -84,7 +86,7 @@ function stopHold(){
  for(const b of document.querySelectorAll('#dpad .pressed'))b.classList.remove('pressed');
 }
 function performMove(d){
- if(dialogOpen())return;
+ if(dialogOpen()){stopHold();return}
  dir=d;const result=step(state,d);
  if(result.status!=='moved'){status('The terrain blocks that way. Follow the open trail.');return}
  state=result.state;animatePosition();save();hud();
@@ -136,9 +138,13 @@ function journalView(confirmReset=false){
 $('#journal').onclick=()=>{if(dialogOpen())return;journalView();journal.showModal()};
 $('#journal-close').onclick=()=>journal.close();
 $('#act').onclick=performInteract;
+function releaseHold(e){if(hold===e.pointerId)stopHold()}
+protectHold($('#dpad'),stopHold,releaseHold);
+protectHold($('#act'),stopHold);
+document.querySelector('lja-effects')?.shadowRoot?.querySelector('button')?.addEventListener('click',stopHold);
 for(const b of document.querySelectorAll('#dpad button')){
  const d=b.dataset.dir;b.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();if(dialogOpen())return;stopHold();hold=e.pointerId;b.classList.add('pressed');try{b.setPointerCapture(e.pointerId)}catch{}performMove(d);holdTimer=setTimeout(()=>{holdInterval=setInterval(()=>{if(hold!==null)performMove(d)},170)},220)});
- b.addEventListener('pointerup',stopHold);b.addEventListener('pointercancel',stopHold);b.addEventListener('lostpointercapture',stopHold);
+ b.addEventListener('pointerup',releaseHold);b.addEventListener('pointercancel',releaseHold);b.addEventListener('lostpointercapture',releaseHold);
  b.addEventListener('click',e=>{if(e.detail===0)performMove(d)});
 }
 window.addEventListener('keydown',e=>{

@@ -1,3 +1,4 @@
+import {protectHold} from '../_controls/hold-safety.mjs?v=1';
 import {games,create,tick,act,direction} from './games.mjs?v=1';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const $=id=>document.getElementById(id);
@@ -62,8 +63,9 @@ export function mount(id){
   $('cells').addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('[data-cell]');if(b)input(Number(b.dataset.cell))}});
  }
  function beginHold(id){if(mode!=='live'||gearDialog?.open||holdPointer!==null)return;holdPointer=id;input(0)}
- function stopHold(id,cancel=false){if(holdPointer!==id)return;holdPointer=null;if(cancel){s.holding=false;s.held=0;render()}else input(1)}
+ function stopHold(id,cancel=false){if(holdPointer===null||holdPointer!==id)return;holdPointer=null;if(cancel){s.holding=false;s.held=0;render()}else input(1)}
  if(g.hold){let b=$('controls').querySelector('[data-act="0"]');b.style.touchAction='none';
+  protectHold(b,()=>stopHold(holdPointer,true),e=>{if(e.pointerType!=='touch')stopHold(e.pointerId,e.type==='pointercancel')});
   b.addEventListener('touchstart',e=>{let t=e.changedTouches[0];if(!t)return;e.preventDefault();beginHold('t'+t.identifier)},{passive:false});
   for(let type of ['touchend','touchcancel'])b.addEventListener(type,e=>{e.preventDefault();for(let t of e.changedTouches)stopHold('t'+t.identifier,type==='touchcancel')},{passive:false});
   b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;e.preventDefault();beginHold(e.pointerId);try{b.setPointerCapture(e.pointerId)}catch{}});
@@ -71,9 +73,9 @@ export function mount(id){
  }
  $('controls').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;let a=Number(b.dataset.act);if(g.hold&&a===0&&e.detail!==0)return;input(a)});
  $('start').addEventListener('click',start);$('pause').addEventListener('click',pause);
- $('help').addEventListener('click',()=>{if(mode==='live'){mode='paused';overlay()}$('rules').showModal()});
+ $('help').addEventListener('click',()=>{if(mode==='live'){stopHold(holdPointer,true);gesture=null;mode='paused';overlay()}$('rules').showModal()});
  $('rules').querySelector('button').addEventListener('click',()=>$('rules').close());
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='live'){mode='paused';overlay()}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='live'){stopHold(holdPointer,true);gesture=null;mode='paused';overlay()}});
  window.addEventListener('keydown',e=>{
   if(e.composedPath().some(n=>n?.dataset?.ljaEffects==='controls')||gearDialog?.open||$('rules').open)return;
   if(e.key==='Escape'){e.preventDefault();pause();return}
@@ -85,6 +87,6 @@ export function mount(id){
   if(i>=0||num>=0||g.controls.length===1&&e.key===' '){e.preventDefault();input(i>=0?i:num>=0?num:0)}
  });
  window.addEventListener('keyup',e=>{if(g.hold&&e.key===' '&&holdPointer==='keyboard'){e.preventDefault();stopHold('keyboard')}});
- function frame(now){let dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(mode==='live'&&gearDialog?.open){mode='paused';overlay()}if(mode==='live'){tick(g,s,dt);eventEffects();render();if(s.end)complete()}requestAnimationFrame(frame)}
+ function frame(now){let dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(mode==='live'&&gearDialog?.open){stopHold(holdPointer,true);gesture=null;mode='paused';overlay()}if(mode==='live'){tick(g,s,dt);eventEffects();render();if(s.end)complete()}requestAnimationFrame(frame)}
  render();overlay();requestAnimationFrame(frame);
 }

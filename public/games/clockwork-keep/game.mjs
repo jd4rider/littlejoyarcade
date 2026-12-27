@@ -1,3 +1,4 @@
+import {protectHold} from '../_controls/hold-safety.mjs?v=1';
 import {VIEW_W,VIEW_H,FLOOR,PLAYER_H,LEVELS,createState,step,surfaces,guardAt,movingAt,keyCount,inAlcove,readProgress,writeProgress} from './engine.mjs?v=1';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -7,7 +8,9 @@ let progress=readProgress(localStorage),level=Math.max(0,progress.unlocked-1),st
 let keyInputs=new Set(),pointerInputs=new Map(),activeInputs={};const buttons=[...document.querySelectorAll('[data-control]')];
 function controls(){let held=new Set([...keyInputs,...pointerInputs.values()]);activeInputs={};for(const c of held)activeInputs[c]=true;for(const b of buttons)b.classList.toggle('active',held.has(b.dataset.control));}
 function clearInput(){keyInputs.clear();pointerInputs.clear();controls()}
-buttons.forEach(b=>{b.addEventListener('pointerdown',e=>{if(paused||state.status!=='playing')return;e.preventDefault();b.setPointerCapture?.(e.pointerId);pointerInputs.set(e.pointerId,b.dataset.control);controls()});for(const kind of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(kind,e=>{pointerInputs.delete(e.pointerId);controls()});b.addEventListener('contextmenu',e=>e.preventDefault())});
+function releasePointer(e){if(pointerInputs.delete(e.pointerId))controls()}
+protectHold($('controls'),clearInput,releasePointer);
+buttons.forEach(b=>{b.addEventListener('pointerdown',e=>{if(paused||state.status!=='playing')return;e.preventDefault();try{b.setPointerCapture?.(e.pointerId)}catch{}pointerInputs.set(e.pointerId,b.dataset.control);controls()});for(const kind of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(kind,releasePointer)});
 const maps={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',' ':'jump',Shift:'hide'};
 window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='p'&&!e.repeat&&!$('help-dialog').open&&!$('overlay').hidden&&paused){e.preventDefault();togglePause();return}if(e.key.toLowerCase()==='p'&&!e.repeat&&!$('help-dialog').open&&state.status==='playing'){e.preventDefault();togglePause();return}if($('help-dialog').open||document.querySelector('lja-effects')?.shadowRoot?.querySelector('dialog')?.open)return;let action=maps[e.key];if(!action||state.status!=='playing'||paused)return;e.preventDefault();keyInputs.add(action);controls()});
 window.addEventListener('keyup',e=>{const a=maps[e.key];if(a){keyInputs.delete(a);controls()}});

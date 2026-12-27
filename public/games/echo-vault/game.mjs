@@ -1,3 +1,4 @@
+import {protectHold} from '../_controls/hold-safety.mjs?v=1';
 import {LEVELS,SAVE,fresh,restore,next,step,cast,angleDiff,levelFor,isExpedition,expeditionNumber,EXPEDITION_SAVE,EXPEDITION_LIMIT} from './engine.mjs?v=2';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const $=id=>document.getElementById(id),scene=$('scene'),ctx=scene.getContext('2d',{alpha:false}),fx=createEffects({host:$('tools')});
@@ -24,12 +25,15 @@ $('primary').onclick=()=>{if(s.phase==='won')s=fresh(isExpedition(s.level)?LEVEL
 $('restart').onclick=()=>{s=fresh(isExpedition(s.level)?s.level:0);setPause(false);scene.focus({preventScroll:true})};
 $('switch-mode').onclick=()=>{let exp=!isExpedition(s.level);save();s=load(exp);setPause(true);updateHUD();render()};
 
+function releaseHeld(e){if(held.delete(e.pointerId)){btns();save()}if(drag?.id===e.pointerId){drag=null;save()}}
+protectHold(document.querySelector('nav'),clearInput,releaseHeld);
+protectHold(scene,clearInput);
 function btns(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('held',[...held.values()].includes(b.dataset.key)))}
 for(const b of document.querySelectorAll('nav button')){
- b.onpointerdown=e=>{e.preventDefault();if(paused||s.phase!=='play')return;b.setPointerCapture(e.pointerId);held.set(e.pointerId,b.dataset.key);btns()};
- b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{held.delete(e.pointerId);btns();save()};
+ b.onpointerdown=e=>{e.preventDefault();if(paused||s.phase!=='play')return;try{b.setPointerCapture(e.pointerId)}catch{}held.set(e.pointerId,b.dataset.key);btns()};
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=releaseHeld;
 }
-scene.onpointerdown=e=>{if(paused||s.phase!=='play')return;e.preventDefault();scene.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX}};
+scene.onpointerdown=e=>{if(paused||s.phase!=='play')return;e.preventDefault();try{scene.setPointerCapture(e.pointerId)}catch{}drag={id:e.pointerId,x:e.clientX}};
 scene.onpointermove=e=>{if(drag?.id===e.pointerId){look+=(e.clientX-drag.x)*.008;drag.x=e.clientX}};
 scene.onpointerup=scene.onpointercancel=scene.onlostpointercapture=e=>{if(drag?.id===e.pointerId){drag=null;save()}};
 const km={ArrowUp:'forward',KeyW:'forward',ArrowDown:'back',KeyS:'back',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'fire',KeyQ:'strafeLeft',KeyE:'strafeRight'};
@@ -37,7 +41,7 @@ window.addEventListener('keydown',e=>{if(e.target.closest?.('button,dialog,input
 window.addEventListener('keyup',e=>{if(km[e.code]){keys.delete(km[e.code]);save()}});
 window.addEventListener('blur',()=>{if(s.phase==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&s.phase==='play')setPause(true)});
-window.addEventListener('pagehide',save);
+window.addEventListener('pagehide',()=>{clearInput();save()});
 const pressed=k=>keys.has(k)||[...held.values()].includes(k);
 function updateHUD(){
  $('sector').textContent=levelFor(s.level).name;$('progress').textContent=isExpedition(s.level)?'Route '+expeditionNumber(s.level)+' / '+EXPEDITION_LIMIT.toLocaleString():'Sector '+(s.level+1)+' / '+LEVELS.length;

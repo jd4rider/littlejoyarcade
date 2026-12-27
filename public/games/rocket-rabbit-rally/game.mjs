@@ -1,3 +1,4 @@
+import {protectHold} from '../_controls/hold-safety.mjs?v=1';
 import {LEVELS,STEP,FLOOR,PLAYER_W,PLAYER_H,KEY,readSave,create,advance,ROUTE_LIMIT,ROUTE_KEY,readRoutes} from './engine.mjs?v=2';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const $=id=>document.getElementById(id),canvas=$('screen'),ctx=canvas.getContext('2d',{alpha:false}),fx=createEffects({host:document.querySelector('header')});
@@ -35,9 +36,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='live')panel('paus
 addEventListener('keyup',e=>{const a=keymap[e.key];if(a)keys.delete(a)});
 function at(x,y){return document.elementFromPoint(x,y)?.closest('[data-action]')?.dataset.action}
 const ctrl=document.querySelector('.controls');
+protectHold(ctrl,clear,e=>touches.delete('p'+e.pointerId));
 function multitouch(e){if(mode!=='live')return;e.preventDefault();for(const t of e.changedTouches){if(e.type==='touchend'||e.type==='touchcancel')touches.delete(t.identifier);else{let a=at(t.clientX,t.clientY);if(a)touches.set(t.identifier,a);else touches.delete(t.identifier)}}}
 for(const name of ['touchstart','touchmove','touchend','touchcancel'])ctrl.addEventListener(name,multitouch,{passive:false});
-for(const b of buttons){b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||mode!=='live')return;e.preventDefault();b.setPointerCapture(e.pointerId);touches.set('p'+e.pointerId,b.dataset.action)});for(const name of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>touches.delete('p'+e.pointerId))}
+for(const b of buttons){b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||mode!=='live')return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}touches.set('p'+e.pointerId,b.dataset.action)});for(const name of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>touches.delete('p'+e.pointerId))}
 function hud(){const set=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};set('zone',s.l.name);set('hearts','♥'.repeat(s.health)+'♡'.repeat(3-s.health));set('score',String(s.score).padStart(4,'0'));set('gems','◇ '+s.crystals.filter(c=>c.got).length+'/'+s.crystals.length);$('progress').style.width=Math.min(100,s.player.x/s.l.exit*100)+'%';canvas.setAttribute('aria-label',s.l.name+', '+s.health+' hearts, '+s.score+' score, '+Math.floor(s.player.x/s.l.exit*100)+' percent traveled')}
 const palettes={coast:['#73cdd6','#e7f4b4','#4ba880','#318f8a','#916843','#efd393'],canopy:['#e5b58c','#ffebba','#a5ad5a','#697e52','#9a654a','#dfac6d'],works:['#384a8c','#b8accf','#718aa8','#49678c','#3d426f','#9ad7d1']};
 function box(x,y,w,h,c,r=0){ctx.fillStyle=c;if(r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}else ctx.fillRect(x,y,w,h)}

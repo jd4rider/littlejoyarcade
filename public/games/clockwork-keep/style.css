@@ -11,3 +11,6 @@ dialog{color:#f5ead2;background:#293f51;border:1px solid #d5b27b;border-radius:1
 @media(min-height:510px){main{padding:10px 12px;gap:8px}#levels button{font-size:12px;min-height:29px}#controls{gap:12px}.direction,.actions{gap:7px}.direction button,.actions button{min-height:64px}.direction span,.actions span{font-size:25px}.direction small,.actions small{font-size:11px}footer button{min-height:30px}footer span{font-size:13px}}
 @media(max-height:395px){main{padding:4px 6px;gap:4px}.brand small{font-size:8px}.direction button,.actions button{min-height:47px}.direction small,.actions small{font-size:8px}#levels button{min-height:22px}.hud{min-height:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Restrict iOS long-press and selection suppression to play controls. */
+#controls,#controls button,#controls button *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
