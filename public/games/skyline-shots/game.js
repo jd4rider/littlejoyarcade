@@ -1,3 +1,4 @@
+import {protectHold} from '../_controls/hold-safety.mjs?v=1';
 import {createEffects} from '../_effects/effects.mjs?fx=1';
 const effects=createEffects({host:document.querySelector('header')});
 import {SPOTS,startBall,release,step,gesture,newGame,finish,readBest,saveBest,clamp} from './engine.js?v=1.1.0'
@@ -35,18 +36,20 @@ canvas.addEventListener('pointerdown',e=>{
  if(phase!=='ready'||drag||!e.isPrimary||e.button!==0)return
  const r=canvas.getBoundingClientRect(),q=visual.ballScreen(ball)
  if(!q||Math.hypot(e.clientX-r.left-q.x,e.clientY-r.top-q.y)>Math.max(30,q.r*1.65)){say('TOUCH THE BALL TO AIM');return}
- e.preventDefault();canvas.focus({preventScroll:true});drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};canvas.setPointerCapture(e.pointerId);say('PULL BACK FOR POWER')
+ e.preventDefault();canvas.focus({preventScroll:true});drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};try{canvas.setPointerCapture(e.pointerId)}catch{}say('PULL BACK FOR POWER')
 })
 canvas.addEventListener('pointermove',e=>{if(drag){if(e.cancelable)e.preventDefault();move(e)}})
 function cancel(){drag=null;trail=[];power=0;aim=0;say('GRAB THE BALL · PULL BACK');update()}
-canvas.addEventListener('pointerup',e=>{
+function releaseDrag(e){
  if(!drag||drag.id!==e.pointerId)return
  if(e.cancelable)e.preventDefault();move(e);const valid=drag.dy>=10&&power>=.12;drag=null
  if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)
  if(valid)fire();else cancel()
-})
-canvas.addEventListener('pointercancel',()=>{if(drag)cancel()})
-canvas.addEventListener('lostpointercapture',()=>{if(drag)cancel()})
+}
+canvas.addEventListener('pointerup',releaseDrag);
+canvas.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)cancel()})
+canvas.addEventListener('lostpointercapture',e=>{if(drag?.id===e.pointerId)cancel()})
+protectHold(canvas,()=>{if(drag)cancel()},e=>{if(drag?.id!==e.pointerId)return;if(e.type==='pointercancel')cancel();else releaseDrag(e)});
 canvas.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false})
 $('again').addEventListener('click',newRound);$('new').addEventListener('click',newRound)
 canvas.addEventListener('keydown',e=>{
