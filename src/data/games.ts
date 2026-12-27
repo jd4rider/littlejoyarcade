@@ -19019,15 +19019,15 @@ export const GAMES: Game[] = [
     "id": "codeword-cabinet",
     "name": "Codeword Cabinet",
     "tagline": "Decipher numbered crossword cells.",
-    "description": "Each number represents one letter; entering it fills every matching cell. Use a few starter letters to decode the intersecting words.",
+    "description": "Each number represents one letter; entering it fills every matching cell. Use a few starter letters to decode the intersecting words. Choose from 1,024 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19041,32 +19041,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🔐"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Choose a numbered cell and type its letter. Every matching number changes together.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Choose a numbered cell and type its letter. Every matching number changes together.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:codeword-cabinet:v1"
   },
   {
     "id": "crossfill-cottage",
     "name": "Crossfill Cottage",
     "tagline": "Fit the word bank into crossing slots.",
-    "description": "Place a finite bank of words by length and intersections, without definition clues.",
+    "description": "Place a finite bank of words by length and intersections, without definition clues. Choose from 1,024 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19080,32 +19072,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🪵"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Choose an empty slot, then pick a bank word that fits. Crossings must agree.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Choose an empty slot, then pick a bank word that fits. Crossings must agree.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:crossfill-cottage:v1"
   },
   {
     "id": "barred-bistro",
     "name": "Barred Bistro",
     "tagline": "Follow the bars instead of dark squares.",
-    "description": "Read down or across until a thick bar, then begin a fresh word. Real overlapping clues share the same grid.",
+    "description": "Read down or across until a thick bar, then begin a fresh word. Real overlapping clues share the same grid. Choose from 80 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19119,32 +19103,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🧱"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Thick borders end a word. Select cells and type answers using the clue list.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 80 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Thick borders end a word. Select cells and type answers using the clue list.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 80 distinct numbered challenges",
     "saveKey": "lja:barred-bistro:v1"
   },
   {
     "id": "missing-blocks",
     "name": "Missing Blocks",
     "tagline": "Find the hidden crossword skeleton.",
-    "description": "A blank canvas hides both word letters and black blocks. Across and down clues are ordered without their locations.",
+    "description": "A blank canvas hides both word letters and black blocks. Across and down clues are ordered without their locations. Choose from 1,024 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19158,32 +19134,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "⬛"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Mark non-word cells with the block key. Fill the other cells from the clues.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Mark non-word cells with the block key. Fill the other cells from the clues.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:missing-blocks:v1"
   },
   {
     "id": "rebus-crossword-cafe",
     "name": "Rebus Crossword Café",
     "tagline": "Fit more than one letter in a square.",
-    "description": "Some cells hold two-letter rebus tokens. Across and down entries share a multi-letter center.",
+    "description": "Some cells hold two-letter rebus tokens. Across and down entries share a multi-letter center. Choose from 1,024 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19197,32 +19165,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🔡"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Select a cell, then tap a letter or the special two-letter token.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Select a cell, then tap a letter or the special two-letter token.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:rebus-crossword-cafe:v1"
   },
   {
     "id": "crossing-vowels",
     "name": "Crossing Vowels",
     "tagline": "Only the vowels are missing.",
-    "description": "The consonants are fixed on an intersecting crossword. Restore the missing vowels using both sets of clues.",
+    "description": "The consonants are fixed on an intersecting crossword. Restore the missing vowels using both sets of clues. Choose from 1,024 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19236,32 +19196,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🍀"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap a blank and select A, E, I, O or U. Printed consonants cannot move.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Tap a blank and select A, E, I, O or U. Printed consonants cannot move.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:crossing-vowels:v1"
   },
   {
     "id": "word-square-studio",
     "name": "Word Square Studio",
     "tagline": "Build word squares that read both ways.",
-    "description": "Each row matches the corresponding column. Choose one cell and the mirrored position changes as well.",
+    "description": "Each row matches the corresponding column. Choose one cell and the mirrored position changes as well. Choose from 2,048 additional distinct word squares while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19275,32 +19227,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🔲"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Fill the upper triangle with clue letters. The lower triangle mirrors your answer.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 2,048 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Fill the upper triangle with clue letters. The lower triangle mirrors your answer.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 2,048 distinct numbered challenges",
     "saveKey": "lja:word-square-studio:v1"
   },
   {
     "id": "acrostic-avenue",
     "name": "Acrostic Avenue",
     "tagline": "Solve clues to reveal a secret word.",
-    "description": "The first letter of every clue answer combines into one hidden word. Solve the clues to reveal the acrostic.",
+    "description": "The first letter of every clue answer combines into one hidden word. Solve the clues to reveal the acrostic. Choose from 1,024 additional distinct acrostic challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19314,32 +19258,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "📝"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Type each clue answer. Its initial is stamped into the secret word strip.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Type each clue answer. Its initial is stamped into the secret word strip.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:acrostic-avenue:v1"
   },
   {
     "id": "quote-columns",
     "name": "Quote Columns",
     "tagline": "Drop letters into a tiny saying.",
-    "description": "Each column has its own finite letter pool from the original message. Reassemble the original saying based on spacing and theme.",
+    "description": "Each column has its own finite letter pool from the original message. Reassemble the original saying based on spacing and theme. Choose from 62 additional distinct original sayings while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19353,32 +19289,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "💬"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap a blank, then choose a letter from its column pool. Letters are used once within each column.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 62 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Tap a blank, then choose a letter from its column pool. Letters are used once within each column.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 62 distinct numbered challenges",
     "saveKey": "lja:quote-columns:v1"
   },
   {
     "id": "cryptic-kettle",
     "name": "Cryptic Kettle",
     "tagline": "Untangle playful wordplay clues.",
-    "description": "Anagrams, hidden words and word-piece clues brew into a clear answer. Work through the original clues.",
+    "description": "Anagrams, hidden words and word-piece clues brew into a clear answer. Work through the original clues. Choose from 343 additional distinct anagram challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19392,32 +19320,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🫖"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Find each word by following the clue’s wordplay. The small label tells you the clue type.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 343 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Find each word by following the clue’s wordplay. The small label tells you the clue type.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 343 distinct numbered challenges",
     "saveKey": "lja:cryptic-kettle:v1"
   },
   {
     "id": "two-clue-cabinet",
     "name": "Two-Clue Cabinet",
     "tagline": "One word, two very different meanings.",
-    "description": "Each card presents two definitions of one word. Find the shared spelling.",
+    "description": "Each card presents two definitions of one word. Find the shared spelling. Choose from 256 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19431,32 +19351,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🗃️"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Type one word that matches both definitions.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 256 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Type one word that matches both definitions.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 256 distinct numbered challenges",
     "saveKey": "lja:two-clue-cabinet:v1"
   },
   {
     "id": "arrowword-alcove",
     "name": "Arrowword Alcove",
     "tagline": "Follow the directional crossword arrows.",
-    "description": "Arrows mark each entry start, and pointing down or right identifies its clue. The clues are spatial rather than numbered in the usual way.",
+    "description": "Arrows mark each entry start, and pointing down or right identifies its clue. The clues are spatial rather than numbered in the usual way. Choose from 1,024 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19470,32 +19382,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "↪️"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap an arrow in a cell to read its clue and direction, then fill that entry.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Tap an arrow in a cell to read its clue and direction, then fill that entry.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:arrowword-alcove:v1"
   },
   {
     "id": "crossword-swap",
     "name": "Crossword Swap",
     "tagline": "Exchange letters until clues agree.",
-    "description": "All letters are already present, but scrambled among the crossword cells. Solve by swapping two letters, never adding a new one.",
+    "description": "All letters are already present, but scrambled among the crossword cells. Solve by swapping two letters, never adding a new one. Choose from 1,024 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19509,32 +19413,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🔁"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Select two cells to exchange their letters. Every letter is already in the grid.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Select two cells to exchange their letters. Every letter is already in the grid.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:crossword-swap:v1"
   },
   {
     "id": "diagonal-word-weave",
     "name": "Diagonal Word Weave",
     "tagline": "Four clues hide a diagonal word.",
-    "description": "Solve horizontal clue words and watch the highlighted diagonal spell a hidden bonus word.",
+    "description": "Solve horizontal clue words and watch the highlighted diagonal spell a hidden bonus word. Choose from 941 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19548,32 +19444,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🪡"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Fill each across clue. The gold diagonal tiles reveal the secret word.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 941 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Fill each across clue. The gold diagonal tiles reveal the secret word.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 941 distinct numbered challenges",
     "saveKey": "lja:diagonal-word-weave:v1"
   },
   {
     "id": "twin-crossword-tray",
     "name": "Twin Crossword Tray",
     "tagline": "Two grids share one letter tray.",
-    "description": "Two independent crossing grids draw from one finite tray of letters. Deduce the clues and respect the shared inventory.",
+    "description": "Two independent crossing grids draw from one finite tray of letters. Deduce the clues and respect the shared inventory. Choose from 1,024 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19587,32 +19475,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🧺"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Choose a cell and a letter from the shared tray. Clearing a tile returns it to the tray.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 1,024 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Choose a cell and a letter from the shared tray. Clearing a tile returns it to the tray.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 1,024 distinct numbered challenges",
     "saveKey": "lja:twin-crossword-tray:v1"
   },
   {
     "id": "spoonerism-stew",
     "name": "Spoonerism Stew",
     "tagline": "Swap initials to cook up new phrases.",
-    "description": "Exchange the first consonants of two source words to produce another pair of real words.",
+    "description": "Exchange the first consonants of two source words to produce another pair of real words. Choose from 256 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19626,32 +19506,24 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🥣"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Swap the two starting letters, then type both new words without a space.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 256 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Swap the two starting letters, then type both new words without a space.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 256 distinct numbered challenges",
     "saveKey": "lja:spoonerism-stew:v1"
   },
   {
     "id": "mirror-word-parlor",
     "name": "Mirror Word Parlor",
     "tagline": "Find words that become other words backward.",
-    "description": "A forward definition and a backward definition lead to a reversible word. The second draft reads in reverse as you type.",
+    "description": "A forward definition and a backward definition lead to a reversible word. The second draft reads in reverse as you type. Choose from 128 additional distinct numbered challenges while keeping the original campaign progress.",
     "categories": [
       "Puzzle",
       "Brain Training",
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -19665,17 +19537,9 @@ export const GAMES: Game[] = [
       "to": "#26372d",
       "emoji": "🪞"
     },
-    "highlights": [
-      "Three original puzzles",
-      "Untimed play with touch, hints and local resume",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Type the word for the first clue; its reverse must answer the second.",
-      "Use the Hint and Undo controls if needed.",
-      "Solve the puzzle to unlock the next one."
-    ],
-    "levels": "Three original puzzles",
+    "highlights": ["Three original campaign puzzles and 128 additional challenges","Numbered challenge picker and independent local campaign/challenge saves","Untimed play with touch, hints and optional sound and particle effects"],
+    "howToPlay": ["Type the word for the first clue; its reverse must answer the second.","Open Puzzles to resume the campaign or select a numbered challenge.","Use the Hint and Undo controls if needed; solve a puzzle to unlock the next one."],
+    "levels": "3 original campaign puzzles + 128 distinct numbered challenges",
     "saveKey": "lja:mirror-word-parlor:v1"
   },
   {
@@ -24166,8 +24030,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24181,16 +24045,9 @@ export const GAMES: Game[] = [
       "to": "#14383d",
       "emoji": "🫧"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap a tile to cycle 1–4 (then blank). Every row and column uses 1–4 once. A white pearl ○ means consecutive digits; a black pearl ● means one digit is double the other. Arrows point to the neighbor. Unmarked edges are unrestricted.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Tap a tile to cycle 1–4 (then blank). Every row and column uses 1–4 once. A white pearl ○ means consecutive digits; a black pearl ● means one digit is double the other. Arrows point to the neighbor. Unmarked edges are unrestricted.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:pearl-dot-latin:v1"
   },
   {
@@ -24204,8 +24061,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24219,16 +24076,9 @@ export const GAMES: Game[] = [
       "to": "#482e3c",
       "emoji": "Ⅴ"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap each tile to cycle digits 1–4, then blank. Each row and column uses every digit exactly once. V arrows mean the pair sums to 5; VII arrows mean the pair sums to 7. Unmarked edges are free.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Tap each tile to cycle digits 1–4, then blank. Each row and column uses every digit exactly once. V arrows mean the pair sums to 5; VII arrows mean the pair sums to 7. Unmarked edges are free.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:roman-sum-latin:v1"
   },
   {
@@ -24242,8 +24092,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24257,16 +24107,9 @@ export const GAMES: Game[] = [
       "to": "#302a56",
       "emoji": "🎗️"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap tiles to cycle 1–4. Each row and column contains all four digits. Every colored ribbon contains distinct consecutive digits in any order; a one-square ribbon has no extra restriction.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Tap tiles to cycle 1–4. Each row and column contains all four digits. Every colored ribbon contains distinct consecutive digits in any order; a one-square ribbon has no extra restriction.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:ribbon-ranks:v1"
   },
   {
@@ -24280,8 +24123,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24295,16 +24138,9 @@ export const GAMES: Game[] = [
       "to": "#263e34",
       "emoji": "🧮"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "A dark square adds its column number to its row total, and its row number to its column total. Rows and columns are numbered 1–4. Tap squares to match every target total; ordinary cell counts are not enough.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["A dark square adds its column number to its row total, and its row number to its column total. Rows and columns are numbered 1–4. Tap squares to match every target total; ordinary cell counts are not enough.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:weighted-weave:v1"
   },
   {
@@ -24318,8 +24154,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24333,16 +24169,9 @@ export const GAMES: Game[] = [
       "to": "#432c56",
       "emoji": "💎"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Numbered squares stay clear and count all clear squares visible in four straight directions, including themselves. Clear squares must form one connected cave. Every dark rock cluster must reach an outer edge (no isolated rock inside).",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Numbered squares stay clear and count all clear squares visible in four straight directions, including themselves. Clear squares must form one connected cave. Every dark rock cluster must reach an outer edge (no isolated rock inside).","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:crystal-cavern:v1"
   },
   {
@@ -24356,8 +24185,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24371,16 +24200,9 @@ export const GAMES: Game[] = [
       "to": "#213748",
       "emoji": "🏝️"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Dark islands cannot touch by a side; they connect only diagonally. Each numbered cell must be shaded and belong to a diagonal island of exactly its printed size. Every island holds exactly one number. No 2×2 group of clear water is allowed.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Dark islands cannot touch by a side; they connect only diagonally. Each numbered cell must be shaded and belong to a diagonal island of exactly its printed size. Every island holds exactly one number. No 2×2 group of clear water is allowed.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:diagonal-archipelago:v1"
   },
   {
@@ -24394,8 +24216,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24409,16 +24231,9 @@ export const GAMES: Game[] = [
       "to": "#3f352c",
       "emoji": "🌿"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Every colored room contains exactly the indicated number of dark cells. Its dark cells must form one side-connected island (zero means empty). Dark cells from different rooms must not touch by a side.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Every colored room contains exactly the indicated number of dark cells. Its dark cells must form one side-connected island (zero means empty). Dark cells from different rooms must not touch by a side.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:room-island-gardens:v1"
   },
   {
@@ -24432,8 +24247,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24447,16 +24262,9 @@ export const GAMES: Game[] = [
       "to": "#14383d",
       "emoji": "🧲"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap either half of each colored domino to cycle neutral → +/− → −/+ → neutral. Equal poles cannot touch by a side. Each margin gives the target number of plus and minus poles.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Tap either half of each colored domino to cycle neutral → +/− → −/+ → neutral. Equal poles cannot touch by a side. Each margin gives the target number of plus and minus poles.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:polar-domino-tray:v1"
   },
   {
@@ -24470,8 +24278,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24485,16 +24293,9 @@ export const GAMES: Game[] = [
       "to": "#482e3c",
       "emoji": "🟪"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Shade exactly four squares in every colored room. Each group is a connected tetromino, not a 2×2 square. All shaded tiles form one connected shape. Adjacent rooms cannot use the same tetromino shape, even if rotated or reflected.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Shade exactly four squares in every colored room. Each group is a connected tetromino, not a 2×2 square. All shaded tiles form one connected shape. Adjacent rooms cannot use the same tetromino shape, even if rotated or reflected.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:tetra-patch:v1"
   },
   {
@@ -24508,8 +24309,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24523,16 +24324,9 @@ export const GAMES: Game[] = [
       "to": "#302a56",
       "emoji": "🌱"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap a square to cycle 1–5 (and blank). Side-connected squares of equal digits must form groups whose sizes equal that digit. The outlined clue squares are fixed. Separate groups of the same number may not meet by a side.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Tap a square to cycle 1–5 (and blank). Side-connected squares of equal digits must form groups whose sizes equal that digit. The outlined clue squares are fixed. Separate groups of the same number may not meet by a side.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:number-garden-beds:v1"
   },
   {
@@ -24546,8 +24340,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24561,16 +24355,9 @@ export const GAMES: Game[] = [
       "to": "#263e34",
       "emoji": "☁️"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Shade rectangles at least two cells wide and two cells tall. Clouds cannot touch each other even at corners. The margin numbers give dark-cell totals for each row and column.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Shade rectangles at least two cells wide and two cells tall. Clouds cannot touch each other even at corners. The margin numbers give dark-cell totals for each row and column.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:cloud-bank-mosaic:v1"
   },
   {
@@ -24584,8 +24371,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24599,16 +24386,9 @@ export const GAMES: Game[] = [
       "to": "#432c56",
       "emoji": "🍃"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Dark squares form straight horizontal or vertical bars. Each side-connected clear region must be a rectangle, contain exactly one printed number, and have that many cells. Numbers cannot be shaded.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 128 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Dark squares form straight horizontal or vertical bars. Each side-connected clear region must be a rectangle, contain exactly one printed number, and have that many cells. Numbers cannot be shaded.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 128 numbered challenges",
     "saveKey": "lja:reed-bar-rooms:v1"
   },
   {
@@ -24622,8 +24402,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24637,16 +24417,9 @@ export const GAMES: Game[] = [
       "to": "#213748",
       "emoji": "◈"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "A number on a clear cell counts dark neighbors sharing a side. A number on a dark cell counts dark diagonal neighbors instead. Dark cells may never share a side. You may shade numbered cells as well as blank cells.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["A number on a clear cell counts dark neighbors sharing a side. A number on a dark cell counts dark diagonal neighbors instead. Dark cells may never share a side. You may shade numbered cells as well as blank cells.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:context-corners:v1"
   },
   {
@@ -24660,8 +24433,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24675,16 +24448,9 @@ export const GAMES: Game[] = [
       "to": "#3f352c",
       "emoji": "🪧"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "An unshaded signpost tells how many shaded cells lie in its arrow direction all the way to the edge. Shaded signposts may lie. No dark squares share a side, and all clear cells stay side-connected.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["An unshaded signpost tells how many shaded cells lie in its arrow direction all the way to the edge. Shaded signposts may lie. No dark squares share a side, and all clear cells stay side-connected.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:honest-signposts:v1"
   },
   {
@@ -24698,8 +24464,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24713,16 +24479,9 @@ export const GAMES: Game[] = [
       "to": "#14383d",
       "emoji": "🍫"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Shade squares so each colored room contains the given total. Every side-connected dark shape must be a full rectangle (a single square or a straight bar is allowed). Rectangles can cross colored room boundaries.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Shade squares so each colored room contains the given total. Every side-connected dark shape must be a full rectangle (a single square or a straight bar is allowed). Rectangles can cross colored room boundaries.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:chocolate-room-box:v1"
   },
   {
@@ -24736,8 +24495,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24751,16 +24510,9 @@ export const GAMES: Game[] = [
       "to": "#482e3c",
       "emoji": "✴️"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap each square to cycle backslash, slash, empty. A small number at each grid vertex counts lines touching it. Match every number, fill all squares, and never form a closed loop of connected diagonals.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Tap each square to cycle backslash, slash, empty. A small number at each grid vertex counts lines touching it. Match every number, fill all squares, and never form a closed loop of connected diagonals.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:slant-constellations:v1"
   },
   {
@@ -24774,8 +24526,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-27",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -24789,16 +24541,9 @@ export const GAMES: Game[] = [
       "to": "#302a56",
       "emoji": "🧭"
     },
-    "highlights": [
-      "Four tested solvable boards; any valid solution is accepted",
-      "Touch and keyboard, undo and local progress",
-      "Optional sound and particle effects"
-    ],
-    "howToPlay": [
-      "Tap a numbered plaza then tap the farthest square of a straight ray from it. Rays cannot cross or pass another plaza. Tap an occupied square to remove that ray. Cover every blank tile, giving every plaza exactly its printed number of cells.",
-      "Choose any level, undo or restart freely. The rules menu explains all constraints."
-    ],
-    "levels": "4 puzzles",
+    "highlights": ["Four original puzzles plus 512 distinct verified-solvable challenges","Any valid solution is accepted; jump directly to a numbered challenge","Touch and keyboard, undo and independent campaign/challenge saves","Optional sound and particle effects"],
+    "howToPlay": ["Tap a numbered plaza then tap the farthest square of a straight ray from it. Rays cannot cross or pass another plaza. Tap an occupied square to remove that ray. Cover every blank tile, giving every plaza exactly its printed number of cells.","Choose Challenges, enter any number and tap Go. Return to Campaign to resume the original puzzles. Undo or restart freely; the rules menu explains all constraints."],
+    "levels": "4 original puzzles + 512 numbered challenges",
     "saveKey": "lja:four-wind-plazas:v1"
   },
   {

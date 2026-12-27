@@ -1,4 +1,4 @@
-import {slots} from './data.mjs';
+import {slots} from './data.mjs?v=2';
 const vowels=new Set('AEIOU');
 export const key=(r,c)=>r+','+c;
 export function coordinates(board,all=false){const list=[];for(let r=0;r<board.rows.length;r++)for(let c=0;c<board.rows[r].length;c++)if(all||board.rows[r][c]!=='.')list.push(key(r,c));return list}
