@@ -215,6 +215,47 @@ export const GAMES: Game[] = [
     "saveKey": "lja:nibble-circuit:v1"
   },
   {
+    "id": "orchard-chute",
+    "name": "Orchard Chute",
+    "tagline": "Cut oversized fruit into juicy pieces that tumble through narrow gates.",
+    "description": "Slice hand-drawn watermelon, oranges, kiwi, lemons and plums down to size in 128 distinct gravity-driven fruit puzzles. Every swipe creates real polygon pieces that tumble, rotate, collide and squeeze through the gates. Choose your slice angles carefully, save cuts by splitting multiple fruits at once, and nudge jammed pieces before the harvest crate fills. Replay any numbered level and improve your saved stars. Mobile-friendly touch controls, mouse and keyboard, optional sound and particle effects, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Physics",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-29",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/orchard-chute/",
+    "siteUrl": "https://littlejoyarcade.site/games/orchard-chute/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/orchard-chute",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8bd0c6",
+      "to": "#285b7b",
+      "emoji": "🍉"
+    },
+    "highlights": [
+      "128 numbered puzzles with genuine gravity, polygon clipping and physical gate collisions",
+      "Five original fruit designs and narrower second gates in later puzzles",
+      "One swipe can cut multiple fruit; three nudges help clear jams",
+      "Replay levels for up to three saved stars, with optional effects",
+      "Touch-locked playfield, mouse drag or keyboard cutter; no gameplay ads"
+    ],
+    "howToPlay": [
+      "Drag all the way through fruit and release to cut. Hold your drag to aim precisely.",
+      "Cut the pieces again until every chunk physically fits through all gates and reaches the harvest crate.",
+      "Each successful swipe costs one cut, even if it slices several fruits. Misses cost nothing. Nudge up to three times if fruit jams.",
+      "Keyboard: arrow keys move the cutter; Space begins or finishes a cut. Replay any of the 128 levels."
+    ],
+    "levels": "128 numbered physics puzzles · 3-star replay goals",
+    "saveKey": "lja:orchard-chute:v1"
+  },
+  {
     "id": "citrus-splash",
     "name": "Citrus Splash",
     "tagline": "Swipe through a flying harvest and build juicy combos.",
