@@ -22665,6 +22665,47 @@ export const GAMES: Game[] = [
     "saveKey": "lja:ginkgo-trail-race:v1"
   },
 {
+  "id": "nectar-hex",
+  "name": "Nectar Hex",
+  "tagline": "Find the hidden words in a golden honeycomb.",
+  "description": "Swipe across touching honeycomb tiles to solve twelve opposite-word clues across three lush gardens, or make as many 3–7 letter words as you can from seven tiles in Word Hive. Choose from thousands of replayable puzzles and daily challenges, with hints, bonus points and saved progress.",
+  "categories": [
+    "Puzzle",
+    "Brain Training",
+    "Relaxing",
+    "Learning"
+  ],
+  "runtime": "DOM 2D",
+  "version": "1.0.0",
+  "updated": "2026-12-29",
+  "status": "live",
+  "bundled": true,
+  "featured": false,
+  "playUrl": "https://littlejoyarcade.site/games/nectar-hex/",
+  "siteUrl": "https://littlejoyarcade.site/games/nectar-hex/",
+  "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/nectar-hex",
+  "releasesUrl": "",
+  "downloads": [],
+  "cover": {
+    "from": "#ffc875",
+    "to": "#255c48",
+    "emoji": "🍯"
+  },
+  "highlights": [
+    "2,048 twelve-clue opposite puzzles and 512 seven-letter Word Hive puzzles",
+    "True hexagon adjacency, swipe or tap, keyboard support",
+    "Daily selection, hints, bonus words and saved progress",
+    "Optional sound and particle effects; no ad breaks"
+  ],
+  "howToPlay": [
+    "In Opposites, swipe across neighboring hexagons to spell the answer to the clue. Lift your finger to submit.",
+    "In Word Hive, use any of the seven letter tiles once per word. Reach the word goal, then earn bonus points for extra discoveries.",
+    "Tap letters instead of swiping if you prefer. Use hints, choose a numbered puzzle, or play today's challenge."
+  ],
+  "levels": "2,048 clue puzzles · 512 Word Hive puzzles",
+  "saveKey": "lja:nectar-hex:v1"
+},
+{
   "id": "letter-ladle",
   "name": "Letter Ladle",
   "tagline": "Swipe letters into cozy crossword soup.",

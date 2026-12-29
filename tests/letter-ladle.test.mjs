@@ -28,13 +28,13 @@ describe('Letter Ladle touch lock integration',()=>{
   expect(game).toContain("document.addEventListener('touchmove'")
   expect(game).toContain("document.addEventListener('touchcancel'")
  })
- it('scopes the outer fixed-document lock to Letter Ladle and removes it on exit',()=>{
+ it('preserves Letter Ladle in the scoped outer-document lock and removes it on exit',()=>{
   const portal=readFileSync(new URL('../src/pages/Play.tsx',import.meta.url),'utf8')
   const css=readFileSync(new URL('../src/index.css',import.meta.url),'utf8')
   expect(portal).toContain("game?.id === 'letter-ladle'")
   expect(portal).toContain("document.documentElement.dataset.ljaLockPlay = 'true'")
   expect(portal).toContain("delete document.documentElement.dataset.ljaLockPlay")
-  expect(portal).toContain("scrolling={lockLetterLadle ? 'no' : undefined}")
+  expect(portal).toContain("scrolling={lockSwipeGame ? 'no' : undefined}")
   expect(css).toMatch(/html\[data-lja-lock-play="true"\] body \{ position: fixed; inset: 0;/)
  })
 })
