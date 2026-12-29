@@ -218,14 +218,14 @@ export const GAMES: Game[] = [
     "id": "orchard-chute",
     "name": "Orchard Chute",
     "tagline": "Slice fruit piles to fit the chutes and blend every piece into puree.",
-    "description": "Slice hand-drawn watermelon, oranges, kiwi, lemons and plums in 320 distinct gravity-driven fruit puzzles: all 128 original Classic stages and 192 new Fruit piles with four to seven fruit. Real polygons tumble, collide and squeeze through narrowing gates into two powered rotating juicer rollers. Watch fragments grind into fruit-colored puree, save cuts by slicing multiple pieces, and nudge jams. Choose any numbered stage, jump between Classic and Fruit piles, and improve your saved stars. Mobile touch, mouse and keyboard; optional sound and particles; no ad breaks.",
+    "description": "Slice hand-drawn watermelon, oranges, kiwi, lemons and plums in 3,072 physically distinct, gravity-driven puzzles. All 320 original stages are preserved: 128 Classic, 192 Fruit piles, plus 2,752 new Mega orchard puzzles featuring three to eight differently-sized fruit, varied gate offsets and narrowing funnels. Real polygons tumble and collide, and powered rotating juicer rollers blend cleared chunks into fruit-colored puree. Choose any numbered stage, jump between campaigns, try a surprise pile and improve your saved stars. Touch, mouse and keyboard; optional sound and particles; no ad breaks.",
     "categories": [
       "Puzzle",
       "Physics",
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-29",
     "status": "live",
     "bundled": true,
@@ -240,19 +240,19 @@ export const GAMES: Game[] = [
       "emoji": "🍉"
     },
     "highlights": [
-      "320 distinct physics puzzles: 128 original Classic and 192 piled-fruit stages",
-      "Four to seven fruit in the new piles; smaller and larger fruit physically stack behind gates",
-      "Two rotating juicer rollers physically draw fully cleared pieces into a fruit-colored puree",
-      "Real polygon cuts, three nudges, one swipe can cut several pieces",
-      "Separate Classic and Fruit piles shortcuts, saved stars, optional effects and no gameplay ads"
+      "3,072 physically distinct, solver-verified puzzles, with all original 320 levels preserved",
+      "2,752 new Mega orchard stages with three to eight fruit, varied offsets, sizes, and single/double gates",
+      "Two spinning juicer rollers physically draw cleared pieces into a fruit-colored puree",
+      "Real polygon cuts and nudges; one swipe can slice several pieces",
+      "Level picker with Classic, Fruit piles, Mega orchard and surprise-stage shortcuts; saved stars, optional effects, no ad breaks"
     ],
     "howToPlay": [
       "Drag all the way through fruit and release to cut. Hold your drag to aim precisely.",
-      "Slice the big blockers so the fruit pile tumbles through narrower gates; every piece must physically reach the juicer.",
-      "Watch the rollers pull in cleared pieces and blend the puree. One swipe spends one cut, even if it cuts many fruit. Misses are free. Nudge jams up to three times.",
-      "Choose Fruit piles for the new stages or Classic to revisit the original 128. Keyboard: arrow keys move the cutter; Space begins or finishes a cut."
+      "Slice the blockers so the fruit pile tumbles through physical gates; every piece must clear the last gate before reaching the juicer.",
+      "Watch the rollers pull in and blend fruit. Each successful swipe costs one cut even if it slices multiple fruit. Misses are free; nudge jams up to three times.",
+      "Choose any level from 1–3,072, or jump to Mega orchard from the level picker. Keyboard: arrow keys move your cutter; Space begins or finishes a cut."
     ],
-    "levels": "320 numbered physics puzzles · 128 Classic + 192 Fruit piles · 3-star replay goals",
+    "levels": "3,072 numbered physics puzzles · 128 Classic + 192 Fruit piles + 2,752 Mega orchard",
     "saveKey": "lja:orchard-chute:v1"
   },
   {
@@ -22709,7 +22709,7 @@ export const GAMES: Game[] = [
   "id": "nectar-hex",
   "name": "Nectar Hex",
   "tagline": "Find the hidden words in a golden honeycomb.",
-  "description": "Swipe across touching honeycomb tiles to solve twelve opposite-word clues across three lush gardens, or make as many 3–7 letter words as you can from seven tiles in Word Hive. Choose from thousands of replayable puzzles and daily challenges, with hints, bonus points and saved progress.",
+  "description": "Swipe across touching honeycomb tiles to solve twelve opposite-word clues across three lush gardens, or make as many 3–7 letter words as you can from seven tiles in Word Hive. Choose from 14,096 distinct numbered puzzles and daily challenges, with hints, bonus points and saved progress.",
   "categories": [
     "Puzzle",
     "Brain Training",
@@ -22717,7 +22717,7 @@ export const GAMES: Game[] = [
     "Learning"
   ],
   "runtime": "DOM 2D",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated": "2026-12-29",
   "status": "live",
   "bundled": true,
@@ -22733,7 +22733,7 @@ export const GAMES: Game[] = [
     "emoji": "🍯"
   },
   "highlights": [
-    "2,048 twelve-clue opposite puzzles and 512 seven-letter Word Hive puzzles",
+    "10,000 twelve-clue opposite puzzles and 4,096 seven-letter Word Hive puzzles",
     "True hexagon adjacency, swipe or tap, keyboard support",
     "Daily selection, hints, bonus words and saved progress",
     "Optional sound and particle effects; no ad breaks"
@@ -22743,7 +22743,7 @@ export const GAMES: Game[] = [
     "In Word Hive, use any of the seven letter tiles once per word. Reach the word goal, then earn bonus points for extra discoveries.",
     "Tap letters instead of swiping if you prefer. Use hints, choose a numbered puzzle, or play today's challenge."
   ],
-  "levels": "2,048 clue puzzles · 512 Word Hive puzzles",
+  "levels": "10,000 clue puzzles · 4,096 Word Hive puzzles",
   "saveKey": "lja:nectar-hex:v1"
 },
 {

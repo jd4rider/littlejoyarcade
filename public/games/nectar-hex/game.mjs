@@ -1,4 +1,4 @@
-import {SAVE,CLUE_LEVELS,HIVE_LEVELS,CLUES_PER_LEVEL,GRID_WIDTH,GRID_HEIGHT,HIVE_POINTS,pointsForGrid,clueLevel,clueBoard,cluePath,checkClue,restoreClue,hiveLevel,restoreHive,hiveScore,tryHive,wordFor,extendPath,bounded,shuffle,dailyNumber} from './engine.mjs?v=1';
+import {SAVE,CLUE_LEVELS,HIVE_LEVELS,CLUES_PER_LEVEL,GRID_WIDTH,GRID_HEIGHT,HIVE_POINTS,pointsForGrid,clueLevel,clueBoard,cluePath,checkClue,restoreClue,hiveLevel,restoreHive,hiveScore,tryHive,wordFor,extendPath,bounded,shuffle,dailyNumber} from './engine.mjs?v=1.1.0';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const $=id=>document.getElementById(id),field=$('field'),wrap=document.querySelector('.board-wrap'),thread=$('thread'),poly=thread.querySelector('polyline'),line=thread.querySelector('line'),fx=createEffects({host:document.querySelector('header')});
 let saved={mode:'clue',numbers:{clue:1,hive:1},clue:{},hive:{}};
