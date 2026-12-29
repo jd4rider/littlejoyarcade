@@ -15,16 +15,16 @@ export default function Play() {
   const [immersive, setImmersive] = useState(false)
   const [route, setRoute] = useState<PlayRoute | null>(null)
   const popup = useRef<Window | null>(null)
-  const lockLetterLadle = game?.id === 'letter-ladle'
+  const lockSwipeGame = game?.id === 'letter-ladle' || game?.id === 'nectar-hex'
 
-  // Opt-in to a fixed outer document for the swipe-only bowl game.
+  // Opt-in to a fixed outer document for the swipe-driven word games.
   // Prevent mobile Safari from chaining a touch past the iframe into the
   // portal document, and restore ordinary page scrolling on route exit.
   useEffect(() => {
-    if (!lockLetterLadle) return
+    if (!lockSwipeGame) return
     document.documentElement.dataset.ljaLockPlay = 'true'
     return () => { delete document.documentElement.dataset.ljaLockPlay }
-  }, [lockLetterLadle])
+  }, [lockSwipeGame])
 
   useEffect(() => {
     if (!game) return
@@ -177,7 +177,7 @@ export default function Play() {
   return (
     <div
       ref={shell}
-      className={`flex h-dvh flex-col overflow-hidden bg-ink-950 ${immersive ? 'fixed inset-0 z-[100]' : ''} ${lockLetterLadle ? 'fixed inset-0 overscroll-none' : ''}`}
+      className={`flex h-dvh flex-col overflow-hidden bg-ink-950 ${immersive ? 'fixed inset-0 z-[100]' : ''} ${lockSwipeGame ? 'fixed inset-0 overscroll-none' : ''}`}
     >
       {!chromeHidden && (
       <header className="flex items-center justify-between gap-3 border-b border-white/10 bg-ink-900/90 px-3 py-2 sm:px-4">
@@ -224,7 +224,7 @@ export default function Play() {
           </button>
         </div>
       )}
-      <div className={`relative min-h-0 flex-1 overflow-hidden bg-black ${lockLetterLadle ? 'touch-none overscroll-none' : ''}`}>
+      <div className={`relative min-h-0 flex-1 overflow-hidden bg-black ${lockSwipeGame ? 'touch-none overscroll-none' : ''}`}>
         {chromeHidden && !game.bundled && (
           <button
             type="button"
@@ -241,8 +241,8 @@ export default function Play() {
             src={framedUrl}
             title={`${game.name} game`}
             onLoad={() => void postSession()}
-            className={`h-full w-full border-0 ${lockLetterLadle ? 'touch-none overscroll-none' : ''}`}
-            scrolling={lockLetterLadle ? 'no' : undefined}
+            className={`h-full w-full border-0 ${lockSwipeGame ? 'touch-none overscroll-none' : ''}`}
+            scrolling={lockSwipeGame ? 'no' : undefined}
             allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
             allowFullScreen
             // Same trusted publisher, so scripts and storage are allowed; no
