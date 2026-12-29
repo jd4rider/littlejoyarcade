@@ -1,4 +1,5 @@
-export const WIDTH=320, HEIGHT=450, LEVELS=128, STEP=1000/60;
+export const WIDTH=320, HEIGHT=510, CLASSIC_LEVELS=128, LEVELS=320, STEP=1000/60;
+export const PRESS={x:160,y:465,radius:25,left:131,right:189,feedY:419,feedDepth:26,feedWidth:112};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const hash=(n)=>{n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0};
 export const fruitStyles=[
@@ -9,6 +10,23 @@ export const fruitStyles=[
   {name:'Plum',rind:'#78426e',flesh:'#f794b4',pale:'#ffe2cf',dark:'#af4877',leaf:'#5aab69'},
 ];
 export function levelFor(number){const n=clamp(Math.floor(Number(number)||1),1,LEVELS), k=n-1,r=hash(k+239);
+  if(n>CLASSIC_LEVELS){
+    const index=n-CLASSIC_LEVELS-1, seed=hash(index+4751), width=index===0?88:77+seed%12;
+    const gates=[{y:215+((seed>>>7)%8),width,x:160+((seed>>>12)%21-10),depth:43},
+      {y:335+((seed>>>3)%8),width:Math.min(width-9,61+((seed>>>19)%10)),x:160+((seed>>>23)%25-12),depth:43}];
+    // A large fruit blocks the opening while differently-sized fruit pile up behind it.
+    // Distinct geometry, not just different colors, is deterministic for every level.
+    const spots=[{x:160,y:166,rx:47+(seed%4),ry:45+(seed>>>6)%5},
+      {x:65,y:112,rx:26,ry:27},{x:255,y:116,rx:28,ry:25},
+      {x:160,y:91,rx:24,ry:25},{x:61,y:40,rx:26,ry:25},
+      {x:254,y:42,rx:25,ry:27},{x:159,y:34,rx:23,ry:23}];
+    const order=[0,1,2,3,4,5,6], count=index===0?6:4+seed%4,fruits=order.slice(0,count).map((j,i)=>{
+      const q=spots[j],rr=hash(seed+11*i+31),t=i===0?1:(index+i*2)%fruitStyles.length;
+      return {x:q.x+(i===0?((rr>>>10)%5-2):((rr>>>10)%7-3)),y:q.y+((rr>>>16)%5-2),
+        rx:q.rx+(i?rr%5-2:0),ry:q.ry+(i?(rr>>>5)%5-2:0),type:t,phase:(rr%17)/34};
+    });
+    return {number:n,gates,fruits,limit:count*6+8,theme:index===0?'Piled high':index%3===0?'Grand harvest':index%3===1?'Orchard crush':'Juicy layers',pile:true};
+  }
   const two=k>=4 && (k%5!==0), second=k>=2 && k%7!==5;
   const firstWidth=k===0?79:76+(r%12), lastWidth=second?Math.min(firstWidth-8,57+((r>>>5)%12)):firstWidth;
   const gateList=[{y:173,width:firstWidth,x:160+(k===0?0:((r>>>11)%19-9)),depth:51}];
@@ -45,20 +63,56 @@ export function gateWalls(g){const l=g.x-g.width/2,r=g.x+g.width/2,s=g.y,t=g.y+g
 ];}
 export function createGame(M,number=1){
   const level=levelFor(number), engine=M.Engine.create({enableSleeping:false,positionIterations:9,velocityIterations:6,constraintIterations:2});engine.gravity.y=0.9;engine.gravity.scale=.001;
-  const world=engine.world, walls=[],pieces=[],events=[];
+  const world=engine.world, walls=[],pieces=[],events=[],processing=[],puree=fruitStyles.map(()=>0);
   const addStatic=(poly)=>{const v=shape(M,poly,{isStatic:true,friction:.015,frictionStatic:0,restitution:.05});walls.push(v);M.Composite.add(world,v);};
   addStatic([vec(-23,-110),vec(6,-110),vec(6,HEIGHT+100),vec(-23,HEIGHT+100)]);
   addStatic([vec(314,-110),vec(343,-110),vec(343,HEIGHT+100),vec(314,HEIGHT+100)]);
   for(const g of level.gates)for(const p of gateWalls(g))addStatic(p);
+  const feeder={x:PRESS.x,y:PRESS.feedY,width:PRESS.feedWidth,depth:PRESS.feedDepth};
+  for(const p of gateWalls(feeder))addStatic(p);
+  // The real collision bodies rotate in opposite directions. The narrow central
+  // nip is a physical intake, not a score trigger tied to cut count or size.
+  const rotors=[PRESS.left,PRESS.right].map(x=>M.Bodies.polygon(x,PRESS.y,16,PRESS.radius,{isStatic:true,friction:.08,frictionStatic:0,restitution:0,label:'juicer roller'}));
+  M.Composite.add(world,rotors);
+  const half=PRESS.feedWidth/2;
+  addStatic([vec(6,PRESS.feedY+PRESS.feedDepth),vec(PRESS.x-half,PRESS.feedY+PRESS.feedDepth),vec(PRESS.x-half,HEIGHT+15),vec(6,HEIGHT+15)]);
+  addStatic([vec(PRESS.x+half,PRESS.feedY+PRESS.feedDepth),vec(314,PRESS.feedY+PRESS.feedDepth),vec(314,HEIGHT+15),vec(PRESS.x+half,HEIGHT+15)]);
   const makePiece=(points,type,source,cuts=0,vel=vec(0,0),angular=0)=>{
     const b=shape(M,points,{friction:.012,frictionStatic:0,frictionAir:.012,restitution:.035,density:.0017,slop:.025,label:'fruit'});
     M.Body.setVelocity(b,vel);M.Body.setAngularVelocity(b,angular);const item={body:b,type,source,cuts,mass:area(points),initialAngle:b.angle};pieces.push(item);M.Composite.add(world,b);return item;};
   for(let i=0;i<level.fruits.length;i++){const f=level.fruits[i];makePiece(ellipse(f),f.type,i);}
-  const total=pieces.reduce((sum,p)=>sum+p.mass,0);let collected=0,moves=level.limit,ticks=0,lastCut=-100,lastFlow=0,phase='playing',nudges=3,finalized=false;
+  const total=pieces.reduce((sum,p)=>sum+p.mass,0);let collected=0,moves=level.limit,ticks=0,lastCut=-100,lastFlow=0,phase='playing',nudges=3,finalized=false,rotorAngle=0;
+  const finalGate=level.gates.at(-1), exitY=finalGate.y+finalGate.depth+10;
+  function rotorContact(b){return rotors.some(r=>{
+    const dx=Math.max(b.bounds.min.x-r.position.x,0,r.position.x-b.bounds.max.x),dy=Math.max(b.bounds.min.y-r.position.y,0,r.position.y-b.bounds.max.y);
+    if(dx*dx+dy*dy>(PRESS.radius+3)**2)return false;
+    const point=r.position,verts=b.vertices;let near=Infinity,inside=true,sign=0;
+    for(let i=0;i<verts.length;i++){const a=verts[i],q=verts[(i+1)%verts.length],c=cross(a,q,point);if(Math.abs(c)>1e-7){const k=Math.sign(c);if(sign&&sign!==k)inside=false;sign=k;}
+      const x=q.x-a.x,y=q.y-a.y,denom=x*x+y*y,t=clamp(((point.x-a.x)*x+(point.y-a.y)*y)/(denom||1),0,1);near=Math.min(near,Math.hypot(point.x-a.x-t*x,point.y-a.y-t*y));}
+    return inside||near<=PRESS.radius+1.8;
+  });}
+  function intake(p){const b=p.body,center=vec(b.position.x,b.position.y);
+    processing.push({mass:p.mass,type:p.type,position:center,points:b.vertices.map(v=>vec(v.x-center.x,v.y-center.y)),angle:0,age:0,duration:18+Math.min(16,Math.floor(Math.sqrt(p.mass)*.18))});
+    lastFlow=ticks;events.push({type:'grind',x:center.x,y:center.y,fruit:p.type});disposePiece(p);
+  }
   function disposePiece(p){const i=pieces.indexOf(p);if(i>=0)pieces.splice(i,1);M.Composite.remove(world,p.body);}
-  function step(){if(phase!=='playing'&&phase!=='settling')return;M.Engine.update(engine,STEP);ticks++;
-    for(const p of [...pieces])if(p.body.bounds.min.y>HEIGHT-8){collected+=p.mass;lastFlow=ticks;events.push({type:'collect',x:p.body.position.x,y:HEIGHT-24,fruit:p.type});disposePiece(p);}
-    if(!pieces.length){phase='won';if(!finalized){events.push({type:'win'});finalized=true;}return;}
+  function step(){if(phase!=='playing'&&phase!=='settling')return;
+    rotorAngle+=.09;M.Body.setAngle(rotors[0],-rotorAngle);M.Body.setAngle(rotors[1],rotorAngle);
+    for(const p of pieces){const b=p.body;
+      if(b.bounds.min.y>exitY-1 && b.position.y>PRESS.feedY-23){
+        // Motor's inward/downward traction is a real force on an arriving rigid polygon.
+        M.Body.applyForce(b,b.position,{x:clamp((PRESS.x-b.position.x)*.00012,-.0035,.0035)*b.mass,y:.0012*b.mass});
+      }
+    }
+    M.Engine.update(engine,STEP);ticks++;
+    for(const p of [...pieces]){const b=p.body;
+      // Only fruit which fully cleared the actual last gate can be processed. The
+      // rotor collision or central nip feeds its complete conserved mass to the puree.
+      const nip=b.bounds.max.y>PRESS.y-7&&b.bounds.min.y<PRESS.y+18&&b.bounds.min.x<PRESS.x+13&&b.bounds.max.x>PRESS.x-13;
+      if(b.bounds.min.y>exitY-1&&(rotorContact(b)||nip))intake(p);
+    }
+    for(let i=processing.length-1;i>=0;i--){const p=processing[i];p.age++;if(p.age>=p.duration){puree[p.type]+=p.mass;collected+=p.mass;lastFlow=ticks;events.push({type:'collect',x:PRESS.x,y:HEIGHT-22,fruit:p.type});processing.splice(i,1);}}
+    if(!pieces.length&&!processing.length){phase='won';if(!finalized){events.push({type:'win'});finalized=true;}return;}
     if(moves===0&&ticks-Math.max(lastCut,lastFlow)>210){let still=pieces.every(p=>Math.hypot(p.body.velocity.x,p.body.velocity.y)<.11&&Math.abs(p.body.angularVelocity)<.01);if(still||ticks-Math.max(lastCut,lastFlow)>540){phase='lost';events.push({type:'lose'});}}
   }
   function cut(a,b){if(phase!=='playing'||moves<=0)return {count:0,centers:[]};
@@ -78,5 +132,5 @@ export function createGame(M,number=1){
   // Physical shake: make actual jammed fruit rotate and settle. It never deletes or teleports a piece.
   function nudge(){if((phase!=='playing'&&phase!=='settling')||nudges<=0)return false;nudges--;
     const direction=nudges%2===0?-1:1;for(const p of pieces){const b=p.body;M.Body.setVelocity(b,{x:clamp(b.velocity.x+direction*2,-4,4),y:Math.min(b.velocity.y,-2.3)});M.Body.setAngularVelocity(b,b.angularVelocity+direction*.065);}events.push({type:'nudge'});lastCut=ticks;return true;}
-  return {engine,level,walls,pieces,events,total,step,cut,nudge,get collected(){return collected;},get moves(){return moves;},get ticks(){return ticks;},get phase(){return phase;},get nudges(){return nudges;},get percent(){return Math.min(100,Math.floor((collected/total)*100+.00001));}};
+  return {engine,level,walls,rotors,pieces,processing,puree,events,total,step,cut,nudge,get rotorAngle(){return rotorAngle;},get collected(){return collected;},get moves(){return moves;},get ticks(){return ticks;},get phase(){return phase;},get nudges(){return nudges;},get percent(){return Math.min(100,Math.floor((collected/total)*100+.00001));}};
 }

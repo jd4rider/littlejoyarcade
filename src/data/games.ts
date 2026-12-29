@@ -217,15 +217,15 @@ export const GAMES: Game[] = [
   {
     "id": "orchard-chute",
     "name": "Orchard Chute",
-    "tagline": "Cut oversized fruit into juicy pieces that tumble through narrow gates.",
-    "description": "Slice hand-drawn watermelon, oranges, kiwi, lemons and plums down to size in 128 distinct gravity-driven fruit puzzles. Every swipe creates real polygon pieces that tumble, rotate, collide and squeeze through the gates. Choose your slice angles carefully, save cuts by splitting multiple fruits at once, and nudge jammed pieces before the harvest crate fills. Replay any numbered level and improve your saved stars. Mobile-friendly touch controls, mouse and keyboard, optional sound and particle effects, and no ad breaks.",
+    "tagline": "Slice fruit piles to fit the chutes and blend every piece into puree.",
+    "description": "Slice hand-drawn watermelon, oranges, kiwi, lemons and plums in 320 distinct gravity-driven fruit puzzles: all 128 original Classic stages and 192 new Fruit piles with four to seven fruit. Real polygons tumble, collide and squeeze through narrowing gates into two powered rotating juicer rollers. Watch fragments grind into fruit-colored puree, save cuts by slicing multiple pieces, and nudge jams. Choose any numbered stage, jump between Classic and Fruit piles, and improve your saved stars. Mobile touch, mouse and keyboard; optional sound and particles; no ad breaks.",
     "categories": [
       "Puzzle",
       "Physics",
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-29",
     "status": "live",
     "bundled": true,
@@ -240,19 +240,19 @@ export const GAMES: Game[] = [
       "emoji": "🍉"
     },
     "highlights": [
-      "128 numbered puzzles with genuine gravity, polygon clipping and physical gate collisions",
-      "Five original fruit designs and narrower second gates in later puzzles",
-      "One swipe can cut multiple fruit; three nudges help clear jams",
-      "Replay levels for up to three saved stars, with optional effects",
-      "Touch-locked playfield, mouse drag or keyboard cutter; no gameplay ads"
+      "320 distinct physics puzzles: 128 original Classic and 192 piled-fruit stages",
+      "Four to seven fruit in the new piles; smaller and larger fruit physically stack behind gates",
+      "Two rotating juicer rollers physically draw fully cleared pieces into a fruit-colored puree",
+      "Real polygon cuts, three nudges, one swipe can cut several pieces",
+      "Separate Classic and Fruit piles shortcuts, saved stars, optional effects and no gameplay ads"
     ],
     "howToPlay": [
       "Drag all the way through fruit and release to cut. Hold your drag to aim precisely.",
-      "Cut the pieces again until every chunk physically fits through all gates and reaches the harvest crate.",
-      "Each successful swipe costs one cut, even if it slices several fruits. Misses cost nothing. Nudge up to three times if fruit jams.",
-      "Keyboard: arrow keys move the cutter; Space begins or finishes a cut. Replay any of the 128 levels."
+      "Slice the big blockers so the fruit pile tumbles through narrower gates; every piece must physically reach the juicer.",
+      "Watch the rollers pull in cleared pieces and blend the puree. One swipe spends one cut, even if it cuts many fruit. Misses are free. Nudge jams up to three times.",
+      "Choose Fruit piles for the new stages or Classic to revisit the original 128. Keyboard: arrow keys move the cutter; Space begins or finishes a cut."
     ],
-    "levels": "128 numbered physics puzzles · 3-star replay goals",
+    "levels": "320 numbered physics puzzles · 128 Classic + 192 Fruit piles · 3-star replay goals",
     "saveKey": "lja:orchard-chute:v1"
   },
   {
