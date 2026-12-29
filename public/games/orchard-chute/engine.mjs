@@ -1,4 +1,5 @@
-export const WIDTH=320, HEIGHT=510, CLASSIC_LEVELS=128, LEVELS=320, STEP=1000/60;
+import {VERIFIED_SEEDS} from './verified-levels.mjs?v=1.2';
+export const WIDTH=320, HEIGHT=510, CLASSIC_LEVELS=128, ORIGINAL_LEVELS=320, LEVELS=ORIGINAL_LEVELS+VERIFIED_SEEDS.length, STEP=1000/60;
 export const PRESS={x:160,y:465,radius:25,left:131,right:189,feedY:419,feedDepth:26,feedWidth:112};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const hash=(n)=>{n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0};
@@ -9,7 +10,29 @@ export const fruitStyles=[
   {name:'Lemon',rind:'#e6aa22',flesh:'#f9d84d',pale:'#fff6a9',dark:'#e1a22c',leaf:'#79b65b'},
   {name:'Plum',rind:'#78426e',flesh:'#f794b4',pale:'#ffe2cf',dark:'#af4877',leaf:'#5aab69'},
 ];
-export function levelFor(number){const n=clamp(Math.floor(Number(number)||1),1,LEVELS), k=n-1,r=hash(k+239);
+// Thousands bank: geometry is chosen by seed, with no changes to the first 320 IDs.
+// Different physical fruit sizes, packing, gate widths, offsets, heights and
+// single/double funnels create the puzzles. Only fully solved seeds are listed.
+export function levelCandidate(seed,number=ORIGINAL_LEVELS+1){
+  const h=hash(seed+704071),family=seed%4, count=[3+(h%3),4+(h%4),5+(h%4),4+(h%4)][family];
+  const two=family===1||family===3||(family===2&&h%4!==0)||(family===0&&h%5===0);
+  const width=(family===0?85:family===3?73:78)+((h>>>4)%14), gx=160+((h>>>10)%37-18), sy=225+((h>>>16)%12);
+  const gates=[{y:sy,width,x:gx,depth:42+((h>>>19)%7)}];
+  if(two)gates.push({y:333+((h>>>23)%11),width:Math.min(width-9,(family===3?54:60)+((h>>>7)%13)),x:160+((h>>>12)%57-28),depth:40+((h>>>28)%5)});
+  const big=hash(h+83),rx=Math.max(Math.ceil(width/2)+5,46+big%6),ry=44+((big>>>7)%8);
+  const shift=(big>>>12)%7-3,fruits=[{x:gx+shift,y:168+(big>>>16)%6-3,rx,ry,type:1,phase:((big>>>22)%19)/38}];
+  const slots=[{x:62,y:119,rx:29,ry:29},{x:258,y:121,rx:28,ry:28},{x:160,y:49,rx:25,ry:26},
+    {x:61,y:42,rx:25,ry:26},{x:257,y:41,rx:26,ry:25},{x:65,y:184,rx:22,ry:23},{x:255,y:183,rx:22,ry:22}];
+  // Vary the order of the six outer/upper locations so smaller puzzles are not
+  // merely scaled copies of one layout; the bottom corners stay late in dense piles.
+  const order=(h&1)?[1,0,3,2,4,6,5]:[0,1,2,4,3,5,6];
+  for(let i=0;i<count-1;i++){const id=order[i],q=slots[id],rr=hash(h+37*i+791),rX=q.rx+((rr>>>3)%9-4),rY=q.ry+((rr>>>9)%9-4);
+    fruits.push({x:q.x+((rr>>>15)%9-4),y:q.y+((rr>>>21)%9-4),rx:rX,ry:rY,type:(seed+i*3+rr%5)%fruitStyles.length,phase:(rr%19)/38});}
+  return {number,gates,fruits,limit:count*7+8,theme:['Open orchard','Double crush','Mixed harvest','Narrow squeeze'][family],pile:true};
+}
+export function levelFor(number){const n=clamp(Math.floor(Number(number)||1),1,LEVELS);
+  if(n>ORIGINAL_LEVELS)return levelCandidate(VERIFIED_SEEDS[n-ORIGINAL_LEVELS-1],n);
+  const k=n-1,r=hash(k+239);
   if(n>CLASSIC_LEVELS){
     const index=n-CLASSIC_LEVELS-1, seed=hash(index+4751), width=index===0?88:77+seed%12;
     const gates=[{y:215+((seed>>>7)%8),width,x:160+((seed>>>12)%21-10),depth:43},
@@ -61,8 +84,9 @@ export function gateWalls(g){const l=g.x-g.width/2,r=g.x+g.width/2,s=g.y,t=g.y+g
   [vec(6,s),vec(l,t),vec(l,t+10),vec(6,t+10)],
   [vec(314,s),vec(314,t+10),vec(r,t+10),vec(r,t)]
 ];}
-export function createGame(M,number=1){
-  const level=levelFor(number), engine=M.Engine.create({enableSleeping:false,positionIterations:9,velocityIterations:6,constraintIterations:2});engine.gravity.y=0.9;engine.gravity.scale=.001;
+export function createGame(M,number=1){return createGameForLevel(M,levelFor(number));}
+export function createGameForLevel(M,level){
+  const engine=M.Engine.create({enableSleeping:false,positionIterations:9,velocityIterations:6,constraintIterations:2});engine.gravity.y=0.9;engine.gravity.scale=.001;
   const world=engine.world, walls=[],pieces=[],events=[],processing=[],puree=fruitStyles.map(()=>0);
   const addStatic=(poly)=>{const v=shape(M,poly,{isStatic:true,friction:.015,frictionStatic:0,restitution:.05});walls.push(v);M.Composite.add(world,v);};
   addStatic([vec(-23,-110),vec(6,-110),vec(6,HEIGHT+100),vec(-23,HEIGHT+100)]);
