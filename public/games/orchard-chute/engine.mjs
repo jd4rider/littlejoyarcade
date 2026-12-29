@@ -1,14 +1,17 @@
 import {VERIFIED_SEEDS} from './verified-levels.mjs?v=1.2';
-export const WIDTH=320, HEIGHT=510, CLASSIC_LEVELS=128, ORIGINAL_LEVELS=320, LEVELS=ORIGINAL_LEVELS+VERIFIED_SEEDS.length, STEP=1000/60;
+import {CROWD_SEEDS} from './crowd-levels.mjs?v=1.3';
+export const WIDTH=320, HEIGHT=510, CLASSIC_LEVELS=128, ORIGINAL_LEVELS=320, MEGA_LEVELS=ORIGINAL_LEVELS+VERIFIED_SEEDS.length, LEVELS=MEGA_LEVELS+CROWD_SEEDS.length, STEP=1000/60;
 export const PRESS={x:160,y:465,radius:25,left:131,right:189,feedY:419,feedDepth:26,feedWidth:112};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const hash=(n)=>{n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return (n^n>>>16)>>>0};
+const LEGACY_FRUIT_COUNT=5;
 export const fruitStyles=[
   {name:'Orange', rind:'#e28320', flesh:'#ffb244', pale:'#ffe6a0', dark:'#ec731f', leaf:'#63a14a'},
   {name:'Watermelon',rind:'#347f53',flesh:'#ed5577',pale:'#ffe4b9',dark:'#b71f48',leaf:'#7eb837'},
   {name:'Kiwi',rind:'#9b6c42',flesh:'#a4cf54',pale:'#f1f5be',dark:'#4c752d',leaf:'#7ca952'},
   {name:'Lemon',rind:'#e6aa22',flesh:'#f9d84d',pale:'#fff6a9',dark:'#e1a22c',leaf:'#79b65b'},
   {name:'Plum',rind:'#78426e',flesh:'#f794b4',pale:'#ffe2cf',dark:'#af4877',leaf:'#5aab69'},
+  {name:'Apple',rind:'#dc3434',flesh:'#f8d397',pale:'#fff5d0',dark:'#bd6f28',leaf:'#5bad55'},
 ];
 // Thousands bank: geometry is chosen by seed, with no changes to the first 320 IDs.
 // Different physical fruit sizes, packing, gate widths, offsets, heights and
@@ -27,10 +30,27 @@ export function levelCandidate(seed,number=ORIGINAL_LEVELS+1){
   // merely scaled copies of one layout; the bottom corners stay late in dense piles.
   const order=(h&1)?[1,0,3,2,4,6,5]:[0,1,2,4,3,5,6];
   for(let i=0;i<count-1;i++){const id=order[i],q=slots[id],rr=hash(h+37*i+791),rX=q.rx+((rr>>>3)%9-4),rY=q.ry+((rr>>>9)%9-4);
-    fruits.push({x:q.x+((rr>>>15)%9-4),y:q.y+((rr>>>21)%9-4),rx:rX,ry:rY,type:(seed+i*3+rr%5)%fruitStyles.length,phase:(rr%19)/38});}
+    fruits.push({x:q.x+((rr>>>15)%9-4),y:q.y+((rr>>>21)%9-4),rx:rX,ry:rY,type:(seed+i*3+rr%5)%LEGACY_FRUIT_COUNT,phase:(rr%19)/38});}
   return {number,gates,fruits,limit:count*7+8,theme:['Open orchard','Double crush','Mixed harvest','Narrow squeeze'][family],pile:true};
 }
+// A physically huge central melon stops the crowd. Smaller convex fruit
+// occupy two upper rows and edge lanes before gravity packs them behind it.
+export function crowdCandidate(seed,number=MEGA_LEVELS+1){
+  const h=hash(seed+930551),many=seed===1?22:16+h%9,rx=seed===1?121:116+((h>>>4)%8),ry=94+((h>>>9)%7),
+    mx=160+((h>>>13)%5-2),my=172+((h>>>17)%4);
+  const gates=[{x:160+((h>>>19)%19-9),y:237+((h>>>6)%8),width:92+((h>>>14)%12),depth:43+((h>>>22)%4)}];
+  if(seed!==1&&seed%4!==0)gates.push({x:160+((h>>>8)%33-16),y:335+((h>>>18)%8),width:64+((h>>>24)%12),depth:40+((h>>>29)%4)});
+  const fruits=[{x:mx,y:my,rx,ry,type:1,phase:(h%17)/36}];
+  const top=[],lower=[],edges=[];
+  for(let j=0;j<8;j++){top.push({x:27+38*j,y:18,edge:false});lower.push({x:27+38*j,y:53,edge:false});}
+  for(let j=0;j<4;j++){edges.push({x:20,y:92+j*34,edge:true});edges.push({x:300,y:93+j*34,edge:true});}
+  const slots=[...lower,...top,...edges];
+  for(let j=0;j<many;j++){const q=slots[j],r=hash(h+101*j+11),size=q.edge?10+(r%3):12+(r%4),t=(seed+j)%11===0?0:5;
+    fruits.push({x:q.x+(q.edge?0:((r>>>7)%3-1)),y:q.y+((r>>>9)%3-1),rx:size,ry:size+((r>>>14)%3-1),type:t,phase:((r>>>17)%19)/40});}
+  return {number,gates,fruits,limit:many*3+24,theme:['Big Squeeze','Apple avalanche','Melon mountain','Orchard cascade'][seed%4],pile:true,crowd:true};
+}
 export function levelFor(number){const n=clamp(Math.floor(Number(number)||1),1,LEVELS);
+  if(n>MEGA_LEVELS)return crowdCandidate(CROWD_SEEDS[n-MEGA_LEVELS-1],n);
   if(n>ORIGINAL_LEVELS)return levelCandidate(VERIFIED_SEEDS[n-ORIGINAL_LEVELS-1],n);
   const k=n-1,r=hash(k+239);
   if(n>CLASSIC_LEVELS){
@@ -44,7 +64,7 @@ export function levelFor(number){const n=clamp(Math.floor(Number(number)||1),1,L
       {x:160,y:91,rx:24,ry:25},{x:61,y:40,rx:26,ry:25},
       {x:254,y:42,rx:25,ry:27},{x:159,y:34,rx:23,ry:23}];
     const order=[0,1,2,3,4,5,6], count=index===0?6:4+seed%4,fruits=order.slice(0,count).map((j,i)=>{
-      const q=spots[j],rr=hash(seed+11*i+31),t=i===0?1:(index+i*2)%fruitStyles.length;
+      const q=spots[j],rr=hash(seed+11*i+31),t=i===0?1:(index+i*2)%LEGACY_FRUIT_COUNT;
       return {x:q.x+(i===0?((rr>>>10)%5-2):((rr>>>10)%7-3)),y:q.y+((rr>>>16)%5-2),
         rx:q.rx+(i?rr%5-2:0),ry:q.ry+(i?(rr>>>5)%5-2:0),type:t,phase:(rr%17)/34};
     });
@@ -57,7 +77,7 @@ export function levelFor(number){const n=clamp(Math.floor(Number(number)||1),1,L
   // Every large fruit exceeds the smallest aperture. Two fruits are physically spaced before the drop.
   const fruitCount=two?2:1, fruits=[];
   for(let i=0;i<fruitCount;i++){const rr=hash(r+i+3),rx=k===0?55:49+(rr%8),ry=k===0?55:48+((rr>>>6)%9);
-    fruits.push({x:two?(i===0?83:237):160+((r>>>22)%15-7),y:two?64+(i*8):68,rx:rx,ry:ry,type:k===0?1:(k+i+(rr%3))%fruitStyles.length,phase:(rr%17)/34});
+    fruits.push({x:two?(i===0?83:237):160+((r>>>22)%15-7),y:two?64+(i*8):68,rx:rx,ry:ry,type:k===0?1:(k+i+(rr%3))%LEGACY_FRUIT_COUNT,phase:(rr%17)/34});
   }
   const limit=fruitCount*(second?7:5)+3;
   return {number:n,gates:gateList,fruits,limit,theme:k===0?'First squeeze':second?'Double drop':two?'Orchard pair':'Fresh harvest'};
