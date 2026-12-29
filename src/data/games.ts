@@ -217,15 +217,15 @@ export const GAMES: Game[] = [
   {
     "id": "orchard-chute",
     "name": "Orchard Chute",
-    "tagline": "Slice fruit piles to fit the chutes and blend every piece into puree.",
-    "description": "Slice hand-drawn watermelon, oranges, kiwi, lemons and plums in 3,072 physically distinct, gravity-driven puzzles. All 320 original stages are preserved: 128 Classic, 192 Fruit piles, plus 2,752 new Mega orchard puzzles featuring three to eight differently-sized fruit, varied gate offsets and narrowing funnels. Real polygons tumble and collide, and powered rotating juicer rollers blend cleared chunks into fruit-colored puree. Choose any numbered stage, jump between campaigns, try a surprise pile and improve your saved stars. Touch, mouse and keyboard; optional sound and particles; no ad breaks.",
+    "tagline": "Cut huge glossy fruit, release crowded piles and blend every piece into puree.",
+    "description": "Slice glossy, original 2.5D watermelon, apples, oranges, kiwi, lemons and plums in 3,120 physically distinct gravity-driven puzzles. All 3,072 previous stages are preserved, plus 48 new Big Squeeze levels containing a giant watermelon and 16–24 smaller fruit. Real polygon chunks tumble against chunky cobalt-blue and golden chute plates and powered rotating juicer rollers, blending into colored puree. Choose any numbered level, jump into Big Squeeze with one tap, and keep your saved stars. Mobile touch, mouse and keyboard; optional sound and particles; no ad breaks.",
     "categories": [
       "Puzzle",
       "Physics",
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "updated": "2026-12-29",
     "status": "live",
     "bundled": true,
@@ -240,19 +240,19 @@ export const GAMES: Game[] = [
       "emoji": "🍉"
     },
     "highlights": [
-      "3,072 physically distinct, solver-verified puzzles, with all original 320 levels preserved",
-      "2,752 new Mega orchard stages with three to eight fruit, varied offsets, sizes, and single/double gates",
-      "Two spinning juicer rollers physically draw cleared pieces into a fruit-colored puree",
-      "Real polygon cuts and nudges; one swipe can slice several pieces",
-      "Level picker with Classic, Fruit piles, Mega orchard and surprise-stage shortcuts; saved stars, optional effects, no ad breaks"
+      "3,120 distinct solver-verified physics puzzles; all previous 3,072 levels and saves preserved",
+      "48 Big Squeeze puzzles featuring a giant melon plus 16–24 tightly piled smaller fruit",
+      "Original glossy faux-3D fruit shading, curved rind stripes, apple stems and beveled cut faces",
+      "Chunky cobalt-blue/gold chutes and animated powered grinders; every fragment physically collected",
+      "One-tap Big Squeeze mode, level picker, saved stars, optional effects and no gameplay ads"
     ],
     "howToPlay": [
-      "Drag all the way through fruit and release to cut. Hold your drag to aim precisely.",
-      "Slice the blockers so the fruit pile tumbles through physical gates; every piece must clear the last gate before reaching the juicer.",
-      "Watch the rollers pull in and blend fruit. Each successful swipe costs one cut even if it slices multiple fruit. Misses are free; nudge jams up to three times.",
-      "Choose any level from 1–3,072, or jump to Mega orchard from the level picker. Keyboard: arrow keys move your cutter; Space begins or finishes a cut."
+      "Drag a straight stroke entirely through one or more fruits and release. Aim carefully; misses cost nothing.",
+      "Tap Big Squeeze for giant melons blocking crowded apple piles. Slice the big blocker, then smaller chunks, until all clear the gates.",
+      "The rotating roller press physically draws cleared fruit into colorful puree. Nudge jammed fruit up to three times.",
+      "Replay any numbered level from 1–3,120 without losing progress. Keyboard: arrows move your cutter; Space begins or finishes a cut."
     ],
-    "levels": "3,072 numbered physics puzzles · 128 Classic + 192 Fruit piles + 2,752 Mega orchard",
+    "levels": "3,120 numbered physics puzzles · 3,072 preserved + 48 Big Squeeze",
     "saveKey": "lja:orchard-chute:v1"
   },
   {

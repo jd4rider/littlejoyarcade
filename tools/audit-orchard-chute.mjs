@@ -1,9 +1,9 @@
 // Local-only exhaustive Orchard Chute physics audit. Run without opening a browser.
-// node tools/audit-orchard-chute.mjs [--candidate|--level] START END
+// node tools/audit-orchard-chute.mjs [--candidate|--crowd-candidate|--level] START END
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
-import {createGameForLevel,levelCandidate,levelFor,LEVELS,WIDTH,HEIGHT,vec} from '../public/games/orchard-chute/engine.mjs';
+import {createGameForLevel,levelCandidate,crowdCandidate,levelFor,LEVELS,WIDTH,HEIGHT,vec} from '../public/games/orchard-chute/engine.mjs';
 const sandbox={module:{exports:{}},exports:{},console};
 vm.runInNewContext(readFileSync(new URL('../public/games/junkyard-jamboree/matter.min.js',import.meta.url),'utf8'),sandbox);
 const Matter=sandbox.module.exports;
@@ -24,8 +24,8 @@ export function solve(level,{initial=180,interval=210,early=true}={}){
   return {won:g.phase==='won'&&!g.pieces.length&&!g.processing.length&&g.percent===100&&delta<1e-4,cuts:level.limit-g.moves,delta,ticks:g.ticks,phase:g.phase,percent:g.percent};
 }
 if(process.argv[1]&&new URL('file:'+process.argv[1]).pathname===new URL(import.meta.url).pathname){
-  const candidates=process.argv[2]==='--candidate',start=Number(process.argv[3]||1),end=Number(process.argv[4]||LEVELS);
+  const candidates=process.argv[2]==='--candidate',crowds=process.argv[2]==='--crowd-candidate',start=Number(process.argv[3]||1),end=Number(process.argv[4]||LEVELS);
   if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start)throw Error('Invalid range');
-  for(let n=start;n<=end;n++){const level=candidates?levelCandidate(n):levelFor(n);let result=solve(level);if(!result.won)result=solve(level,{initial:180,interval:210,early:false});
+  for(let n=start;n<=end;n++){const level=crowds?crowdCandidate(n):candidates?levelCandidate(n):levelFor(n);let result=solve(level);if(!result.won)result=solve(level,{initial:180,interval:210,early:false});
     if(!result.won)result=solve(level,{initial:220,interval:240,early:false});console.log(JSON.stringify({id:n,signature:geometrySignature(level),fruits:level.fruits.length,gates:level.gates.length,...result}));}
 }
