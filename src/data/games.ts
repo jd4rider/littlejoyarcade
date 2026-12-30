@@ -22706,6 +22706,47 @@ export const GAMES: Game[] = [
     "saveKey": "lja:ginkgo-trail-race:v1"
   },
 {
+  "id": "havenlight-sanctuary",
+  "name": "Havenlight Sanctuary",
+  "tagline": "Explore the valley. Bring hope back to camp.",
+  "description": "An original isometric rescue and sanctuary strategy game. Guide your explorer around 96 distinct districts, gather wood, stone, food and herbs, escort survivors home, restore them with supplies, and upgrade clinics, shelters, gardens and workshops. Progress at your own pace with no pay-to-win purchases or long wait timers.",
+  "categories": [
+    "Strategy",
+    "Adventure",
+    "Relaxing",
+    "Casual"
+  ],
+  "runtime": "Canvas 2D",
+  "version": "1.0.0",
+  "updated": "2026-12-30",
+  "status": "live",
+  "bundled": true,
+  "featured": false,
+  "playUrl": "https://littlejoyarcade.site/games/havenlight-sanctuary/",
+  "siteUrl": "https://littlejoyarcade.site/games/havenlight-sanctuary/",
+  "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/havenlight-sanctuary",
+  "releasesUrl": "",
+  "downloads": [],
+  "cover": {
+    "from": "#e7bd74",
+    "to": "#27564f",
+    "emoji": "🏕️"
+  },
+  "highlights": [
+    "96 connected districts and eight regional palettes",
+    "Isometric exploration, escort rescues and supply gathering",
+    "Four upgradeable buildings, instant rest and care",
+    "Daily districts, local saves, optional effects, no ad breaks"
+  ],
+  "howToPlay": [
+    "Tap or drag on the map to walk, or tap a resource icon to visit the nearest supply site. Tap Camp to return and unload.",
+    "Escort survivors marked with a golden exclamation point to the sanctuary. Care uses food and herbs; Build upgrades your camp with wood and stone.",
+    "Restore every survivor and meet the clinic and shelter goals. Rest at home to refresh supply sites; gardens and workshops help subsequent expeditions."
+  ],
+  "levels": "96 numbered districts · daily challenge",
+  "saveKey": "lja:havenlight-sanctuary:v1"
+},
+{
   "id": "meadow-wheel",
   "name": "Meadow Wheel",
   "tagline": "Follow a scenic trail of hidden words.",
