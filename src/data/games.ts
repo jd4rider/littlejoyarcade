@@ -22706,6 +22706,47 @@ export const GAMES: Game[] = [
     "saveKey": "lja:ginkgo-trail-race:v1"
   },
 {
+  "id": "meadow-wheel",
+  "name": "Meadow Wheel",
+  "tagline": "Follow a scenic trail of hidden words.",
+  "description": "Connect letters on a circular wheel to complete interlocking crossword tiles across six original scenic themes. Find extra dictionary words for bonus points, shuffle freely, reveal hints and enjoy 1,024 numbered puzzles with saved progress.",
+  "categories": [
+    "Puzzle",
+    "Brain Training",
+    "Relaxing",
+    "Learning"
+  ],
+  "runtime": "DOM 2D",
+  "version": "1.0.0",
+  "updated": "2026-12-29",
+  "status": "live",
+  "bundled": true,
+  "featured": false,
+  "playUrl": "https://littlejoyarcade.site/games/meadow-wheel/",
+  "siteUrl": "https://littlejoyarcade.site/games/meadow-wheel/",
+  "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/meadow-wheel",
+  "releasesUrl": "",
+  "downloads": [],
+  "cover": {
+    "from": "#f6b568",
+    "to": "#244c59",
+    "emoji": "🌄"
+  },
+  "highlights": [
+    "1,024 original connected crosswords with 4–7 letters",
+    "Six scenic themes, daily and surprise levels",
+    "Swipe, tap or type words; free hints and bonus points",
+    "Optional sounds and particles; no ad breaks"
+  ],
+  "howToPlay": [
+    "Swipe through the circular letters to make a word, then lift to fill its crossword tiles. You can also tap and press Enter.",
+    "Use each letter tile only once. Valid words outside the crossword earn 10 bonus points per letter.",
+    "Complete the crossword, choose another trail, or play today's daily level. Shuffle and hints are free."
+  ],
+  "levels": "1,024 original crossword trails",
+  "saveKey": "lja:meadow-wheel:v1"
+},
+{
   "id": "nectar-hex",
   "name": "Nectar Hex",
   "tagline": "Find the hidden words in a golden honeycomb.",
