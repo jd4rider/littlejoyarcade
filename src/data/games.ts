@@ -22706,6 +22706,47 @@ export const GAMES: Game[] = [
     "saveKey": "lja:ginkgo-trail-race:v1"
   },
 {
+  "id": "hearthlight-cottage",
+  "name": "Hearthlight Cottage",
+  "tagline": "Restore a snowy cottage, one cozy repair at a time.",
+  "description": "Help a family turn a winter-damaged cottage into a warm, welcoming home. Tap repair bubbles to patch the wall, seal the window, light the hearth and make a cozy bed. Merge materials, deliver orders for coins and watch each repair visibly transform the illustrated room. 96 distinct cottages, unlimited free materials and no ads or energy timers.",
+  "categories": [
+    "Puzzle",
+    "Relaxing",
+    "Casual",
+    "Strategy"
+  ],
+  "runtime": "Canvas 2D",
+  "version": "1.0.0",
+  "updated": "2026-12-30",
+  "status": "live",
+  "bundled": true,
+  "featured": false,
+  "playUrl": "https://littlejoyarcade.site/games/hearthlight-cottage/",
+  "siteUrl": "https://littlejoyarcade.site/games/hearthlight-cottage/",
+  "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/hearthlight-cottage",
+  "releasesUrl": "",
+  "downloads": [],
+  "cover": {
+    "from": "#f4bd80",
+    "to": "#536f83",
+    "emoji": "🏡"
+  },
+  "highlights": [
+    "Four visible repairs per cottage: wall, window, hearth and bed",
+    "Tactile same-material merges, unlimited generators and coin orders",
+    "96 distinct cottages with escalating goals and saved progress",
+    "Daily challenge, optional effects and no ad breaks"
+  ],
+  "howToPlay": [
+    "Tap a repair bubble. Drag two matching materials together or tap them in order to merge.",
+    "Make basic items from the unlimited crates; deliver an order for coins. Recycle unwanted pieces if the board fills.",
+    "Use the earned coins to repair the cottage. Raise warmth to 100%, replay or explore another cottage."
+  ],
+  "levels": "96 numbered cottages · daily challenge",
+  "saveKey": "lja:hearthlight-cottage:v1"
+},
+{
   "id": "kindred-clinic",
   "name": "Kindred Clinic",
   "tagline": "Carry remedies, care for patients, grow your little ward.",
