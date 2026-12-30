@@ -22706,6 +22706,47 @@ export const GAMES: Game[] = [
     "saveKey": "lja:ginkgo-trail-race:v1"
   },
 {
+  "id": "kindred-clinic",
+  "name": "Kindred Clinic",
+  "tagline": "Carry remedies, care for patients, grow your little ward.",
+  "description": "A hands-on, single-player clinic arcade game. Directly steer your doctor with a floating joystick, admit patients, collect towering stacks of fictional remedies, deliver them to beds, pick up gold coins, and walk onto upgrade pads to expand your ward and backpack. Enjoy 120 distinct shifts and daily play with no ads, long wait timers or purchases.",
+  "categories": [
+    "Arcade",
+    "Casual",
+    "Strategy",
+    "Relaxing"
+  ],
+  "runtime": "Canvas 2D",
+  "version": "1.0.0",
+  "updated": "2026-12-30",
+  "status": "live",
+  "bundled": true,
+  "featured": false,
+  "playUrl": "https://littlejoyarcade.site/games/kindred-clinic/",
+  "siteUrl": "https://littlejoyarcade.site/games/kindred-clinic/",
+  "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/kindred-clinic",
+  "releasesUrl": "",
+  "downloads": [],
+  "cover": {
+    "from": "#ddbd88",
+    "to": "#526d59",
+    "emoji": "🩺"
+  },
+  "highlights": [
+    "Direct drag-to-walk doctor with physical station interactions",
+    "Visible remedy stacks, quick patient recovery, coin piles",
+    "120 shifts, extra beds and backpack upgrades",
+    "Daily challenge, persistent saves, optional effects; no ad breaks"
+  ],
+  "howToPlay": [
+    "Drag anywhere like a floating joystick to walk; on desktop use arrow keys or WASD.",
+    "Visit Reception to admit patients. Stand at Remedies to fill your stack, then walk beside beds to deliver fictional care and collect the coins.",
+    "Spend earned coins by walking onto an upgrade pad. Finish caring for all patients, then choose another shift."
+  ],
+  "levels": "120 numbered shifts · daily challenge",
+  "saveKey": "lja:kindred-clinic:v1"
+},
+{
   "id": "havenlight-sanctuary",
   "name": "Havenlight Sanctuary",
   "tagline": "Explore the valley. Bring hope back to camp.",
