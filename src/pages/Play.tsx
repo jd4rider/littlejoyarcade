@@ -15,7 +15,7 @@ export default function Play() {
   const [immersive, setImmersive] = useState(false)
   const [route, setRoute] = useState<PlayRoute | null>(null)
   const popup = useRef<Window | null>(null)
-  const lockSwipeGame = game?.id === 'letter-ladle' || game?.id === 'nectar-hex' || game?.id === 'orchard-chute' || game?.id === 'meadow-wheel'
+  const lockSwipeGame = game?.id === 'letter-ladle' || game?.id === 'nectar-hex' || game?.id === 'orchard-chute' || game?.id === 'meadow-wheel' || game?.id === 'havenlight-sanctuary'
 
   // Opt-in to a fixed outer document for the swipe-driven games.
   // Prevent mobile Safari from chaining a touch past the iframe into the
