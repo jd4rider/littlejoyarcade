@@ -1,10 +1,10 @@
-import {createEffects} from '../_effects/effects.mjs?fx=1';
+import {createEffects} from '../_effects/effects.mjs?v=2';
 const effects=createEffects({host:document.querySelector('header')});
 import {FLOWERS,copy,last,runLength,legal,move,solve,readProgress,saveProgress} from './engine.js?v=1.5.0'
 import {CHALLENGE_TIERS,CHALLENGE_COUNT,challenge} from './challenges.js?v=1.5.0'
 import {readChallenges,saveChallenges,validState} from './challenge-progress.js?v=1.5.0'
 import {LEVELS} from './levels.js'
-import {flower,pot,bouquet,vase} from './art.js?v=1.1.0'
+import {flower,pot,bouquet,vase} from './art.js?v=1.6.0'
 const $=id=>document.getElementById(id),root=$('board'),storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)}
 let progress=readProgress(storage,LEVELS.length),index=0,level,board,collected,history,selection=null,hint=null,moves=0,colors=[],won=false
 let challenges=readChallenges(storage),challengeMode=challenges.mode==='challenge'
@@ -34,9 +34,14 @@ function start(i,resume=false){
 }
 function sizeFlowers(){
  const b=root.querySelector('.strand');if(!b)return
- const rect=b.getBoundingClientRect(),one=board.length<=6
- const cap=Math.max(one?15:12,Math.min(one?43:30,rect.width*(one?.65:.57),rect.height*(one?.21:.15)))
- const flowerSize=Math.max(16,Math.min(one?64:48,rect.width-4,(rect.height-cap-(one?9:4))/Math.max(1,level.cap)))
+ // On a short embedded phone viewport, a single row keeps every flower
+ // visible rather than squeezing two overlapping rows into the same space.
+ const one=board.length<=6||root.clientHeight<170;
+ const rows=one?1:2;
+ root.style.setProperty('--cols',String(Math.ceil(board.length/rows)));root.style.setProperty('--rows',rows);
+ const rect=b.getBoundingClientRect(),compact=root.clientHeight<170;
+ const cap=Math.max(compact?10:one?15:12,Math.min(one?43:30,rect.width*(one?.65:.57),rect.height*(one?.21:.15)))
+ const flowerSize=Math.max(9,Math.min(one?64:48,rect.width-4,(rect.height-cap-9)/Math.max(1,level.cap)))
  root.style.setProperty('--cap',cap+'px');root.style.setProperty('--flower',flowerSize+'px')
 }
 function render(fresh=[],focus=null){
@@ -104,16 +109,16 @@ function animateMove(moving,i,color,collect,slots,existing){
   const ghost=document.createElement('span');ghost.className='flight';ghost.innerHTML=m.html
   Object.assign(ghost.style,{left:m.rect.left+'px',top:m.rect.top+'px',width:m.rect.width+'px',height:m.rect.height+'px'})
   document.body.append(ghost);target?.classList.add('landing')
-  const shift=(x,y,scale=1)=>'translate3d('+x+'px,'+y+'px,0) scale('+scale+')'
+  const shift=(x,y,scale=1,lean=0)=>'translate3d('+x+'px,'+y+'px,0) perspective(220px) rotateY('+lean+'deg) rotateZ('+(-lean*.25)+'deg) scale('+scale+')'
   const frames=collect?[
    {transform:shift(0,0),opacity:1,offset:0},
-   {transform:shift(dx,dy,1.06),opacity:1,offset:.38},
+   {transform:shift(dx,dy,1.06,Math.sign(dx)*12),opacity:1,offset:.38},
    {transform:shift(dx,dy),opacity:1,offset:.50},
    {transform:shift(p.x-from.x,p.y-from.y,.35),opacity:0,offset:1}
   ]:[
    {transform:shift(0,0,1.05),opacity:1,offset:0},
-   {transform:shift(dx*.62,dy*.62-5,1.08),opacity:1,offset:.52},
-   {transform:shift(dx,dy,1.08),opacity:1,offset:.83},
+   {transform:shift(dx*.62,dy*.62-10,1.10,Math.sign(dx)*22),opacity:1,offset:.52},
+   {transform:shift(dx,dy,1.08,-Math.sign(dx)*7),opacity:1,offset:.83},
    {transform:shift(dx,dy),opacity:1,offset:1}
   ]
   const anim=ghost.animate(frames,{duration,delay:alreadyAtEnd?0:k*25,easing:'cubic-bezier(.18,.76,.36,1)',fill:'both'})
@@ -148,7 +153,7 @@ function showDrag(d,e){
    const count=d.ghost.children.length
    ;[...d.ghost.children].forEach((f,k)=>{
     const weight=k/Math.max(1,count-1),lag=d.tail*weight
-    f.style.transform='translate3d('+lag+'px,0,0) rotate('+(-lag*.65)+'deg) scale(1.07)'
+    f.style.transform='translate3d('+lag+'px,0,0) rotate('+(-lag*.65)+'deg) perspective(220px) rotateY('+(lag*.8)+'deg) scale(1.07)'
    })
    d.raf=requestAnimationFrame(flow)
   }

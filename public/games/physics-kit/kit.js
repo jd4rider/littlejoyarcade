@@ -1,4 +1,4 @@
-import {createEffects} from '../_effects/effects.mjs?fx=1';
+import {createEffects} from '../_effects/effects.mjs?v=2';
 export const W=340,H=440,DT=1/120;
 export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
 export const dist=(x,y,x2,y2)=>Math.hypot(x-x2,y-y2);
@@ -28,12 +28,14 @@ export function mount(spec){
  function tick(now){if(!last)last=now;const elapsed=clamp((now-last)/1000,0,.06);last=now;if(!paused&&!won){acc+=elapsed;while(acc>=DT){spec.step(s,DT);acc-=DT}}
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=spec.edge||'#18252a';ctx.fillRect(0,0,canvas.width,canvas.height);
   let scale=Math.min(canvas.width/W,canvas.height/H);ctx.setTransform(scale,0,0,scale,(canvas.width-W*scale)/2,(canvas.height-H*scale)/2);
-  spec.render(ctx,s);if(++frame%4===0||s.won)update();requestAnimationFrame(tick)
+  const decor=effects.particlesEnabled();spec.render(ctx,s,{decor,t:decor?now/1000:0});if(++frame%4===0||s.won)update();requestAnimationFrame(tick)
  }
  canvas.addEventListener('pointerdown',e=>{if(won||pid!==null)return;e.preventDefault();canvas.focus({preventScroll:true});pid=e.pointerId;pointer=local(e);canvas.setPointerCapture(pid);spec.pointer(s,'down',pointer)});
  canvas.addEventListener('pointermove',e=>{if(pid!==e.pointerId)return;e.preventDefault();pointer=local(e);spec.pointer(s,'move',pointer)});
  function finish(e,type){if(pid!==e.pointerId)return;e.preventDefault();const position=local(e);spec.pointer(s,type,position);if(type==='up')effects.emit('select',{x:e.clientX,y:e.clientY});if(canvas.hasPointerCapture(pid))canvas.releasePointerCapture(pid);pid=null;pointer=null}
  canvas.addEventListener('pointerup',e=>finish(e,'up'));canvas.addEventListener('pointercancel',e=>finish(e,'cancel'));canvas.addEventListener('lostpointercapture',e=>{if(pid===e.pointerId){spec.pointer(s,'cancel',pointer||{x:0,y:0});pid=null;pointer=null}});
+ canvas.addEventListener('touchmove',e=>{if(pid!==null&&e.cancelable)e.preventDefault()},{passive:false});
+ canvas.addEventListener('contextmenu',e=>e.preventDefault());
  canvas.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Enter','Escape'].includes(e.key)){e.preventDefault();if(!won){spec.key(s,e.key,true,e.repeat);if(!e.repeat&&[' ','Enter'].includes(e.key))effects.emit('select',canvas)}}});
  canvas.addEventListener('keyup',e=>spec.key(s,e.key,false,false));
  canvas.addEventListener('blur',()=>spec.blur?.(s));

@@ -1,28 +1,46 @@
 import {SAVE,faces,group,layouts,masks,isFree,openings,availablePairs,deal,dailySeed} from './engine.mjs?v=1.1.0'
 import {readPreferences,storePreferences,particlesAllowed} from './preferences.mjs?v=1.1.0'
 import {sounds} from './sound-assets.mjs?v=1.1.0'
+import {createSoundscape,profileFor,readSoundscape,writeSoundscape,soundscapeKey} from '../_effects/soundscape.mjs?v=1'
 const $=id=>document.getElementById(id),table=$('table'),board=$('board'),mode=$('mode')
 let state,selected=-1,hint=[],focus=-1,zoom=false
 const store={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)}
 const prefs=readPreferences(store),motion=matchMedia('(prefers-reduced-motion: reduce)'),sparkLayer=$('sparks')
-const clips=new Map()
-for(const [name,url] of Object.entries(sounds)){const clip=new Audio(url);clip.preload='auto';clip.volume=.42;clips.set(name,clip)}
+const clips=new Map(),audio=createSoundscape({profile:profileFor('jade-mahjong'),AudioContextClass:window.AudioContext||window.webkitAudioContext})
+let mix=readSoundscape(store,prefs.sound),activated=false
+if(!(window.AudioContext||window.webkitAudioContext))for(const [name,url] of Object.entries(sounds)){const clip=new Audio(url);clip.preload='auto';clips.set(name,clip)}
+function syncAudio(){audio.update({sound:prefs.sound,...mix});if(!prefs.sound)silence()}
 function playSound(name){
- if(!prefs.sound)return
- const clip=clips.get(name)
- if(clip){try{clip.currentTime=0;clip.play()?.catch(()=>{})}catch{}}
+ if(!prefs.sound||!mix.effectsVolume)return
+ if(audio.play(name))return
+ let clip=clips.get(name)
+ if(!clip&&sounds[name]){clip=new Audio(sounds[name]);clips.set(name,clip)}
+ if(clip){try{clip.volume=.42*mix.effectsVolume;clip.currentTime=0;clip.play()?.catch(()=>{})}catch{}}
 }
 function silence(){for(const clip of clips.values()){try{clip.pause();clip.currentTime=0}catch{}}}
+function activate(e){if(e.isTrusted&&!document.hidden){activated=true;audio.unlock()}}
+for(const name of ['pointerdown','pointerup','touchend','keydown','click'])window.addEventListener(name,activate,true)
+function pause(){audio.pause();silence()}
+window.addEventListener('blur',pause);window.addEventListener('pagehide',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+syncAudio()
 function clearSparks(){sparkLayer.replaceChildren()}
 function canSpark(){return particlesAllowed(prefs,motion.matches)}
 function settingsUI(){
  $('particles-toggle').checked=prefs.particles
  $('reduced-note').hidden=!motion.matches||!prefs.particles
- $('sound-row').hidden=!clips.size
+ $('sound-row').hidden=false
  $('sound-toggle').checked=prefs.sound
+ $('music-toggle').checked=mix.music
+ $('ambience-toggle').checked=mix.ambience
+ for(const key of ['effectsVolume','musicVolume','ambienceVolume'])$(key).value=Math.round(mix[key]*100)
 }
 $('particles-toggle').onchange=e=>{prefs.particles=e.target.checked;if(!canSpark())clearSparks();settingsUI();storePreferences(store,prefs)}
-$('sound-toggle').onchange=e=>{prefs.sound=e.target.checked;if(!prefs.sound)silence();storePreferences(store,prefs)}
+$('sound-toggle').onchange=e=>{prefs.sound=e.target.checked;storePreferences(store,prefs);syncAudio();if(activated)audio.unlock()}
+function setMix(){mix={music:$('music-toggle').checked,ambience:$('ambience-toggle').checked,...Object.fromEntries(['effectsVolume','musicVolume','ambienceVolume'].map(key=>[key,Number($(key).value)/100]))};writeSoundscape(store,mix);syncAudio();if(activated)audio.unlock()}
+$('music-toggle').onchange=setMix;$('ambience-toggle').onchange=setMix
+for(const key of ['effectsVolume','musicVolume','ambienceVolume'])$(key).oninput=setMix
+window.addEventListener('storage',e=>{if(e.key===soundscapeKey){mix=readSoundscape(store,prefs.sound);settingsUI();syncAudio()}})
+
 motion.addEventListener('change',()=>{if(!canSpark())clearSparks();settingsUI()})
 $('gear').onclick=()=>{settingsUI();$('settings').showModal()}
 settingsUI()

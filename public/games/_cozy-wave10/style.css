@@ -2,3 +2,74 @@
 @media(max-height:420px){.scene:has([data-act^="scan:"]) {gap:2px;padding:4px}.scene:has([data-act^="scan:"]) .board{width:140px}.scene [data-act^="scan:"]{font-size:10px;min-height:27px;padding:2px;line-height:1.1}.scene:has([data-act^="slot:"]){gap:2px}.scene:has([data-act^="slot:"]) .board{width:145px}}
 .scene:has([data-act^="scan:"]) .board{width:min(100%,210px)}.scene:has([data-act^="slot:"]) .board{width:min(100%,205px)}.scene:has([data-act^="scan:"], [data-act^="slot:"]) .illustration{padding:8px 0 10px}
 @media(max-height:420px){.scene:has([data-act^="scan:"]) .board{width:140px}.scene:has([data-act^="slot:"]) .board{width:130px;gap:2px}.scene:has([data-act^="slot:"]) .tile{padding:2px 4px}.scene:has([data-act^="slot:"]){gap:2px;padding:4px}}
+
+/* The nine scene-led games opt in without altering the older sibling layout. */
+.diorama-studio .cozy-diorama{width:100%;height:auto;max-height:150px;min-height:40px;flex-shrink:1;border-radius:11px;display:block;filter:drop-shadow(0 3px 3px #0005);margin:0 auto 2px;background:#6f9285;border:1px solid #e6e6bf38}
+.diorama-studio .scene{justify-content:flex-start}
+.diorama-studio .board{margin:1px auto}
+.diorama-studio .cozy-diorama .diorama-arrive{animation:diorama-arrive .42s cubic-bezier(.2,.8,.3,1) both}
+.diorama-studio .cozy-diorama .diorama-travel{animation:diorama-travel .45s ease-out both}
+.diorama-studio .cozy-diorama .diorama-steam{animation:diorama-steam 1.2s ease-in-out infinite alternate}
+.diorama-studio .cozy-diorama .diorama-spark{stroke-dasharray:10 8;animation:diorama-spark .65s linear both}
+@keyframes diorama-arrive{from{transform:translateY(-16px);opacity:.2}to{transform:translateY(0);opacity:1}}
+@keyframes diorama-travel{from{transform:translateX(-30px);opacity:.7}to{transform:translateX(0);opacity:1}}
+@keyframes diorama-steam{from{opacity:.3;transform:translateY(3px)}to{opacity:.85;transform:translateY(-5px)}}
+@keyframes diorama-spark{from{stroke-dashoffset:30;opacity:1}to{stroke-dashoffset:0;opacity:.1}}
+@media(max-height:500px){.diorama-studio .cozy-diorama{max-height:73px;min-height:32px}.diorama-studio[data-game="wren-survey-reserve"] .cozy-diorama,.diorama-studio[data-game="chestnut-habitat-corridor"] .cozy-diorama{max-height:45px}.diorama-studio[data-game="dove-borough-builder"] .cozy-diorama{max-height:56px}}
+@media(max-height:410px){.diorama-studio .cozy-diorama{max-height:54px;min-height:32px}.diorama-studio[data-game="wren-survey-reserve"] .cozy-diorama{max-height:33px}.diorama-studio[data-game="wren-survey-reserve"] .board{width:118px}.diorama-studio[data-game="chestnut-habitat-corridor"] .board{width:160px}.diorama-studio[data-game="dove-borough-builder"] .board{width:148px}}
+/* Portal's short embedded frame has less height than the device viewport. */
+@media(min-height:421px) and (max-height:500px){
+ .diorama-studio .cozy-diorama{max-height:100px}
+ .diorama-studio[data-game="wren-survey-reserve"] .cozy-diorama,.diorama-studio[data-game="chestnut-habitat-corridor"] .cozy-diorama,.diorama-studio[data-game="dove-borough-builder"] .cozy-diorama{max-height:74px}
+}
+@media(max-height:340px){
+ .diorama-studio .cozy-diorama{max-height:37px;min-height:25px;margin:0}
+ .diorama-studio .scene{gap:2px;padding:3px}
+ .diorama-studio .grid{gap:3px}
+ .diorama-studio .tile{padding:2px 4px}
+ .diorama-studio .tile small{font-size:9px}
+ .diorama-studio .tile strong{font-size:11px}
+ .diorama-studio .note{font-size:9px}
+ .diorama-studio button{min-height:22px;padding:2px 4px;font-size:10px}
+ .diorama-studio[data-game="wren-survey-reserve"] .board{width:102px;gap:2px}
+ .diorama-studio[data-game="wren-survey-reserve"] .scene [data-act^="scan:"]{min-height:23px;font-size:9px}
+ .diorama-studio[data-game="chestnut-habitat-corridor"] .board{width:130px}
+ .diorama-studio[data-game="dove-borough-builder"] .board{width:135px}
+ .diorama-studio .board button{min-height:0}
+}
+.diorama-studio .spatial-tile{height:100%;width:100%;display:block;pointer-events:none}
+.diorama-studio .board:has(.spatial-tile){width:min(100%,180px)}
+.diorama-studio .board:has(.spatial-tile) button{aspect-ratio:1.55;background:linear-gradient(170deg,#82a79255,#34596888);padding:1px}
+.diorama-studio .board:has(.spatial-tile) button:disabled{opacity:.88}
+.diorama-studio .board:has(.spatial-tile) button.chosen{background:var(--a)}
+@media(min-height:341px){.diorama-studio .scene:has(.spatial-tile) .cozy-diorama{max-height:96px;min-height:62px}}
+@media(max-height:340px){
+ .diorama-studio .scene:has(.spatial-tile){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto;align-content:start;align-items:center}
+ .diorama-studio .scene:has(.spatial-tile)>:not(.cozy-diorama):not(.board){grid-column:1/-1}
+ .diorama-studio .scene:has(.spatial-tile) .cozy-diorama{max-height:72px;min-height:42px;align-self:center}
+ .diorama-studio .board:has(.spatial-tile){width:115px;max-width:100%;margin:0 auto;gap:2px}
+ .diorama-studio[data-game="chestnut-habitat-corridor"] .board:has(.spatial-tile){width:130px}
+ .diorama-studio .board:has(.spatial-tile) button{aspect-ratio:1.65}
+}
+@media(max-height:340px){
+ .diorama-studio[data-game="wren-survey-reserve"] .board:has(.spatial-tile){width:92px}
+ .diorama-studio[data-game="wren-survey-reserve"] .scene .grid{gap:2px}
+ .diorama-studio[data-game="wren-survey-reserve"] .scene [data-act^="scan:"]{min-height:19px;padding:1px;line-height:1}
+ .diorama-studio[data-game="wren-survey-reserve"] .scene .row .tile{padding:0 4px}
+ .diorama-studio[data-game="wren-survey-reserve"] .scene .row .tile small,.diorama-studio[data-game="wren-survey-reserve"] .scene .row .tile strong{line-height:1}
+ .diorama-studio[data-game="wren-survey-reserve"] .scene .note{display:none}
+}
+@media(max-height:340px){
+ .diorama-studio[data-game="sunrise-solar-cooperative"] .tile{padding:1px 4px}
+ .diorama-studio[data-game="sunrise-solar-cooperative"] .tile small,.diorama-studio[data-game="sunrise-solar-cooperative"] .tile strong{line-height:1}
+ .diorama-studio[data-game="sunrise-solar-cooperative"] .cozy-diorama{max-height:26px;min-height:23px}
+ .diorama-studio[data-game="sunrise-solar-cooperative"] .scene button{min-height:20px}
+ .diorama-studio[data-game="sunrise-solar-cooperative"] .note{line-height:1}
+}
+@media(max-height:340px){
+ .diorama-studio[data-game="chestnut-habitat-corridor"] .board:has(.spatial-tile){width:112px}
+ .diorama-studio[data-game="chestnut-habitat-corridor"] .tile{padding:1px 4px}
+ .diorama-studio[data-game="chestnut-habitat-corridor"] .tile small,.diorama-studio[data-game="chestnut-habitat-corridor"] .tile strong{line-height:1}
+ .diorama-studio[data-game="chestnut-habitat-corridor"] .scene button{min-height:20px}
+ .diorama-studio[data-game="chestnut-habitat-corridor"] .board button{min-height:0}
+}

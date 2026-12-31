@@ -112,7 +112,7 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -131,7 +131,8 @@ export const GAMES: Game[] = [
       "Original illustrated 2.5D kitchen with layered everyday objects",
       "Three dynamic five-item bins and a seven-slot waiting tray",
       "768 verified solvable distinct kitchens across eight decorative themes",
-      "Free hints, undo, daily challenge, saved progress and optional effects"
+      "Free hints, undo, daily challenge, saved progress and optional effects",
+      "Original projected 3D cutaway kitchen, shaded objects and animated sorting"
     ],
     "howToPlay": [
       "Tap the visible top object of a pile to send it to its matching bin.",
@@ -153,7 +154,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -172,7 +173,8 @@ export const GAMES: Game[] = [
       "2,048 distinct, verified-solvable numbered boards",
       "Complete a solid-color bottle, then pour it into the central art jar",
       "Undo, move suggestions, daily and surprise puzzles",
-      "Tap or touch-drag; independent optional sound and particles"
+      "Tap or touch-drag; independent optional sound and particles",
+      "Dimensional glass bottles, curved sand layers and physically anchored pouring animation"
     ],
     "howToPlay": [
       "Tap a bottle, then another bottle with the same top color or an empty bottle. Or drag from source to destination.",
@@ -3604,7 +3606,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3621,7 +3623,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Original scoop the requested koi from a lilypad pond.",
       "10,000 selectable seeded stages and UTC daily stage",
-      "Shared optional sounds and particles, no ad interruptions"
+      "Shared optional sounds and particles, no ad interruptions",
+      "Software-projected 3D koi, raised lily pads and moving water"
     ],
     "howToPlay": [
       "The color request appears above the pond. Tap the matching moving fish to scoop it. Other fish keep swimming.",
@@ -3756,7 +3759,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3773,7 +3776,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Original hop between drifting lily rafts.",
       "10,000 selectable seeded stages and UTC daily stage",
-      "Shared optional sounds and particles, no ad interruptions"
+      "Shared optional sounds and particles, no ad interruptions",
+      "Software-projected 3D canoe hulls, log rafts, lily pads and moving water"
     ],
     "howToPlay": [
       "Tap above, below, left or right of the frog for one hop. Open water is unsafe; land on lily rafts in the three river rows, and reach the far bank.",
@@ -3832,7 +3836,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3849,7 +3853,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Original collect pearl bubbles before your air runs low.",
       "10,000 selectable seeded stages and UTC daily stage",
-      "Shared optional sounds and particles, no ad interruptions"
+      "Shared optional sounds and particles, no ad interruptions",
+      "Software-projected 3D underwater objects, sea creatures and depth shading"
     ],
     "howToPlay": [
       "Drag to steer the diver. Swim through pearl bubbles to refill air; avoid the drifting jellyfish. Collect twelve pearls.",
@@ -3946,7 +3951,7 @@ export const GAMES: Game[] = [
       "Physics"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3963,7 +3968,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Original swing a returning boomerang through floating shells.",
       "10,000 selectable seeded stages and UTC daily stage",
-      "Shared optional sounds and particles, no ad interruptions"
+      "Shared optional sounds and particles, no ad interruptions",
+      "Software-projected 3D returning boomerang and coastal scenery"
     ],
     "howToPlay": [
       "Swipe from the throw marker toward a shell. The boomerang flies around a curved loop and returns; choose direction and length to hit the shell along its outward or returning path.",
@@ -4176,8 +4182,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.3.0",
-    "updated": "2026-12-29",
+    "version": "1.4.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/orchard-chute/",
@@ -4195,7 +4201,8 @@ export const GAMES: Game[] = [
       "48 Big Squeeze puzzles featuring a giant melon plus 16–24 tightly piled smaller fruit",
       "Original glossy faux-3D fruit shading, curved rind stripes, apple stems and beveled cut faces",
       "Chunky cobalt-blue/gold chutes and animated powered grinders; every fragment physically collected",
-      "One-tap Big Squeeze mode, level picker, saved stars, optional effects and no gameplay ads"
+      "One-tap Big Squeeze mode, level picker, saved stars, optional effects and no gameplay ads",
+      "Shaded spherical fruit, translucent puree collector and dimensional machinery"
     ],
     "howToPlay": [
       "Drag a straight stroke entirely through one or more fruits and release. Aim carefully; misses cost nothing.",
@@ -4705,8 +4712,8 @@ export const GAMES: Game[] = [
       "Casual", "Action"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/petal-penalties/",
@@ -4722,7 +4729,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Choose the kick lane, then select a low drive or high chip. Kick while power is in the gold band, predicting the keeper’s movement during the ball’s flight. Score ten clean penalties.",
@@ -4742,8 +4750,8 @@ export const GAMES: Game[] = [
       "Casual", "Action"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/frisbee-fox/",
@@ -4759,7 +4767,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Spin the flying disc to restore its lift, then raise or lower its nose to adjust altitude. High spin slows the fall; tilt changes climb. Reach the golden hoop while the disc still has spin.",
@@ -4779,8 +4788,8 @@ export const GAMES: Game[] = [
       "Casual", "Action"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/moss-minecart/",
@@ -4796,7 +4805,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Two minecarts roll toward a common intersection. Switch the junction to admit one cart, then wait until it has left the intersection before switching to the other. A cart waiting too long or switching under a cart costs a heart.",
@@ -4816,8 +4826,8 @@ export const GAMES: Game[] = [
       "Casual", "Action"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/dune-tunneler/",
@@ -4833,7 +4843,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Arrow moves excavate the next sand square, making a fragile tunnel. Reinforce the current square with a support if its ceiling begins to crumble. Collect the gold fossil and climb back to the surface; do not stand in collapsing sand.",
@@ -4853,8 +4864,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/bonsai-bender/",
@@ -4870,7 +4881,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Adjust the lower and upper joint of a flexible bonsai branch. The second branch angle is relative to the first, so both affect the tip. Match the gold endpoint without bending both joints to extreme angles.",
@@ -4890,8 +4902,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/lemon-lever-lift/",
@@ -4907,7 +4919,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Move the sliding counterweight inward or outward. Its torque turns the spring-supported lever. Use the brake to damp motion and settle the basket at its target height. Too large an angle tips the lever.",
@@ -4927,8 +4940,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/poppy-popcorn/",
@@ -4944,7 +4957,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Toggle the heat and vent. Heat rises when the burner is on; the vent lowers steam pressure and cools the pot faster. Pop kernels in the gold heat range without scorching or building too much pressure.",
@@ -5001,8 +5015,8 @@ export const GAMES: Game[] = [
       "Casual", "Action"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/wind-chute/",
@@ -5018,7 +5032,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Open the canopy to slow down, then steer against the crosswind. Closing it briefly makes you descend faster. Reach the gold meadow with an open canopy and horizontal speed under control.",
@@ -5038,8 +5053,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/glassblower-glow/",
@@ -5055,7 +5070,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Heat softens glass. Blow while warm to expand the globe toward the target radius. Turning reduces unevenness; rest to cool and set it. Too much heat or size ruins the piece.",
@@ -5075,8 +5091,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/wool-wind-up/",
@@ -5092,7 +5108,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Move the yarn guide left or right and toggle the winding motor. Yarn builds up beneath the guide while the motor runs, and tension rises. Pause to release tension. Fill all five spool sections to 60–80%.",
@@ -5186,8 +5203,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/clockwork-switchboard/",
@@ -5203,7 +5220,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Toggle the three input switches. Output A uses the first two with AND, B uses the last two with OR, and C uses first and last with XOR. Match the three gold outputs before the next pulse arrives.",
@@ -5223,8 +5241,8 @@ export const GAMES: Game[] = [
       "Casual", "Action"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/lightstep-labyrinth/",
@@ -5240,7 +5258,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "The lantern reveals the maze briefly, then the walls disappear. Use arrows to move toward the gold exit from memory. You have two extra flashes per maze to reveal the walls again. A wall collision costs a heart.",
@@ -5260,8 +5279,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/clocktower-tumbler/",
@@ -5277,7 +5296,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "A distinct timed skill challenge",
       "Independent optional sound and particle settings",
-      "Touch and keyboard, local high scores"
+      "Touch and keyboard, local high scores",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Nudge the heavy dial clockwise or counterclockwise. Its inertia keeps it moving, so use the brake to slow it. Lock only when the target notch is aligned and the dial has nearly stopped.",
@@ -5298,8 +5318,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5316,7 +5336,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Claim resource sites before the owl and build a balanced collection.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Five days of shared worker placement. Choose one resource site and collect its shown yield. Owl then claims the highest remaining yield, with +1 priority for its least stocked resource; ties go left to right. Finish with at least two units of every resource and total resources at least the owl’s.",
@@ -5336,8 +5357,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5354,7 +5375,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Draft a balanced woodland basket before the squirrel claims a card.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Choose one card from a three-card market. Squirrel immediately takes a remaining card with the most of its preferred resource (ties left first). Both are replaced by the next deck cards. You have four drafts to reach two or more of every resource.",
@@ -5374,8 +5396,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5392,7 +5414,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Allocate six helpers to win weighted meadow majorities.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Place one blue helper in a meadow every round. Red rival responds, preferring a move that creates a majority, then a tie, then higher value and fewer own helpers. At the end, each meadow scores its shown stars only for the side with more helpers. Tied meadows score zero. Beat the rival.",
@@ -5412,8 +5435,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5430,7 +5453,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Grow a tiny borough using spatially productive buildings.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Place four buildings in the given order on empty squares. After every placement farms beside the pond make three food (otherwise one), shops beside forest make three wood (otherwise one), and each home consumes one food. End with the visible food and wood targets, without shortages.",
@@ -5450,8 +5474,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5468,7 +5492,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Dispatch two messengers with different speed and carrying capacity.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Swift carries size-one parcels at two distance units/hour. Cart carries size-one or size-two at one distance unit/hour. Jobs show release, deadline, distance and size. Assign available jobs to free messengers, then advance one concurrent travel hour. Finish all jobs on time.",
@@ -5488,8 +5513,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5506,7 +5531,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Identify three nesting sites using only four wildlife counts.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "The hidden board has exactly three nests. Use up to four observation zones. Each zone lists numbered cells and reports how many nests lie inside. Deduce and mark exactly three cells, then submit your survey. The zone numbers use row-major cells 1–9.",
@@ -5526,8 +5552,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5544,7 +5570,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Mix and mature two or three abstract compost batches.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Fictional process model, not composting advice. Each bin batch needs exactly two brown units and one green unit. Starting cure matures after two shifts. Empty mature bins into stock to free them. Each add, cure, empty or wait action advances every curing batch. Complete the requested output.",
@@ -5564,8 +5591,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5582,7 +5609,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Share energy between three households before each evening’s loads.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Each day collects local solar energy into batteries (capacity five). Select a sending household and transfer two units to deliver one unit to another household. At most two transfers per day. Then pay mandatory house loads. Meet all three days without any battery becoming negative.",
@@ -5602,8 +5630,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -5620,7 +5648,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Restore two separate habitat corridors between marked nests.",
       "Three untimed authored challenges",
-      "Local resume and optional sound and particles"
+      "Local resume and optional sound and particles",
+      "Original dimensional scenery and motion linked to actual game state"
     ],
     "howToPlay": [
       "Two green nests need a continuous green corridor and two violet nests need a continuous violet corridor. Mark empty restoration plots green or violet, or remove them. Connections are orthogonal and the two habitats cannot share a square. Connect both pairs within budget, with each connected habitat at least four squares including its nests.",
@@ -6982,8 +7011,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -7000,7 +7029,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three solvable compact deals",
       "Touch-first controls and local resume",
-      "Optional sound and particle effects"
+      "Optional sound and particle effects",
+      "Premium card art, overlapping fans, classic felt table and native drag or tap moves"
     ],
     "howToPlay": [
       "Select exposed tableau cards and their suit foundation when the next dial rank fits. Stack down one rank with wrap, or use an empty column. Clear every card.",
@@ -7021,8 +7051,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -7039,7 +7069,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three solvable compact deals",
       "Touch-first controls and local resume",
-      "Optional sound and particle effects"
+      "Optional sound and particle effects",
+      "Premium card art, overlapping fans, classic felt table and native drag or tap moves"
     ],
     "howToPlay": [
       "Select a same-suit descending tail and move onto a card one rank higher, or an empty column. Finish all four complete suited runs.",
@@ -7060,8 +7091,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -7078,7 +7109,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three solvable compact deals",
       "Touch-first controls and local resume",
-      "Optional sound and particle effects"
+      "Optional sound and particle effects",
+      "Premium card art, overlapping fans, classic felt table and native drag or tap moves"
     ],
     "howToPlay": [
       "Deal a row, then use either exposed end that continues a suit foundation. Deal more rows if needed. Build all ace-through-six foundations.",
@@ -7099,8 +7131,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -7117,7 +7149,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three solvable compact deals",
       "Touch-first controls and local resume",
-      "Optional sound and particle effects"
+      "Optional sound and particle effects",
+      "Premium card art, overlapping fans, classic felt table and native drag or tap moves"
     ],
     "howToPlay": [
       "Build each foundation from the shown base upward with wrap. Move exposed cards down one rank, or draw from stock. Clear all twenty-four cards.",
@@ -9538,8 +9571,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -9556,7 +9589,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Each letter has a center coordinate (column,row, counting from 1; halves lie between cells). Assign all cells to connected regions that are unchanged by a 180° rotation about their own center. Gold anchors belong to their shown region.",
@@ -9576,8 +9610,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -9594,7 +9628,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Each gold bend clue gives the total number of cells in its L. Every region must consist of two straight perpendicular arms of positive length starting at that bend. No gaps or extra branches.",
@@ -9614,8 +9649,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -9632,7 +9667,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Assign all cells to labeled regions. Each region must contain the clue-sized connected dark half and an equally sized connected light half. The two halves must be congruent under rotation or reflection and the whole region must connect.",
@@ -9652,8 +9688,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -9670,7 +9706,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Tap opposite corners of an unused rectangle. It must contain exactly one number; that number counts how many of its four boundary sides touch the clue cell. A one-cell-wide rectangle may touch both opposite sides. Cover every cell.",
@@ -9728,8 +9765,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -9746,7 +9783,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Draw one closed edge loop. In each room visit every sun or every moon, never both. Enter and leave each room exactly once. Across every crossed room boundary the chosen symbol type must alternate.",
@@ -9766,8 +9804,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -9784,7 +9822,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Shade the body between the fixed head and tail. All shaded cells must connect. Head and tail each have one neighbor; every other body cell has exactly two neighbors. Match row and column counts.",
@@ -9804,8 +9843,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -9822,7 +9861,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Tap cells to add a number. Its value automatically becomes the number of adjacent numbered cells. Gold clues must show their fixed values. All numbered cells connect, and adjacent numbered cells cannot have equal numbers.",
@@ -9880,8 +9920,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -9898,7 +9938,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "The top sample is fixed. Shade each lower room with one connected shape congruent to the sample. You may rotate or reflect it, but cannot distort it. Gold anchors must be included; blank holes are forbidden.",
@@ -9994,8 +10035,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -10012,7 +10053,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Tap a white cell to cycle empty or four half-cell black triangles. Gold clue blocks count adjacent triangle cells. The remaining white polygons must form genuine rectangular connected regions, possibly tilted.",
@@ -10032,8 +10074,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -10050,7 +10092,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Tap three empty connected cells to place a tromino. Neighboring tiles cannot have the same shape in the same orientation (translations count as equal, rotations do not). Fill every non-hole cell.",
@@ -10070,8 +10113,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -10088,7 +10131,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "Move to an orthogonally adjacent cell. Walls and already visited cells are blocked. Enter gates 1, 2, 3 in that exact order, then reach the star. Undo moves to backtrack.",
@@ -10108,8 +10152,8 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -10126,7 +10170,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three original solvable challenges",
       "Touch controls, undo and local progression",
-      "Optional Arcade sound effects and particles"
+      "Optional Arcade sound effects and particles",
+      "Original dimensional objects and visual feedback linked to actual puzzle state"
     ],
     "howToPlay": [
       "A gold number sits at a grid corner and counts the adjacent shaded cells (up to four). Tap the ordinary square cells to shade them. Every unshaded cell must connect orthogonally.",
@@ -14246,8 +14291,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -14264,7 +14309,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three solvable compact deals",
       "Touch-first controls and local resume",
-      "Optional sound and particle effects"
+      "Optional sound and particle effects",
+      "Premium card art, overlapping fans, classic felt table and native drag or tap moves"
     ],
     "howToPlay": [
       "Choose an exposed reserve or waste card. Send it to an ascending or descending foundation when its rank fits. Draw or recycle stock.",
@@ -14285,8 +14331,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -14303,7 +14349,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three solvable compact deals",
       "Touch-first controls and local resume",
-      "Optional sound and particle effects"
+      "Optional sound and particle effects",
+      "Premium card art, overlapping fans, classic felt table and native drag or tap moves"
     ],
     "howToPlay": [
       "Select an exposed column or waste card. Move it to a foundation or one rank lower onto a tableau top. Deal to three waste piles when needed.",
@@ -14324,8 +14371,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -14342,7 +14389,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three solvable compact deals",
       "Touch-first controls and local resume",
-      "Optional sound and particle effects"
+      "Optional sound and particle effects",
+      "Premium card art, overlapping fans, classic felt table and native drag or tap moves"
     ],
     "howToPlay": [
       "Tap two exposed cards of the same rank. Reserve cards are always available. Removing a top reveals the card beneath.",
@@ -14363,8 +14411,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -14381,7 +14429,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Three solvable compact deals",
       "Touch-first controls and local resume",
-      "Optional sound and particle effects"
+      "Optional sound and particle effects",
+      "Premium card art, overlapping fans, classic felt table and native drag or tap moves"
     ],
     "howToPlay": [
       "Send exposed cards to matching ascending/descending foundations or same-suit neighbors. Rotate each nonempty pile to open new tops. Clear the tableau.",
@@ -26668,8 +26717,8 @@ export const GAMES: Game[] = [
     "Strategy"
   ],
   "runtime": "Canvas 2D",
-  "version": "1.0.0",
-  "updated": "2026-12-30",
+  "version": "1.1.0",
+  "updated": "2026-12-31",
   "status": "live",
   "bundled": true,
   "featured": false,
@@ -26687,7 +26736,8 @@ export const GAMES: Game[] = [
     "Four visible repairs per cottage: wall, window, hearth and bed",
     "Tactile same-material merges, unlimited generators and coin orders",
     "96 distinct cottages with escalating goals and saved progress",
-    "Daily challenge, optional effects and no ad breaks"
+    "Daily challenge, optional effects and no ad breaks",
+    "Original projected 3D cutaway room and animated visible restoration"
   ],
   "howToPlay": [
     "Tap a repair bubble. Drag two matching materials together or tap them in order to merge.",
@@ -26791,8 +26841,8 @@ export const GAMES: Game[] = [
     "Learning"
   ],
   "runtime": "DOM 2D",
-  "version": "1.0.0",
-  "updated": "2026-12-29",
+  "version": "1.1.0",
+  "updated": "2026-12-31",
   "status": "live",
   "bundled": true,
   "featured": false,
@@ -26810,7 +26860,8 @@ export const GAMES: Game[] = [
     "1,024 original connected crosswords with 4–7 letters",
     "Six scenic themes, daily and surprise levels",
     "Swipe, tap or type words; free hints and bonus points",
-    "Optional sounds and particles; no ad breaks"
+    "Optional sounds and particles; no ad breaks",
+    "Dimensional wooden wheel, ceramic tiles and animated word rewards"
   ],
   "howToPlay": [
     "Swipe through the circular letters to make a word, then lift to fill its crossword tiles. You can also tap and press Enter.",
@@ -26832,8 +26883,8 @@ export const GAMES: Game[] = [
     "Learning"
   ],
   "runtime": "DOM 2D",
-  "version": "1.1.0",
-  "updated": "2026-12-29",
+  "version": "1.2.0",
+  "updated": "2026-12-31",
   "status": "live",
   "bundled": true,
   "featured": false,
@@ -26851,7 +26902,8 @@ export const GAMES: Game[] = [
     "10,000 twelve-clue opposite puzzles and 4,096 seven-letter Word Hive puzzles",
     "True hexagon adjacency, swipe or tap, keyboard support",
     "Daily selection, hints, bonus words and saved progress",
-    "Optional sound and particle effects; no ad breaks"
+    "Optional sound and particle effects; no ad breaks",
+    "Beveled honeycomb tiles, layered garden scenery and animated word rewards"
   ],
   "howToPlay": [
     "In Opposites, swipe across neighboring hexagons to spell the answer to the clue. Lift your finger to submit.",
@@ -29154,8 +29206,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/silver-spiderette/",
@@ -29171,7 +29223,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Solvable compact solitaire deal",
       "Optional sound and particles",
-      "Local progress saves"
+      "Local progress saves",
+      "Dimensional illustrated card table and readable suit stacks"
     ],
     "howToPlay": [
       "Compact single-suit Spiderette uses two sets of A–6. Slide any descending tail to a card one rank higher or to an empty column. A complete 6-to-A sequence is swept away automatically. Clear both sequences.",
@@ -37737,8 +37790,8 @@ export const GAMES: Game[] = [
       "Puzzle"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/copper-chess/",
@@ -37756,7 +37809,8 @@ export const GAMES: Game[] = [
       "Castling, en passant, all promotions",
       "Four computer difficulties, from Novice to Expert",
       "Animated moves, optional sounds and particles",
-      "Solo or local play"
+      "Solo or local play",
+      "Original pre-rendered sculpted 3D chess pieces, dimensional board and independent audio controls"
     ],
     "howToPlay": [
       "Choose one of your pieces and then a highlighted legal destination.",
@@ -38741,8 +38795,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/pocket-puttworks/",
     "siteUrl": "https://littlejoyarcade.site/games/pocket-puttworks/",
@@ -38759,7 +38813,8 @@ export const GAMES: Game[] = [
       "Manual pullback trajectory",
       "Three platform golf rooms",
       "Last safe lie after a fall",
-      "Local best strokes"
+      "Local best strokes",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Drag back from the ball, then release. Aim with arrows; Space shoots.",
@@ -38779,8 +38834,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/parcel-pendulum/",
     "siteUrl": "https://littlejoyarcade.site/games/parcel-pendulum/",
@@ -38797,7 +38852,8 @@ export const GAMES: Game[] = [
       "Physical pendulum and drop arc",
       "Three delivery bins",
       "Safe instant retry",
-      "Local best drops"
+      "Local best drops",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Tap to drop the parcel at a good swing angle.",
@@ -38817,8 +38873,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/cairn-balance/",
     "siteUrl": "https://littlejoyarcade.site/games/cairn-balance/",
@@ -38835,7 +38891,8 @@ export const GAMES: Game[] = [
       "Simulated torque and damping",
       "Three stone sets",
       "No timer",
-      "Local best moves"
+      "Local best moves",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Drag stones from the tray onto beam slots, or tap stone then slot.",
@@ -38855,8 +38912,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/marble-mill/",
     "siteUrl": "https://littlejoyarcade.site/games/marble-mill/",
@@ -38873,7 +38930,8 @@ export const GAMES: Game[] = [
       "Inertia and wall collision",
       "Three mazes with gear gates",
       "Local best completion time",
-      "Touch tilt control"
+      "Touch tilt control",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Hold a direction from the marble to tilt the board; collect gears before the exit.",
@@ -38893,8 +38951,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/pebble-ricochet/",
     "siteUrl": "https://littlejoyarcade.site/games/pebble-ricochet/",
@@ -38911,7 +38969,8 @@ export const GAMES: Game[] = [
       "Specular edge bounces",
       "Friction and trajectory preview",
       "Three ring arrangements",
-      "Local best strokes"
+      "Local best strokes",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Grab the pebble and pull back. Release to ricochet into the rings.",
@@ -38931,8 +38990,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/paper-glider-lab/",
     "siteUrl": "https://littlejoyarcade.site/games/paper-glider-lab/",
@@ -38949,7 +39008,8 @@ export const GAMES: Game[] = [
       "Lift and drag flight model",
       "Three wind conditions",
       "Real flight trail",
-      "Local best attempts"
+      "Local best attempts",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Pull back the glider, then release to launch. Land in the marked runway.",
@@ -38969,8 +39029,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/counterweight-cottage/",
     "siteUrl": "https://littlejoyarcade.site/games/counterweight-cottage/",
@@ -38987,7 +39047,8 @@ export const GAMES: Game[] = [
       "Pulley acceleration and damping",
       "Three mass puzzles",
       "No time pressure",
-      "Local best moves"
+      "Local best moves",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Tap weights to add or remove them; balance the gate at its marked height.",
@@ -39007,8 +39068,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/rope-ladder/",
     "siteUrl": "https://littlejoyarcade.site/games/rope-ladder/",
@@ -39025,7 +39086,8 @@ export const GAMES: Game[] = [
       "Pendulum swing and momentum",
       "Three rope handoff courses",
       "Misses reset to the current rope",
-      "Local best leaps"
+      "Local best leaps",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Tap or press Space to release when the next rope ring is in reach.",
@@ -39045,8 +39107,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/domino-garden/",
     "siteUrl": "https://littlejoyarcade.site/games/domino-garden/",
@@ -39063,7 +39125,8 @@ export const GAMES: Game[] = [
       "Directional domino collision model",
       "Three chain puzzles",
       "Animated bloom path",
-      "Local best rotations"
+      "Local best rotations",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Tap a loose domino to rotate it. Tap START to tip the chain.",
@@ -39083,8 +39146,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/trolley-teeter/",
     "siteUrl": "https://littlejoyarcade.site/games/trolley-teeter/",
@@ -39101,7 +39164,8 @@ export const GAMES: Game[] = [
       "Dynamic slope and load torque",
       "Three trail deliveries",
       "Balance gauge and tilt warning",
-      "Local best attempts"
+      "Local best attempts",
+      "Original dimensional physics diorama and animated objects reflecting the simulation"
     ],
     "howToPlay": [
       "Hold or drag the parcel left or right to counter the hillside tilt.",
@@ -39423,6 +39487,49 @@ export const GAMES: Game[] = [
     "saveKey": "lja:clockwork-tiles:v1"
   },
   {
+    "id": "classic-spider-solitaire",
+    "name": "Classic Spider Solitaire",
+    "tagline": "Eight elegant King-to-Ace runs on a velvet card table.",
+    "description": "A genuine two-deck Spider Solitaire game: 104 playing cards, ten tableau columns, five stock rows, automatic suited-sequence clearance, and one-, two- or four-suit difficulty. Move descending suited runs with tap or drag, use hints and undo, replay numbered deals, and choose fit or larger cards with a dedicated pan mode. Original illustrated cards and optional shared effects.",
+    "categories": [
+      "Puzzle",
+      "Relaxing",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/classic-spider-solitaire/",
+    "siteUrl": "https://littlejoyarcade.site/games/classic-spider-solitaire/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/classic-spider-solitaire",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#d6bb80",
+      "to": "#17483e",
+      "emoji": "♠️"
+    },
+    "highlights": [
+      "Classic 104 cards, ten tableau columns and five stock rows",
+      "One, two or four suits, deterministic numbered deals, replay any deal",
+      "Original illustrated linen cards and green felt table",
+      "Drag or tap to move, undo and hint, auto-clear suited King–Ace runs",
+      "Fit or large cards; dedicated board panning prevents accidental moves",
+      "Original music, ambient sounds and independent volume sliders"
+    ],
+    "howToPlay": [
+      "Build piles down by rank. A descending face-up run of the same suit moves together.",
+      "Drop on a card one rank higher, or an empty column. Mixed-suit runs cannot move as one.",
+      "Deal one card to each of the ten columns from stock, only when none are empty.",
+      "Complete all eight suited King-to-Ace runs to win. Tap or drag; try Hint or Undo."
+    ],
+    "levels": "1, 2 or 4 suits · numbered classic deals",
+    "saveKey": "lja:classic-spider-solitaire:v1",
+    "featured": true
+  },
+  {
     "id": "postcard-solitaire",
     "name": "Postcard Solitaire",
     "tagline": "A little holiday in every card.",
@@ -39433,8 +39540,8 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/postcard-solitaire/",
@@ -39450,7 +39557,8 @@ export const GAMES: Game[] = [
     "highlights": [
       "Classic alternating-color columns",
       "Draw-one stock with redeals",
-      "Calm solvable and shuffled deals"
+      "Calm solvable and shuffled deals",
+      "Premium dimensional card table, larger cards and native drag or tap moves"
     ],
     "howToPlay": [
       "Tap a face-up card or run, then its destination column. Build down in alternating colors.",
@@ -40039,8 +40147,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-24",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": true,
     "playUrl": "https://littlejoyarcade.site/games/jade-mahjong/",
@@ -40059,7 +40167,8 @@ export const GAMES: Game[] = [
       "48-tile Pocket layout and daily Turtle",
       "Solvable starting deals, hints, undo and local resume",
       "Zoom for small screens; no timer",
-      "Optional sound effects and match sparkles in Settings"
+      "Optional sound effects and match sparkles in Settings",
+      "Lacquered dimensional tiles, original tabletop music and separate audio levels"
     ],
     "howToPlay": [
       "Match tiles with the same face. Flowers match other flowers, and seasons match other seasons.",
@@ -40357,8 +40466,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.5.0",
-    "updated": "2026-12-25",
+    "version": "1.6.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": true,
     "playUrl": "https://littlejoyarcade.site/games/petal-parade/",
@@ -40377,7 +40486,8 @@ export const GAMES: Game[] = [
       "Glossy glass vases, dimensional blooms and animated collection",
       "Distinct petal shapes, colors and number cues",
       "Undo, solver hints, retry and local progression; no timer",
-      "Finger-following drag or tap-to-sort controls"
+      "Finger-following drag or tap-to-sort controls",
+      "Original pre-rendered 3D flowers and glass vases, greenhouse scene and fluid transfers"
     ],
     "howToPlay": [
       "Grab any flower to lift it and everything below it. Drop on an empty strand or one whose last flower matches the first lifted bloom, with room for the whole group.",

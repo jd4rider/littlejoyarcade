@@ -1,0 +1,91 @@
+/* Board vignettes are intentionally scoped to the 12 opt-in games. */
+body[data-depth]{--stage:#25333b;--frame:#9f7953;--surface:#4c5661;--slot:#253e45;--rim:#d7b88d;--base:#3d3435;background:radial-gradient(ellipse at 50% 0,var(--surface),var(--base) 75%);color:#fff6e1}
+[data-depth] main{gap:6px}
+[data-depth] #counter{color:#f5e4c7}
+[data-depth] #goal{font-weight:780;text-shadow:0 2px 1px #0019}
+[data-depth] #view{touch-action:none;-webkit-user-select:none;user-select:none}
+[data-depth] .depth-grid{position:relative;isolation:isolate;padding:5px;border-radius:12px;background:var(--stage);border:2px solid var(--frame);box-shadow:0 5px 0 var(--base),0 8px 11px #0710186e,inset 0 1px 1px #fff8,inset 0 0 10px #0006}
+[data-depth] .grid .cell{position:relative;isolation:isolate;border:1px solid #d3b6a145;border-radius:5px;background:var(--slot);box-shadow:inset 0 2px 2px #0002;color:#fff4d8;overflow:visible}
+[data-depth] .grid .room{border:2px solid var(--cell-color,#f2cb8c)}
+[data-depth] .grid .cell.filled{background:color-mix(in srgb,var(--cell-color,var(--rim)) 20%,var(--slot));border-color:var(--cell-color,var(--rim))}
+[data-depth] .grid .cell.goal{border-color:#ffe4a1;background:#bb965d73;box-shadow:inset 0 0 0 1px #ffebc5}
+[data-depth] .grid .cell.hole{background:transparent;border-color:transparent;box-shadow:none}
+[data-depth] .depth-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:visible;filter:drop-shadow(0 1.5px 1px #1115)}
+[data-depth] .depth-label{position:relative;z-index:1;font-size:calc(var(--tile)*.40);font-weight:900;line-height:1;color:#fffbec;text-shadow:0 1px 2px #121824,1px 0 1px #121824,-1px 0 1px #121824;pointer-events:none}
+[data-depth] .quiet-label{font-size:0;text-shadow:none}
+[data-depth] .controls .cell{background:#2b3b40;border-color:var(--frame);box-shadow:0 2px 0 #152328}
+[data-depth] .controls .goal{background:linear-gradient(#ffe1a8,#bd8c52);color:#30251d;border:1px solid #fff1c6}
+[data-depth] .depth-change .depth-art{animation:depth-settle .34s cubic-bezier(.2,1.65,.38,1) both}
+[data-depth] .depth-win .depth-grid{animation:depth-finish .85s ease-out both}
+[data-depth] .depth-win .depth-grid::after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;box-shadow:inset 0 0 14px #ffdd9c,0 0 15px #ffd899;animation:depth-glow .85s ease-out both}
+@keyframes depth-settle{0%{transform:translateY(-4px) scale(.79);opacity:.65}70%{transform:translateY(1px) scale(1.09)}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes depth-finish{35%{transform:translateY(-3px) scale(1.025)}}
+@keyframes depth-glow{0%,100%{opacity:0}35%{opacity:1}}
+[data-depth=galaxy]{--stage:#121b38;--frame:#7e739f;--slot:#243050;--surface:#48446c;--base:#121b2f;--rim:#acaedf}
+[data-depth=galaxy] .depth-grid{background:radial-gradient(ellipse at center,#393a66,#111c33)}
+[data-depth=mosaic]{--stage:#584038;--frame:#d0ab85;--slot:#705345;--surface:#94836a;--base:#342720;--rim:#deb27d}
+[data-depth=chocolate]{--stage:#5c362c;--frame:#dbb183;--slot:#6b473b;--surface:#96654c;--base:#2b1f23;--rim:#edbc85}
+[data-depth=chocolate] .grid .cell{background:#d3b18a;box-shadow:none}
+[data-depth=houses]{--stage:#6d8058;--frame:#e2c48a;--slot:#8ca577;--surface:#687b6d;--base:#364737;--rim:#f1d08e}
+[data-depth=celestial]{--stage:#151d39;--frame:#7478a4;--slot:#30364d;--surface:#43456f;--base:#151a33;--rim:#a8b6e6}
+[data-depth=celestial] .grid .cell:not(.room){border-color:transparent;background:transparent;box-shadow:none}
+[data-depth=celestial] .grid .cell.room .depth-label{font-size:calc(var(--tile)*.27);align-self:end;justify-self:start;margin:2px}
+[data-depth=snake]{--stage:#325337;--frame:#c5a775;--slot:#7e9e65;--surface:#708c53;--base:#293a2a;--rim:#cee2a4}
+[data-depth=snake] .grid{gap:0}
+[data-depth=snake] .grid .cell{border-radius:0}
+[data-depth=grove]{--stage:#426d4c;--frame:#d6ba89;--slot:#638b61;--surface:#607b5c;--base:#263c37;--rim:#debb80}
+[data-depth=grove] .depth-label{align-self:end;padding-bottom:2px}
+[data-depth=mirror]{--stage:#3f435d;--frame:#b1aec5;--slot:#536074;--surface:#716b89;--base:#2d2b44;--rim:#d4dce8}
+[data-depth=origami]{--stage:#3b5870;--frame:#c6a36b;--slot:#c8c5c1;--surface:#768c9f;--base:#304057;--rim:#f7e8c3}
+[data-depth=origami] .grid{gap:1px}
+[data-depth=origami] .grid .cell{border:0;border-radius:1px;background:#fbf7ea;box-shadow:none;overflow:hidden}
+[data-depth=origami] .depth-label{color:#704d26;text-shadow:none}
+[data-depth=harbor]{--stage:#234d65;--frame:#a9c9cf;--slot:#37748b;--surface:#4a7b8d;--base:#183b4e;--rim:#eed0a0}
+[data-depth=harbor] .grid{background:repeating-linear-gradient(145deg,#2d6782 0 8px,#2f6c88 8px 12px)}
+[data-depth=trail]{--stage:#6c8b58;--frame:#b6a071;--slot:#93ac76;--surface:#718d68;--base:#344b3b;--rim:#f8d382}
+[data-depth=trail] .grid{gap:0}
+[data-depth=trail] .grid .cell{border-radius:0}
+[data-depth=creek]{--stage:#4c8789;--frame:#a4c5bd;--slot:#659f8c;--surface:#568d9c;--base:#214653;--rim:#f3d79b}
+[data-depth=creek] .grid{gap:0;background:repeating-linear-gradient(165deg,#477b8c 0 9px,#55899a 10px 13px)}
+[data-depth=creek] .grid .cell{border:0;background:transparent;box-shadow:none}
+[data-depth=creek] .grid .cell.goal{background:transparent;box-shadow:none}
+[data-depth=creek] .depth-label{color:#68492e;text-shadow:none}
+@media(max-height:398px){[data-depth] main{gap:3px}[data-depth] .depth-grid{padding:3px;border-width:1px;box-shadow:0 3px 0 var(--base),0 4px 5px #07101860}[data-depth] .grid .room{border-width:1px}}
+@media(prefers-reduced-motion:reduce){[data-depth] .depth-change .depth-art,[data-depth] .depth-win .depth-grid,[data-depth] .depth-win .depth-grid::after{animation:none!important}}
+/* Different work surfaces as well as different objects. */
+body[data-depth=galaxy]{background:radial-gradient(circle at 10% 13%,#c1d6ff 0 1px,transparent 2px),radial-gradient(circle at 77% 24%,#d7d4f4 0 1px,transparent 2px),radial-gradient(ellipse at 72% 21%,#5a3f7950,transparent 55%),linear-gradient(155deg,#212b4b,#111528);background-size:79px 93px,133px 149px,auto,auto}
+body[data-depth=mosaic]{background:repeating-linear-gradient(130deg,#f5d9bb0e 0 1px,transparent 1px 12px),radial-gradient(ellipse at 50% 28%,#9b775c,#41322b 80%)}
+body[data-depth=chocolate]{background:repeating-linear-gradient(90deg,#fff1d204 0 2px,transparent 2px 5px),linear-gradient(145deg,#8c5540,#352529)}
+body[data-depth=houses]{background:radial-gradient(ellipse at 0% 0%,#cbdc9d65,transparent 48%),repeating-linear-gradient(125deg,#afd39a0e 0 1px,transparent 1px 10px),linear-gradient(165deg,#758b60,#2f4d43)}
+body[data-depth=celestial]{background:radial-gradient(circle at 25% 17%,#d9e9ff8c 0 1px,transparent 2px),radial-gradient(circle at 72% 65%,#f9d590b5 0 1px,transparent 2px),radial-gradient(ellipse at center,#3d5174,#14172f);background-size:113px 109px,163px 141px,auto}
+body[data-depth=snake]{background:radial-gradient(ellipse at 14% 45%,#aec2684d,transparent 38%),radial-gradient(ellipse at 74% 30%,#92c56c30,transparent 45%),linear-gradient(145deg,#527944,#2b4435)}
+body[data-depth=grove]{background:radial-gradient(circle at 9% 10%,#f6dfab4d,transparent 27%),repeating-linear-gradient(35deg,#e2e5bc0c 0 4px,transparent 4px 27px),linear-gradient(155deg,#708253,#324b36)}
+body[data-depth=mirror]{background:linear-gradient(135deg,transparent 26%,#d4e4fa19 26.5% 27.5%,transparent 28% 34%,#f3d6f514 35% 39%,transparent 40%),linear-gradient(155deg,#6f6e99,#292b4b)}
+body[data-depth=origami]{background:repeating-linear-gradient(130deg,#fff2dd0e 0 1px,transparent 1px 14px),radial-gradient(ellipse at 30% 14%,#a9b6b7,#35536c)}
+body[data-depth=harbor]{background:repeating-linear-gradient(160deg,#a9e9e80c 0 2px,transparent 2px 9px),radial-gradient(ellipse at 50% 0%,#5a92a5,#173c52)}
+body[data-depth=trail]{background:radial-gradient(ellipse at 83% 8%,#edcc8266,transparent 48%),repeating-linear-gradient(30deg,#e2db9d12 0 1px,transparent 1px 13px),linear-gradient(145deg,#7e9464,#394e3c)}
+body[data-depth=creek]{background:repeating-linear-gradient(155deg,#b1e6dc10 0 2px,transparent 2px 18px),linear-gradient(155deg,#5f999b,#224b5e)}
+/* Each animation answers the action in its own physical vocabulary. */
+[data-depth=galaxy] .depth-change .depth-art{animation:galaxy-form .5s ease-out both}
+[data-depth=mosaic] .depth-change .depth-art{animation:tile-click .28s cubic-bezier(.24,1.4,.43,1) both}
+[data-depth=chocolate] .depth-change .depth-art{animation:tile-click .3s cubic-bezier(.24,1.4,.43,1) both}
+[data-depth=houses] .depth-change.filled .depth-art{animation:house-set .4s cubic-bezier(.16,1.2,.3,1) both;transform-origin:50% 90%}
+[data-depth=celestial] .depth-change .depth-art{animation:starlight .42s ease-out both}
+[data-depth=snake] .depth-change .depth-art{animation:snake-rise .32s ease-out both}
+[data-depth=grove] .depth-change .depth-art{animation:house-set .42s cubic-bezier(.16,1.2,.3,1) both;transform-origin:50% 90%}
+[data-depth=mirror] .depth-change .depth-art{animation:mirror-glint .45s ease-out both}
+[data-depth=origami] .depth-change .depth-art{animation:paper-fold .29s ease-in-out both;transform-origin:50% 50%}
+[data-depth=harbor] .depth-change .depth-art{animation:crate-drop .35s cubic-bezier(.22,.9,.2,1.15) both}
+[data-depth=trail] .depth-change .depth-art{animation:trail-step .26s ease-out both}
+[data-depth=creek] .depth-change .depth-art{animation:creek-splash .44s ease-out both}
+@keyframes galaxy-form{0%{transform:rotate(-40deg) scale(.6);opacity:.35}100%{transform:rotate(0) scale(1);opacity:1}}
+@keyframes tile-click{0%{transform:translateY(-6px) scale(1.06)}65%{transform:translateY(1px) scale(.97)}100%{transform:none}}
+@keyframes house-set{0%{transform:scaleY(.2) scaleX(.9);opacity:.2}70%{transform:scaleY(1.05)}100%{transform:none;opacity:1}}
+@keyframes starlight{0%{opacity:.2;filter:brightness(1.9)}40%{opacity:1;filter:brightness(1.7) drop-shadow(0 0 4px #94b7f9)}100%{filter:brightness(1)}}
+@keyframes snake-rise{0%{transform:scale(.74);opacity:.65}60%{transform:scale(1.06)}100%{transform:none}}
+@keyframes mirror-glint{0%{filter:brightness(1.8);transform:perspective(100px) rotateY(-25deg)}100%{filter:brightness(1);transform:rotateY(0)}}
+@keyframes paper-fold{0%{transform:perspective(100px) rotateX(-34deg);filter:brightness(1.25)}100%{transform:none;filter:brightness(1)}}
+@keyframes crate-drop{0%{transform:translateY(-10px);opacity:.5}70%{transform:translateY(1px)}100%{transform:none;opacity:1}}
+@keyframes trail-step{0%{transform:translateY(-4px);opacity:.7}70%{transform:translateY(1px)}100%{transform:none}}
+@keyframes creek-splash{0%{transform:scale(.84);filter:brightness(1.5)}45%{transform:scale(1.08)}100%{transform:none;filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){body[data-depth] .depth-change .depth-art{animation:none!important}}
