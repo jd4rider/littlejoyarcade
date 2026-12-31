@@ -1,3 +1,4 @@
+import {bargeDiagram} from '../_water-polish/water.mjs?v=1';
 const W=360,H=132,P=Math.PI;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const line=(c,pts,color='#dbe9ee',width=2)=>{c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.lineJoin='round';c.lineCap='round';pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
@@ -55,9 +56,7 @@ export function drawDiagram(c,g,input,result,t,level){
   let r=25+b*35,ang=t*d*.55;ring(c,130,65,r,main,6);dot(c,130,65,7,pale);for(let i=0;i<6;i++){let a=ang+i*P/3;line(c,[[130,65],[130+Math.cos(a)*r,65+Math.sin(a)*r]],main,3)}
   box(c,220,105-75*clamp(v*t/20,0,1),17,75*clamp(v*t/20,0,1),main);box(c,264,105-75*clamp(u*t/4,0,1),17,75*clamp(u*t/4,0,1),'#a4dff0');
   text(c,'energy',227,121);text(c,'momentum',278,121);break;}
- case 'barge':{
-  c.fillStyle='#3e8caa';c.fillRect(0,75,W,57);let y=65+clamp(v*t*.45,0,22),ww=115+a*50;box(c,180-ww/2,y-24,ww,32,'#be875e',pale);for(let i=0;i<Math.ceil(b/40);i++){let dx=180-ww/2+12+i*24;box(c,dx,y-42,20,18,main)}
-  line(c,[[0,75],[360,75]],liquid,2);arrow(c,295,75,0,clamp(v*t*.8,0,40),golden);text(c,'waterline',45,71);text(c,'draft',295,126);break;}
+ case 'barge':{bargeDiagram(c,input,result,t);break;}
  case 'venturi':{
   let throat=10+b*3,wide=18+a*2;let top=[[15,66-wide],[100,66-wide],[143,66-throat],[217,66-throat],[260,66-wide],[345,66-wide]],bot=top.map(([x,y])=>[x,132-y]);line(c,top,pale,3);line(c,bot,pale,3);
   for(let i=0;i<12;i++){let x=(i*28+t*140)%340+10;dot(c,x,59+Math.sin(i)*5,2.6,liquid)}arrow(c,148,66,64,0,main);text(c,'inlet',53,119);text(c,'throat',180,119);text(c,'outlet',306,119);break;}

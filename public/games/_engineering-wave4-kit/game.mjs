@@ -1,6 +1,6 @@
 import{createEffects}from'../_effects/effects.mjs';
 import{evaluate,getGame}from'./models.mjs';
-import{drawDiagram}from'./diagrams.mjs';
+import{drawDiagram}from'./diagrams.mjs?v=1.1.0';
 const id=document.body.dataset.game,g=getGame(id),$=x=>document.getElementById(x),key='lja:'+id+':v1';
 if(!g)throw Error('Unknown engineering experiment');
 const state={level:0,settings:g.controls.map(()=>0),best:0,attempts:0,solved:false};

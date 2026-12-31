@@ -1,4 +1,5 @@
 import {BY_ID} from './content.mjs';
+import {sceneMarkup} from './scenes.mjs?v=1.1.0';
 import {COUNT,puzzle,init,move,finished,restore,caesar,solutionActions,range} from './engine.mjs';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const game=BY_ID[document.body.dataset.game],k=game.kind,key='lja:'+game.id+':v1';
@@ -7,9 +8,44 @@ document.documentElement.style.setProperty('--ink',game.dark);
 document.title=game.name;
 const safe=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const $=sel=>document.querySelector(sel);
-const body=document.body;
-body.innerHTML='<header><div class="title"><span class="logo">'+game.emoji+'</span><span>'+game.name+'</span></div><span id="gear"></span></header><div class="journey"><button id="prev" aria-label="Previous level">‹</button><button id="jump" title="Choose a numbered level">Level 1</button><button id="next" aria-label="Next level">›</button><button id="daily">☀ Daily</button><button id="surprise">🎲</button><span id="record"></span></div><main><div id="clue"></div><div id="surface"></div></main><footer><span id="message" role="status"></span><div id="actions"></div></footer><dialog id="levelDialog"><form method="dialog"><h2>Choose your puzzle</h2><label>Level <input id="levelNumber" type="number" min="1" max="'+COUNT+'" value="1"></label><button value="cancel">Cancel</button><button value="go">Go</button></form></dialog>';
+const body=document.body;body.dataset.kind=k;
+body.innerHTML='<header><div class="title"><span class="logo">'+game.emoji+'</span><span>'+game.name+'</span></div><span id="gear"></span></header><div class="journey"><button id="prev" aria-label="Previous level">‹</button><button id="jump" title="Choose a numbered level">Level 1</button><button id="next" aria-label="Next level">›</button><button id="daily">☀ Daily</button><button id="surprise">🎲</button><span id="record"></span></div><main>'+sceneMarkup(k)+'<div id="clue"></div><div id="surface"></div></main><footer><span id="message" role="status"></span><div id="actions"></div></footer><dialog id="levelDialog"><form method="dialog"><h2>Choose your puzzle</h2><label>Level <input id="levelNumber" type="number" min="1" max="'+COUNT+'" value="1"></label><button value="cancel">Cancel</button><button value="go">Go</button></form></dialog>';
 const fx=createEffects({host:$('#gear')});
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function motionAllowed(){return fx.particlesEnabled()&&!reducedMotion.matches}
+function syncMotion(){body.classList.toggle('quiet-motion',!motionAllowed())}
+syncMotion();reducedMotion.addEventListener?.('change',syncMotion);
+// Shared settings dialog toggles preferences; read after its change callback.
+document.addEventListener('change',()=>queueMicrotask(syncMotion),true);
+document.querySelector('lja-effects')?.shadowRoot?.addEventListener('change',()=>queueMicrotask(syncMotion));
+window.addEventListener('storage',()=>queueMicrotask(syncMotion));
+let feedbackTimer=0;
+function feedback(kind){
+ syncMotion();const surface=$('#surface');surface.classList.remove('feedback-match','feedback-blocked');
+ clearTimeout(feedbackTimer);if(!motionAllowed())return;
+ requestAnimationFrame(()=>{surface.classList.add('feedback-'+kind);feedbackTimer=setTimeout(()=>surface.classList.remove('feedback-'+kind),500)});
+}
+// A purely decorative trace sits above the board art, but behind the letters.
+// It does not intercept hits, so swipes still use original tile hit testing.
+function drawTrace(){
+ const trace=$('.trace,.loom');if(!trace)return;let svg=trace.querySelector('.trace-ink');
+ if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','trace-ink');svg.setAttribute('aria-hidden','true');trace.prepend(svg)}
+ const rect=trace.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+Math.max(1,rect.width)+' '+Math.max(1,rect.height));
+ const points=s.path.map(i=>trace.querySelector('[data-i="'+i+'"]')).filter(Boolean).map(b=>{const r=b.getBoundingClientRect();return [r.left+r.width/2-rect.left,r.top+r.height/2-rect.top]});
+ svg.replaceChildren();if(points.length<2)return;
+ const poly=document.createElementNS('http://www.w3.org/2000/svg','polyline');poly.setAttribute('points',points.map(v=>v.join(',')).join(' '));svg.append(poly);
+}
+window.addEventListener('resize',()=>requestAnimationFrame(drawTrace),{passive:true});
+function flyWord(source,target,label){
+ if(!source||!target||!motionAllowed())return;
+ const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();if(!a.width||!b.width)return;
+ const ghost=document.createElement('span');ghost.className='flying-word flying-'+k;ghost.textContent=label;body.append(ghost);
+ Object.assign(ghost.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+ const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+ if(!ghost.animate){ghost.remove();return}
+ const animation=ghost.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx*.45+'px,'+(dy*.45-18)+'px) scale(.86)',opacity:.95,offset:.48},{transform:'translate('+dx+'px,'+dy+'px) scale(.28)',opacity:0}],{duration:540,easing:'cubic-bezier(.2,.7,.4,1)'});
+ animation.onfinish=()=>ghost.remove();animation.oncancel=()=>ghost.remove();setTimeout(()=>ghost.remove(),650);
+}
 function load(){try{const r=JSON.parse(localStorage.getItem(key)||'{}');return {index:Number.isInteger(r.index)&&r.index>=0&&r.index<COUNT?r.index:0,saves:r.saves&&typeof r.saves==='object'?r.saves:{}}}catch{return {index:0,saves:{}}}}
 let data=load(),index=data.index,p,s,history=[];
 const completeLevels=new Set(Object.entries(data.saves).filter(([idx,h])=>{if(+idx<0||+idx>=COUNT||+idx%1||!Array.isArray(h))return false;try{let pp=puzzle(k,+idx);return finished(pp,k,restore(pp,k,h))}catch{return false}}).map(([i])=>+i));
@@ -30,7 +66,7 @@ function view(){
   html=chips(p.targets)+ribbon(picked())+'<div class="trace '+(p.hex?'hex-grid':'square-grid')+'" style="--n:'+p.n+'">'+p.board.map((v,i)=>btn(v,'tile',{i},'letter '+(s.path.includes(i)?'chosen':''),false,'style="--row:'+Math.floor(i/p.n)+';--col:'+(i%p.n)+';--offset:'+(Math.floor(i/p.n)%2)+'" aria-label="'+v+', row '+(Math.floor(i/p.n)+1)+', column '+(i%p.n+1)+'"')).join('')+'</div>';
  }else if(k==='wheel'){
   clue=title('Wreath words')+' · '+s.done.length+'/'+p.words.length+' · Bonus '+s.bonus.reduce((a,w)=>a+w.length*10,0);
-  html='<div class="chips">'+p.words.map(w=>'<span class="'+(completed(w)?'cleared':'')+'">'+safe(completed(w)?w:w[0]+'·'.repeat(w.length-1))+'</span>').join('')+'</div>'+ribbon(picked())+'<div class="trace wheel">'+p.rack.map((o,i)=>btn(o,'tile',{i},'letter '+(s.path.includes(i)?'chosen':''),false,'style="--x:'+(50+37*Math.sin(i*2*Math.PI/p.rack.length))+'%;--y:'+(50-37*Math.cos(i*2*Math.PI/p.rack.length))+'%"')).join('')+'<span class="wheel-heart">'+game.emoji+'</span></div>';
+  html='<div class="chips">'+p.words.map(w=>'<span class="'+(completed(w)?'cleared':'')+'">'+safe(completed(w)?w:w[0]+'·'.repeat(w.length-1))+'</span>').join('')+'</div>'+ribbon(picked())+'<div class="trace wheel">'+p.rack.map((o,i)=>btn(o,'tile',{i},'letter '+(s.path.includes(i)?'chosen':''),false,'style="--x:'+(50+37*Math.sin(i*2*Math.PI/p.rack.length))+'%;--y:'+(50-37*Math.cos(i*2*Math.PI/p.rack.length))+'%"')).join('')+'<span class="wheel-heart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>';
  }else if(k==='cross'){
   clue=title('Crossfill '+s.done.length+'/'+p.words.length)+' · Rearrange the clue';
   const cells=new Map();for(const [j,w] of p.words.entries())for(let i=0;i<w.word.length;i++){const x=w.x+(w.d?0:i),y=w.y+(w.d?i:0),id=x+':'+y,old=cells.get(id)||{x,y,letter:w.word[i],words:[]};old.words.push(j);cells.set(id,old)}
@@ -42,7 +78,7 @@ function view(){
   html='<div class="stone-path">'+s.path.map(w=>'<span>'+safe(w)+'</span>').join('<b>→</b>')+'</div>'+wordButtons(p.options,'word',s.path);
  }else if(k==='rhyme'){
   clue=title('Rhyme baskets')+' · '+s.done.length+'/'+p.tiles.length+' floating words';
-  html=wordButtons(p.tiles,'word',s.done,s.selected)+'<div class="baskets">'+p.buckets.map((b,i)=>btn('🧺 '+b.anchor,'bucket',{i},'basket')+'<small>'+b.words.filter(completed).join(' · ')+'</small>').join('')+'</div>';
+  html='<div class="word-grid river-fleet">'+p.tiles.map(w=>btn(w,'word',{word:w},'word-boat '+(completed(w)?'cleared':s.selected===w?'chosen':''),completed(w))).join('')+'</div><div class="baskets">'+p.buckets.map((b,i)=>'<div class="basket-dock">'+btn(b.anchor,'bucket',{i},'basket',false,'aria-label="Rhymes with '+safe(b.anchor)+'"')+'<small>'+b.words.filter(completed).length+'/'+b.words.length+'</small></div>').join('')+'</div>';
  }else if(['compound','opposite','synonym'].includes(k)){
   const instruction={compound:'Form a compound word',opposite:'Find the opposite',synonym:'Find the similar meaning'}[k];
   clue=title(instruction)+' · '+s.done.length+'/'+p.pairs.length;
@@ -89,7 +125,7 @@ function render(){
  $('#jump').textContent='Level '+(index+1)+' / '+COUNT;
  if(finished(p,k,s))completeLevels.add(index);
  $('#record').textContent='★ '+completeLevels.size;
- let {clue,html}=view();$('#clue').innerHTML=clue;$('#surface').innerHTML=html;
+ let {clue,html}=view();$('#clue').innerHTML=clue;$('#surface').innerHTML=html;drawTrace();
  const win=finished(p,k,s);
  $('#surface').classList.toggle('won',win);
  $('#message').textContent=win?'✨ Beautiful! Puzzle complete.':s.message||game.how;
@@ -102,14 +138,19 @@ function dispatch(a,el,rerender=true){
  const previous=s,n=move(p,k,s,a);
  if(n!==s){history.push(a);s=n;persist()}
  const won=finished(p,k,s);
+ if(k==='rhyme'&&a.type==='bucket'&&s.done.length>previous.done.length)flyWord([...document.querySelectorAll('.word-boat')].find(b=>b.dataset.word===previous.selected),el,previous.selected);
+ else if(['compound','opposite','synonym'].includes(k)&&a.type==='right'&&s.done.length>previous.done.length)flyWord([...document.querySelectorAll('[data-act=left]')].find(b=>b.dataset.word===previous.selected),el,previous.selected);
+ else if(['ladder','alpha','domino'].includes(k)&&a.type==='word'&&s.path.length>previous.path.length)flyWord(el,$('.stone-path'),a.word);
  if(won)fx.emit('complete',el);
  else if(s.message&&s.message!==previous.message)fx.emit(s.turns>previous.turns?'match':'blocked',el);
  else if(n!==previous)fx.emit('select',el);
- if(rerender)render();else updateSelection()
+ if(rerender)render();else updateSelection();
+ if(won||s.done.length>previous.done.length||s.turns>previous.turns&&s.message!==previous.message)feedback('match');
+ else if(s.message&&s.message!==previous.message&&s.turns===previous.turns)feedback('blocked')
 }
 function updateSelection(){
  document.querySelectorAll('.trace [data-act=tile]').forEach(b=>{b.classList.toggle('chosen',s.path.includes(+b.dataset.i));b.setAttribute('aria-pressed',String(s.path.includes(+b.dataset.i)))});
- const preview=$('#preview');if(preview)preview.textContent=picked()||'···';
+ const preview=$('#preview');if(preview)preview.textContent=picked()||'···';drawTrace();
 }
 function hint(){
  if(k==='hex'||k==='search'){

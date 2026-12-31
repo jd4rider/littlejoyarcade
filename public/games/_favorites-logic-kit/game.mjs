@@ -1,14 +1,16 @@
 import{createEffects}from '../_effects/effects.mjs?v=1';
 import{COUNT,ids,generate,start,step,helpers}from './engine.mjs?v=1';
 import{games}from './content.mjs?v=1';
+import{sceneNames,sceneArt,pieceArt,tileColors}from './art.mjs?v=1.1.0';
+import{animatePuzzleMove,capturePieces}from './motion.mjs?v=1.1.0';
 const id=document.body.dataset.game,mode=ids.indexOf(id);
 if(mode<0)throw Error('unknown game');
 const [,name,emoji,description,guide,accent,bg]=games[mode];
-document.title=name;document.documentElement.style.setProperty('--accent',accent);document.documentElement.style.setProperty('--bg',bg);
+document.body.dataset.mode=mode;document.title=name;document.documentElement.style.setProperty('--accent',accent);document.documentElement.style.setProperty('--bg',bg);
 const app=document.querySelector('#app');
-app.innerHTML=`<main><header><div><small>LITTLE JOY ARCADE · LOGIC GARDENS</small><h1><span>${emoji}</span> ${name}</h1></div><div class="header-actions"><button id="help" aria-label="How to play">?</button><div id="fx"></div></div></header><div id="guide">${guide}</div><div id="stat"><span>Level <strong id="ln">1</strong> / ${COUNT}</span><span>Moves <strong id="mn">0</strong></span><span id="goal"></span></div><div id="arena" aria-label="Game board"><div id="board"></div><div class="win" id="win" hidden>✨ Puzzle complete!</div></div><div id="numbers"></div><div id="message" role="status"></div><div class="toolbar"><button id="prev" aria-label="Previous level">‹</button><label class="sr-only" for="level">Level number</label><input id="level" type="number" min="1" max="${COUNT}" value="1" aria-label="Level number" inputmode="numeric"><button id="next" aria-label="Next level">Next ›</button><button id="daily">Daily</button><button id="hint">Hint</button><button id="undo">Undo</button><button id="reset">Reset</button></div><dialog id="help-dialog"><h2>How to play</h2><p>${guide}</p><form method="dialog"><button>Done</button></form></dialog></main>`;
+app.innerHTML=`<main><header><div><small>LITTLE JOY ARCADE · ${sceneNames[mode].toUpperCase()}</small><h1><span>${emoji}</span> ${name}</h1></div><div class="header-actions"><button id="help" aria-label="How to play">?</button><div id="fx"></div></div></header><div id="guide">${guide}</div><div id="stat"><span>Level <strong id="ln">1</strong> / ${COUNT}</span><span>Moves <strong id="mn">0</strong></span><span id="goal"></span></div><div id="arena" aria-label="Game board">${sceneArt(mode)}<div id="board"></div><div class="win" id="win" hidden>✨ Puzzle complete!</div></div><div id="numbers"></div><div id="message" role="status"></div><div class="toolbar"><button id="prev" aria-label="Previous level">‹</button><label class="sr-only" for="level">Level number</label><input id="level" type="number" min="1" max="${COUNT}" value="1" aria-label="Level number" inputmode="numeric"><button id="next" aria-label="Next level">Next ›</button><button id="daily">Daily</button><button id="hint">Hint</button><button id="undo">Undo</button><button id="reset">Reset</button></div><dialog id="help-dialog"><h2>How to play</h2><p>${guide}</p><form method="dialog"><button>Done</button></form></dialog></main>`;
 const $=id=>document.getElementById(id),arena=$('arena'),board=$('board'),fx=createEffects({host:$('fx')});
-const colors=['#778da9','#f2ae73','#95d8ef','#a7dfae','#e1b3ec','#f2d77f','#d3a2b9','#b8bce9','#90d7d0','#f3a7a7'];
+const colors=tileColors;
 const gems=['','◆','●','⬟','✦','♥','✿','▲','■','⬢'];
 const letters='ABCDEFGH',arrows=['↑','→','↓','←'];
 $('help').onclick=()=>$('help-dialog').showModal();
@@ -23,6 +25,9 @@ function make(tag,cls,text){let e=document.createElement(tag);if(cls)e.className
 function color(e,i){e.style.setProperty('--tile',colors[(i%colors.length+colors.length)%colors.length]);e.style.setProperty('--ink','#203744')}
 function target(e,t){e.append(make('span','target',t))}
 function region(e,t){e.append(make('span','region',t))}
+let powered=new Set();
+function reachablePipes(){return powered}
+function updatePower(){powered=new Set();if(mode!==15)return;let q=[l.start];powered.add(l.start);while(q.length){let i=q.shift();for(let j of helpers.neighbors(i,l.w,l.h)){let d=j===i-l.w?0:j===i+1?1:j===i+l.w?2:3;if(state.board[i]&(1<<d)&&state.board[j]&(1<<((d+2)%4))&&!powered.has(j)){powered.add(j);q.push(j)}}}}
 function cell(i){let e=make('button','cell');e.type='button';e.dataset.cell=i;e.setAttribute('aria-label','Cell '+(i+1));if(selected===i)e.classList.add('selected');let v=state.board[i],g=l.goal?.[i];switch(mode){
  case 0:if(v){e.textContent=v;color(e,v)}else e.classList.add('empty');break;
  case 1:case 14:if(v){e.textContent=gems[v];color(e,v)}else e.classList.add('empty');break;
@@ -34,15 +39,25 @@ function cell(i){let e=make('button','cell');e.type='button';e.dataset.cell=i;e.
  case 8:e.textContent=v?'●':'○';if(v){color(e,3);e.style.textShadow='0 1px 3px #fff'}else e.classList.add('empty');break;
  case 9:if(v===-1){e.classList.add('wall');e.textContent='▧';e.disabled=true}else if(v===2){e.textContent='📦';color(e,1)}else if(v===1){e.textContent='🧑';color(e,3)}else e.classList.add('empty');if(l.goal.includes(i)){e.classList.add('goal');if(!v)e.textContent='◎'}break;
  case 10:if(v){e.textContent=v;color(e,Math.max(1,Math.log2(v)+1))}else e.classList.add('empty');break;
- case 11:{let c=Number(Object.keys(state.paths).find(k=>state.paths[k].includes(i))||0);if(g||c){let k=g||c,colorIndex=k%8+1;color(e,colorIndex);if(g){e.classList.add('endpoint');e.textContent=g}else{let ribbon=make('div','ribbon');ribbon.style.color='#fff9d8';let p=state.paths[c],q=p.indexOf(i);for(let t of [p[q-1],p[q+1]])if(t!==undefined){let d=t===i-l.w?0:t===i+1?1:t===i+l.w?2:3;ribbon.append(make('span','r'+d))}ribbon.append(make('b','','•'));e.append(ribbon)}}else e.classList.add('empty');break}
+ case 11:{let c=Number(Object.keys(state.paths).find(k=>state.paths[k].includes(i))||0);if(g||c){let k=g||c,colorIndex=k%8+1;color(e,colorIndex);if(g)e.classList.add('endpoint');if(c){let ribbon=make('div','ribbon');ribbon.style.color=colors[colorIndex];let p=state.paths[c],q=p.indexOf(i);for(let t of [p[q-1],p[q+1]])if(t!==undefined){let d=t===i-l.w?0:t===i+1?1:t===i+l.w?2:3;ribbon.append(make('span','r'+d))}ribbon.append(make('b','','•'));e.append(ribbon)}}else e.classList.add('empty');break}
  case 12:if(v===1){color(e,3);e.textContent='✿'}else{e.classList.add('empty');if(v===2)e.textContent='×'}break;
  case 13:case 16:if(v){e.textContent=v;color(e,v+1)}else e.classList.add('empty');if(l.board[i])e.classList.add('given');if(mode===16&&(i%4===1||Math.floor(i/4)===1))e.style.borderRight=i%4===1?'2px solid #ffe6a9':'';if(mode===16&&Math.floor(i/4)===1)e.style.borderBottom='2px solid #ffe6a9';break;
  case 15:{color(e,5);if(i===l.start||i===l.end)e.classList.add('endpoint');e.classList.add('pipe');let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');for(let d=0;d<4;d++)if(v&(1<<d)){let p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d','M50 50 L'+['50 0','100 50','50 100','0 50'][d]);svg.append(p)}let circle=document.createElementNS(svg.namespaceURI,'circle');circle.setAttribute('cx',50);circle.setAttribute('cy',50);circle.setAttribute('r',i===l.start||i===l.end?14:8);svg.append(circle);e.append(svg);if(i===l.start||i===l.end)region(e,i===l.start?'START':'END');break}
  case 17:if(v){e.textContent=v;color(e,v);e.style.zIndex=2}else{e.classList.add('empty');e.style.opacity='.25';e.disabled=true}break;
  case 18:{let at=l.goal.indexOf(i);if(v){e.textContent='♞';color(e,3)}else{e.classList.add('empty');if(at>=state.collected){e.textContent=at+1;e.classList.add('knight-target');if(at===state.collected)color(e,5)}if(helpers.knight(state.board.indexOf(1),l.w,l.h).includes(i))e.classList.add('goal')}break}
  case 19:e.textContent=gems[v];color(e,v+1);target(e,gems[g]);if(v===g)e.classList.add('correct');break;
- }return e}
-function tube(i){let e=make('button','tube');e.dataset.cell=i;e.type='button';e.setAttribute('aria-label','Cup tower '+(i+1)+': '+state.board[i].join(', '));if(i===selected)e.classList.add('selected');for(let j=0;j<l.h;j++){let v=state.board[i][j],c=make('div','cup'+(v?'':' empty'),v?gems[v]:'');if(v)c.style.background=colors[v];e.append(c)}return e}
+ }
+ const art=pieceArt(mode,v,{symbol:gems[v]??'',targetNumber:mode===18&&l.goal.indexOf(i)>=state.collected?l.goal.indexOf(i)+1:0});
+ if(art){for(let child of [...e.childNodes])if(child.nodeType===3||child.nodeType===1&&!child.classList.contains('target')&&!child.classList.contains('region'))child.remove();e.insertAdjacentHTML('afterbegin',art);e.classList.add('illustrated')}
+ if(mode===2)e.classList.toggle('lit',!!v);
+ if(mode===8)e.classList.add('pond-slot');
+ if(mode===13&&v)target(e,v);
+ if(mode===15&&reachablePipes().has(i))e.classList.add('energized');
+ if(mode===11&&g)e.insertAdjacentHTML('afterbegin',`<span class="ribbon-pin" style="--ribbon-color:${colors[g%8+1]}">${g}</span>`);
+ let label=mode===6?(v===1?'fox':v===2?'X':'empty')+' region '+letters[g]:mode===5?arrows[v]+', target '+arrows[g]:mode===7?'Water '+v+', target '+g:mode===9?(v===2?'crate':v===1?'worker':v===-1?'wall':'floor'):mode===18?(v?'knight':l.goal.indexOf(i)>=state.collected?'acorn '+(l.goal.indexOf(i)+1):'empty'):mode===15?'Pipe '+v:mode===11?(g?'Endpoint '+g:'Path cell'):String(v??'empty');
+ e.setAttribute('aria-label','Cell '+(i+1)+': '+label);
+ return e}
+function tube(i){let e=make('button','tube');e.dataset.cell=i;e.type='button';e.setAttribute('aria-label','Cup tower '+(i+1)+': '+state.board[i].join(', '));if(i===selected)e.classList.add('selected');for(let j=0;j<l.h;j++){let v=state.board[i][j],c=make('div','cup'+(v?'':' empty'),v?gems[v]:'');if(v){c.textContent='';c.innerHTML=pieceArt(3,v,{symbol:gems[v]});c.classList.add('illustrated')}e.append(c)}return e}
 function clue(t){let e=make('div','clue');for(let v of t)e.append(make('span','',v));return e}
 function shift(axis,idx){let e=make('button','shift',axis==='row'?'→':'↓');e.dataset.axis=axis;e.dataset.idx=idx;e.setAttribute('aria-label','Shift '+axis+' '+(idx+1));return e}
 function layout(){let w=l.w,h=l.h,cols=w,rows=h;if(mode===3){rows=1}else if(mode===12){cols++;rows++}else if(mode===13){cols+=2;rows+=2}else if(mode===19){cols++;rows++}
@@ -53,6 +68,7 @@ function layout(){let w=l.w,h=l.h,cols=w,rows=h;if(mode===3){rows=1}else if(mode
 }
 function knotLines(){if(mode!==17)return;let rect=board.getBoundingClientRect(),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','knot-lines');svg.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);for(let[a,b]of l.edges){let line=document.createElementNS(svg.namespaceURI,'line');for(let [n,i]of [[1,state.board.indexOf(a)],[2,state.board.indexOf(b)]]){let r=board.querySelector('[data-cell="'+i+'"]').getBoundingClientRect();line.setAttribute('x'+n,r.left-rect.left+r.width/2);line.setAttribute('y'+n,r.top-rect.top+r.height/2)}svg.append(line)}board.append(svg)}
 function render(){
+ updatePower();
  $('ln').textContent=levelNo;$('mn').textContent=state.moves;$('win').hidden=!state.won;$('prev').disabled=levelNo<=1;$('next').disabled=levelNo>=COUNT;$('undo').disabled=!history.length;board.classList.toggle('won',state.won);
  let inRibbonDrag=mode===11&&gesture&&board.children.length===l.w*l.h;
  if(!inRibbonDrag)board.replaceChildren();
@@ -67,7 +83,7 @@ function render(){
  let num=$('numbers');num.replaceChildren();if(mode===13||mode===16){for(let v of [1,2,3,4,0]){let e=make('button','',v===0?'Erase':v);e.setAttribute('aria-pressed',String(number===v));e.onclick=()=>{number=v;if(selected>=0){play({a:selected,v})}else render()};num.append(e)}}
  layout();knotLines()
 }
-function play(a,targetEl){let next=step(l,state,a);if(!next){message('That move is blocked. Try another.');fx.emit('blocked',targetEl);return false}state=next;history.push(a);save();message(state.won?'Beautiful! Ready for another?':'');fx.emit(state.won?'complete':'match',targetEl);render();return true}
+function play(a,targetEl){let next=step(l,state,a);if(!next){message('That move is blocked. Try another.');fx.emit('blocked',targetEl);return false}let before=state,positions=capturePieces(board,mode);state=next;history.push(a);save();message(state.won?'Beautiful! Ready for another?':'');fx.emit(state.won?'complete':'match',targetEl);render();animatePuzzleMove({mode,l,before,after:state,a,positions,board,arena});return true}
 const pairModes=[0,1,3,7,8,10,14,17];
 function pickCell(i,targetEl){
  if(state.won||!Number.isInteger(i))return;
