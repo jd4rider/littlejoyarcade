@@ -1,4 +1,6 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import ShelfBackLink from '../components/ShelfBackLink'
+import { readShelfState } from '../lib/shelfReturn'
 import FeedbackForm from '../components/FeedbackForm'
 import ShareGame from '../components/ShareGame'
 import { Cover, FavoriteButton, GameCard } from '../components/ui'
@@ -8,14 +10,15 @@ import NotFound from './NotFound'
 
 export default function GameDetail() {
   const { id } = useParams()
+  const shelf = readShelfState(useLocation().state)
   const game = id ? gamesById.get(id) : undefined
   if (!game) return <NotFound />
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-      <Link to="/games" className="text-sm text-white/50 hover:text-cream">
+      <ShelfBackLink origin={shelf} fallback="/games" className="text-sm text-white/50 hover:text-cream">
         ← All games
-      </Link>
+      </ShelfBackLink>
 
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div className="min-w-0 space-y-6">
@@ -38,7 +41,7 @@ export default function GameDetail() {
               <p className="text-lg text-white/70">{game.tagline}</p>
               <p className="leading-relaxed text-white/60">{game.description}</p>
               <div className="flex flex-wrap gap-3 pt-1">
-                <Link to={`/play/${game.id}`} onClick={() => recordLaunch(game.id)} className="btn btn-primary px-6 py-3">
+                <Link to={`/play/${game.id}`} state={shelf ? { shelf } : undefined} onClick={() => recordLaunch(game.id)} className="btn btn-primary px-6 py-3">
                   Play now ▶
                 </Link>
                 <FavoriteButton game={game} withLabel className="px-5 py-3" />
@@ -186,7 +189,7 @@ export default function GameDetail() {
         </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {relatedGames(game).map((related) => (
-            <GameCard key={related.id} game={related} />
+            <GameCard key={related.id} game={related} shelf={shelf} />
           ))}
         </div>
       </section>
