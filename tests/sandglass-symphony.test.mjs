@@ -1,0 +1,8 @@
+import {describe,it,expect} from 'vitest';
+import {LEVELS,CAP,generate,stateFor,pourCount,pour,collect,fullColor,won,hint} from '../public/games/sandglass-symphony/model.mjs';
+describe('Sandglass Symphony original sand sorting',()=>{
+ it('all 2048 ordered levels are distinct and solve by real legal pours with conserved sand',()=>{
+  const sig=new Set();for(let l=1;l<=LEVELS;l++){const p=generate(l);sig.add(JSON.stringify(p.bottles));let s=stateFor(l);expect(s.bottles.flat().length).toBe(CAP*p.n);expect(p.bottles.filter(b=>new Set(b).size>1).length).toBeGreaterThanOrEqual(3);for(const m of p.witness){expect(pourCount(s,m.from,m.to)).toBe(m.count);s=pour(s,m.from,m.to);if(!s)throw Error('Illegal witness '+l);expect(s.bottles.flat().length).toBe(CAP*p.n)}for(let i=0;i<s.bottles.length;i++){if(s.bottles[i].length){expect(fullColor(s.bottles[i])).not.toBeNull();s=collect(s,i);expect(s).not.toBeNull();expect(s.bottles.flat().length+s.jar.length*CAP).toBe(CAP*p.n)}}expect(won(s)).toBe(true);expect(new Set(s.jar).size).toBe(p.n)}expect(sig.size).toBe(LEVELS);
+ },30000);
+ it('rejects mismatched, full, and self pours and collects only complete colors',()=>{const s={level:1,bottles:[[0,1,1],[0,0],[2,2,2,2],[],[1]],jar:[],moves:0};expect(pour(s,0,1)).toBeNull();expect(pour(s,0,0)).toBeNull();expect(pour(s,0,2)).toBeNull();expect(collect(s,0)).toBeNull();expect(pourCount(s,0,4)).toBe(2);const n=pour(s,0,4);expect(n.bottles[0]).toEqual([0]);expect(n.bottles[4]).toEqual([1,1,1]);expect(s.bottles[0]).toEqual([0,1,1]);const c=collect(s,2);expect(c.jar).toEqual([2]);expect(c.bottles[2]).toEqual([]);expect(hint(s)).toEqual({from:2,to:'jar'})});
+});
