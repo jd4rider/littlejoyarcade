@@ -1,0 +1,43 @@
+import {COUNT,CAPACITY,QUOTA,SAVE,THINGS,THEMES,roomAt,start,restore,visible,left,progress,dailyIndex,take,hint} from './engine.mjs';
+import {iconSvg,roomSvg,pilePositions} from './art.mjs';
+import {createEffects} from '../_effects/effects.mjs?v=1';
+const $=id=>document.getElementById(id),roomEl=$('room'),positionEl=$('positions'),fx=createEffects({host:document.querySelector('header')});
+let saved={index:0,rounds:{},records:{},undo:[]};try{let v=JSON.parse(localStorage.getItem(SAVE));if(v&&Number.isInteger(v.index)&&v.index>=0&&v.index<COUNT&&v.rounds&&v.records)saved={index:v.index,rounds:v.rounds,records:v.records,undo:Array.isArray(v.undo)?v.undo.slice(-24):[]}}catch{}
+let state,room,points,history=[],hinted=-1,compact=false,tiles=[];
+const snapshot=s=>JSON.parse(JSON.stringify(s));const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function persist(){saved.index=state.index;saved.rounds[state.index]=state;saved.undo=history.slice(-24);if(state.won)saved.records[state.index]=true;try{localStorage.setItem(SAVE,JSON.stringify(saved))}catch{}}
+function load(i,reset=false,keepUndo=false){room=roomAt(i);points=pilePositions(room);state=restore(i,reset?null:saved.rounds[i]);history=keepUndo?saved.undo.filter(s=>s?.index===i).map(s=>restore(i,s)).slice(-24):[];hinted=-1;$('room-art').innerHTML=roomSvg(state.theme);$('room-name').textContent=THEMES[state.theme].name;render();}
+function setStatus(msg,kind=''){ $('status').textContent=msg;$('status').className='status'+(kind?' '+kind:'') }
+function binMarkup(b,i){if(!b)return '<div id="bin-'+i+'" class="bin finished" aria-label="Bin finished"><span class="check">✓</span><b>All sorted</b></div>';let t=THINGS[b.type];return '<div id="bin-'+i+'" class="bin" aria-label="'+t.name+' '+b.count+' of '+QUOTA+'">'+iconSvg(b.type)+'<b>'+t.short+'</b><span class="count">'+b.count+'/'+QUOTA+'</span><span class="meter" aria-hidden="true">'+Array.from({length:QUOTA},(_,j)=>'<i class="'+(j<b.count?'full':'')+'"></i>').join('')+'</span></div>'}
+function positionButtons(focus){const v=visible(state);let bySlot=new Map(v.map(v=>[v.slot,v]));for(let i=0;i<points.length;i++){const p=points[i],item=bySlot.get(i);let b=tiles[i];if(!b){b=document.createElement('button');b.type='button';b.className='pile';b.id='pile-'+i;b.dataset.slot=i;b.style.left=p.x+'%';b.style.top=p.y+'%';positionEl.append(b);tiles[i]=b;b.addEventListener('click',()=>collect(i,b))}b.style.left=p.x+'%';b.style.top=p.y+'%';b.hidden=!item;b.disabled=state.won||state.failed||!item;
+ if(!item){b.innerHTML='';continue}
+ b.classList.toggle('hinted',hinted===i);let t=THINGS[item.type];b.setAttribute('aria-label',t.name+', pile '+(i+1)+', '+item.depth+' item'+(item.depth===1?'':'s'));b.style.setProperty('--angle',p.angle+'deg');
+ // Up to three visible lower edges sit behind the actual, tappable top item.
+ let lower=state.piles[i].slice(0,-1).slice(-3);let svg=lower.map((type,k)=>'<span style="--offsetY:'+(9+(lower.length-k)*7)+'%;--offsetX:'+(k%2?'-7%':'8%')+';--rotation:'+((k%2?1:-1)*(13+k*8))+'deg">'+iconSvg(type,'lower')+'</span>').join('');
+ b.innerHTML=svg+iconSvg(item.type)+(item.depth>1?'<span class="depth">'+item.depth+'</span>':'');
+ }if(focus!==undefined&&tiles[focus]&&!tiles[focus].hidden&&!tiles[focus].disabled)tiles[focus].focus({preventScroll:true});}
+function render(focus){$('choose').textContent='Kitchen '+(state.index+1)+' ⌄';$('choose').setAttribute('aria-label','Choose kitchen '+(state.index+1)+' of '+COUNT);$('bins').innerHTML=state.bins.map(binMarkup).join('');
+ $('tray-count').textContent=state.tray.length+'/'+CAPACITY;$('tray').innerHTML=Array.from({length:CAPACITY},(_,i)=>'<div id="tray-'+i+'" class="tray-slot'+(i<state.tray.length?' filled':'')+'" aria-label="'+(i<state.tray.length?THINGS[state.tray[i]].name:'Empty waiting slot')+'">'+(i<state.tray.length?iconSvg(state.tray[i]):'')+'</div>').join('');document.querySelector('.tray-line').toggleAttribute('data-danger',state.tray.length>=CAPACITY-2);
+ positionButtons(focus);$('left').textContent=left(state)+' items left';$('percentage').textContent=progress(state)+'%';$('collected').textContent=state.collected+' / '+state.total;let meter=document.querySelector('.progress [role=progressbar]');meter.setAttribute('aria-valuenow',progress(state));meter.firstElementChild.style.width=progress(state)+'%';
+ $('win').hidden=!state.won;$('hint').disabled=state.won||state.failed;$('undo').disabled=!history.length;$('next').hidden=!state.won;$('retry').textContent=state.won?'↻ Replay':'↻ Retry';setStatus(state.last||'Tap matching objects to fill the sorting bins.',state.failed?'fail':state.won?'success':'');persist();resize();}
+function resize(){let r=roomEl.getBoundingClientRect();compact=r.height<165;
+ // A very short browser iframe has room for two broad rows rather than four
+ // tiny ones. Keep all sixteen actual piles, but give them larger tap targets.
+ const size=Math.max(15,Math.floor(compact?Math.min(52,r.width*.105,r.height*.37):Math.min(80,r.width*.19,r.height*.207)));
+ positionEl.style.setProperty('--tile',size+'px');for(let i=0;i<tiles.length;i++){let p=points[i];if(compact){let [jx,jy]=room.jitter[i];p={x:(i%8+.5+jx*.6)*12.5,y:(i<8?28:75)+jy*16}}tiles[i].style.left=p.x+'%';tiles[i].style.top=p.y+'%'}
+}
+function center(el){let r=el?.getBoundingClientRect();return r?{x:r.x+r.width/2,y:r.y+r.height/2,size:Math.min(r.width,r.height)}:null}
+function fly(type,from,to){if(!from||!to||reduced())return;let g=document.createElement('div');g.className='fly';g.innerHTML=iconSvg(type);g.style.setProperty('--x',from.x+'px');g.style.setProperty('--y',from.y+'px');g.style.setProperty('--fly-size',Math.max(22,from.size)+'px');document.body.append(g);if(!g.animate){g.remove();return}let anim=g.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(to.x-from.x)*.47}px),calc(-50% + ${(to.y-from.y)*.47-20}px)) scale(.93)`,opacity:1,offset:.48},{transform:`translate(calc(-50% + ${to.x-from.x}px),calc(-50% + ${to.y-from.y}px)) scale(.47)`,opacity:.15}],{duration:300,easing:'cubic-bezier(.24,.76,.28,1)'});anim.onfinish=anim.oncancel=()=>g.remove();setTimeout(()=>g.remove(),500)}
+function collect(i,b){if(state.failed||state.won)return;const from=center(b),prior=snapshot(state),oldTray=Array.from({length:CAPACITY},(_,j)=>center($('tray-'+j)));const event=take(state,i);if(!event.ok)return;history.push(prior);if(history.length>24)history.shift();hinted=-1;let wasFocused=document.activeElement===b;render(wasFocused?i:undefined);
+ const first=event.events[0];if(first?.kind==='bin')fly(event.type,from,center($('bin-'+first.bin)));else if(first?.kind==='stash')fly(event.type,from,center($('tray-'+first.slot)));
+ for(let e of event.events){if(e.kind==='full')$('bin-'+e.bin)?.classList.add('flash');else if(e.kind==='bin')$('bin-'+e.bin)?.classList.add('pop');}
+ let drains=event.events.filter(e=>e.kind==='drain');for(let e of drains){let dest=event.events.find(x=>x.kind==='bin'&&x.type===e.type);if(dest)fly(e.type,oldTray[e.slot],center($('bin-'+dest.bin)))}
+ fx.emit(event.won?'complete':event.failed?'blocked':first?.kind==='stash'?'select':'match',from,{particles:first?.kind!=='stash'||event.failed})
+ if(wasFocused&&(tiles[i].hidden||tiles[i].disabled)){let next=tiles.find(b=>!b.hidden&&!b.disabled);(next||$('next')).focus({preventScroll:true})}
+}
+$('hint').onclick=()=>{hinted=hint(state);if(hinted<0){setStatus('No safe pickup is obvious. Undo or retry.','fail');return}positionButtons();setStatus('Try the highlighted '+THINGS[state.piles[hinted].at(-1)].name.toLowerCase()+'.');fx.emit('select',tiles[hinted],{particles:false})};
+$('undo').onclick=()=>{if(!history.length)return;state=history.pop();state.last='Pickup undone. Try another object.';hinted=-1;render();fx.emit('select',$('undo'),{particles:false})};
+$('retry').onclick=()=>load(state.index,true);$('next').onclick=()=>load((state.index+1)%COUNT);
+$('help').onclick=()=>$('help-dialog').showModal();$('choose').onclick=()=>{$('number').value=state.index+1;$('record').textContent=Object.keys(saved.records).length+' of '+COUNT+' kitchens tidied.';$('choose-dialog').showModal()};
+$('go').onsubmit=e=>{e.preventDefault();let i=Number($('number').value)-1;if(Number.isInteger(i)&&i>=0&&i<COUNT){$('number').blur();$('choose-dialog').close();$('choose').focus({preventScroll:true});load(i)}};$('daily').onclick=()=>{$('choose-dialog').close();load(dailyIndex())};$('surprise').onclick=()=>{$('choose-dialog').close();load(Math.floor(Math.random()*COUNT))};
+window.addEventListener('pagehide',persist);new ResizeObserver(resize).observe(roomEl);load(saved.index,false,true);

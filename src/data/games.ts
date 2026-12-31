@@ -101,6 +101,47 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "tidy-nook-kitchen",
+    "name": "Tidy Nook Kitchen",
+    "tagline": "A cluttered kitchen, three sorting bins, one satisfying cleanup.",
+    "description": "Tidy an illustrated isometric kitchen one object at a time. Tap visible gloves, cans, vegetables and other everyday objects to fill three five-item bins; other objects wait in a seven-slot tray until their matching bin appears. Work through layered piles, unlock new target groups and watch the room become spotless. 768 individually verified, distinct kitchens, free hints and undo, local progress, and no timers or ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Relaxing",
+      "Casual",
+      "Strategy"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/tidy-nook-kitchen/",
+    "siteUrl": "https://littlejoyarcade.site/games/tidy-nook-kitchen/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/tidy-nook-kitchen",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f8dfab",
+      "to": "#78a99b",
+      "emoji": "🧽"
+    },
+    "highlights": [
+      "Original illustrated 2.5D kitchen with layered everyday objects",
+      "Three dynamic five-item bins and a seven-slot waiting tray",
+      "768 verified solvable distinct kitchens across eight decorative themes",
+      "Free hints, undo, daily challenge, saved progress and optional effects"
+    ],
+    "howToPlay": [
+      "Tap the visible top object of a pile to send it to its matching bin.",
+      "Non-matching items wait in the tray. They move automatically when a new matching target appears; don't fill all seven spaces.",
+      "Fill every bin and clear the kitchen. Use hints, undo or retry for free."
+    ],
+    "levels": "768 numbered kitchens · daily challenge",
+    "saveKey": "lja:tidy-nook-kitchen:v1"
+  },
+  {
     "id": "sandglass-symphony",
     "name": "Sandglass Symphony",
     "tagline": "Pour colorful grains between glass bottles and make a layered sand masterpiece.",
