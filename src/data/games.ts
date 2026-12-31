@@ -101,6 +101,3914 @@ export function normalizeGame(raw: Partial<Game> & Pick<Game, 'id' | 'name' | 't
 
 export const GAMES: Game[] = [
   {
+    "id": "sandglass-symphony",
+    "name": "Sandglass Symphony",
+    "tagline": "Pour colorful grains between glass bottles and make a layered sand masterpiece.",
+    "description": "An original, relaxing sand-sort puzzle with glossy glass bottles, animated tilting and flowing grains, and a large central art jar. Tap or drag from bottle to bottle, pour matching top colors, and transfer completed single-color bottles into the centerpiece. Explore 2,048 distinct deterministic solvable boards of four to eight colors, daily and surprise puzzles, undo, helpful move suggestions, local progress, and optional effects. No timer or ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Relaxing",
+      "Logic",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/sandglass-symphony/",
+    "siteUrl": "https://littlejoyarcade.site/games/sandglass-symphony/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sandglass-symphony",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#19aabf",
+      "to": "#ae5ade",
+      "emoji": "🏺"
+    },
+    "highlights": [
+      "Glass bottles with colorful granular sand and animated pours",
+      "2,048 distinct, verified-solvable numbered boards",
+      "Complete a solid-color bottle, then pour it into the central art jar",
+      "Undo, move suggestions, daily and surprise puzzles",
+      "Tap or touch-drag; independent optional sound and particles"
+    ],
+    "howToPlay": [
+      "Tap a bottle, then another bottle with the same top color or an empty bottle. Or drag from source to destination.",
+      "Matching contiguous top layers flow into the destination until it is full or the run is exhausted.",
+      "When a bottle contains four layers of a single color, pour it into the large jar.",
+      "Collect every color to complete your sand artwork. Undo or Reset if needed."
+    ],
+    "levels": "2,048 numbered puzzles · daily and surprise",
+    "saveKey": "lja:sandglass-symphony:v1"
+  },
+  {
+    "id": "honeyed-letter-trails",
+    "name": "Honeyed Letter Trails",
+    "tagline": "Trace four themed words on a honeycomb.",
+    "description": "Trace four themed words on a honeycomb. Swipe through neighboring hexagons or tap them in order; use the clue list. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/honeyed-letter-trails/",
+    "siteUrl": "https://littlejoyarcade.site/games/honeyed-letter-trails/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/honeyed-letter-trails",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e6ab45",
+      "to": "#35624a",
+      "emoji": "🐝"
+    },
+    "highlights": [
+      "Trace four themed words on a honeycomb.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Swipe through neighboring hexagons or tap them in order; use the clue list.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:honeyed-letter-trails:v1"
+  },
+  {
+    "id": "cedar-compass-words",
+    "name": "Cedar Compass Words",
+    "tagline": "Find hidden words along eight compass directions.",
+    "description": "Find hidden words along eight compass directions. Trace a perfectly straight line through a hidden word; reverse direction is fine. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/cedar-compass-words/",
+    "siteUrl": "https://littlejoyarcade.site/games/cedar-compass-words/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cedar-compass-words",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#74b8a3",
+      "to": "#294d67",
+      "emoji": "🧭"
+    },
+    "highlights": [
+      "Find hidden words along eight compass directions.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Trace a perfectly straight line through a hidden word; reverse direction is fine.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:cedar-compass-words:v1"
+  },
+  {
+    "id": "wildflower-word-wreath",
+    "name": "Wildflower Word Wreath",
+    "tagline": "Loop letters around a wreath and discover every word.",
+    "description": "Loop letters around a wreath and discover every word. Swipe or tap unused letters to build a word. Extra valid rack words give bonus points. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/wildflower-word-wreath/",
+    "siteUrl": "https://littlejoyarcade.site/games/wildflower-word-wreath/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/wildflower-word-wreath",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#d6b86b",
+      "to": "#52734c",
+      "emoji": "🌼"
+    },
+    "highlights": [
+      "Loop letters around a wreath and discover every word.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Swipe or tap unused letters to build a word. Extra valid rack words give bonus points.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:wildflower-word-wreath:v1"
+  },
+  {
+    "id": "moonlit-crossfill",
+    "name": "Moonlit Crossfill",
+    "tagline": "Fill crossing words using a shared letter bank.",
+    "description": "Fill crossing words using a shared letter bank. Select a crossword clue by tapping its tiles. Build the word from the letter bank. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/moonlit-crossfill/",
+    "siteUrl": "https://littlejoyarcade.site/games/moonlit-crossfill/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/moonlit-crossfill",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#8c91e0",
+      "to": "#22345f",
+      "emoji": "🌙"
+    },
+    "highlights": [
+      "Fill crossing words using a shared letter bank.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Select a crossword clue by tapping its tiles. Build the word from the letter bank.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:moonlit-crossfill:v1"
+  },
+  {
+    "id": "letter-stepping-stones",
+    "name": "Letter Stepping Stones",
+    "tagline": "Cross the stream by changing one letter per step.",
+    "description": "Cross the stream by changing one letter per step. Tap a word exactly one letter different from your current stepping stone. Reach the destination. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/letter-stepping-stones/",
+    "siteUrl": "https://littlejoyarcade.site/games/letter-stepping-stones/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/letter-stepping-stones",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#85a5a4",
+      "to": "#455c71",
+      "emoji": "🪨"
+    },
+    "highlights": [
+      "Cross the stream by changing one letter per step.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap a word exactly one letter different from your current stepping stone. Reach the destination.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:letter-stepping-stones:v1"
+  },
+  {
+    "id": "rhyme-river-baskets",
+    "name": "Rhyme River Baskets",
+    "tagline": "Sort floating words by their end rhymes.",
+    "description": "Sort floating words by their end rhymes. Tap a word, then the basket labeled with a rhyming anchor. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/rhyme-river-baskets/",
+    "siteUrl": "https://littlejoyarcade.site/games/rhyme-river-baskets/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rhyme-river-baskets",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#85ceda",
+      "to": "#39516b",
+      "emoji": "🛶"
+    },
+    "highlights": [
+      "Sort floating words by their end rhymes.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap a word, then the basket labeled with a rhyming anchor.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:rhyme-river-baskets:v1"
+  },
+  {
+    "id": "firefly-compounds",
+    "name": "Firefly Compounds",
+    "tagline": "Join two words into a new compound.",
+    "description": "Join two words into a new compound. Tap a half on each side to form a familiar compound word. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/firefly-compounds/",
+    "siteUrl": "https://littlejoyarcade.site/games/firefly-compounds/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/firefly-compounds",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e9ab54",
+      "to": "#654567",
+      "emoji": "✨"
+    },
+    "highlights": [
+      "Join two words into a new compound.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap a half on each side to form a familiar compound word.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:firefly-compounds:v1"
+  },
+  {
+    "id": "opposite-orchard",
+    "name": "Opposite Orchard",
+    "tagline": "Harvest fruit by pairing opposite meanings.",
+    "description": "Harvest fruit by pairing opposite meanings. Tap a word, then its opposite on the other side. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/opposite-orchard/",
+    "siteUrl": "https://littlejoyarcade.site/games/opposite-orchard/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/opposite-orchard",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#d37473",
+      "to": "#435b38",
+      "emoji": "🍎"
+    },
+    "highlights": [
+      "Harvest fruit by pairing opposite meanings.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap a word, then its opposite on the other side.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:opposite-orchard:v1"
+  },
+  {
+    "id": "synonym-switchyard",
+    "name": "Synonym Switchyard",
+    "tagline": "Connect cars with similar meanings.",
+    "description": "Connect cars with similar meanings. Tap a word on the left, then a word with nearly the same meaning. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/synonym-switchyard/",
+    "siteUrl": "https://littlejoyarcade.site/games/synonym-switchyard/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/synonym-switchyard",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#b8b0e3",
+      "to": "#37596d",
+      "emoji": "🚂"
+    },
+    "highlights": [
+      "Connect cars with similar meanings.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap a word on the left, then a word with nearly the same meaning.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:synonym-switchyard:v1"
+  },
+  {
+    "id": "syllable-sundial",
+    "name": "Syllable Sundial",
+    "tagline": "Assemble words out of scattered syllable tiles.",
+    "description": "Assemble words out of scattered syllable tiles. Choose a first chunk and second chunk, then check the full word. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/syllable-sundial/",
+    "siteUrl": "https://littlejoyarcade.site/games/syllable-sundial/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/syllable-sundial",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e2b47b",
+      "to": "#6e5c45",
+      "emoji": "🌞"
+    },
+    "highlights": [
+      "Assemble words out of scattered syllable tiles.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Choose a first chunk and second chunk, then check the full word.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:syllable-sundial:v1"
+  },
+  {
+    "id": "vowel-lanterns",
+    "name": "Vowel Lanterns",
+    "tagline": "Light missing vowels in themed words.",
+    "description": "Light missing vowels in themed words. Read the category and fill blank spaces with vowels in left-to-right order. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/vowel-lanterns/",
+    "siteUrl": "https://littlejoyarcade.site/games/vowel-lanterns/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/vowel-lanterns",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f0a97b",
+      "to": "#565278",
+      "emoji": "🏮"
+    },
+    "highlights": [
+      "Light missing vowels in themed words.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Read the category and fill blank spaces with vowels in left-to-right order.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:vowel-lanterns:v1"
+  },
+  {
+    "id": "tangle-type",
+    "name": "Tangle Type",
+    "tagline": "Untangle scrambled letters with adjacent swaps.",
+    "description": "Untangle scrambled letters with adjacent swaps. Tap neighboring letters to swap them into a familiar word; the category is your clue. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/tangle-type/",
+    "siteUrl": "https://littlejoyarcade.site/games/tangle-type/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/tangle-type",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#d797a7",
+      "to": "#61558c",
+      "emoji": "🧵"
+    },
+    "highlights": [
+      "Untangle scrambled letters with adjacent swaps.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap neighboring letters to swap them into a familiar word; the category is your clue.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:tangle-type:v1"
+  },
+  {
+    "id": "starlight-secret-code",
+    "name": "Starlight Secret Code",
+    "tagline": "Decode a Caesar-shifted word or phrase.",
+    "description": "Decode a Caesar-shifted word or phrase. Turn the alphabet backward or forward until the coded message becomes readable. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/starlight-secret-code/",
+    "siteUrl": "https://littlejoyarcade.site/games/starlight-secret-code/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/starlight-secret-code",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#9a98db",
+      "to": "#2b3259",
+      "emoji": "🌌"
+    },
+    "highlights": [
+      "Decode a Caesar-shifted word or phrase.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Turn the alphabet backward or forward until the coded message becomes readable.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:starlight-secret-code:v1"
+  },
+  {
+    "id": "cabin-story-order",
+    "name": "Cabin Story Order",
+    "tagline": "Rebuild a woodland sentence from shuffled words.",
+    "description": "Rebuild a woodland sentence from shuffled words. Tap words to form the natural sentence. Tap unwanted picks to put them back. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/cabin-story-order/",
+    "siteUrl": "https://littlejoyarcade.site/games/cabin-story-order/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cabin-story-order",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#dcb783",
+      "to": "#536f5a",
+      "emoji": "🏡"
+    },
+    "highlights": [
+      "Rebuild a woodland sentence from shuffled words.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap words to form the natural sentence. Tap unwanted picks to put them back.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:cabin-story-order:v1"
+  },
+  {
+    "id": "alphabet-picnic",
+    "name": "Alphabet Picnic",
+    "tagline": "Pack a basket in alphabetical order.",
+    "description": "Pack a basket in alphabetical order. Tap every word in strict A–Z order; compare the letters after shared prefixes. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/alphabet-picnic/",
+    "siteUrl": "https://littlejoyarcade.site/games/alphabet-picnic/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/alphabet-picnic",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e9b17e",
+      "to": "#587557",
+      "emoji": "🧺"
+    },
+    "highlights": [
+      "Pack a basket in alphabetical order.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap every word in strict A–Z order; compare the letters after shared prefixes.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:alphabet-picnic:v1"
+  },
+  {
+    "id": "word-tile-mosaic",
+    "name": "Word Tile Mosaic",
+    "tagline": "Find four hidden families of four words.",
+    "description": "Find four hidden families of four words. Tap four words sharing one category, then check your group. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/word-tile-mosaic/",
+    "siteUrl": "https://littlejoyarcade.site/games/word-tile-mosaic/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/word-tile-mosaic",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#98c99a",
+      "to": "#426c63",
+      "emoji": "🪴"
+    },
+    "highlights": [
+      "Find four hidden families of four words.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap four words sharing one category, then check your group.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:word-tile-mosaic:v1"
+  },
+  {
+    "id": "cloudpost-dominoes",
+    "name": "Cloudpost Dominoes",
+    "tagline": "Link words by their first and last letters.",
+    "description": "Link words by their first and last letters. Start with the indicated word, then tap a word beginning with its last letter. Use all cards. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/cloudpost-dominoes/",
+    "siteUrl": "https://littlejoyarcade.site/games/cloudpost-dominoes/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cloudpost-dominoes",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#a5c9f0",
+      "to": "#52628b",
+      "emoji": "☁️"
+    },
+    "highlights": [
+      "Link words by their first and last letters.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Start with the indicated word, then tap a word beginning with its last letter. Use all cards.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:cloudpost-dominoes:v1"
+  },
+  {
+    "id": "one-letter-leaf",
+    "name": "One Letter Leaf",
+    "tagline": "Drop one leaf-letter to reveal a shorter word.",
+    "description": "Drop one leaf-letter to reveal a shorter word. Read the target and tap exactly one letter to remove it. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/one-letter-leaf/",
+    "siteUrl": "https://littlejoyarcade.site/games/one-letter-leaf/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/one-letter-leaf",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#abc87a",
+      "to": "#3d7459",
+      "emoji": "🍃"
+    },
+    "highlights": [
+      "Drop one leaf-letter to reveal a shorter word.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Read the target and tap exactly one letter to remove it.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:one-letter-leaf:v1"
+  },
+  {
+    "id": "extra-letter-lagoon",
+    "name": "Extra Letter Lagoon",
+    "tagline": "Insert one letter to reveal a longer word.",
+    "description": "Insert one letter to reveal a longer word. Tap a missing-letter tile, then a gap in the short word to insert it. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/extra-letter-lagoon/",
+    "siteUrl": "https://littlejoyarcade.site/games/extra-letter-lagoon/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/extra-letter-lagoon",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#83c7bf",
+      "to": "#355c80",
+      "emoji": "🐚"
+    },
+    "highlights": [
+      "Insert one letter to reveal a longer word.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Tap a missing-letter tile, then a gap in the short word to insert it.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:extra-letter-lagoon:v1"
+  },
+  {
+    "id": "meadow-letter-loom",
+    "name": "Meadow Letter Loom",
+    "tagline": "Weave hidden words from columns of letters.",
+    "description": "Weave hidden words from columns of letters. Use one tile from every column to form a word from the displayed theme. Clear every row of the loom. Enjoy 256 different numbered challenges, daily puzzles, local progress, free hints and optional sound and particle effects. No ad interruptions.",
+    "categories": [
+      "Puzzle",
+      "Brain Training",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/meadow-letter-loom/",
+    "siteUrl": "https://littlejoyarcade.site/games/meadow-letter-loom/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/meadow-letter-loom",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#c7b7e7",
+      "to": "#5b6e9a",
+      "emoji": "🦋"
+    },
+    "highlights": [
+      "Weave hidden words from columns of letters.",
+      "256 deterministic challenges, daily and surprise levels",
+      "Saved progress, free hints, optional effects and no ad breaks"
+    ],
+    "howToPlay": [
+      "Use one tile from every column to form a word from the displayed theme. Clear every row of the loom.",
+      "Use the Hint, Undo or Clear buttons when available. Choose a numbered level, replay or continue."
+    ],
+    "levels": "256 numbered puzzles · daily challenge",
+    "saveKey": "lja:meadow-letter-loom:v1"
+  },
+  {
+    "id": "acorn-ramp-rally",
+    "name": "Acorn Ramp Rally",
+    "tagline": "Roll a shiny acorn down a curved woodland ramp into its nest.",
+    "description": "Roll a shiny acorn down a curved woodland ramp into its nest. Rest the acorn in the gold nest. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/acorn-ramp-rally/",
+    "siteUrl": "https://littlejoyarcade.site/games/acorn-ramp-rally/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/acorn-ramp-rally",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#ecb77d",
+      "to": "#3f7663",
+      "emoji": "🌰"
+    },
+    "highlights": [
+      "Distinct animated ramp model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Rest the acorn in the gold nest.",
+      "Adjust ramp slope and surface grip by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:acorn-ramp-rally:v1"
+  },
+  {
+    "id": "sugar-drop-bounce",
+    "name": "Sugar Drop Bounce",
+    "tagline": "Drop a sugar jewel onto a springy candy cushion.",
+    "description": "Drop a sugar jewel onto a springy candy cushion. Catch the final bounce in the floating gold cup. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/sugar-drop-bounce/",
+    "siteUrl": "https://littlejoyarcade.site/games/sugar-drop-bounce/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sugar-drop-bounce",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f9a4c3",
+      "to": "#63549a",
+      "emoji": "🍬"
+    },
+    "highlights": [
+      "Distinct animated bounce model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Catch the final bounce in the floating gold cup.",
+      "Adjust drop height and bounce softness by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:sugar-drop-bounce:v1"
+  },
+  {
+    "id": "moonlit-fountain-jet",
+    "name": "Moonlit Fountain Jet",
+    "tagline": "Adjust a fountain nozzle to send a stream into the lily bowl.",
+    "description": "Adjust a fountain nozzle to send a stream into the lily bowl. Guide the water into the glowing bowl. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/moonlit-fountain-jet/",
+    "siteUrl": "https://littlejoyarcade.site/games/moonlit-fountain-jet/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/moonlit-fountain-jet",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#80dee5",
+      "to": "#2c5084",
+      "emoji": "⛲"
+    },
+    "highlights": [
+      "Distinct animated jet model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Guide the water into the glowing bowl.",
+      "Adjust jet angle and water pressure by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:moonlit-fountain-jet:v1"
+  },
+  {
+    "id": "marshmallow-spring-cradle",
+    "name": "Marshmallow Spring Cradle",
+    "tagline": "Tune a soft spring to catch the marshmallow without too much wobble.",
+    "description": "Tune a soft spring to catch the marshmallow without too much wobble. Settle the marshmallow inside the cradle. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/marshmallow-spring-cradle/",
+    "siteUrl": "https://littlejoyarcade.site/games/marshmallow-spring-cradle/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/marshmallow-spring-cradle",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f9c9a9",
+      "to": "#a36289",
+      "emoji": "🍡"
+    },
+    "highlights": [
+      "Distinct animated spring model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Settle the marshmallow inside the cradle.",
+      "Adjust spring strength and damping by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:marshmallow-spring-cradle:v1"
+  },
+  {
+    "id": "copper-orbit-swing",
+    "name": "Copper Orbit Swing",
+    "tagline": "Swing a copper ornament toward its matching peg.",
+    "description": "Swing a copper ornament toward its matching peg. End the swing at the gold peg. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/copper-orbit-swing/",
+    "siteUrl": "https://littlejoyarcade.site/games/copper-orbit-swing/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/copper-orbit-swing",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#efae68",
+      "to": "#4a6279",
+      "emoji": "🪐"
+    },
+    "highlights": [
+      "Distinct animated pendulum model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "End the swing at the gold peg.",
+      "Adjust cord length and release swing by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:copper-orbit-swing:v1"
+  },
+  {
+    "id": "sunbeam-mirror-pool",
+    "name": "Sunbeam Mirror Pool",
+    "tagline": "Turn a polished mirror so the reflected beam lights a lily.",
+    "description": "Turn a polished mirror so the reflected beam lights a lily. Illuminate the golden lily with the reflected ray. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/sunbeam-mirror-pool/",
+    "siteUrl": "https://littlejoyarcade.site/games/sunbeam-mirror-pool/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sunbeam-mirror-pool",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f7d071",
+      "to": "#6ca09c",
+      "emoji": "☀️"
+    },
+    "highlights": [
+      "Distinct animated mirror model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Illuminate the golden lily with the reflected ray.",
+      "Adjust mirror turn and lamp tilt by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:sunbeam-mirror-pool:v1"
+  },
+  {
+    "id": "velvet-magnet-waltz",
+    "name": "Velvet Magnet Waltz",
+    "tagline": "Draw two loose metal beads toward a magnetic pad.",
+    "description": "Draw two loose metal beads toward a magnetic pad. Bring both metal beads onto their marked pads. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/velvet-magnet-waltz/",
+    "siteUrl": "https://littlejoyarcade.site/games/velvet-magnet-waltz/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/velvet-magnet-waltz",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#ee9298",
+      "to": "#385b80",
+      "emoji": "🧲"
+    },
+    "highlights": [
+      "Distinct animated magnet model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Bring both metal beads onto their marked pads.",
+      "Adjust magnet reach and field strength by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:velvet-magnet-waltz:v1"
+  },
+  {
+    "id": "plum-plank-seesaw",
+    "name": "Plum Plank Seesaw",
+    "tagline": "Balance two plums on a pivoting board by changing their weights.",
+    "description": "Balance two plums on a pivoting board by changing their weights. Line up the two plum markers together with their golden targets. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/plum-plank-seesaw/",
+    "siteUrl": "https://littlejoyarcade.site/games/plum-plank-seesaw/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/plum-plank-seesaw",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#c7a1ea",
+      "to": "#624785",
+      "emoji": "⚖️"
+    },
+    "highlights": [
+      "Distinct animated lever model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Line up the two plum markers together with their golden targets.",
+      "Adjust left weight and right weight by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:plum-plank-seesaw:v1"
+  },
+  {
+    "id": "rainbow-pulley-parcel",
+    "name": "Rainbow Pulley Parcel",
+    "tagline": "Two parcels share a pulley; adjust their masses to lift each into its own loading bay.",
+    "description": "Two parcels share a pulley; adjust their masses to lift each into its own loading bay. Park both parcels inside their gold bays. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/rainbow-pulley-parcel/",
+    "siteUrl": "https://littlejoyarcade.site/games/rainbow-pulley-parcel/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rainbow-pulley-parcel",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e1b56e",
+      "to": "#426e95",
+      "emoji": "🪢"
+    },
+    "highlights": [
+      "Distinct animated pulley model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Park both parcels inside their gold bays.",
+      "Adjust load on left and load on right by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:rainbow-pulley-parcel:v1"
+  },
+  {
+    "id": "lotus-dock-floats",
+    "name": "Lotus Dock Floats",
+    "tagline": "Load a lotus ferry and adjust its buoyant float before it settles on the pond.",
+    "description": "Load a lotus ferry and adjust its buoyant float before it settles on the pond. Settle the ferry at the marked dock height. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/lotus-dock-floats/",
+    "siteUrl": "https://littlejoyarcade.site/games/lotus-dock-floats/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lotus-dock-floats",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f6b4cf",
+      "to": "#347b87",
+      "emoji": "🪷"
+    },
+    "highlights": [
+      "Distinct animated float model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Settle the ferry at the marked dock height.",
+      "Adjust cargo mass and float volume by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:lotus-dock-floats:v1"
+  },
+  {
+    "id": "ginger-slick-skate",
+    "name": "Ginger Slick Skate",
+    "tagline": "Send a gingerbread cart rolling and feather its brakes near the chalk stripe.",
+    "description": "Send a gingerbread cart rolling and feather its brakes near the chalk stripe. Stop the cart in the gold parking space. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/ginger-slick-skate/",
+    "siteUrl": "https://littlejoyarcade.site/games/ginger-slick-skate/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/ginger-slick-skate",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f8b361",
+      "to": "#3f7892",
+      "emoji": "🛹"
+    },
+    "highlights": [
+      "Distinct animated brake model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Stop the cart in the gold parking space.",
+      "Adjust launch push and brake pressure by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:ginger-slick-skate:v1"
+  },
+  {
+    "id": "wildflower-paper-glide",
+    "name": "Wildflower Paper Glide",
+    "tagline": "Tilt a paper glider and ride the breeze down toward a meadow opening.",
+    "description": "Tilt a paper glider and ride the breeze down toward a meadow opening. Land the glider on the golden meadow patch. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/wildflower-paper-glide/",
+    "siteUrl": "https://littlejoyarcade.site/games/wildflower-paper-glide/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/wildflower-paper-glide",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#b8df91",
+      "to": "#3f7c8d",
+      "emoji": "🪁"
+    },
+    "highlights": [
+      "Distinct animated glide model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Land the glider on the golden meadow patch.",
+      "Adjust wing pitch and breeze catch by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:wildflower-paper-glide:v1"
+  },
+  {
+    "id": "toffee-pinball-pocket",
+    "name": "Toffee Pinball Pocket",
+    "tagline": "Flick the toffee sphere around padded rails; wall rebounds change its path.",
+    "description": "Flick the toffee sphere around padded rails; wall rebounds change its path. Land the ricocheting toffee in the gold pocket. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/toffee-pinball-pocket/",
+    "siteUrl": "https://littlejoyarcade.site/games/toffee-pinball-pocket/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/toffee-pinball-pocket",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f4ac7d",
+      "to": "#714f84",
+      "emoji": "🟠"
+    },
+    "highlights": [
+      "Distinct animated pinball model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Land the ricocheting toffee in the gold pocket.",
+      "Adjust plunger push and side spin by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:toffee-pinball-pocket:v1"
+  },
+  {
+    "id": "amber-cable-journey",
+    "name": "Amber Cable Journey",
+    "tagline": "Move a little cabin along a sagging cable over the valley.",
+    "description": "Move a little cabin along a sagging cable over the valley. Stop the cabin at its marked platform. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/amber-cable-journey/",
+    "siteUrl": "https://littlejoyarcade.site/games/amber-cable-journey/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/amber-cable-journey",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f6bc70",
+      "to": "#426c84",
+      "emoji": "🚡"
+    },
+    "highlights": [
+      "Distinct animated cable model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Stop the cabin at its marked platform.",
+      "Adjust motor pull and cable sag by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:amber-cable-journey:v1"
+  },
+  {
+    "id": "bluebell-drip-funnel",
+    "name": "Bluebell Drip Funnel",
+    "tagline": "Control a flowing bead of water through a curving channel.",
+    "description": "Control a flowing bead of water through a curving channel. Deliver the last drop into the gold collection bowl. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/bluebell-drip-funnel/",
+    "siteUrl": "https://littlejoyarcade.site/games/bluebell-drip-funnel/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/bluebell-drip-funnel",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#95d7f1",
+      "to": "#6160a3",
+      "emoji": "💧"
+    },
+    "highlights": [
+      "Distinct animated drip model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Deliver the last drop into the gold collection bowl.",
+      "Adjust water inlet and side valve by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:bluebell-drip-funnel:v1"
+  },
+  {
+    "id": "maple-counterweight-lift",
+    "name": "Maple Counterweight Lift",
+    "tagline": "Raise a maple crate with a counterweight. The cable keeps their movements linked.",
+    "description": "Raise a maple crate with a counterweight. The cable keeps their movements linked. Line up the moving crate and its counterweight at the gold shelves. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/maple-counterweight-lift/",
+    "siteUrl": "https://littlejoyarcade.site/games/maple-counterweight-lift/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/maple-counterweight-lift",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#efa568",
+      "to": "#775d64",
+      "emoji": "🍁"
+    },
+    "highlights": [
+      "Distinct animated counter model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Line up the moving crate and its counterweight at the gold shelves.",
+      "Adjust counterweight and crate weight by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:maple-counterweight-lift:v1"
+  },
+  {
+    "id": "minty-marble-spiral",
+    "name": "Minty Marble Spiral",
+    "tagline": "Guide the mint marble around an inward spiral; speed decides where it stops.",
+    "description": "Guide the mint marble around an inward spiral; speed decides where it stops. Stop the marble on its marked spiral notch. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/minty-marble-spiral/",
+    "siteUrl": "https://littlejoyarcade.site/games/minty-marble-spiral/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/minty-marble-spiral",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#b1edd0",
+      "to": "#437593",
+      "emoji": "🌀"
+    },
+    "highlights": [
+      "Distinct animated spiral model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Stop the marble on its marked spiral notch.",
+      "Adjust spiral curl and marble speed by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:minty-marble-spiral:v1"
+  },
+  {
+    "id": "apricot-balloon-lift",
+    "name": "Apricot Balloon Lift",
+    "tagline": "Set the balloon’s lift and drift to carry a tiny hanging basket up to a landing shelf.",
+    "description": "Set the balloon’s lift and drift to carry a tiny hanging basket up to a landing shelf. Raise the basket into the golden landing shelf. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/apricot-balloon-lift/",
+    "siteUrl": "https://littlejoyarcade.site/games/apricot-balloon-lift/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/apricot-balloon-lift",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#ffad92",
+      "to": "#5a7396",
+      "emoji": "🎈"
+    },
+    "highlights": [
+      "Distinct animated balloon model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Raise the basket into the golden landing shelf.",
+      "Adjust balloon lift and wind drift by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:apricot-balloon-lift:v1"
+  },
+  {
+    "id": "cocoa-rotary-sifter",
+    "name": "Cocoa Rotary Sifter",
+    "tagline": "Two cocoa pearls tumble through a tilted rotating sieve at different speeds.",
+    "description": "Two cocoa pearls tumble through a tilted rotating sieve at different speeds. Set both pearls into matching gold sorting cups. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/cocoa-rotary-sifter/",
+    "siteUrl": "https://littlejoyarcade.site/games/cocoa-rotary-sifter/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cocoa-rotary-sifter",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f3b58a",
+      "to": "#62517d",
+      "emoji": "🍫"
+    },
+    "highlights": [
+      "Distinct animated sifter model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Set both pearls into matching gold sorting cups.",
+      "Adjust sieve angle and shake speed by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:cocoa-rotary-sifter:v1"
+  },
+  {
+    "id": "starlit-rail-switch",
+    "name": "Starlit Rail Switch",
+    "tagline": "Set a rotary track junction and drive your miniature train onto the correct branch.",
+    "description": "Set a rotary track junction and drive your miniature train onto the correct branch. Reach the marked station on the chosen rail. A physics-inspired precision puzzle with 512 deterministic numbered challenges. Adjust the setup by dragging or with the labelled controls, test the motion, and earn up to three stars. Unlimited retries, optional previews, daily play and no ad breaks.",
+    "categories": [
+      "Physics",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/starlit-rail-switch/",
+    "siteUrl": "https://littlejoyarcade.site/games/starlit-rail-switch/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/starlit-rail-switch",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#d8bafa",
+      "to": "#465f91",
+      "emoji": "🚂"
+    },
+    "highlights": [
+      "Distinct animated switch model",
+      "512 deterministic numbered levels and UTC daily challenge",
+      "Drag or use labelled controls; optional preview and unlimited retries",
+      "Persistent stars and independently toggleable sound and particles"
+    ],
+    "howToPlay": [
+      "Reach the marked station on the chosen rail.",
+      "Adjust track junction and drive power by dragging or using the controls.",
+      "Tap Test to animate the setup. Adjust and retry if needed. Preview may help."
+    ],
+    "levels": "512 numbered challenges · daily puzzle",
+    "saveKey": "lja:starlit-rail-switch:v1"
+  },
+  {
+    "id": "cider-domino-garden",
+    "name": "Cider Domino Garden",
+    "tagline": "Pair neighboring orchard numbers into the target sum. Every square must find its partner.",
+    "description": "Pair neighboring orchard numbers into the target sum. Every square must find its partner. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/cider-domino-garden/",
+    "siteUrl": "https://littlejoyarcade.site/games/cider-domino-garden/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cider-domino-garden",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e69c58",
+      "to": "#3b2924",
+      "emoji": "🍎"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap one number, then an adjacent number whose sum matches the goal. Pair all tiles.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:cider-domino-garden:v1"
+  },
+  {
+    "id": "silk-pairways",
+    "name": "Silk Pairways",
+    "tagline": "Untangle matching silk bundles by joining them through open lanes.",
+    "description": "Untangle matching silk bundles by joining them through open lanes. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/silk-pairways/",
+    "siteUrl": "https://littlejoyarcade.site/games/silk-pairways/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/silk-pairways",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#c29ded",
+      "to": "#392c55",
+      "emoji": "🧵"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Pair two identical symbols along an empty route with at most two right-angle bends.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:silk-pairways:v1"
+  },
+  {
+    "id": "moonbeam-lamp-lab",
+    "name": "Moonbeam Lamp Lab",
+    "tagline": "Turn out every moonlit lantern with a satisfying chain of neighboring toggles.",
+    "description": "Turn out every moonlit lantern with a satisfying chain of neighboring toggles. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/moonbeam-lamp-lab/",
+    "siteUrl": "https://littlejoyarcade.site/games/moonbeam-lamp-lab/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/moonbeam-lamp-lab",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e5bc6f",
+      "to": "#182f47",
+      "emoji": "🏮"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap a lamp to toggle that lamp and its four orthogonal neighbors. Darken every lamp.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:moonbeam-lamp-lab:v1"
+  },
+  {
+    "id": "teacup-stack-salon",
+    "name": "Teacup Stack Salon",
+    "tagline": "Sort porcelain cups into neat, single-color towers.",
+    "description": "Sort porcelain cups into neat, single-color towers. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/teacup-stack-salon/",
+    "siteUrl": "https://littlejoyarcade.site/games/teacup-stack-salon/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/teacup-stack-salon",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#b9d5c2",
+      "to": "#234845",
+      "emoji": "🍵"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap a stack and then a different stack to move the top cup onto a matching cup or empty space.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:teacup-stack-salon:v1"
+  },
+  {
+    "id": "mossy-gate-sliders",
+    "name": "Mossy Gate Sliders",
+    "tagline": "Slide engraved stone tiles around an empty space until the garden is restored.",
+    "description": "Slide engraved stone tiles around an empty space until the garden is restored. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/mossy-gate-sliders/",
+    "siteUrl": "https://littlejoyarcade.site/games/mossy-gate-sliders/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/mossy-gate-sliders",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#a0c08b",
+      "to": "#293c39",
+      "emoji": "🪴"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap a number beside the gap to slide it. Arrange numbers in order, with the gap in the bottom right.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:mossy-gate-sliders:v1"
+  },
+  {
+    "id": "opal-glass-compass",
+    "name": "Opal Glass Compass",
+    "tagline": "Rotate jewel-toned compass tiles to match each doorway’s engraved direction.",
+    "description": "Rotate jewel-toned compass tiles to match each doorway’s engraved direction. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/opal-glass-compass/",
+    "siteUrl": "https://littlejoyarcade.site/games/opal-glass-compass/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/opal-glass-compass",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f2b8d9",
+      "to": "#3b3057",
+      "emoji": "🧭"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap a compass tile to rotate it clockwise. Match the small target arrow on every tile.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:opal-glass-compass:v1"
+  },
+  {
+    "id": "foxglove-burrow",
+    "name": "Foxglove Burrow",
+    "tagline": "Find peaceful hideaways in a colorful woodland meadow.",
+    "description": "Find peaceful hideaways in a colorful woodland meadow. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/foxglove-burrow/",
+    "siteUrl": "https://littlejoyarcade.site/games/foxglove-burrow/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/foxglove-burrow",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e8b683",
+      "to": "#3c4933",
+      "emoji": "🦊"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Place one fox per row, column and lettered color region. No two foxes may touch, even diagonally. Tap again for an X marker.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:foxglove-burrow:v1"
+  },
+  {
+    "id": "rain-barrel-balance",
+    "name": "Rain Barrel Balance",
+    "tagline": "Share rainwater between neighboring barrels until every garden gets exactly enough.",
+    "description": "Share rainwater between neighboring barrels until every garden gets exactly enough. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/rain-barrel-balance/",
+    "siteUrl": "https://littlejoyarcade.site/games/rain-barrel-balance/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/rain-barrel-balance",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#8fd4ef",
+      "to": "#20475e",
+      "emoji": "💧"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Select a barrel and an adjacent barrel to transfer one droplet. Match every engraved target amount.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:rain-barrel-balance:v1"
+  },
+  {
+    "id": "pebble-pond-pegs",
+    "name": "Pebble Pond Pegs",
+    "tagline": "A classic jumping-pebble puzzle with gentle pond colors.",
+    "description": "A classic jumping-pebble puzzle with gentle pond colors. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/pebble-pond-pegs/",
+    "siteUrl": "https://littlejoyarcade.site/games/pebble-pond-pegs/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pebble-pond-pegs",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#b0ddc7",
+      "to": "#274449",
+      "emoji": "🟢"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Select a pebble and an empty spot two squares away. Jump over one adjacent pebble, horizontally or vertically, until one remains.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:pebble-pond-pegs:v1"
+  },
+  {
+    "id": "cottage-crate-trails",
+    "name": "Cottage Crate Trails",
+    "tagline": "Push supplies into their designated bays in a tiny cottage storehouse.",
+    "description": "Push supplies into their designated bays in a tiny cottage storehouse. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/cottage-crate-trails/",
+    "siteUrl": "https://littlejoyarcade.site/games/cottage-crate-trails/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/cottage-crate-trails",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#edbd83",
+      "to": "#49382e",
+      "emoji": "📦"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap a square next to the worker to walk or push a crate. Cover both marked goals without getting stuck.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:cottage-crate-trails:v1"
+  },
+  {
+    "id": "honeycomb-number-merge",
+    "name": "Honeycomb Number Merge",
+    "tagline": "Combine equal honey tiles to build one glorious golden number.",
+    "description": "Combine equal honey tiles to build one glorious golden number. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/honeycomb-number-merge/",
+    "siteUrl": "https://littlejoyarcade.site/games/honeycomb-number-merge/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/honeycomb-number-merge",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f7cf70",
+      "to": "#5a4630",
+      "emoji": "🍯"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap matching orthogonally adjacent numbers to merge them into double the value. Make one tile matching the target.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:honeycomb-number-merge:v1"
+  },
+  {
+    "id": "meadow-ribbon-routes",
+    "name": "Meadow Ribbon Routes",
+    "tagline": "Weave colorful ribbons between matching endpoints without crossing.",
+    "description": "Weave colorful ribbons between matching endpoints without crossing. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/meadow-ribbon-routes/",
+    "siteUrl": "https://littlejoyarcade.site/games/meadow-ribbon-routes/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/meadow-ribbon-routes",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#a4c8ef",
+      "to": "#31524f",
+      "emoji": "🎀"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Drag or tap a path of neighboring cells between equal numbered endpoints; cover all cells. Tap an endpoint to begin its path again.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:meadow-ribbon-routes:v1"
+  },
+  {
+    "id": "picnic-pixel-clues",
+    "name": "Picnic Pixel Clues",
+    "tagline": "Reveal a hidden pixel patch using row and column number clues.",
+    "description": "Reveal a hidden pixel patch using row and column number clues. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/picnic-pixel-clues/",
+    "siteUrl": "https://littlejoyarcade.site/games/picnic-pixel-clues/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/picnic-pixel-clues",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f2ad95",
+      "to": "#5b3347",
+      "emoji": "🧺"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Number clues describe consecutive groups of filled squares. Tap once to fill, again for an X marker, again to clear.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:picnic-pixel-clues:v1"
+  },
+  {
+    "id": "four-winds-towers",
+    "name": "Four Winds Towers",
+    "tagline": "Build a four-by-four skyline from the number of visible towers at each edge.",
+    "description": "Build a four-by-four skyline from the number of visible towers at each edge. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/four-winds-towers/",
+    "siteUrl": "https://littlejoyarcade.site/games/four-winds-towers/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/four-winds-towers",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#b1c3f1",
+      "to": "#2a3d5c",
+      "emoji": "🏙️"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Select a tile and height 1–4. Each height appears once per row and column; edge clues count visible towers from that direction.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:four-winds-towers:v1"
+  },
+  {
+    "id": "gem-junction-trios",
+    "name": "Gem Junction Trios",
+    "tagline": "Plan clever adjacent gem swaps to clear interlocking lines of gems.",
+    "description": "Plan clever adjacent gem swaps to clear interlocking lines of gems. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/gem-junction-trios/",
+    "siteUrl": "https://littlejoyarcade.site/games/gem-junction-trios/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/gem-junction-trios",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e8a6ee",
+      "to": "#362f57",
+      "emoji": "💎"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Swap two neighboring gems to create three or more matching symbols in a row or column. Clear every gem; no random refills.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:gem-junction-trios:v1"
+  },
+  {
+    "id": "little-lantern-pipelines",
+    "name": "Little Lantern Pipelines",
+    "tagline": "Rotate pipe segments to route gentle lantern light from the source to the destination.",
+    "description": "Rotate pipe segments to route gentle lantern light from the source to the destination. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/little-lantern-pipelines/",
+    "siteUrl": "https://littlejoyarcade.site/games/little-lantern-pipelines/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/little-lantern-pipelines",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f0d183",
+      "to": "#354745",
+      "emoji": "🛠️"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap a pipe to rotate it clockwise. Link the glowing start and finish through matching pipe openings.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:little-lantern-pipelines:v1"
+  },
+  {
+    "id": "birdsong-number-nest",
+    "name": "Birdsong Number Nest",
+    "tagline": "A breezy four-by-four Sudoku with petite number tiles.",
+    "description": "A breezy four-by-four Sudoku with petite number tiles. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/birdsong-number-nest/",
+    "siteUrl": "https://littlejoyarcade.site/games/birdsong-number-nest/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/birdsong-number-nest",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#a1d5a8",
+      "to": "#365046",
+      "emoji": "🐦"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Select an empty square, then a number. Each row, column and 2×2 nest must contain 1, 2, 3 and 4 once.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:birdsong-number-nest:v1"
+  },
+  {
+    "id": "lattice-knot-garden",
+    "name": "Lattice Knot Garden",
+    "tagline": "Untwist strings by trading numbered knots around a garden frame.",
+    "description": "Untwist strings by trading numbered knots around a garden frame. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/lattice-knot-garden/",
+    "siteUrl": "https://littlejoyarcade.site/games/lattice-knot-garden/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lattice-knot-garden",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#dfb5e8",
+      "to": "#384365",
+      "emoji": "🪢"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Select two occupied knot positions to swap the knots. Make all the connecting strings stop crossing.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:lattice-knot-garden:v1"
+  },
+  {
+    "id": "acorn-knight-relay",
+    "name": "Acorn Knight Relay",
+    "tagline": "Hop a chess knight around the woodland, gathering numbered acorns in order.",
+    "description": "Hop a chess knight around the woodland, gathering numbered acorns in order. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/acorn-knight-relay/",
+    "siteUrl": "https://littlejoyarcade.site/games/acorn-knight-relay/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/acorn-knight-relay",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#cbd78d",
+      "to": "#3b503c",
+      "emoji": "🌰"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Tap a square exactly one chess-knight move away: two steps in one direction, then one across. Collect the numbered acorns in order.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:acorn-knight-relay:v1"
+  },
+  {
+    "id": "woven-mosaic-shifts",
+    "name": "Woven Mosaic Shifts",
+    "tagline": "Shift rows and columns of a colorful woven mosaic into its target pattern.",
+    "description": "Shift rows and columns of a colorful woven mosaic into its target pattern. 512 distinct deterministic puzzles, replayable daily challenges, helpful hints and move history. Play with mouse or touch; optional sound and particles. No ads interrupt play.",
+    "categories": [
+      "Puzzle",
+      "Logic",
+      "Relaxing",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-30",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/woven-mosaic-shifts/",
+    "siteUrl": "https://littlejoyarcade.site/games/woven-mosaic-shifts/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/woven-mosaic-shifts",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f0b4a1",
+      "to": "#4b3657",
+      "emoji": "🧶"
+    },
+    "highlights": [
+      "512 distinct verified-solvable puzzles",
+      "Accessible tap or drag controls with no mid-game ads",
+      "Daily level, hints, undo, saved move history, optional game effects"
+    ],
+    "howToPlay": [
+      "Select a row or column arrow to cycle the tiles by one position. Match the small target marks on every square.",
+      "Use Hint for the next planned move, Undo to revise, or Reset for a fresh start.",
+      "Choose any numbered level, or try the daily puzzle."
+    ],
+    "levels": "512 verified-solvable numbered puzzles",
+    "saveKey": "lja:woven-mosaic-shifts:v1"
+  },
+  {
+    "id": "alpine-parcel-porter",
+    "name": "Alpine Parcel Porter",
+    "tagline": "Walk, load and deliver parcels through a little mountain village.",
+    "description": "Tap a parcel to walk around hedges and pick it up. Your satchel fits two. Tap the depot to unload. Deliver every parcel; choose your own route. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Casual",
+      "Adventure",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/alpine-parcel-porter/",
+    "siteUrl": "https://littlejoyarcade.site/games/alpine-parcel-porter/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/alpine-parcel-porter",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f7dba5",
+      "to": "#627c66",
+      "emoji": "🧺"
+    },
+    "highlights": [
+      "Walk, load and deliver parcels through a little mountain village.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Tap a parcel to walk around hedges and pick it up. Your satchel fits two. Tap the depot to unload. Deliver every parcel; choose your own route.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:alpine-parcel-porter:v1"
+  },
+  {
+    "id": "lantern-laundry-line",
+    "name": "Lantern Laundry Line",
+    "tagline": "Sort a colorful laundry pile onto the matching clotheslines.",
+    "description": "Drag each garment to the line with the same color. Each line must dry in size order: small, medium, large. You may move an item back to an empty basket position. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Relaxing",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/lantern-laundry-line/",
+    "siteUrl": "https://littlejoyarcade.site/games/lantern-laundry-line/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lantern-laundry-line",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#eac8dc",
+      "to": "#60788d",
+      "emoji": "🧺"
+    },
+    "highlights": [
+      "Sort a colorful laundry pile onto the matching clotheslines.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Drag each garment to the line with the same color. Each line must dry in size order: small, medium, large. You may move an item back to an empty basket position.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:lantern-laundry-line:v1"
+  },
+  {
+    "id": "acorn-attic-renewal",
+    "name": "Acorn Attic Renewal",
+    "tagline": "Drag identical salvage together to restore an attic studio.",
+    "description": "Merge matching type and tier pieces by dragging. Tap an empty slot to move. Tap a supply crate for free basic items. Deliver a level-two or higher material to repair its matching alcove. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/acorn-attic-renewal/",
+    "siteUrl": "https://littlejoyarcade.site/games/acorn-attic-renewal/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/acorn-attic-renewal",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f4cea0",
+      "to": "#92705d",
+      "emoji": "🏠"
+    },
+    "highlights": [
+      "Drag identical salvage together to restore an attic studio.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Merge matching type and tier pieces by dragging. Tap an empty slot to move. Tap a supply crate for free basic items. Deliver a level-two or higher material to repair its matching alcove.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:acorn-attic-renewal:v1"
+  },
+  {
+    "id": "willow-tea-tray",
+    "name": "Willow Tea Tray",
+    "tagline": "Prepare tiny tea orders in the correct recipe sequence.",
+    "description": "Each guest shows a recipe. Tap ingredients in its printed order; the cup fills as you go. Empty the cup if you make a mistake. Serve all four guests. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/willow-tea-tray/",
+    "siteUrl": "https://littlejoyarcade.site/games/willow-tea-tray/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/willow-tea-tray",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f5e6af",
+      "to": "#628b7e",
+      "emoji": "🫖"
+    },
+    "highlights": [
+      "Prepare tiny tea orders in the correct recipe sequence.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Each guest shows a recipe. Tap ingredients in its printed order; the cup fills as you go. Empty the cup if you make a mistake. Serve all four guests.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:willow-tea-tray:v1"
+  },
+  {
+    "id": "mossy-window-irrigation",
+    "name": "Mossy Window Irrigation",
+    "tagline": "Turn the greenhouse pipe pieces to drink from one little spring.",
+    "description": "Tap pipes to rotate clockwise. All marked seedlings must connect to the spring. A connected pipe turns bright aqua; when every plant drinks, the window garden blooms. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Logic",
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/mossy-window-irrigation/",
+    "siteUrl": "https://littlejoyarcade.site/games/mossy-window-irrigation/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/mossy-window-irrigation",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#c5e8ae",
+      "to": "#476c68",
+      "emoji": "💧"
+    },
+    "highlights": [
+      "Turn the greenhouse pipe pieces to drink from one little spring.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Tap pipes to rotate clockwise. All marked seedlings must connect to the spring. A connected pipe turns bright aqua; when every plant drinks, the window garden blooms.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:mossy-window-irrigation:v1"
+  },
+  {
+    "id": "waffle-wagon-orders",
+    "name": "Waffle Wagon Orders",
+    "tagline": "Gather pairs of waffle toppings and serve guests from a small pantry.",
+    "description": "A guest asks for two toppings. Choose a matching pair in neighboring squares, then the order is served and new toppings roll in. Serve all five plates. You can shuffle the current tray for free. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/waffle-wagon-orders/",
+    "siteUrl": "https://littlejoyarcade.site/games/waffle-wagon-orders/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/waffle-wagon-orders",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f4c889",
+      "to": "#916653",
+      "emoji": "🧇"
+    },
+    "highlights": [
+      "Gather pairs of waffle toppings and serve guests from a small pantry.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "A guest asks for two toppings. Choose a matching pair in neighboring squares, then the order is served and new toppings roll in. Serve all five plates. You can shuffle the current tray for free.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:waffle-wagon-orders:v1"
+  },
+  {
+    "id": "moonbeam-pet-motel",
+    "name": "Moonbeam Pet Motel",
+    "tagline": "Find a comfortable bed for every traveling animal.",
+    "description": "Drag each pet into an empty bed that matches both its size and comfort symbol. If a bed is occupied, move the pet back into an empty waiting-space first. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/moonbeam-pet-motel/",
+    "siteUrl": "https://littlejoyarcade.site/games/moonbeam-pet-motel/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/moonbeam-pet-motel",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#ddc8f1",
+      "to": "#6b688f",
+      "emoji": "🐈"
+    },
+    "highlights": [
+      "Find a comfortable bed for every traveling animal.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Drag each pet into an empty bed that matches both its size and comfort symbol. If a bed is occupied, move the pet back into an empty waiting-space first.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:moonbeam-pet-motel:v1"
+  },
+  {
+    "id": "lemon-bower-stand",
+    "name": "Lemon Bower Stand",
+    "tagline": "Run a tiny lemonade stand one sunny hour at a time.",
+    "description": "Each hour displays exact demand. Buy ingredients for 1 coin each, then open the stand. A sold cup earns 3 coins; unused cups carry over, up to the six-cup capacity. Meet every customer across five hours. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Strategy",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/lemon-bower-stand/",
+    "siteUrl": "https://littlejoyarcade.site/games/lemon-bower-stand/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lemon-bower-stand",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f3e18f",
+      "to": "#769769",
+      "emoji": "🍋"
+    },
+    "highlights": [
+      "Run a tiny lemonade stand one sunny hour at a time.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Each hour displays exact demand. Buy ingredients for 1 coin each, then open the stand. A sold cup earns 3 coins; unused cups carry over, up to the six-cup capacity. Meet every customer across five hours.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:lemon-bower-stand:v1"
+  },
+  {
+    "id": "paper-boat-postroom",
+    "name": "Paper Boat Postroom",
+    "tagline": "Guide little paper boats through the sorting dock.",
+    "description": "Drag a package onto its matching boat only when a clear orthogonal aisle connects them. Empty aisles open up as boats depart. Dispatch all packages. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/paper-boat-postroom/",
+    "siteUrl": "https://littlejoyarcade.site/games/paper-boat-postroom/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/paper-boat-postroom",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#c8edf5",
+      "to": "#527c8b",
+      "emoji": "⛵"
+    },
+    "highlights": [
+      "Guide little paper boats through the sorting dock.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Drag a package onto its matching boat only when a clear orthogonal aisle connects them. Empty aisles open up as boats depart. Dispatch all packages.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:paper-boat-postroom:v1"
+  },
+  {
+    "id": "winter-loom-studio",
+    "name": "Winter Loom Studio",
+    "tagline": "Rotate each woven row to stitch a quilt pattern.",
+    "description": "The small swatches are the target. Tap a row to rotate its patches to the right. Align the full quilt with the target; each row shifts independently. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Logic",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/winter-loom-studio/",
+    "siteUrl": "https://littlejoyarcade.site/games/winter-loom-studio/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/winter-loom-studio",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f5bfd4",
+      "to": "#85698c",
+      "emoji": "🧶"
+    },
+    "highlights": [
+      "Rotate each woven row to stitch a quilt pattern.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "The small swatches are the target. Tap a row to rotate its patches to the right. Align the full quilt with the target; each row shifts independently.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:winter-loom-studio:v1"
+  },
+  {
+    "id": "sunny-slope-sorter",
+    "name": "Sunny Slope Sorter",
+    "tagline": "Flip conveyor gates and send rolling fruit into the correct basket.",
+    "description": "Incoming fruits are marked 1–4, matching baskets below. Set the upper gate left or right, then adjust that side’s lower gate. Tap release to roll the fruit into the chosen basket; a wrong basket sends it back to the queue. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Casual",
+      "Puzzle"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/sunny-slope-sorter/",
+    "siteUrl": "https://littlejoyarcade.site/games/sunny-slope-sorter/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sunny-slope-sorter",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f4be8f",
+      "to": "#728b69",
+      "emoji": "🍑"
+    },
+    "highlights": [
+      "Flip conveyor gates and send rolling fruit into the correct basket.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Incoming fruits are marked 1–4, matching baskets below. Set the upper gate left or right, then adjust that side’s lower gate. Tap release to roll the fruit into the chosen basket; a wrong basket sends it back to the queue.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:sunny-slope-sorter:v1"
+  },
+  {
+    "id": "tideline-cottage-revival",
+    "name": "Tideline Cottage Revival",
+    "tagline": "Restore a seaside cottage with salvaged supplies in the right order.",
+    "description": "Collect salvage piles; each can only be collected once. Repair rooms by spending the exact wood, stone and glass shown. The foundation supports the wall, wall supports the window and roof, and the garden follows the roof. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Strategy",
+      "Casual",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/tideline-cottage-revival/",
+    "siteUrl": "https://littlejoyarcade.site/games/tideline-cottage-revival/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/tideline-cottage-revival",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#eed6ad",
+      "to": "#618d8d",
+      "emoji": "🏡"
+    },
+    "highlights": [
+      "Restore a seaside cottage with salvaged supplies in the right order.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Collect salvage piles; each can only be collected once. Repair rooms by spending the exact wood, stone and glass shown. The foundation supports the wall, wall supports the window and roof, and the garden follows the roof.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:tideline-cottage-revival:v1"
+  },
+  {
+    "id": "mushroom-stall-rush",
+    "name": "Mushroom Stall Rush",
+    "tagline": "Choose the right market orders before guests reach their bus.",
+    "description": "Every customer shows how many turns their order takes and the latest turn to finish. Tap customers in a feasible order; the clock advances by their order length. No real-time pressure. All five guests need to leave happy. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Strategy",
+      "Logic",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/mushroom-stall-rush/",
+    "siteUrl": "https://littlejoyarcade.site/games/mushroom-stall-rush/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/mushroom-stall-rush",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#ecc2a1",
+      "to": "#86665d",
+      "emoji": "🍄"
+    },
+    "highlights": [
+      "Choose the right market orders before guests reach their bus.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Every customer shows how many turns their order takes and the latest turn to finish. Tap customers in a feasible order; the clock advances by their order length. No real-time pressure. All five guests need to leave happy.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:mushroom-stall-rush:v1"
+  },
+  {
+    "id": "sparrow-blossom-pollinator",
+    "name": "Sparrow Blossom Pollinator",
+    "tagline": "Wake a greenhouse’s flowers with the bee’s little cross-shaped visits.",
+    "description": "Tap a flower tile to pollinate that tile and its four orthogonal neighbors. A blooming flower becomes a bud if visited again. Make the entire patch bloom. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/sparrow-blossom-pollinator/",
+    "siteUrl": "https://littlejoyarcade.site/games/sparrow-blossom-pollinator/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sparrow-blossom-pollinator",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#d4e8a4",
+      "to": "#5f8863",
+      "emoji": "🐝"
+    },
+    "highlights": [
+      "Wake a greenhouse’s flowers with the bee’s little cross-shaped visits.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Tap a flower tile to pollinate that tile and its four orthogonal neighbors. A blooming flower becomes a bud if visited again. Make the entire patch bloom.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:sparrow-blossom-pollinator:v1"
+  },
+  {
+    "id": "pebble-florist-bouquet",
+    "name": "Pebble Florist Bouquet",
+    "tagline": "Slide flowerpots into the wedding bouquet’s matching shape.",
+    "description": "Match the pictured bouquet. Only a pot next to the empty tray slot can slide. Tap the pot or drag it onto the empty slot. There is no move limit. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/pebble-florist-bouquet/",
+    "siteUrl": "https://littlejoyarcade.site/games/pebble-florist-bouquet/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pebble-florist-bouquet",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#e9c9df",
+      "to": "#8a6680",
+      "emoji": "💐"
+    },
+    "highlights": [
+      "Slide flowerpots into the wedding bouquet’s matching shape.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Match the pictured bouquet. Only a pot next to the empty tray slot can slide. Tap the pot or drag it onto the empty slot. There is no move limit.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:pebble-florist-bouquet:v1"
+  },
+  {
+    "id": "clover-railway-shunter",
+    "name": "Clover Railway Shunter",
+    "tagline": "Shunt little wagons from siding to siding and build a requested train.",
+    "description": "Only the wagon at the open end of a siding can move. Tap one siding then another to transfer its front wagon. Drag works too. Assemble the requested wagon sequence on siding 3, from back to front. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Logic",
+      "Puzzle"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/clover-railway-shunter/",
+    "siteUrl": "https://littlejoyarcade.site/games/clover-railway-shunter/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/clover-railway-shunter",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#d1ddc0",
+      "to": "#748d83",
+      "emoji": "🚂"
+    },
+    "highlights": [
+      "Shunt little wagons from siding to siding and build a requested train.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Only the wagon at the open end of a siding can move. Tap one siding then another to transfer its front wagon. Drag works too. Assemble the requested wagon sequence on siding 3, from back to front.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:clover-railway-shunter:v1"
+  },
+  {
+    "id": "dusk-bakery-oven",
+    "name": "Dusk Bakery Oven",
+    "tagline": "Schedule two ovens to bake orders before the morning delivery.",
+    "description": "Tap a pastry to load an empty oven. Each shows bake time and deadline. Advance one turn to bake both ovens simultaneously; pastries finish automatically. Bake all pastries before their deadlines. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Strategy",
+      "Casual"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/dusk-bakery-oven/",
+    "siteUrl": "https://littlejoyarcade.site/games/dusk-bakery-oven/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/dusk-bakery-oven",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f2cab0",
+      "to": "#8d665e",
+      "emoji": "🥐"
+    },
+    "highlights": [
+      "Schedule two ovens to bake orders before the morning delivery.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Tap a pastry to load an empty oven. Each shows bake time and deadline. Advance one turn to bake both ovens simultaneously; pastries finish automatically. Bake all pastries before their deadlines.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:dusk-bakery-oven:v1"
+  },
+  {
+    "id": "honey-jar-exchange",
+    "name": "Honey Jar Exchange",
+    "tagline": "Pack exact honey jar weights with a little exchange counter.",
+    "description": "Tap jars to select or deselect. Deliver the selected jars when their combined weight matches the current order. Exchange a 4-unit jar into two 2s or a 2 into two 1s. No honey is lost. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Brain Training"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/honey-jar-exchange/",
+    "siteUrl": "https://littlejoyarcade.site/games/honey-jar-exchange/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/honey-jar-exchange",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f4dc88",
+      "to": "#9c774f",
+      "emoji": "🍯"
+    },
+    "highlights": [
+      "Pack exact honey jar weights with a little exchange counter.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Tap jars to select or deselect. Deliver the selected jars when their combined weight matches the current order. Exchange a 4-unit jar into two 2s or a 2 into two 1s. No honey is lost.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:honey-jar-exchange:v1"
+  },
+  {
+    "id": "feather-fair-balance",
+    "name": "Feather Fair Balance",
+    "tagline": "Balance the festival’s decoration towers using wooden blocks.",
+    "description": "Select a loose block, then choose a tower to stack it. Every tower has a target total height. A tower cannot exceed its target; remove the top block to return it to the tray. Complete all three towers. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Logic"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/feather-fair-balance/",
+    "siteUrl": "https://littlejoyarcade.site/games/feather-fair-balance/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/feather-fair-balance",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#f4d5b7",
+      "to": "#817399",
+      "emoji": "🎏"
+    },
+    "highlights": [
+      "Balance the festival’s decoration towers using wooden blocks.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Select a loose block, then choose a tower to stack it. Every tower has a target total height. A tower cannot exceed its target; remove the top block to return it to the tray. Complete all three towers.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:feather-fair-balance:v1"
+  },
+  {
+    "id": "otter-curio-scrub",
+    "name": "Otter Curio Scrub",
+    "tagline": "Guide a little otter’s sponge over each dusty museum tile.",
+    "description": "Start at the sponge and clean the dusty tiles in one uninterrupted trail. Tap neighboring tiles or drag across them. Cleaned tiles cannot be crossed again. Retry if you get stuck; no timer. 128 numbered deterministic challenges, daily play, optional sound and particle effects, local saved progress, and no ad breaks.",
+    "categories": [
+      "Puzzle",
+      "Relaxing"
+    ],
+    "runtime": "DOM 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "featured": false,
+    "playUrl": "https://littlejoyarcade.site/games/otter-curio-scrub/",
+    "siteUrl": "https://littlejoyarcade.site/games/otter-curio-scrub/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/otter-curio-scrub",
+    "releasesUrl": "",
+    "downloads": [],
+    "cover": {
+      "from": "#bbdedb",
+      "to": "#6c8986",
+      "emoji": "🦦"
+    },
+    "highlights": [
+      "Guide a little otter’s sponge over each dusty museum tile.",
+      "128 numbered levels · daily and surprise challenges",
+      "Phone-first controls, saved progress and optional game effects",
+      "No ad breaks or paid timers"
+    ],
+    "howToPlay": [
+      "Start at the sponge and clean the dusty tiles in one uninterrupted trail. Tap neighboring tiles or drag across them. Cleaned tiles cannot be crossed again. Retry if you get stuck; no timer.",
+      "Select a level or play the daily challenge. Retry any level for free."
+    ],
+    "levels": "128 numbered challenges · daily puzzle",
+    "saveKey": "lja:otter-curio-scrub:v1"
+  },
+  {
+    "id": "sparrow-skyway",
+    "name": "Sparrow Skyway",
+    "tagline": "Flutter between garden arches.",
+    "description": "Tap to flap upward. Let gravity bring you down. Clear six approaching arches without touching the hedges.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/sparrow-skyway/",
+    "siteUrl": "https://littlejoyarcade.site/games/sparrow-skyway/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sparrow-skyway",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f8c879",
+      "to": "#234a62",
+      "emoji": "🐦"
+    },
+    "highlights": [
+      "Original flutter between garden arches.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Tap to flap upward. Let gravity bring you down. Clear six approaching arches without touching the hedges.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 6 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 6 goals each",
+    "saveKey": "lja:sparrow-skyway:v1"
+  },
+  {
+    "id": "alpine-ribbon-race",
+    "name": "Alpine Ribbon Race",
+    "tagline": "Carve the snowy ribbon slalom.",
+    "description": "Drag or tap to steer across the snow. Thread the gaps between both flags as they reach your skis.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/alpine-ribbon-race/",
+    "siteUrl": "https://littlejoyarcade.site/games/alpine-ribbon-race/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/alpine-ribbon-race",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#97e3f5",
+      "to": "#325c88",
+      "emoji": "⛷️"
+    },
+    "highlights": [
+      "Original carve the snowy ribbon slalom.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Drag or tap to steer across the snow. Thread the gaps between both flags as they reach your skis.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 9 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 9 goals each",
+    "saveKey": "lja:alpine-ribbon-race:v1"
+  },
+  {
+    "id": "peachside-free-throws",
+    "name": "Peachside Free Throws",
+    "tagline": "Find your shot on a sunset court.",
+    "description": "Swipe from the ball toward the hoop; horizontal distance aims, length sets lift. A shot must enter the rim on its way down.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Physics"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/peachside-free-throws/",
+    "siteUrl": "https://littlejoyarcade.site/games/peachside-free-throws/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/peachside-free-throws",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#ffa767",
+      "to": "#8c4e55",
+      "emoji": "🏀"
+    },
+    "highlights": [
+      "Original find your shot on a sunset court.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Swipe from the ball toward the hoop; horizontal distance aims, length sets lift. A shot must enter the rim on its way down.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 6 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 6 goals each",
+    "saveKey": "lja:peachside-free-throws:v1"
+  },
+  {
+    "id": "glacier-stone-curling",
+    "name": "Glacier Stone Curling",
+    "tagline": "Slide a polished stone toward the house.",
+    "description": "Swipe from the stone toward the colored rings. Friction slows the stone; stop within the gold inner ring. The outer bank costs a heart.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Physics"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/glacier-stone-curling/",
+    "siteUrl": "https://littlejoyarcade.site/games/glacier-stone-curling/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/glacier-stone-curling",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b1e7fb",
+      "to": "#316075",
+      "emoji": "🥌"
+    },
+    "highlights": [
+      "Original slide a polished stone toward the house.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Swipe from the stone toward the colored rings. Friction slows the stone; stop within the gold inner ring. The outer bank costs a heart.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 6 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 6 goals each",
+    "saveKey": "lja:glacier-stone-curling:v1"
+  },
+  {
+    "id": "sunset-glass-breaker",
+    "name": "Sunset Glass Breaker",
+    "tagline": "Bounce a comet through the stained-glass wall.",
+    "description": "Drag left and right to control the paddle. Catch the falling ball, aim from paddle edges, and break all panes.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/sunset-glass-breaker/",
+    "siteUrl": "https://littlejoyarcade.site/games/sunset-glass-breaker/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/sunset-glass-breaker",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#ffb5ac",
+      "to": "#493c68",
+      "emoji": "🟠"
+    },
+    "highlights": [
+      "Original bounce a comet through the stained-glass wall.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Drag left and right to control the paddle. Catch the falling ball, aim from paddle edges, and break all panes.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 18 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 18 goals each",
+    "saveKey": "lja:sunset-glass-breaker:v1"
+  },
+  {
+    "id": "lantern-rooftop-rush",
+    "name": "Lantern Rooftop Rush",
+    "tagline": "Leap chimney pots beneath the moon.",
+    "description": "Tap to jump. Clear approaching rooftop chimneys. Time each jump so you land safely before the next one.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/lantern-rooftop-rush/",
+    "siteUrl": "https://littlejoyarcade.site/games/lantern-rooftop-rush/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/lantern-rooftop-rush",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f7c69b",
+      "to": "#3b375f",
+      "emoji": "🌙"
+    },
+    "highlights": [
+      "Original leap chimney pots beneath the moon.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Tap to jump. Clear approaching rooftop chimneys. Time each jump so you land safely before the next one.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 12 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 12 goals each",
+    "saveKey": "lja:lantern-rooftop-rush:v1"
+  },
+  {
+    "id": "copper-rail-dispatch",
+    "name": "Copper Rail Dispatch",
+    "tagline": "Route little rail cars to their matching sheds.",
+    "description": "Tap left, middle or right to set the switch. Match the approaching car color to the correct shed before it crosses the junction.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Strategy"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/copper-rail-dispatch/",
+    "siteUrl": "https://littlejoyarcade.site/games/copper-rail-dispatch/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/copper-rail-dispatch",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#e4b987",
+      "to": "#3b5158",
+      "emoji": "🚂"
+    },
+    "highlights": [
+      "Original route little rail cars to their matching sheds.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Tap left, middle or right to set the switch. Match the approaching car color to the correct shed before it crosses the junction.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 14 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 14 goals each",
+    "saveKey": "lja:copper-rail-dispatch:v1"
+  },
+  {
+    "id": "moonlet-meteor-shield",
+    "name": "Moonlet Meteor Shield",
+    "tagline": "Spin a moon shield to catch falling meteors.",
+    "description": "Touch around the moon to rotate its shield. Place the golden arc where the next meteor will arrive.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/moonlet-meteor-shield/",
+    "siteUrl": "https://littlejoyarcade.site/games/moonlet-meteor-shield/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/moonlet-meteor-shield",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#ded4fa",
+      "to": "#343452",
+      "emoji": "🌑"
+    },
+    "highlights": [
+      "Original spin a moon shield to catch falling meteors.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Touch around the moon to rotate its shield. Place the golden arc where the next meteor will arrive.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 14 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 14 goals each",
+    "saveKey": "lja:moonlet-meteor-shield:v1"
+  },
+  {
+    "id": "koi-lily-net",
+    "name": "Koi Lily Net",
+    "tagline": "Scoop the requested koi from a lilypad pond.",
+    "description": "The color request appears above the pond. Tap the matching moving fish to scoop it. Other fish keep swimming.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/koi-lily-net/",
+    "siteUrl": "https://littlejoyarcade.site/games/koi-lily-net/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/koi-lily-net",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#70dec6",
+      "to": "#245d65",
+      "emoji": "🐟"
+    },
+    "highlights": [
+      "Original scoop the requested koi from a lilypad pond.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "The color request appears above the pond. Tap the matching moving fish to scoop it. Other fish keep swimming.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 12 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 12 goals each",
+    "saveKey": "lja:koi-lily-net:v1"
+  },
+  {
+    "id": "pearl-orbit-docking",
+    "name": "Pearl Orbit Docking",
+    "tagline": "Dock a tiny pod without overshooting.",
+    "description": "Drag or tap toward a point to thrust the pod. Steer gently into the docking ring; its drag automatically slows you when near the destination.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/pearl-orbit-docking/",
+    "siteUrl": "https://littlejoyarcade.site/games/pearl-orbit-docking/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pearl-orbit-docking",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#aec8ff",
+      "to": "#293e61",
+      "emoji": "🛰️"
+    },
+    "highlights": [
+      "Original dock a tiny pod without overshooting.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Drag or tap toward a point to thrust the pod. Steer gently into the docking ring; its drag automatically slows you when near the destination.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 5 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 5 goals each",
+    "saveKey": "lja:pearl-orbit-docking:v1"
+  },
+  {
+    "id": "starlamp-bastion",
+    "name": "Starlamp Bastion",
+    "tagline": "Build two lantern towers and guard the moon gate.",
+    "description": "Tap two lanes to install towers. A tower shines at the approaching shadow in its lane; move a tower if a third lane needs help. Clear eight waves before shadows reach the gate.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Strategy"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/starlamp-bastion/",
+    "siteUrl": "https://littlejoyarcade.site/games/starlamp-bastion/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/starlamp-bastion",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f9d97f",
+      "to": "#493e5e",
+      "emoji": "🏮"
+    },
+    "highlights": [
+      "Original build two lantern towers and guard the moon gate.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Tap two lanes to install towers. A tower shines at the approaching shadow in its lane; move a tower if a third lane needs help. Clear eight waves before shadows reach the gate.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 8 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 8 goals each",
+    "saveKey": "lja:starlamp-bastion:v1"
+  },
+  {
+    "id": "opal-rune-serpent",
+    "name": "Opal Rune Serpent",
+    "tagline": "Guide a growing little rune serpent.",
+    "description": "Tap in the direction you want to turn, or swipe. Collect runes and avoid the walls and your longer tail. Reverse turns are blocked.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/opal-rune-serpent/",
+    "siteUrl": "https://littlejoyarcade.site/games/opal-rune-serpent/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/opal-rune-serpent",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#b2e5af",
+      "to": "#3d6559",
+      "emoji": "🐍"
+    },
+    "highlights": [
+      "Original guide a growing little rune serpent.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Tap in the direction you want to turn, or swipe. Collect runes and avoid the walls and your longer tail. Reverse turns are blocked.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 8 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 8 goals each",
+    "saveKey": "lja:opal-rune-serpent:v1"
+  },
+  {
+    "id": "reeds-and-rafts",
+    "name": "Reeds & Rafts",
+    "tagline": "Hop between drifting lily rafts.",
+    "description": "Tap above, below, left or right of the frog for one hop. Open water is unsafe; land on lily rafts in the three river rows, and reach the far bank.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/reeds-and-rafts/",
+    "siteUrl": "https://littlejoyarcade.site/games/reeds-and-rafts/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/reeds-and-rafts",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#a7d6a4",
+      "to": "#276259",
+      "emoji": "🐸"
+    },
+    "highlights": [
+      "Original hop between drifting lily rafts.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Tap above, below, left or right of the frog for one hop. Open water is unsafe; land on lily rafts in the three river rows, and reach the far bank.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 6 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 6 goals each",
+    "saveKey": "lja:reeds-and-rafts:v1"
+  },
+  {
+    "id": "honeycrate-hoist",
+    "name": "Honeycrate Hoist",
+    "tagline": "Drop honey crates onto a narrow loading stack.",
+    "description": "Tap to release the swaying crate. Only its overlap supports the stack; misaligned edges fall away. Stack ten crates without reducing the platform to nothing.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/honeycrate-hoist/",
+    "siteUrl": "https://littlejoyarcade.site/games/honeycrate-hoist/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/honeycrate-hoist",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f9cd89",
+      "to": "#635146",
+      "emoji": "📦"
+    },
+    "highlights": [
+      "Original drop honey crates onto a narrow loading stack.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Tap to release the swaying crate. Only its overlap supports the stack; misaligned edges fall away. Stack ten crates without reducing the platform to nothing.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 10 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 10 goals each",
+    "saveKey": "lja:honeycrate-hoist:v1"
+  },
+  {
+    "id": "pearlpool-dive",
+    "name": "Pearlpool Dive",
+    "tagline": "Collect pearl bubbles before your air runs low.",
+    "description": "Drag to steer the diver. Swim through pearl bubbles to refill air; avoid the drifting jellyfish. Collect twelve pearls.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/pearlpool-dive/",
+    "siteUrl": "https://littlejoyarcade.site/games/pearlpool-dive/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pearlpool-dive",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#83ddeb",
+      "to": "#245066",
+      "emoji": "🤿"
+    },
+    "highlights": [
+      "Original collect pearl bubbles before your air runs low.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Drag to steer the diver. Swim through pearl bubbles to refill air; avoid the drifting jellyfish. Collect twelve pearls.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 12 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 12 goals each",
+    "saveKey": "lja:pearlpool-dive:v1"
+  },
+  {
+    "id": "prism-beat-lanterns",
+    "name": "Prism Beat Lanterns",
+    "tagline": "Catch the flash at the exact moment.",
+    "description": "Watch lanterns move toward the glowing catch line. Tap the matching colored pad when its lantern touches the line. Early or late taps cost a heart.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/prism-beat-lanterns/",
+    "siteUrl": "https://littlejoyarcade.site/games/prism-beat-lanterns/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/prism-beat-lanterns",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#dfb6f4",
+      "to": "#4b396b",
+      "emoji": "🏮"
+    },
+    "highlights": [
+      "Original catch the flash at the exact moment.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Watch lanterns move toward the glowing catch line. Tap the matching colored pad when its lantern touches the line. Early or late taps cost a heart.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 16 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 16 goals each",
+    "saveKey": "lja:prism-beat-lanterns:v1"
+  },
+  {
+    "id": "goldfinch-mail-flight",
+    "name": "Goldfinch Mail Flight",
+    "tagline": "Glide a mail plane through cloud delivery rings.",
+    "description": "Tap the upper half to climb, lower half to glide down. Continuous pitch affects altitude and speed. Fly through golden rings without stalling or crossing the sky edge.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/goldfinch-mail-flight/",
+    "siteUrl": "https://littlejoyarcade.site/games/goldfinch-mail-flight/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/goldfinch-mail-flight",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f4cf8e",
+      "to": "#3f7294",
+      "emoji": "✈️"
+    },
+    "highlights": [
+      "Original glide a mail plane through cloud delivery rings.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Tap the upper half to climb, lower half to glide down. Continuous pitch affects altitude and speed. Fly through golden rings without stalling or crossing the sky edge.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 9 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 9 goals each",
+    "saveKey": "lja:goldfinch-mail-flight:v1"
+  },
+  {
+    "id": "amber-boomerang-bay",
+    "name": "Amber Boomerang Bay",
+    "tagline": "Swing a returning boomerang through floating shells.",
+    "description": "Swipe from the throw marker toward a shell. The boomerang flies around a curved loop and returns; choose direction and length to hit the shell along its outward or returning path.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Physics"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/amber-boomerang-bay/",
+    "siteUrl": "https://littlejoyarcade.site/games/amber-boomerang-bay/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/amber-boomerang-bay",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f7c67b",
+      "to": "#5d625a",
+      "emoji": "🪃"
+    },
+    "highlights": [
+      "Original swing a returning boomerang through floating shells.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Swipe from the throw marker toward a shell. The boomerang flies around a curved loop and returns; choose direction and length to hit the shell along its outward or returning path.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 8 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 8 goals each",
+    "saveKey": "lja:amber-boomerang-bay:v1"
+  },
+  {
+    "id": "copper-court-pong",
+    "name": "Copper Court Pong",
+    "tagline": "Play fast little paddle rallies.",
+    "description": "Drag left and right to move your paddle. Catch the ball and use paddle edges for angled returns; score past the rival.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/copper-court-pong/",
+    "siteUrl": "https://littlejoyarcade.site/games/copper-court-pong/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/copper-court-pong",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#f9bc96",
+      "to": "#48516d",
+      "emoji": "🏓"
+    },
+    "highlights": [
+      "Original play fast little paddle rallies.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Drag left and right to move your paddle. Catch the ball and use paddle edges for angled returns; score past the rival.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 7 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 7 goals each",
+    "saveKey": "lja:copper-court-pong:v1"
+  },
+  {
+    "id": "clover-bank-putt",
+    "name": "Clover Bank Putt",
+    "tagline": "Sink a trick putt around the garden divider.",
+    "description": "Swipe from the ball to putt. Use gentle shots, bank off the garden walls, or go around the central hedge. The cup catches a slow ball.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Physics"
+    ],
+    "runtime": "Canvas 2D",
+    "version": "1.0.0",
+    "updated": "2026-12-31",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/clover-bank-putt/",
+    "siteUrl": "https://littlejoyarcade.site/games/clover-bank-putt/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/clover-bank-putt",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#bde5a1",
+      "to": "#38654e",
+      "emoji": "⛳"
+    },
+    "highlights": [
+      "Original sink a trick putt around the garden divider.",
+      "10,000 selectable seeded stages and UTC daily stage",
+      "Shared optional sounds and particles, no ad interruptions"
+    ],
+    "howToPlay": [
+      "Swipe from the ball to putt. Use gentle shots, bank off the garden walls, or go around the central hedge. The cup catches a slow ball.",
+      "Touch or mouse input; keyboard arrows position cursor, Space taps and Enter marks both ends of a swipe. Escape pauses.",
+      "Clear 5 goals before running out of four hearts."
+    ],
+    "levels": "10,000 numbered seeded stages · 5 goals each",
+    "saveKey": "lja:clover-bank-putt:v1"
+  },
+  {
     "id": "banner-biplane",
     "name": "Banner Biplane",
     "tagline": "Take off, collect pennants, and glide home across vintage skies.",
