@@ -1,3 +1,4 @@
+import {canoeCadence} from '../_water-polish/water.mjs?v=1';
 import {W,H,TAU,clamp,lerp,approach,dist,circle,ring,rect,line,label,poly,star,spirit,meter,hint,award,strike,cue,inputX,inputXY} from './core.mjs'
 const sin=Math.sin,cos=Math.cos
 export const a={
@@ -21,9 +22,9 @@ draw(c,s){rect(c,13,9,334,348,'#33224477',25,'#cca8aa');for(const p of s.bumps){
 },
 'canoe-cadence':{
 name:'Canoe Cadence',tagline:'Find your rhythm on the winding river.',emoji:'🛶',bg:['#14585f','#193c4b'],goal:9,limit:50,help:'Tap alternate sides • ← / →',instructions:'Alternate left and right strokes. Keep the canoe centered in the moving river gates.',
-init:()=>({x:180,vx:0,d:0,speed:65,prev:0,gates:[],next:160,keyPrev:0}),
-step(s,i,dt){const kd=Number(i.right)-Number(i.left);let k=i.pressed&&i.pointer?(i.x<180?-1:1):(kd&&kd!==s.keyPrev?kd:0);s.keyPrev=kd;if(k){s.vx-=k*68;s.speed=clamp(s.speed+(k!==s.prev?42:15),40,185);s.prev=k;cue(s,'select',s.x-k*22,292,'#bdf5e7')}s.speed=approach(s.speed,42,24*dt);s.d+=s.speed*dt;s.vx*=Math.pow(.2,dt);s.x=clamp(s.x+s.vx*dt,24,336);if(s.d+300>s.next){s.gates.push({at:s.next,x:180+sin(s.next*.005)*70});s.next+=155}for(const g of s.gates)if(!g.checked&&s.d>=g.at){g.checked=true;if(Math.abs(s.x-g.x)<65)award(s,10,s.x,280,'#d2ffcc');else strike(s,s.x,280)}s.gates=s.gates.filter(g=>g.at>s.d-100)},
-draw(c,s){for(let y=0;y<360;y+=12){let center=180+sin((s.d+280-y)*.005)*70;rect(c,center-100,y,200,14,'#70c7d63a',0);line(c,center-102,y,center-102,y+12,'#a5f79d',2);line(c,center+102,y,center+102,y+12,'#a5f79d',2)}for(const g of s.gates){let y=280-(g.at-s.d);if(y>0&&y<350){line(c,g.x-65,y,g.x+65,y,'#ffdf9a88',4);circle(c,g.x-67,y,7,'#ffc96e');circle(c,g.x+67,y,7,'#ffc96e')}}spirit(c,s.x,280,'#ffd99a');line(c,s.x-26,282,s.x+26,282,'#d7f8f2',5);meter(c,16,26,100,s.speed/185,'#c5f5b3','SPEED');hint(c,'Left stroke turns right; alternate to accelerate')}
+init:()=>({x:180,vx:0,d:0,speed:65,prev:0,gates:[],next:160,keyPrev:0,strokeTime:-1}),
+step(s,i,dt){const kd=Number(i.right)-Number(i.left);let k=i.pressed&&i.pointer?(i.x<180?-1:1):(kd&&kd!==s.keyPrev?kd:0);s.keyPrev=kd;if(k){s.vx-=k*68;s.speed=clamp(s.speed+(k!==s.prev?42:15),40,185);s.prev=k;s.strokeTime=s.t;cue(s,'select',s.x-k*22,292,'#bdf5e7')}s.speed=approach(s.speed,42,24*dt);s.d+=s.speed*dt;s.vx*=Math.pow(.2,dt);s.x=clamp(s.x+s.vx*dt,24,336);if(s.d+300>s.next){s.gates.push({at:s.next,x:180+sin(s.next*.005)*70});s.next+=155}for(const g of s.gates)if(!g.checked&&s.d>=g.at){g.checked=true;if(Math.abs(s.x-g.x)<65)award(s,10,s.x,280,'#d2ffcc');else strike(s,s.x,280)}s.gates=s.gates.filter(g=>g.at>s.d-100)},
+draw:canoeCadence
 },
 'icy-reel':{
 name:'Icy Reel',tagline:'Bring the glittering fish safely to the surface.',emoji:'🎣',bg:['#28617e','#26415e'],goal:4,limit:66,help:'Hold to reel • Release tension • Space',instructions:'Wait for the float to bob, then hold to reel. Release when tension gets high to land four fish.',

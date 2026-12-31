@@ -22,3 +22,105 @@ dialog{background:#314a46;color:#fff5df;width:340px;max-width:calc(100% - 12px);
 .board-wrap{position:relative;display:block;min-width:0;min-height:0}
 .board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:100%;max-height:100%}
 dialog input{font-size:16px}
+
+/* Scene surfaces and object art. The original accessible model labels stay
+   visible, and artwork never intercepts native touch hit testing. */
+body{--scene-light:#eadabc;--scene-dark:#72928a;--surface:#b2c6a2;--surface-ink:#245753}
+body[data-game] .brand small{letter-spacing:1.6px}
+body[data-game] .board{isolation:isolate;border-color:#fff0c788;background:var(--scene,#9fbeac);box-shadow:inset 0 0 0 2px #ffffff28,inset 0 -12px 28px #13332f20,0 4px 15px #172c2b80}
+body[data-game] .board .tile,body[data-game] .art-tile{background:var(--tile-scene,linear-gradient(150deg,#fff4dfb3,#dfc8a57d));border-color:#fff6d483;box-shadow:inset 0 1px 2px #fff7dd6b,0 2px 3px #18362a30}
+body[data-game] .board .tile[data-kind="item"]{background:var(--item-scene,var(--tile-scene))}
+body[data-game] .board .tile[data-kind="rack"]{background:var(--rack-scene,linear-gradient(140deg,#dac1a3,#ab958078));color:#263d39}
+body[data-game] .board .tile[data-kind="restored"]{background:var(--restored-scene,linear-gradient(150deg,#f6e8ba,#a9d5a2));filter:none}
+body[data-game] .board .tile[data-kind="trail"]{background:var(--trail-scene,linear-gradient(155deg,#c9ead6,#8bc4b1))}
+body[data-game] .board .tile[data-kind="dusty"]{background:var(--dust-scene,linear-gradient(135deg,#dac7ae,#bba488));filter:none}
+.object-art{display:block;width:min(100%,80px);height:auto;max-height:100%;overflow:visible;pointer-events:none;flex:none;filter:drop-shadow(0 1px 2px #26372c17)}
+.tile .glyph,.art-tile .glyph{display:grid;place-items:center;width:100%;min-height:0;flex:1 1 auto;line-height:1;pointer-events:none}
+.tile .glyph .object-art{width:min(96%,calc(var(--cell,46px)*.95));height:min(100%,calc(var(--cell,46px)*.72));object-fit:contain}
+.tile small,.art-tile small{flex:none;max-width:100%;padding:0 1px;line-height:1.05}
+.art-tile .glyph{flex:none;min-height:0}
+.art-tile .glyph .object-art{width:42px;height:32px}
+.art[data-small] .art-tile .glyph .object-art{width:24px;height:19px}
+.tile:has(.empty-object){border-color:#ffffff29;box-shadow:none}
+.tile[data-kind="item"] .glyph{transform-origin:center bottom}
+.tile[disabled]{opacity:.9}
+.tile[aria-pressed="true"]{outline-color:#fff0a5}
+.emblem{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:linear-gradient(140deg,#ffffff20,#fff3b424)}
+.emblem .object-art{width:34px;height:30px}
+.art{background:var(--work-scene,linear-gradient(#27413c77,#152e2c88));box-shadow:inset 0 1px 4px #fff1b628}
+.tile.bump{animation:none}.tile.bump .glyph{animation:touch-object .28s cubic-bezier(.18,.72,.30,1.2) both}
+@keyframes touch-object{0%{transform:scale(.88) translateY(3px)}58%{transform:scale(1.10) translateY(-2px)}100%{transform:none}}
+@keyframes gentle-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-2.8px) rotate(1.5deg)}}
+@keyframes steam-rise{0%,100%{opacity:.22;transform:translateY(2px)}50%{opacity:.9;transform:translateY(-1px)}}
+@keyframes wave-flow{0%,100%{background-position:0 0,0 0,0 0}50%{background-position:12px 0,-17px 0,0 0}}
+@keyframes bloom-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes warm-breathe{0%,100%{filter:drop-shadow(0 0 0 #ffcd8b00)}50%{filter:drop-shadow(0 0 4px #ffb65d80)}}
+@keyframes pet-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.965)}}
+.float{animation:gentle-bob 2.8s ease-in-out infinite;transform-origin:50% 80%}.sway{animation:gentle-bob 3.6s ease-in-out infinite;transform-origin:50% 12%}.steam{animation:steam-rise 2s ease-in-out infinite}
+.breathe{animation:pet-breathe 2.3s ease-in-out infinite;transform-origin:center bottom}.flower-open{animation:bloom-sway 3.4s ease-in-out infinite;transform-origin:50% 85%}.oven-baking{animation:warm-breathe 2.7s ease-in-out infinite}
+.tile:nth-child(3n) .float,.tile:nth-child(3n) .breathe,.tile:nth-child(3n) .flower-open{animation-delay:-1.2s}
+.scene-flight{position:fixed;display:grid;place-items:center;pointer-events:none;z-index:26;transform-origin:center center;filter:drop-shadow(0 3px 4px #12373c50)}
+.scene-flight svg{width:100%;height:100%;max-height:none;overflow:visible;animation:none!important}
+.scene-flight .glyph{display:grid;place-items:center;width:100%;height:100%;font-size:22px}
+.scene-flight.wake::after{content:"";position:absolute;top:89%;left:8%;right:8%;height:12%;border-top:2px solid #c9ffffc0;border-bottom:1px solid #c9ffff6b;border-radius:70%;animation:steam-rise .42s linear infinite}
+.ghost:has(.object-art){background:#ffffdbdb;width:55px;height:48px;padding:2px;border-radius:11px}.ghost .object-art{width:100%;height:100%;max-height:none}
+body[data-game="paper-boat-postroom"]{background:radial-gradient(ellipse at 15% 0,#739fb1 0,#34677e 55%,#204e63 100%);--scene:repeating-radial-gradient(ellipse at 40% 0,#b5f4ea22 0 2px,transparent 3px 16px),repeating-linear-gradient(15deg,#b7f2dc2d 0 2px,transparent 3px 23px),linear-gradient(155deg,#55a8b9,#286c92);--tile-scene:linear-gradient(155deg,#92cdd252,#2b72948c);--trail-scene:#80d4e13b;--item-scene:linear-gradient(150deg,#addacc82,#61abbb70)}
+body[data-game="paper-boat-postroom"] .board{border:4px solid #b99a6d;border-image:none;box-shadow:0 5px 0 #88674b,0 10px 14px #163b4b;animation:wave-flow 7s ease-in-out infinite}
+body[data-game="paper-boat-postroom"] .tile:has(.cargo-object){background:repeating-linear-gradient(0deg,#be9d73 0 9px,#967959 9px 10px);border-color:#705e48;color:#473f35}
+body[data-game="paper-boat-postroom"] .tile:has(.boat-object){background:radial-gradient(ellipse at 50% 80%,#9be2ea38,transparent 70%);border:1px dashed #b7e4df89;box-shadow:none;color:#f2ffe8}
+body[data-game="paper-boat-postroom"] .tile:has(.water-ripple){background:#d4ffff12;border:1px dashed #d3fff54a;box-shadow:none;color:#e8faf1}
+body[data-game="paper-boat-postroom"] .tile .glyph .object-art{width:100%;height:calc(var(--cell)*.75)}
+body[data-game="alpine-parcel-porter"]{--scene:linear-gradient(145deg,#a6c59a,#537d67);--tile-scene:linear-gradient(140deg,#c7d7a3,#9ab783);--trail-scene:linear-gradient(145deg,#d5c79d,#c2b88c);--item-scene:#deccab;--rack-scene:#9eb593}
+body[data-game="alpine-parcel-porter"] .board .tile{border-radius:12px}
+body[data-game="alpine-parcel-porter"] .tile:has(.tree-object){background:radial-gradient(ellipse at 40% 30%,#95ba87,#6fac78)}
+body[data-game="lantern-laundry-line"]{--scene:linear-gradient(180deg,#9ebed2 0%,#d7e6ca 49%,#8ead87 50%,#769e7b 100%);--tile-scene:#f0dfca9e;--item-scene:repeating-linear-gradient(100deg,#ddd0aa 0 7px,#c0ad8d 7px 8px);--rack-scene:linear-gradient(#c8e1e999,#e5efd28c)}
+body[data-game="lantern-laundry-line"] .tile:has(.sway){border-top:3px solid #c1a482}.tile .sway{transform-origin:50% 15%}
+body[data-game="acorn-attic-renewal"]{--scene:repeating-linear-gradient(0deg,#b68b63 0 15px,#8b654b 15px 17px);--tile-scene:#e4caa77c;--item-scene:linear-gradient(145deg,#e8c8a4,#c6a482)}
+body[data-game="willow-tea-tray"]{--scene:repeating-linear-gradient(45deg,#bb8d6b 0 8px,#b48a6a 8px 10px);--tile-scene:#f0e0c3;--item-scene:radial-gradient(ellipse,#ffeecf,#e2c4a2);--work-scene:linear-gradient(145deg,#477e74,#365d55)}
+body[data-game="willow-tea-tray"] .board .tile{border-radius:50% 50% 12px 12px;box-shadow:inset 0 0 0 2px #feedd2,0 2px 4px #563e30}
+body[data-game="willow-tea-tray"] .art-tile:has(.tea-cup){background:repeating-linear-gradient(0deg,#d7e7d6 0 5px,#cce0cc 5px 7px)}
+body[data-game="mossy-window-irrigation"]{--scene:linear-gradient(145deg,#9acbb8,#478d86);--tile-scene:linear-gradient(150deg,#cfd4a6,#9fb18a);--trail-scene:linear-gradient(150deg,#a7efd9,#6bc7b6)}
+body[data-game="mossy-window-irrigation"] .board{gap:1px}.tile:has(.wet-pipe){border-color:#91e9e0}
+body[data-game="waffle-wagon-orders"]{--scene:repeating-linear-gradient(45deg,#dabe94 0 12px,#c89b72 12px 24px);--item-scene:radial-gradient(ellipse,#fbefce,#e6bc9d);--work-scene:#765b46}
+body[data-game="waffle-wagon-orders"] .tile{border-radius:50%;border:3px solid #e4cc99}
+body[data-game="moonbeam-pet-motel"]{--scene:repeating-linear-gradient(0deg,#d2c4d9 0 15px,#bbafc7 15px 17px);--tile-scene:#efddcc;--item-scene:linear-gradient(140deg,#e0d6ef,#cebede);--rack-scene:linear-gradient(145deg,#bcc9d0,#9e9cb9);--work-scene:#585472}
+body[data-game="moonbeam-pet-motel"] .tile:has(.pet-bed){border:2px solid #e6cfb0;border-radius:13px;background:repeating-linear-gradient(45deg,#b9a9c2 0 4px,#c5b6ca 4px 8px)}
+body[data-game="lemon-bower-stand"]{--scene:repeating-linear-gradient(0deg,#c9a16d 0 17px,#b08559 17px 19px);--tile-scene:#fff0b5;--item-scene:#fff5cc;--rack-scene:#a98d66}
+body[data-game="lemon-bower-stand"] .board{border-top:9px solid #eadd91}
+body[data-game="winter-loom-studio"]{--scene:repeating-linear-gradient(90deg,#cdc2b0 0 6px,#c2ae9a 6px 7px);--tile-scene:transparent;--item-scene:#f5e2d661;--restored-scene:#fff1bd70}
+body[data-game="winter-loom-studio"] .tile:has(.quilt-patch){border:1px dashed #fff8df;border-radius:2px}
+body[data-game="sunny-slope-sorter"]{--scene:linear-gradient(155deg,#a8c68e,#789e69);--tile-scene:transparent;--rack-scene:#d1b182;--restored-scene:#e8d9ab;--work-scene:repeating-linear-gradient(0deg,#8a9876 0 10px,#7b8e69 10px 11px)}
+body[data-game="sunny-slope-sorter"] .board .tile{border-color:#d4be98;border-radius:8px 8px 45% 45%}
+body[data-game="tideline-cottage-revival"]{--scene:linear-gradient(160deg,#91bdc0 0 26%,#dcc4a1 27% 100%);--tile-scene:#eddbc6aa;--item-scene:#e5c6a5;--work-scene:linear-gradient(#8bb7bd,#537a83)}
+body[data-game="mushroom-stall-rush"]{--scene:repeating-linear-gradient(90deg,#be886b 0 32px,#ead8b3 32px 64px);--tile-scene:#eddfbf;--item-scene:#efd7b5;--restored-scene:#c6d7a2}
+body[data-game="mushroom-stall-rush"] .board{border-top:9px solid #e4b18a}
+body[data-game="sparrow-blossom-pollinator"]{--scene:repeating-linear-gradient(0deg,#8b9c6d 0 14px,#7d9566 14px 16px);--tile-scene:#b7cf9a;--dust-scene:#9eae77;--restored-scene:radial-gradient(ellipse,#e0edab,#bbd391)}
+body[data-game="sparrow-blossom-pollinator"] .tile{border:1px dashed #dfdb9d}
+body[data-game="pebble-florist-bouquet"]{--scene:linear-gradient(145deg,#d8b7d2,#9d7c9a);--tile-scene:linear-gradient(145deg,#f1d4c5,#d7b1ce);--item-scene:#eed8ce;--restored-scene:#e2d7ae;--rack-scene:#ab8ba7}
+body[data-game="pebble-florist-bouquet"] .tile{border-radius:45% 45% 7px 7px}
+body[data-game="clover-railway-shunter"]{--scene:repeating-linear-gradient(0deg,#b2ae90 0 12px,#a09d81 12px 14px);--rack-scene:repeating-linear-gradient(0deg,#d3ceb1 0 10px,#b4a58d 10px 12px)}
+body[data-game="clover-railway-shunter"] .tile{border:2px solid #96917f;border-radius:4px}
+body[data-game="dusk-bakery-oven"]{--scene:repeating-linear-gradient(0deg,#bf9575 0 17px,#95785e 17px 18px);--item-scene:radial-gradient(ellipse,#eddfc2,#d6b498);--restored-scene:#f3d49d;--work-scene:#625d59}
+body[data-game="dusk-bakery-oven"] .art-tile:has(.oven-baking){background:radial-gradient(ellipse,#e8a56a,#9c7155)}
+body[data-game="honey-jar-exchange"]{--scene:repeating-linear-gradient(45deg,#b39358 0 10px,#a78954 10px 11px);--item-scene:linear-gradient(145deg,#f8e8ad,#d8b769);--work-scene:#987843}
+body[data-game="honey-jar-exchange"] .tile{border-radius:15px 15px 6px 6px}
+body[data-game="feather-fair-balance"]{--scene:linear-gradient(145deg,#d7b9ba,#ae91b2);--item-scene:#e9d3b8;--work-scene:#8b779e}
+body[data-game="feather-fair-balance"] .tile{border-radius:4px}
+body[data-game="otter-curio-scrub"]{--scene:repeating-conic-gradient(#b8b4a0 0% 25%,#a69f8d 0% 50%) 0 0/26px 26px;--tile-scene:#c8c9b9;--trail-scene:linear-gradient(145deg,#f3f1db,#b4d7cd);--dust-scene:#b5ab98;--rack-scene:#bda78c}
+body[data-game="otter-curio-scrub"] .tile{border-radius:3px}
+@media(max-height:400px){
+ .emblem{width:23px;height:23px;border-radius:6px}.emblem .object-art{width:23px;height:21px}
+ .art-tile .glyph .object-art{width:29px;height:20px}.art[data-small] .art-tile .glyph .object-art{width:19px;height:12px}
+ .tile .glyph .object-art{height:min(100%,calc(var(--cell,30px)*.66))}
+ body[data-game="paper-boat-postroom"] .board{border-width:2px}
+ body[data-game="lemon-bower-stand"] .board,body[data-game="mushroom-stall-rush"] .board{border-top-width:3px}
+}
+@media(prefers-reduced-motion:reduce){.scene-flight{display:none!important}}
+body[data-calm-motion] .float,body[data-calm-motion] .sway,body[data-calm-motion] .steam,body[data-calm-motion] .breathe,body[data-calm-motion] .flower-open,body[data-calm-motion] .oven-baking,body[data-calm-motion] .board{animation:none!important}
+.tile.reveal .glyph,.art-tile.reveal .glyph{animation:reveal-scene .42s cubic-bezier(.17,.65,.35,1.25) both}
+@keyframes reveal-scene{0%{transform:scale(.75) rotate(-7deg);filter:brightness(1.22)}60%{transform:scale(1.12) rotate(2deg)}100%{transform:none}}
+.scene-backdrop{position:absolute;inset:0;border:1px solid #f5e0ba40;border-radius:13px;overflow:hidden;pointer-events:none;box-shadow:inset 0 0 16px #263e3d55;background:#203a3d33}
+.scene-backdrop svg{width:100%;height:100%;display:block;opacity:.75;pointer-events:none}
+.board{z-index:1}
+@media(max-height:400px){.scene-backdrop{border-radius:8px}.scene-backdrop svg{opacity:.65}}
+body[data-calm-motion] .scene-flight.wake::after{display:none}

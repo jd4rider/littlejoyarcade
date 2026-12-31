@@ -1,3 +1,4 @@
+import {attachWaterScene} from '../_water-polish/water.mjs?v=1';
 import {games,create,tick,act,direction} from './games.mjs?v=1';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const $=id=>document.getElementById(id);
@@ -6,6 +7,7 @@ function safe(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&
 export function mount(id){
  const g=games[id];if(!g)throw Error('Unknown game');
  const key='lja:'+id+':v1',effects=createEffects({host:document.querySelector('header')});
+ const waterScene=attachWaterScene($('board'),$('cells'),id);
  const gearDialog=document.querySelector('lja-effects').shadowRoot.querySelector('dialog');
  let best=0;try{best=Math.max(0,Number(localStorage.getItem(key))||0)}catch{}
  let s=create(g,Date.now()),mode='ready',last=0,prev='';
@@ -31,6 +33,7 @@ export function mount(id){
   set('score',s.points);set('progress',s.progress+'/'+s.goal);set('life','♥'.repeat(Math.max(0,s.lives))+'♡'.repeat(g.life-Math.max(0,s.lives)));set('time',Math.ceil(s.left)+'s');
   let m=Number.isFinite(v.meter)?Math.max(0,Math.min(1,v.meter)):null;
   $('meter').hidden=m===null;$('meterFill').style.width=(m===null?0:m*100)+'%';$('meterCaption').textContent=v.caption||'';
+  if(waterScene){waterScene(s);return}
   let board=v.board,serialized=JSON.stringify(board);
   if(serialized!==prev){
    prev=serialized;let w=board.w,h=board.h;

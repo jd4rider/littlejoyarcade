@@ -194,7 +194,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -232,7 +232,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -270,7 +270,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -308,7 +308,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -346,7 +346,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -384,7 +384,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -422,7 +422,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -460,7 +460,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -498,7 +498,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -536,7 +536,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -574,7 +574,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -612,7 +612,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -650,7 +650,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -688,7 +688,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -726,7 +726,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -764,7 +764,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -802,7 +802,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -840,7 +840,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -878,7 +878,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -916,7 +916,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -954,8 +954,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -994,8 +994,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1034,8 +1034,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1074,8 +1074,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1114,8 +1114,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1154,8 +1154,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1194,8 +1194,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1234,8 +1234,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1274,8 +1274,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1314,8 +1314,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1354,8 +1354,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1394,8 +1394,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1434,8 +1434,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1474,8 +1474,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1514,8 +1514,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1554,8 +1554,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1594,8 +1594,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1634,8 +1634,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1674,8 +1674,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1714,8 +1714,8 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "featured": false,
@@ -1755,8 +1755,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/cider-domino-garden/",
@@ -1794,8 +1794,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/silk-pairways/",
@@ -1833,8 +1833,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/moonbeam-lamp-lab/",
@@ -1872,8 +1872,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/teacup-stack-salon/",
@@ -1911,8 +1911,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/mossy-gate-sliders/",
@@ -1950,8 +1950,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/opal-glass-compass/",
@@ -1989,8 +1989,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/foxglove-burrow/",
@@ -2028,8 +2028,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/rain-barrel-balance/",
@@ -2067,8 +2067,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/pebble-pond-pegs/",
@@ -2106,8 +2106,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/cottage-crate-trails/",
@@ -2145,8 +2145,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/honeycomb-number-merge/",
@@ -2184,8 +2184,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/meadow-ribbon-routes/",
@@ -2223,8 +2223,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/picnic-pixel-clues/",
@@ -2262,8 +2262,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/four-winds-towers/",
@@ -2301,8 +2301,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/gem-junction-trios/",
@@ -2340,8 +2340,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/little-lantern-pipelines/",
@@ -2379,8 +2379,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/birdsong-number-nest/",
@@ -2418,8 +2418,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/lattice-knot-garden/",
@@ -2457,8 +2457,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/acorn-knight-relay/",
@@ -2496,8 +2496,8 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-30",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/woven-mosaic-shifts/",
@@ -2534,7 +2534,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2573,7 +2573,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2612,7 +2612,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2650,7 +2650,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2689,7 +2689,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2727,7 +2727,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2765,7 +2765,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2803,7 +2803,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2841,7 +2841,7 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2879,7 +2879,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2917,7 +2917,7 @@ export const GAMES: Game[] = [
       "Puzzle"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2956,7 +2956,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -2995,7 +2995,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3033,7 +3033,7 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3071,7 +3071,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3109,7 +3109,7 @@ export const GAMES: Game[] = [
       "Puzzle"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3147,7 +3147,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3185,7 +3185,7 @@ export const GAMES: Game[] = [
       "Brain Training"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3223,7 +3223,7 @@ export const GAMES: Game[] = [
       "Logic"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3261,7 +3261,7 @@ export const GAMES: Game[] = [
       "Relaxing"
     ],
     "runtime": "DOM 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3300,7 +3300,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3338,7 +3338,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3376,7 +3376,7 @@ export const GAMES: Game[] = [
       "Physics"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3414,7 +3414,7 @@ export const GAMES: Game[] = [
       "Physics"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3452,7 +3452,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3490,7 +3490,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3528,7 +3528,7 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3566,7 +3566,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3604,7 +3604,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3642,7 +3642,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3680,7 +3680,7 @@ export const GAMES: Game[] = [
       "Strategy"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3718,7 +3718,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3756,7 +3756,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3794,7 +3794,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3832,7 +3832,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3870,7 +3870,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3908,7 +3908,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3946,7 +3946,7 @@ export const GAMES: Game[] = [
       "Physics"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -3984,7 +3984,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -4022,7 +4022,7 @@ export const GAMES: Game[] = [
       "Physics"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
@@ -5109,9 +5109,9 @@ export const GAMES: Game[] = [
       "Arcade",
       "Casual", "Action"
     ],
-    "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "runtime": "Canvas 2D",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/tidepool-ripple-ride/",
@@ -15709,9 +15709,9 @@ export const GAMES: Game[] = [
       "Arcade",
       "Casual"
     ],
-    "runtime": "DOM 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "runtime": "Canvas 2D",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/rowboat-regatta/",
@@ -27958,8 +27958,8 @@ export const GAMES: Game[] = [
       "Puzzle"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "featured": false,
     "bundled": true,
@@ -30674,8 +30674,8 @@ export const GAMES: Game[] = [
       "Physics"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-25",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/canoe-cadence/",
@@ -36996,8 +36996,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.1.0",
-    "updated": "2026-12-25",
+    "version": "1.2.0",
+    "updated": "2026-12-31",
     "status": "live",
     "playUrl": "https://littlejoyarcade.site/games/drift-dock/",
     "siteUrl": "https://littlejoyarcade.site/games/drift-dock/",

@@ -1,5 +1,5 @@
 import {W,H,TAU,clamp,createBase,tick,frame,drawFx,label,ring} from './core.mjs'
-import {games} from './games.mjs'
+import {games} from './games.mjs?v=1.1.0'
 import {createEffects} from '../_effects/effects.mjs'
 export function mount(id){
 const g=games[id];if(!g)throw Error('Unknown game '+id);const $=id=>document.getElementById(id),canvas=$('court'),ctx=canvas.getContext('2d',{alpha:false}),overlay=$('overlay'),key='lja:'+id+':v1'

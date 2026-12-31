@@ -1,4 +1,5 @@
-import {games,create,act,tick,draw,W,H} from './model.mjs?v=1';
+import {games,create,act,tick,W,H} from './model.mjs?v=1';
+import {drawScene} from './scene-art.mjs?v=1.1.0';
 import {createEffects} from '../_effects/effects.mjs?v=1';
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -8,7 +9,7 @@ export function mount(id){
  ctx.scale(2,2);
  const gear=document.querySelector('lja-effects')?.shadowRoot.querySelector('dialog');
  let saved={stage:1,best:0,completed:0};try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&typeof raw==='object'){saved.stage=clamp(Math.floor(Number(raw.stage)||1),1,10000);saved.best=Math.max(0,Math.floor(Number(raw.best)||0));saved.completed=Math.max(0,Math.floor(Number(raw.completed)||0))}}catch{}
- let stage=saved.stage,state=create(game,stage),mode='ready',gesture=null,pointerPreview=null,keyboard=null,keyStart=null,last=0,lastInfo='';
+ let stage=saved.stage,state=create(game,stage),mode='ready',gesture=null,pointerPreview=null,keyboard=null,keyStart=null,last=0,lastInfo='',artTime=0;
  document.title=game.name+' • Little Joy Arcade';document.documentElement.style.setProperty('--accent',game.accent);document.documentElement.style.setProperty('--theme',game.theme);
  $('name').textContent=game.name;$('icon').textContent=game.icon;$('intro').hidden=true;$('rulesText').textContent=game.help;
  canvas.setAttribute('aria-label',game.help);
@@ -52,12 +53,12 @@ export function mount(id){
   if(e.key===' '||e.key==='Enter'){e.preventDefault();keyboard??={x:W/2,y:H/2};if(game.control==='swipe'||(game.control==='swipeTap'&&e.key==='Enter')){if(keyStart===null)keyStart={...keyboard};else{input({type:'drag',...keyStart,ex:keyboard.x,ey:keyboard.y});keyStart=null}}else input({type:'tap',...keyboard})}
  });
  function render(){
-  draw(game,ctx,state);
+  drawScene(game,ctx,state,artTime,fx.particlesEnabled());
   let p=pointerPreview||keyStart&&keyboard&&{from:keyStart,to:keyboard};
   if(p){ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle='#fff6cc';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(p.from.x,p.from.y);ctx.lineTo(p.to.x,p.to.y);ctx.stroke();ctx.restore()}
   if(keyboard){ctx.save();ctx.lineWidth=2;ctx.strokeStyle='#fffac9';ctx.beginPath();ctx.arc(keyboard.x,keyboard.y,8,0,Math.PI*2);ctx.stroke();ctx.restore()}
   let sig=[state.score,state.progress,state.lives,saved.best,state.note].join('|');if(sig!==lastInfo){lastInfo=sig;$('score').textContent=state.score;$('progress').textContent=state.progress+'/'+state.goal;$('hearts').textContent='♥'.repeat(state.lives)+'♡'.repeat(4-state.lives);$('best').textContent=Math.max(saved.best,state.score);$('note').textContent=state.note}
  }
- function frame(now){let dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(mode==='live'&&gear?.open)pause();if(mode==='live'){tick(game,state,dt);emit();if(state.end)finish();render()}requestAnimationFrame(frame)}
+ function frame(now){let dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(mode==='live'&&gear?.open)pause();if(mode==='live'){artTime+=dt;tick(game,state,dt);emit();if(state.end)finish();render()}requestAnimationFrame(frame)}
  refreshMode();render();requestAnimationFrame(frame);
 }
