@@ -10,6 +10,19 @@ import NotFound from './NotFound'
 
 // New mobile-first games opt in to the same fixed touch surface as swipe titles.
 const favoriteCollectionIds = new Set([
+  'cairn-balance',
+  'counterweight-cottage',
+  'domino-garden',
+  'marble-mill',
+  'paper-glider-lab',
+  'parcel-pendulum',
+  'pebble-ricochet',
+  'pocket-puttworks',
+  'rope-ladder',
+  'trolley-teeter',
+  'classic-spider-solitaire',
+  'postcard-solitaire',
+  'silver-spiderette',
   'banner-biplane',
   'drift-dock',
   'canoe-cadence',

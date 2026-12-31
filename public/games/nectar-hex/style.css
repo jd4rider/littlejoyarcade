@@ -21,3 +21,49 @@ main{gap:4px;padding:6px 9px}.brandmark{font-size:31px}.brand small{display:none
 
 /* Keep five-digit puzzle numbers visible on the shortest phone frames. */
 @media(max-height:355px) and (max-width:549px){.puzzle-prefix{display:none}}
+
+/* Sculpted amber honeycomb in a layered, illustrated woodland garden. */
+body{background:#234f42;isolation:isolate}
+body::before{display:none}
+.garden-scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;--px:0px;--py:0px}
+.garden-far{transform:translate(calc(var(--px)*.27),calc(var(--py)*.27))}
+.garden-middle{transform:translate(calc(var(--px)*.56),calc(var(--py)*.56))}
+.garden-near{transform:translate(var(--px),var(--py))}
+.garden-far,.garden-middle,.garden-near{transition:transform .22s ease-out;transform-origin:center}
+.garden-bee{transform-box:fill-box;transform-origin:center;animation:nectar-bee-hover 3.1s alternate ease-in-out infinite}
+.garden-bee:nth-child(2n){animation-delay:-1.5s}
+@keyframes nectar-bee-hover{to{transform:translate(7px,-12px) rotate(-7deg)}}
+.garden-still .garden-bee{animation:none!important}
+.garden-still .garden-far,.garden-still .garden-middle,.garden-still .garden-near{transform:none!important;transition:none!important}
+main{position:relative;z-index:1;background:linear-gradient(180deg,#133a2d57,#0b352d46 16%,transparent 36%,#133c33a0 100%)}
+.brandmark{color:#ffe5a1;text-shadow:0 2px #a77035,0 4px #674f31,0 8px 10px #102f28}
+button{box-shadow:inset 0 1px #b1d9b867,0 2px 0 #102d2999,0 4px 8px #153e3644;background:linear-gradient(155deg,#3a6b4ee8,#173d34ed);border-color:#81b49591}
+.primary{background:linear-gradient(155deg,#ffedbc,#e9b263);box-shadow:inset 0 1px #fff8d9,0 3px #966334,0 5px 8px #183d31a0;color:#50351e}
+.modes{background:linear-gradient(170deg,#163b33ee,#0e3028ed);box-shadow:inset 0 2px 5px #122f28}
+.modes button[aria-pressed=true]{background:linear-gradient(150deg,#ffe8ac,#e8b263);box-shadow:inset 0 1px #fff5d6,0 3px #a67538}
+#prompt{background:linear-gradient(145deg,#315c4be8,#174135ec);border:1px solid #f0d291b0;box-shadow:inset 0 1px #e6e8b843,0 4px #183e319c,0 7px 16px #123a3277}
+#clue{background:linear-gradient(155deg,#fff1c6,#f2ce86);box-shadow:inset 0 1px #fffbe1,0 3px #ad793d}
+#answer{background:linear-gradient(160deg,#14362e,#1f503e);box-shadow:inset 0 2px 5px #102e28}
+.board-wrap{position:relative;isolation:isolate;border-radius:22px;background:radial-gradient(ellipse at 50% 52%,#245b44d9 0,#235b4174 48%,#14392b34 78%,transparent);box-shadow:inset 0 0 24px #1d493b42}
+.board-wrap::before{content:"";position:absolute;inset:4%;border-radius:26px;background:repeating-conic-gradient(from 30deg,#def1b408 0 60deg,transparent 60deg 120deg);pointer-events:none;opacity:.6}
+#field{filter:drop-shadow(0 5px 5px #103d2eaa)}
+.hex{background:linear-gradient(145deg,#bd7d3d 0,#8c562d 82%,#5d4931 100%);color:#68462b;font-family:Georgia,serif;font-weight:900;text-shadow:0 1px #fff1be;box-shadow:none;isolation:isolate;transition:none}
+.hex::before{inset:1px 2px 2px;background:linear-gradient(150deg,#ffe7a5 0,#e1a658 34%,#bf7f3e 73%,#936332 100%);z-index:-1}
+.hex::after{inset:3px 4px 8px;background:radial-gradient(ellipse at 29% 19%,#fff9d9 0,#fff0b7 24%,#f4d282 72%,#dba84f 100%);box-shadow:inset 1px 2px 2px #fff9db,inset -2px -3px 4px #be843552;z-index:-1}
+.hex-glyph{display:block;position:relative;pointer-events:none;transform:translateY(-1px)}
+.hex[aria-pressed=true]{background:linear-gradient(#4d8355,#375c3c);color:#224834;text-shadow:0 1px #f7ffcb}
+.hex[aria-pressed=true]::before{background:linear-gradient(145deg,#fff7ad,#d9bd66,#648953)}
+.hex[aria-pressed=true]::after{inset:5px 4px 4px;background:radial-gradient(ellipse at 29% 18%,#f3facb,#b7dba0 65%,#78a077);box-shadow:inset 0 3px 5px #73995a88,inset 0 -2px #f9f3b5}
+.hex[aria-pressed=true] .hex-glyph{transform:translateY(1px)}
+.hex.hint::after{background:radial-gradient(ellipse at 30% 20%,#fffde1,#ffe89d,#f6bc61);box-shadow:inset 0 1px #fffcea,inset 0 -3px #d6a653}
+.hex.solved::after{background:radial-gradient(ellipse at 30% 20%,#f3ffd5,#c4e0a3,#95bb85)}
+.hex:focus-visible{background:#fff2b6}
+.hex:focus-visible::after{box-shadow:inset 0 0 0 3px #8e653b}
+#thread polyline,#thread line{stroke:#fff6b1;stroke-width:18;filter:drop-shadow(0 1px 3px #b6df7b);stroke-dasharray:36 14;animation:nectar-flow .8s linear infinite}
+.hive #thread polyline,.hive #thread line{stroke-width:12}
+@keyframes nectar-flow{to{stroke-dashoffset:-50}}
+.garden-still #thread polyline,.garden-still #thread line,.garden-still .hex.hint::after{animation:none!important}
+#preview,#message{color:#fff6ce;text-shadow:0 2px 4px #0b2c24}
+.nectar-drop{position:fixed;z-index:5000;pointer-events:none;max-width:80%;white-space:nowrap;padding:5px 11px;background:radial-gradient(ellipse at 27% 15%,#fff9d1,#f5cc78 57%,#c48a43);border:1px solid #ffe7a6;border-radius:20px 19px 22px 22px;box-shadow:inset 0 2px #fff8c9,0 3px #8c622d,0 0 14px #ffdc89;color:#684326;font-weight:900;font-size:14px}
+.garden-still .nectar-drop{display:none}
+@media(max-height:420px){.hex::before{inset:1px}.hex::after{inset:2px 2px 5px}.hex[aria-pressed=true]::after{inset:3px 2px 2px}.board-wrap{border-radius:13px}.garden-scene{opacity:.9}.hive .hex::after{inset:3px 3px 6px}.hive .hex[aria-pressed=true]::after{inset:4px 3px 3px}}

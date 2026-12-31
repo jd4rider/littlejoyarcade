@@ -1,4 +1,5 @@
-import {clamp,circle,line,box,text,background,dist,glow} from '../physics-kit/kit.js?fx=1';
+import {clamp,circle,line,box,text,background,dist,glow} from '../physics-kit/kit.js?v=1.2.0&fx=1';
+import {art} from '../physics-kit/dimension.js?v=1.2.0';
 export const slots=[-3,-2,-1,1,2,3],levels=[{name:'Brook',weights:[1,2,3]},{name:'Ridge',weights:[2,4,1,3]},{name:'Summit',weights:[4,1,3,5,2]}];
 const center=170,beamY=238,unit=40;
 function tray(i,n){return {x:170+(i-(n-1)/2)*55,y:367}}
@@ -16,13 +17,14 @@ function pointer(s,type,p){if(type==='down'){const i=stoneAt(s,p);s.drag={i:i>=0
  else if(type==='cancel')s.drag=null}
 function key(s,k,d){if(!d)return;if(k==='Escape'){s.selected=-1;return}if(s.selected<0){if(k==='ArrowLeft')s.focus=(s.focus+s.positions.length-1)%s.positions.length;if(k==='ArrowRight')s.focus=(s.focus+1)%s.positions.length;if(k===' '||k==='Enter')s.selected=s.focus}else{if(k==='ArrowLeft')s.slotFocus=(s.slotFocus+5)%6;if(k==='ArrowRight')s.slotFocus=(s.slotFocus+1)%6;if(k==='ArrowDown')place(s,s.selected,-1);if(k===' '||k==='Enter')place(s,s.selected,s.slotFocus)}}
 const palette=['#b4cad0','#d7bd9b','#a0b5a5','#ceabae','#afb0d4'];
-function drawStone(c,x,y,w,i,active){const r=14+w*1.3;glow(c,x,y,r*2,active?'#ffe2ab77':'#ffffff12');c.beginPath();c.ellipse(x,y,r,r*.8,-.15,0,Math.PI*2);c.fillStyle=palette[i%palette.length];c.fill();c.lineWidth=2;c.strokeStyle=active?'#ffe2ab':'#4c6873';c.stroke();text(c,''+w,x,y,'#283743','bold 14px system-ui')}
-function render(c,s){background(c,'#45606c','#22333d');box(c,16,315,308,107,'#78959a27',9,'#91afb755');text(c,'RIVER STONES · DRAG OR TAP TO PLACE',170,335,'#d2e2df','bold 10px system-ui');box(c,28,78,284,18,'#283e48',7);
- let n=torque(s);box(c,169+clamp(n*3,-125,125)-7,75,14,24,n===0?'#a9e1c0':'#ffd18b',4);line(c,170,72,170,100,'#ecf7eb88',2);text(c,n===0?'BALANCED':n<0?'LEFT HEAVY':'RIGHT HEAVY',170,116,n===0?'#b9e9c7':'#ffd8a0','bold 13px system-ui');
- c.fillStyle='#8399a0';c.beginPath();c.moveTo(170,239);c.lineTo(135,307);c.lineTo(205,307);c.fill();
- c.save();c.translate(center,beamY);c.rotate(s.angle);box(c,-145,-5,290,15,'#ad8870',5,'#dfc3a2');for(let i=0;i<6;i++){circle(c,slots[i]*unit,-4,15,'#455c64','#c6dcdb');if(s.selected>=0&&s.slotFocus===i)circle(c,slots[i]*unit,-4,17,'#0000','#ffe2a4');text(c,''+slots[i],slots[i]*unit,18,'#dfe9e7','bold 10px system-ui')}c.restore();
- for(let i=0;i<s.positions.length;i++){if(s.drag?.i===i&&dist(s.drag.p.x,s.drag.p.y,s.drag.start.x,s.drag.start.y)>10)continue;const p=stonePos(s,i);drawStone(c,p.x,p.y,s.l.weights[i],i,s.selected===i||(s.selected<0&&s.focus===i))}
- if(s.drag&&s.drag.i>=0&&dist(s.drag.p.x,s.drag.p.y,s.drag.start.x,s.drag.start.y)>10){const p=s.drag.p;drawStone(c,p.x,p.y,s.l.weights[s.drag.i],s.drag.i,true)}
- box(c,70,150,200,8,'#17282f',4);box(c,70,150,200*Math.min(1,s.hold/1.1),8,'#b6e6bb',4);text(c,s.positions.filter(n=>n>=0).length+'/'+s.positions.length+' STONES PLACED',170,173,'#dce6e3','bold 11px system-ui');
+function drawStone(c,x,y,w,i,active){const p=art(c),r=14+w*1.3,col=palette[i%palette.length];p.shadow(x,y+r*.73,r*1.05,r*.45);if(active)p.ell(x,y,r+3,r*.85+4,'#f8d18b40','#ffe2ab',2);c.save();c.translate(x,y);c.rotate(-.13);p.poly([[-r*.95,-r*.2],[-r*.61,-r*.79],[r*.21,-r*.88],[r*.83,-r*.46],[r*.99,r*.24],[r*.50,r*.69],[-r*.43,r*.80],[-r*.93,r*.34]],p.grad(-r,-r,r,r,[[0,'#e8e7d5'],[.35,col],[1,'#435e68']]),'#385560',1.6);p.poly([[-r*.61,-r*.79],[r*.21,-r*.88],[r*.54,-r*.45],[-r*.19,-r*.20]],'#ffffff24');p.line([[-r*.64,r*.36],[-r*.23,r*.55],[r*.48,r*.42]],'#2b465542',1.5);p.text(''+w,0,0,15,'#263d45');c.restore()}
+function render(c,s,v={decor:false,t:0}){const p=art(c);p.bg('#90b9b3','#335b5d');p.ell(274,54,29,29,'#f5e2b4');p.hills(['#6f9f92','#507c71','#385b60'],[137,193,256]);for(let i=0;i<9;i++)p.pine(12+i*42,290+(i%3)*9,55+(i*13)%75,i%2?'#35675c':'#426f61');p.water(0,262,340,178,v.decor?v.t:0,'#22546a');
+ p.poly([[0,327],[340,327],[340,440],[0,440]],'#43533b');p.bevel(16,323,304,96,7,'#b8c1a3','#626e62','#354840');p.badge('RIVER STONES · CHOOSE A WEIGHT',170,338,243);
+ const n=torque(s);p.box(26,78,288,18,8,'#1e4255','#d7e6c7');p.box(169+clamp(n*3,-125,125)-7,75,14,24,5,n===0?'#c2efca':'#ffd18b','#fff1c0');p.line([[170,73],[170,100]],'#f1ffef',2);p.badge(n===0?'BALANCED':n<0?'LEFT HEAVY':'RIGHT HEAVY',170,116,131,n===0?'#d0f3c8':'#ffe0a1');
+ p.shadow(170,310,47,14);p.poly([[170,239],[132,307],[203,307]],p.grad(132,238,205,308,[[0,'#a1b8ac'],[.52,'#768f88'],[1,'#425e60']]),'#29434a',2);p.poly([[170,239],[203,307],[214,300],[183,235]],'#547075','#426269');
+ c.save();c.translate(center,beamY);c.rotate(s.angle);p.bevel(-145,-5,286,15,7,'#f0c38b','#ac7750','#754d38');for(let j=0;j<6;j++){const x=slots[j]*unit;p.ell(x,-4,15,10,'#3b5d62','#d9d8b5',1.6);if(s.selected>=0&&s.slotFocus===j)p.ell(x,-4,17,12,null,'#ffe2a4',2);p.text(''+slots[j],x,18,10,'#eff2d2')}c.restore();
+ for(let i=0;i<s.positions.length;i++){if(s.drag?.i===i&&dist(s.drag.p.x,s.drag.p.y,s.drag.start.x,s.drag.start.y)>10)continue;const q=stonePos(s,i);drawStone(c,q.x,q.y,s.l.weights[i],i,s.selected===i||(s.selected<0&&s.focus===i))}
+ if(s.drag&&s.drag.i>=0&&dist(s.drag.p.x,s.drag.p.y,s.drag.start.x,s.drag.start.y)>10){const q=s.drag.p;drawStone(c,q.x,q.y,s.l.weights[s.drag.i],s.drag.i,true)}
+ p.box(70,151,200,8,4,'#173949','#d4e6c955');if(s.hold>0)p.box(70,151,200*Math.min(1,s.hold/1.1),8,4,'#b6e6bb');p.badge(s.positions.filter(n=>n>=0).length+'/'+s.positions.length+' STONES PLACED',170,174,170);
 }
 export default {id:'cairn-balance',levels,init,step,pointer,key,render,edge:'#243641',lowerScore:true,score:s=>s.moves,metric:s=>s.moves+' moves',hint:s=>s.selected>=0?'Choose a beam slot · arrows + Enter':'Drag a stone, or choose with arrows + Enter',result:s=>'Balanced in '+s.moves+' moves!'};

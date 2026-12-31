@@ -1,6 +1,6 @@
 import {THINGS,THEMES} from './engine.mjs';
 let unique=0;
-export function iconSvg(type,extra=''){const t=THINGS[type];if(!t)return '';let id='itemgrad'+unique++,dark='#654749',c=t.color,L=t.light;
+export function iconSvg(type,extra=''){const t=THINGS[type];if(!t)return '';let id='itemgrad'+unique++,dark='#654749',c=t.color,L=t.light;const n=parseInt(c.slice(1),16),D='#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.floor(v*.74).toString(16).padStart(2,'0')).join('');
  const body=[
  // Rubber glove: five raised fingers, cuff and subtle creases.
  `<path d="M17 46 13 30q-2-7 2-9t7 5l3 5-2-20q0-4 4-4t5 5l1 16 1-20q0-4 4-4t5 5l-1 19 3-13q2-4 5-2t3 7l-3 19q-2 12-9 15H20Z" fill="url(#${id})" stroke="#94652e" stroke-width="2"/><path d="m17 38 29 1-3 15H20Z" fill="#eeb256"/><path d="M22 43h22M25 33q7-4 13-1" fill="none" stroke="#fff1bc" stroke-width="2" stroke-linecap="round"/>`,
@@ -27,7 +27,7 @@ export function iconSvg(type,extra=''){const t=THINGS[type];if(!t)return '';let 
  // Bowl.
  `<path d="M7 24q2 27 23 30 22-3 23-30Z" fill="url(#${id})" stroke="#ac644b" stroke-width="1.5"/><ellipse cx="30" cy="24" rx="23" ry="10" fill="#f8d6ae" stroke="#c67d59" stroke-width="1.6"/><ellipse cx="30" cy="25" rx="17" ry="6" fill="#bd8a75"/><path d="M10 35q20 11 40 0" fill="none" stroke="#fff0c9" stroke-width="2.5"/><path d="M13 29q3 15 14 20" stroke="#ffe3b8" stroke-width="2" fill="none" stroke-linecap="round"/>`
  ][type];
- return `<svg viewBox="0 0 60 60" class="thing ${extra}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${L}"/><stop offset=".48" stop-color="${c}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><ellipse cx="30" cy="55" rx="22" ry="4" fill="#5b483f" opacity=".23"/>${body}</svg>`
+ return `<svg viewBox="0 0 60 60" class="thing ${extra}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${id}" cx=".29" cy=".21" r=".86"><stop offset="0" stop-color="${L}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${D}"/></radialGradient></defs><ellipse cx="30" cy="55" rx="22" ry="4" fill="#5b483f" opacity=".23"/>${body}</svg>`
 }
 const poly=(pts,fill,stroke='#826f6055',w=1)=>`<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
 const rect=(x,y,w,h,f,r=0,s='#80695b55')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="1"/>`;

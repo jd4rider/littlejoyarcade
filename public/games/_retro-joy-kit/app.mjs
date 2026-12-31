@@ -1,9 +1,9 @@
 import {games,create,act,tick,W,H} from './model.mjs?v=1';
 import {drawScene} from './scene-art.mjs?v=1.1.0';
-import {createEffects} from '../_effects/effects.mjs?v=1';
+import {createEffects} from '../_effects/effects.mjs?v=2';
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-export function mount(id){
+export function mount(id,renderer=drawScene){
  const game=games[id];if(!game)throw Error('Unknown arcade game');
  const key='lja:'+id+':v1',canvas=$('board'),ctx=canvas.getContext('2d'),fx=createEffects({host:document.querySelector('header')});
  ctx.scale(2,2);
@@ -53,7 +53,7 @@ export function mount(id){
   if(e.key===' '||e.key==='Enter'){e.preventDefault();keyboard??={x:W/2,y:H/2};if(game.control==='swipe'||(game.control==='swipeTap'&&e.key==='Enter')){if(keyStart===null)keyStart={...keyboard};else{input({type:'drag',...keyStart,ex:keyboard.x,ey:keyboard.y});keyStart=null}}else input({type:'tap',...keyboard})}
  });
  function render(){
-  drawScene(game,ctx,state,artTime,fx.particlesEnabled());
+  renderer(game,ctx,state,artTime,fx.particlesEnabled());
   let p=pointerPreview||keyStart&&keyboard&&{from:keyStart,to:keyboard};
   if(p){ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle='#fff6cc';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(p.from.x,p.from.y);ctx.lineTo(p.to.x,p.to.y);ctx.stroke();ctx.restore()}
   if(keyboard){ctx.save();ctx.lineWidth=2;ctx.strokeStyle='#fffac9';ctx.beginPath();ctx.arc(keyboard.x,keyboard.y,8,0,Math.PI*2);ctx.stroke();ctx.restore()}

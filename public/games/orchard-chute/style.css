@@ -19,3 +19,5 @@ canvas{background:#cdeaff;border-radius:12px;box-shadow:0 2px 7px #071d50,0 0 0 
 .quick-levels{grid-template-columns:1fr 1fr 1.14fr 1.17fr;gap:4px}.quick-levels #squeeze-jump{background:linear-gradient(#ac8136,#785724);border-color:#fbd977}
 @media(min-height:411px) and (max-width:500px){main{gap:4px;padding:4px 6px}.brand .mark{width:30px;height:30px;font-size:21px}.brand h1{font-size:20px}.brand small{font-size:7px}.dash>div{min-height:35px}.bottom{gap:3px}#status{font-size:10px;min-height:11px}.controls button{min-height:31px}}
 @media(max-height:410px){.controls{grid-template-columns:1fr 1fr;gap:2px}.controls #piles,.controls #squeeze{grid-column:1/-1}.controls button{font-size:10px;min-height:22px;padding:3px 2px}.controls #nudge span,.controls #reset span{display:none}.controls #piles-label,.controls #squeeze-label{font-size:10px}.quick-levels{grid-template-columns:1fr 1fr 1.1fr 1.15fr;gap:3px}#levelbox .quick-levels button{font-size:9px;padding:3px 1px}#levelbox .quick-levels small{font-size:7.5px}}
+/* Darker surrounding cabinet increases depth contrast with the illuminated fruit. */
+#stage{box-shadow:inset 0 0 22px #061b31a6,0 4px 14px #0b263f66}

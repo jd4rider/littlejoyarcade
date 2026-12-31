@@ -27,3 +27,54 @@ button,select{font:inherit;cursor:pointer;touch-action:manipulation;border:1px s
 /* Keep the entire control row in view inside a compact Arcade iframe. The
    main board takes the remaining height instead of exceeding the viewport. */
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}.game{height:100%;max-height:720px;grid-template-rows:auto auto auto minmax(0,1fr) auto}.board{height:auto;min-height:0;max-height:450px}
+
+/* A greenhouse rather than a flat sorting board: glazed panes, copper rail,
+   hanging cords and sun patches surround the actual 3D-rendered blooms. */
+:root{--garden-ink:#60314e}
+body{
+ background:
+ radial-gradient(ellipse at 50% -8%,#fff9e9d9,transparent 39%),
+ radial-gradient(ellipse at 12% 58%,#ecd2a878,transparent 39%),
+ linear-gradient(150deg,#fff1f0,#eec5d8 38%,#cfa2c5 100%);
+ color:var(--garden-ink)
+}
+.game{filter:drop-shadow(0 1px 0 #fff8)}
+h1{color:#743252;text-shadow:0 2px 0 #fff7ed;letter-spacing:-.04em}
+.eyebrow{color:#97664d}.level-label{color:#955f4a}
+.shelf{border-color:#d4af96;background:linear-gradient(160deg,#fffdf6ed,#fff1e9dc 48%,#e9c5bcb4);box-shadow:0 6px 14px #61425433,inset 0 2px 0 #fff8e4;padding-bottom:0}
+.shelf-head{color:#865a53}.shelf-head b{color:#744c49}.pot{filter:drop-shadow(0 3px 2px #62474e45)}
+.pot.empty>svg{opacity:.28;filter:saturate(.6)}
+.pot.fresh{animation:pot-arrival .54s cubic-bezier(.18,1.34,.27,1) .38s both}
+.ledge{height:7px;background:linear-gradient(#fff5d5 0 10%,#d9b58c 17% 28%,#b78962 31% 66%,#8d634c 70%);box-shadow:0 4px 3px #6d4c4b50}
+.board{border:2px solid #b59889;background:
+ radial-gradient(ellipse at 28% 7%,#fffcdfb8,transparent 45%),
+ linear-gradient(139deg,#d0ead78c,#f7e5e9b0 45%,#c7d9c288),
+ linear-gradient(180deg,#c0ded0,#eee4dd);box-shadow:inset 0 1px 2px #fffbf2,inset 0 -9px 22px #54796829,0 5px 12px #75514c30;isolation:isolate}
+.board:before{inset:0;opacity:.72;background-image:
+ linear-gradient(90deg,transparent 48%,#fffaf3a8 48.3% 49.3%,#a4bcab8a 49.6% 50.4%,transparent 50.9%),
+ repeating-linear-gradient(90deg,transparent 0 48%,#86a79e40 49% 50%,transparent 51% 100%),
+ linear-gradient(134deg,transparent 16%,#fffdf56b 16.5% 18%,transparent 18.5% 43%,#fffde8a8 43.5% 48%,transparent 49% 100%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 300' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23829e8a' opacity='.55' stroke-width='3'%3E%3Cpath d='M5 300V98Q5 10 80 10T160 98V300M160 300V98Q160 10 240 10T315 98V300M0 150H320M0 226H320'/%3E%3C/g%3E%3Cg fill='%2390b794' opacity='.42'%3E%3Cpath d='M1 290Q7 210 32 180Q49 204 12 233Q40 218 52 245Q35 256 14 259Q31 274 22 296ZM319 290Q313 210 288 180Q271 204 308 233Q280 218 268 245Q285 256 306 259Q289 274 298 296Z'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:auto,50% 100%,auto,cover;box-shadow:inset 0 0 28px #54766320}
+.strand{border-radius:13px;background:linear-gradient(90deg,transparent,#fffef518 45%,transparent)}
+.strand:before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,#edf2d6,#cfa279,#fff4c9,transparent);box-shadow:0 1px 2px #9d755d44;pointer-events:none}
+.strand:after{width:2px;left:calc(50% - 1px);background:linear-gradient(90deg,#a98b63,#fff4c1,#b88f60);box-shadow:1px 2px 2px #7b664973;opacity:.8}
+.vase-cap{filter:drop-shadow(0px 3px 3px #715e5766)!important}
+.flower-stack .flower{filter:drop-shadow(0 2.5px 1.5px #35594d55)}
+.flower.free{filter:drop-shadow(0 3.5px 2.3px #36574d80)}
+.strand.selected{background:#fff2bc73;border-color:#c9a160;box-shadow:inset 0 0 13px #fff7b585,0 0 0 2px #fff1b896}
+.strand.target{background:#f0fddf52;border-color:#7fa47b;box-shadow:inset 0 0 0 1px #edf4d0}
+.strand.snapping{background:#fffad7aa;box-shadow:inset 0 0 13px #ffecd7,0 0 0 2px #e8bf75;border-color:#a88d5e}
+.drop-slot{border-color:#bb925a;background:#ffefb755;box-shadow:0 0 8px #f7e0a4}
+.instruction{color:#715143}
+.tools button{background:linear-gradient(#fffaf0,#f5e3d6);border-color:#d3ad98;color:#744f4d;box-shadow:0 3px 0 #9c6b6a26}
+.drag-ghost{filter:drop-shadow(0 8px 5px #46675275)}
+.flight{filter:drop-shadow(0 4px 2px #476c5d66)}
+.bouquet{filter:drop-shadow(0 8px 6px #8c567b44)}
+@keyframes pot-arrival{0%{transform:translateY(5px) scale(.78);opacity:.5}65%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@media(max-height:450px){.ledge{height:5px}.board{border-width:1px}.strand:before{height:1px}}
+@media(prefers-reduced-motion:reduce){.pot.fresh{animation:none!important}}
+@media(max-height:330px){
+ .eyebrow{display:none}.game{gap:3px}h1{font-size:22px}.pots{min-height:26px}.pot{max-height:26px}.instruction{height:22px;font-size:10px}.tools button{min-height:30px}.shelf{padding-top:2px}
+ .strand .num{font-size:8px;bottom:1px}.strand .empty-mark{width:min(24px,100%);height:22px;font-size:15px}
+}
