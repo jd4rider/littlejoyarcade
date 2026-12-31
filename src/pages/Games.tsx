@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
+import { shelfOrigin } from '../lib/shelfReturn'
 import { GameCard } from '../components/ui'
 import { CATEGORIES, GAMES } from '../data/games'
 import { useFavorites } from '../lib/favorites'
@@ -8,6 +9,8 @@ type Sort = 'featured' | 'newest' | 'alphabetical'
 
 export default function Games() {
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const shelf = shelfOrigin(location.pathname + location.search, location.key)
   const query = params.get('q') ?? ''
   const category = params.get('category') ?? ''
   const sort = (params.get('sort') as Sort | null) ?? 'featured'
@@ -135,7 +138,7 @@ export default function Games() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {results.slice(0, shown).map((game) => (
-            <GameCard key={game.id} game={game} />
+            <GameCard key={game.id} game={game} shelf={shelf} captureShelf />
           ))}
         </div>
       )}

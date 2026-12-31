@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
+import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
+import { flushShelfPositions, getShelfPosition, readShelfState, rememberShelfScroll, restoreShelfPosition, shelfOrigin } from './lib/shelfReturn'
 import Layout from './components/Layout'
 import Admin from './pages/Admin'
 import Dashboard from './pages/Dashboard'
@@ -11,18 +12,58 @@ import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Play from './pages/Play'
 
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [pathname])
+function RouteScroll() {
+  const location = useLocation()
+  const navigationType = useNavigationType()
+  const previous = useRef<{ key: string; pathname: string } | null>(null)
+
+  useLayoutEffect(() => {
+    const restoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    return () => { window.history.scrollRestoration = restoration }
+  }, [])
+
+  useLayoutEffect(() => {
+    const last = previous.current
+    const here = shelfOrigin(location.pathname + location.search, location.key)
+    const explicit = readShelfState(location.state, 'restoreShelf')
+    const saved = (here && navigationType === 'POP' ? getShelfPosition(here) : null) ??
+      (here && explicit?.path === here.path ? getShelfPosition(explicit) : null)
+    // Query replacements (Show more, sorting and filters) keep their current
+    // scroll. A fresh navigation starts at the top, but a return to an exact
+    // shelf entry restores its position after its loaded cards have rendered.
+    if (last?.key !== location.key) {
+      if (saved) restoreShelfPosition(saved)
+      else if (!last || last.pathname !== location.pathname || navigationType !== 'REPLACE') {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      }
+    }
+    previous.current = { key: location.key, pathname: location.pathname }
+    if (!here) return
+
+    // Safari can delay layout until the fixed play surface is removed. Give
+    // the first paint one more chance, without smooth-scrolling the list.
+    const onScroll = () => rememberShelfScroll(here, window.scrollY)
+    const frame = saved ? requestAnimationFrame(() => { restoreShelfPosition(saved); onScroll() }) : 0
+    onScroll()
+    const onPageHide = () => { onScroll(); flushShelfPositions() }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('pagehide', onPageHide)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('pagehide', onPageHide)
+      flushShelfPositions()
+    }
+  }, [location, navigationType])
+
   return null
 }
 
 export default function App() {
   return (
     <>
-      <ScrollToTop />
+      <RouteScroll />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

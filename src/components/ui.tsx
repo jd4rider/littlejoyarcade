@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, MouseEvent } from 'react'
+import { captureShelfClick, type ShelfOrigin } from '../lib/shelfReturn'
 import type { Game } from '../data/games'
 import { useFavorites } from '../lib/favorites'
 
@@ -156,11 +157,19 @@ export function FavoriteButton({
   )
 }
 
-export function GameCard({ game }: { game: Game }) {
+export function GameCard({ game, shelf = null, captureShelf = false }: {
+  game: Game
+  shelf?: ShelfOrigin | null
+  captureShelf?: boolean
+}) {
+  const onLeave = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (captureShelf && shelf) captureShelfClick(shelf, event.currentTarget.closest('article'))
+  }
+  const state = shelf ? { shelf } : undefined
   return (
-    <article className="card card-hover group relative overflow-hidden">
+    <article data-game-card-id={game.id} className="card card-hover group relative overflow-hidden">
       <FavoriteButton game={game} className="absolute right-3 top-3 z-10" />
-      <Link to={`/game/${game.id}`} className="block">
+      <Link to={`/game/${game.id}`} state={state} onClick={onLeave} className="block">
         <Cover game={game} className="h-40 w-full sm:h-44" />
         <div className="space-y-2 p-4 sm:p-5">
           <div className="flex items-start justify-between gap-2">
@@ -181,6 +190,8 @@ export function GameCard({ game }: { game: Game }) {
         <span className="text-xs text-white/45">{game.levels}</span>
         <Link
           to={`/play/${game.id}`}
+          state={state}
+          onClick={onLeave}
           className="btn btn-ghost px-3 py-1.5 text-xs"
           aria-label={`Play ${game.name} now`}
         >

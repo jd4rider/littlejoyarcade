@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import ShelfBackLink from '../components/ShelfBackLink'
+import { readShelfState } from '../lib/shelfReturn'
 import { gamesById } from '../data/games'
 import { recordLaunch } from '../lib/arcade'
 import { resolvePlayUrl, type PlayRoute } from '../lib/playUrl'
@@ -114,6 +116,7 @@ const favoriteCollectionIds = new Set([
 
 export default function Play() {
   const { id } = useParams()
+  const shelf = readShelfState(useLocation().state)
   const game = id ? gamesById.get(id) : undefined
   const shell = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
@@ -126,7 +129,7 @@ export default function Play() {
   // Opt-in to a fixed outer document for the swipe-driven games.
   // Prevent mobile Safari from chaining a touch past the iframe into the
   // portal document, and restore ordinary page scrolling on route exit.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!lockSwipeGame) return
     document.documentElement.dataset.ljaLockPlay = 'true'
     return () => { delete document.documentElement.dataset.ljaLockPlay }
@@ -288,9 +291,9 @@ export default function Play() {
       {!chromeHidden && (
       <header className="flex items-center justify-between gap-3 border-b border-white/10 bg-ink-900/90 px-3 py-2 sm:px-4">
         <div className="flex min-w-0 items-center gap-3">
-          <Link to={`/game/${game.id}`} className="btn btn-ghost px-3 py-1.5 text-xs">
+          <ShelfBackLink origin={shelf} fallback={`/game/${game.id}`} className="btn btn-ghost px-3 py-1.5 text-xs">
             ← Back
-          </Link>
+          </ShelfBackLink>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-cream">{game.name}</p>
             <p className="truncate text-[0.7rem] text-white/40">
@@ -372,7 +375,7 @@ export default function Play() {
             </Link>{' '}to save it to the cloud and pick it up on any device.
           </>
         )}{' '}
-        <Link to={`/game/${game.id}`} className="font-semibold text-white/55 underline underline-offset-2 hover:text-cream">
+        <Link to={`/game/${game.id}`} state={shelf ? { shelf } : undefined} className="font-semibold text-white/55 underline underline-offset-2 hover:text-cream">
           Rate this game
         </Link>
       </p>
