@@ -17,3 +17,8 @@ dialog{background:#314a46;color:#fff5df;width:340px;max-width:calc(100% - 12px);
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 /* Native touch stays on the stable button during a continuous scrub trail. */
 .tile .glyph,.tile small,.tile .count{pointer-events:none}
+/* Board size is derived from the available play area, not its intrinsic grid
+   contents. Absolute centering keeps every compact tile inside that area. */
+.board-wrap{position:relative;display:block;min-width:0;min-height:0}
+.board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:100%;max-height:100%}
+dialog input{font-size:16px}
