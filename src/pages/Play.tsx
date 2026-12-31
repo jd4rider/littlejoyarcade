@@ -10,6 +10,7 @@ import NotFound from './NotFound'
 
 // New mobile-first games opt in to the same fixed touch surface as swipe titles.
 const favoriteCollectionIds = new Set([
+  'banner-biplane',
   'drift-dock',
   'canoe-cadence',
   'rowboat-regatta',

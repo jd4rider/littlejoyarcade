@@ -4052,8 +4052,8 @@ export const GAMES: Game[] = [
   {
     "id": "banner-biplane",
     "name": "Banner Biplane",
-    "tagline": "Take off, collect pennants, and glide home across vintage skies.",
-    "description": "An original Sopwith-inspired, noncombat biplane arcade rally. Take off from a grassy strip, climb and dive through side-scrolling meadows, coastlines and ridgelines, collect pennants, turn back for any you miss, then land gently at the far airstrip. Three themed missions and 10,000 deterministic routes; heart-based checkpoint recovery, high scores, optional effects, large multitouch controls, and keyboard play. No copied original art, code or audio.",
+    "tagline": "Rally vintage skies or challenge rival biplanes in an arcade duel.",
+    "description": "An original side-scrolling biplane adventure with two modes: peaceful pennant rallies and optional Air Duel combat. Rally features three themed missions and 10,000 deterministic routes. Air Duel features three themed missions and 240 deterministic challenges, rival biplanes, bright cartoon projectiles, hit effects, hearts and separate records. Thumb-friendly multitouch or keyboard flight, with local saves.",
     "categories": [
       "Arcade",
       "Action",
@@ -4061,8 +4061,8 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Canvas 2D",
-    "version": "1.0.0",
-    "updated": "2026-12-27",
+    "version": "1.1.0",
+    "updated": "2026-12-31",
     "status": "live",
     "bundled": true,
     "playUrl": "https://littlejoyarcade.site/games/banner-biplane/",
@@ -4080,15 +4080,17 @@ export const GAMES: Game[] = [
       "Three themed missions and 10,000 numbered seeded routes",
       "Climb, descend, turn, slow and speed up with touch or keyboard",
       "All pennants become checkpoints; collect every one, then land gently",
-      "Saved mission unlocks, personal bests and optional sound/particle effects"
+      "Saved mission unlocks, personal bests and optional sound/particle effects",
+      "Optional Air Duel: rival planes, visible arcade projectiles, hit feedback and separate scores"
     ],
     "howToPlay": [
       "Hold Climb to take off. Release to fly level; Descend lowers the plane.",
       "Guide the plane through all glowing pennants. Turn around if you miss one.",
       "After collecting all pennants, hold Slow and Descend over the far runway to land.",
-      "Keyboard: Up/Down, T or Space to turn, Left slows, Right speeds up, Esc pauses."
+      "Keyboard: Up/Down, T or Space to turn, Left slows, Right speeds up, Esc pauses.",
+      "Select Air Duel on the title screen, then hold Fire on touch or F/Space on keyboard. Tag all rivals, dodge orange pellets, and turn with T."
     ],
-    "levels": "3 themed missions · 10,000 seeded routes",
+    "levels": "3 rallies · 10,000 routes · 3 duels · 240 duel challenges",
     "saveKey": "lja:banner-biplane:v1"
   },
   {
