@@ -39487,6 +39487,46 @@ export const GAMES: Game[] = [
     "saveKey": "lja:clockwork-tiles:v1"
   },
   {
+    "id": "prism-pulse-run",
+    "name": "Prism Pulse Run",
+    "tagline": "Choose the bright gates, smash bullseyes and evolve your toy pulse runner.",
+    "description": "An original portrait-first, actual Three.js toy target runner where you automatically send colourful energy pulses along an elevated striped runway. Swipe between green upgrade gates and red trade-offs, charge gates by hitting them, smash orange bullseyes, wooden toy crates and glowing bonus prisms, and evolve from Spark Popper to Twin Sparks, Zip Sprite, Nova Lance, Cyclone Prism and Aurora Array. Each form has a distinct fictional toy silhouette and energy effect. Choose unlocked forms and permanently upgrade Power, Pulse Rate and Reach with earned toy tokens. Explore 1,000 deterministic routes across eight colourful skylines. No living targets, ads, purchases or timers. Local progress, keyboard controls and optional sound, music and particle settings.",
+    "categories": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "runtime": "Three.js",
+    "version": "1.0.0",
+    "updated": "2027-01-02",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/prism-pulse-run/",
+    "siteUrl": "https://littlejoyarcade.site/games/prism-pulse-run/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/prism-pulse-run",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8bcaff",
+      "to": "#4444ac",
+      "emoji": "🎯"
+    },
+    "highlights": [
+      "Real Three.js elevated runway, bright gates and six distinct toy pulse forms",
+      "Responsive drag steering, auto pulses, target destruction, changing gate values and dual energy toys",
+      "Three permanent upgrades and selectable unlocked forms with local saves",
+      "1,000 seeded, verified-completable stages across eight sky environments; no ad breaks"
+    ],
+    "howToPlay": [
+      "Touch the runway or tap Run to begin. Drag left/right to steer toward an upgrade gate, or choose lanes with the arrow keys.",
+      "Auto pulse charges gate values and breaks inanimate bullseyes, toy crates and bonus prisms. Green gates boost your stats, blue gates evolve your toy and enable dual pulses; red gates trade away stats.",
+      "Break enough targets before the finish to advance. Spend toy tokens to upgrade Power, Pulse Rate and Reach, and select unlocked forms between runs."
+    ],
+    "levels": "1,000 numbered seeded stages · repeatable runs",
+    "saveKey": "lja:prism-pulse-run:v1",
+    "featured": true
+  },
+  {
     "id": "boulder-stampede",
     "name": "Boulder Stampede",
     "tagline": "Sling a stone, smash the scenery, grow into a runaway boulder.",

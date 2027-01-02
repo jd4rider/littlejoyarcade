@@ -12,6 +12,7 @@ import NotFound from './NotFound'
 const favoriteCollectionIds = new Set([
   'pocket-payday',
   'boulder-stampede',
+  'prism-pulse-run',
   'cairn-balance',
   'counterweight-cottage',
   'domino-garden',
