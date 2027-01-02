@@ -8,3 +8,4 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:4px;fon
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .wallet output{font-weight:1000;letter-spacing:-.6px;paint-order:stroke fill;-webkit-text-stroke:1px #16264a}
 @media(max-height:400px){.goal{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px;padding:5px 6px}.goal h1{font-size:10px;line-height:1.1;letter-spacing:0;margin:0}.goal .track{height:21px}.goal .track strong{font-size:12px}.machine{grid-template-rows:auto auto minmax(60px,1fr) auto}.tip{display:none}.press{width:48%;height:95%}}
+.floating-note[data-treasure]{font-size:24px;background:linear-gradient(145deg,#fff58e,#ffc121,#c77b00);border-color:#aa6712;color:#703c06}.floating-note[data-treasure=diamond]{background:linear-gradient(135deg,#b9f5ff,#31b3ff,#0558b2);color:white;border-color:#1875b9}

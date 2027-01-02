@@ -39490,7 +39490,7 @@ export const GAMES: Game[] = [
     "id": "pocket-payday",
     "name": "Pocket Payday",
     "tagline": "One big red button. Ridiculous amounts of pretend cash.",
-    "description": "An original, intentionally simple toy-money clicker with a real Three.js 3D button, animated cartoon banknotes, falling stacks, glossy progress meters and three upgrade paths. Fill bars, improve your payout, lower the number of presses needed and unlock automatic tapping. Play money only; no real earnings, purchases, ads or gambling. Local saves and optional sound, music and particle controls.",
+    "description": "An original, intentionally simple toy-money clicker with a real Three.js 3D button, animated cartoon banknotes, falling stacks, glossy progress meters and three upgrade paths. Advance from cash to gold ingots, diamonds, jeweled crowns and cash-filled briefcases. Fill bars, improve your payout, lower the number of presses needed and unlock automatic tapping. Play money only; no real earnings, purchases, ads or gambling. Local saves and optional sound, music and particle controls.",
     "categories": [
       "Arcade",
       "Relaxing",
@@ -39514,7 +39514,7 @@ export const GAMES: Game[] = [
     "highlights": [
       "Glossy 3D red button with springy travel",
       "Original curved $1, $5, $20, $100 bills and green cash stacks",
-      "Three upgrade paths and 12 stages",
+      "Twelve button stages, including actual 3D gold, diamond and crown treasures",
       "Pause automatic taps at any time; no offline accumulation",
       "Saved toy-money balance and optional effects"
     ],
