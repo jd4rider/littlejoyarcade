@@ -39487,6 +39487,46 @@ export const GAMES: Game[] = [
     "saveKey": "lja:clockwork-tiles:v1"
   },
   {
+    "id": "mint-vault",
+    "name": "Mint Vault",
+    "tagline": "Sort bright toy notes and merge five matching bills into a treasure chest.",
+    "description": "An original portrait-first 3D cash sorting and merging puzzle. Move the accessible matching run of brightly coloured fictional banknotes into an empty or matching tray, deal fresh packets from the reserve, and merge five matching notes to bank them in the treasure chest. Explore 1,536 distinct seeded puzzles across eight vault palettes, with animated lifting stacks, a working chest, hints, undo, replay, level selection and saved progress. No real cash, gambling, purchases, ads or timers. Optional sound, music and particle effects with reduced-motion support.",
+    "categories": [
+      "Puzzle",
+      "Casual",
+      "Logic"
+    ],
+    "runtime": "Three.js",
+    "version": "1.0.0",
+    "updated": "2027-01-02",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/mint-vault/",
+    "siteUrl": "https://littlejoyarcade.site/games/mint-vault/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/mint-vault",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#6bd6e2",
+      "to": "#ac78e5",
+      "emoji": "💸"
+    },
+    "highlights": [
+      "Real Three.js glossy note stacks and 20 physical sorting trays",
+      "Deal packets and merge full matching stacks into the treasure chest",
+      "1,536 verified-solvable deterministic levels, eight vault palettes",
+      "Tap or drag, undo, hints, level selection, local progress and optional effects"
+    ],
+    "howToPlay": [
+      "Tap a tray then tap a matching or empty tray, or drag between trays. Only the consecutive matching front notes move.",
+      "Tap the reserve deck then an empty tray, or press Deal to fill the first empty tray.",
+      "Press Merge to bank every full matching five-note stack. Empty the board and reserve to complete the vault."
+    ],
+    "levels": "1,536 numbered verified-solvable vaults",
+    "saveKey": "lja:mint-vault:v1",
+    "featured": true
+  },
+  {
     "id": "prism-pulse-run",
     "name": "Prism Pulse Run",
     "tagline": "Choose the bright gates, smash bullseyes and evolve your toy pulse runner.",

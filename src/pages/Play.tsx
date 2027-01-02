@@ -13,6 +13,7 @@ const favoriteCollectionIds = new Set([
   'pocket-payday',
   'boulder-stampede',
   'prism-pulse-run',
+  'mint-vault',
   'cairn-balance',
   'counterweight-cottage',
   'domino-garden',
