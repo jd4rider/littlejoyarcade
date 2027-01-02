@@ -2,6 +2,25 @@
 export const SAVE_KEY='lja:boulder-stampede:v1';
 export const COURSE_COUNT=1000;
 export const CAP=25;
+export const ROCK_TIERS=[
+ {name:'Weathered Stone',color:'#a1967c',roundness:.06},
+ {name:'River Granite',color:'#96acba',roundness:.41},
+ {name:'Mossy Jade',color:'#7cb26d',roundness:.59},
+ {name:'Magma Basalt',color:'#ff7850',roundness:.76},
+ {name:'Glacier Quartz',color:'#84d8eb',roundness:.88},
+ {name:'Golden Meteor',color:'#efc45b',roundness:.99}
+];
+export const SLING_TIERS=[
+ {name:'Wood & Hemp',color:'#c5a16c'},
+ {name:'Racing Weave',color:'#e37b59'},
+ {name:'Nylon Braid',color:'#58a5d4'},
+ {name:'Vulcanized Rubber',color:'#6e797b'},
+ {name:'Steel & Kevlar',color:'#80c5d9'},
+ {name:'Titanium Pulse',color:'#7aefdf'}
+];
+export function tierIndex(level){return Math.min(5,Math.floor(clamp(level||0,0,CAP)/5))}
+export function dragLane(start,dx,width){return clamp(start+dx/Math.max(100,width)*52,-20,20)}
+
 export const THEMES=[
  {name:'Sunbeam Valley',sky:0x95d9ef,fog:0xc6e6c1,grass:0x97c74e,dark:0x5d9938,path:0xbcd877,tree:0x5ca431,hill:0x7eaf5f},
  {name:'Amber Highlands',sky:0xb7d9f7,fog:0xe2d9ac,grass:0xc8b358,dark:0x9ba446,path:0xe0c988,tree:0xab772d,hill:0xb3ab63},
@@ -38,7 +57,7 @@ export function ground(c,x,d){
 export function slope(c,x,d){return (ground(c,x,d+.35)-ground(c,x,d-.35))/.7}
 export function fresh(){return {coins:0,course:1,size:0,power:0,income:0,totalRuns:0,best:0,totalSmashes:0,finished:0}}
 export function restore(raw){let s=fresh();if(!raw||typeof raw!=='object')return s;for(let k of Object.keys(s)){let n=raw[k];let mx=k==='course'?COURSE_COUNT:['size','power','income'].includes(k)?CAP:1e9;let lo=k==='course'?1:0;if(Number.isInteger(n)&&n>=lo&&n<=mx)s[k]=n}return s}
-export function stats(s){return {radius:1.05+s.size*.085,launch:15+s.power*1.18,drag:2.8-Math.min(1.72,s.size*.068),mass:1+s.size*.2,income:1+s.income*.1}}
+export function stats(s){const rockTier=tierIndex(s.size),slingTier=tierIndex(s.power);return {radius:1.05+s.size*.085,launch:15+s.power*1.18+slingTier*.55,drag:(2.8-Math.min(1.72,s.size*.068))*(1-rockTier*.025),mass:1+s.size*.2,income:1+s.income*.1,rockTier,slingTier,roundness:ROCK_TIERS[rockTier].roundness}}
 export function cost(s,k){if(!['size','power','income'].includes(k)||s[k]>=CAP)return Infinity;return Math.round(10*Math.pow(k==='income'?1.5:1.25,s[k]))}
 export function upgrade(s,k){let p=cost(s,k);return Number.isFinite(p)&&s.coins>=p?{...s,[k]:s[k]+1,coins:s.coins-p}:null}
 export function launch(s,c,power=1,aim=0){
@@ -50,8 +69,14 @@ export function step(s,c,r,dt,steer=0){
  if(r.done)return r;dt=clamp(dt,0,.1);if(!dt)return r;
  r.elapsed+=dt;r.events=[];const oldX=r.x,oldD=r.d,a=stats(s);
  const drag=a.drag*Math.pow(a.radius/r.radius,.66); r.vd+=(-9.81*slope(c,r.x,r.d)-drag)*dt;
- r.vd=Math.max(0,r.vd);r.vx+=clamp(steer,-1,1)*Math.min(3.5,r.vd*.45)*dt;
- r.vx*=Math.exp(-1.8*dt);
+ r.vd=Math.max(0,r.vd);
+ // A held touch sets a fixed desired lane rather than a one-frame nudge.
+ // Fast proportional lane tracking keeps the steering physical and smooth.
+ if((steer&&typeof steer==='object'&&Number.isFinite(steer.target))||(typeof steer==='number'&&steer!==0)){
+  const cap=Math.min(13.5,Math.max(2.5,3.3+r.vd*.78));
+  const desired=typeof steer==='object'?clamp((clamp(steer.target,-20,20)-r.x)*3.6,-cap,cap):clamp(steer,-1,1)*cap;
+  r.vx+=(desired-r.vx)*Math.min(1,dt*9.8);
+ }else r.vx*=Math.exp(-1.8*dt);
  r.x+=r.vx*dt;r.d+=r.vd*dt;
  if(Math.abs(r.x)>20){r.x=clamp(r.x,-20,20);r.vx*=-.46;r.vd*=.98}
  r.travel+=Math.hypot(r.x-oldX,r.d-oldD);

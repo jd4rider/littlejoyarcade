@@ -1,27 +1,12 @@
 import {Scene,Group,PerspectiveCamera,WebGLRenderer,HemisphereLight,DirectionalLight,Mesh,MeshStandardMaterial,MeshBasicMaterial,PlaneGeometry,BoxGeometry,SphereGeometry,IcosahedronGeometry,CylinderGeometry,ConeGeometry,TorusGeometry,BufferGeometry,Float32BufferAttribute,CanvasTexture,SRGBColorSpace,DoubleSide,MathUtils,Vector3,Quaternion,Color,InstancedMesh,Object3D,Fog,CatmullRomCurve3,TubeGeometry} from './three.min.mjs';
-import {rng,ground,stats,TYPES} from './engine.mjs';
+import {rng,ground,stats,TYPES,tierIndex} from './engine.mjs?v=2';
+import {makeRockForm,makeSlingKit} from './tiers.mjs?v=2';
 const v=(x,y,z)=>new Vector3(x,y,z);
 const mat=(color,roughness=.87)=>new MeshStandardMaterial({color,roughness});
 const boxG=new BoxGeometry(1,1,1),cylG=new CylinderGeometry(1,1,1,12),coneG=new ConeGeometry(1,1,9),sphereG=new IcosahedronGeometry(1,1),ballG=new SphereGeometry(1,12,8);
 function mesh(parent,g,m,x,y,z,sx=1,sy=1,sz=1){const o=new Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o}
 function texCanvas(size,draw){let c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'),size);let t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;return t}
 const woodMat=mat(0x9b6036),woodDark=mat(0x70452d),woodLight=mat(0xc28a4d),stoneMat=mat(0x8c938d),stoneLight=mat(0xb3b8b1),roofMat=mat(0xb34a37),metalMat=mat(0x414b48,.45),goldMat=mat(0xf9b82b,.31),goldLight=mat(0xffdf75,.27),white=mat(0xfffaf0),red=mat(0xd04b39);
-function rockGeometry(roundness=0){
- const geo=new IcosahedronGeometry(1,4),a=geo.attributes.position,colors=[];
- for(let i=0;i<a.count;i++){
-  const x=a.getX(i),y=a.getY(i),z=a.getZ(i),n=1+(1-roundness*.85)*(.085*Math.sin(x*8+y*5+z*4)+.055*Math.cos(y*12-z*7+x*3)+.067*Math.sin(z*9+x*7));
-  a.setXYZ(i,x*n,y*n*(.89+roundness*.10),z*n);let shade=.88+.11*Math.sin(x*12+y*8-z*5)+.045*Math.cos(y*35+x*31+z*19);
-  const vein=Math.abs(Math.sin(y*19+x*10+z*9 + 1.2*Math.sin(x*9)))<.10?.15:0;colors.push(shade+vein,shade*.99+vein,shade*.93+vein);
- }
- geo.setAttribute('color',new Float32BufferAttribute(colors,3));geo.computeVertexNormals();return geo;
-}
-function rockSurface(){
- const r=rng(123789);return texCanvas(256,(ctx,n)=>{
-  ctx.fillStyle='#a5a297';ctx.fillRect(0,0,n,n);
-  for(let k=0;k<5000;k++){let x=r()*n,y=r()*n,rx=.5+r()*6,ry=.5+r()*4,t=Math.round(105+r()*95);ctx.fillStyle='rgba('+t+','+(t-1)+','+(t-5)+','+(.05+r()*.17)+')';ctx.beginPath();ctx.ellipse(x,y,rx,ry,r()*6.28,0,6.28);ctx.fill()}
-  for(let i=0;i<30;i++){ctx.strokeStyle='rgba(220,217,201,.12)';ctx.lineWidth=.75+r()*1.2;let x=r()*n,y=r()*n;ctx.beginPath();ctx.moveTo(x,y);for(let k=0;k<7;k++){x+=r()*16-6;y+=r()*12-4;ctx.lineTo(x,y)}ctx.stroke()}
- });
-}
 function terrain(c){
  const n=48,m=Math.ceil((c.length+95)/3.3),width=112,first=-36,last=c.length+58,verts=[],colors=[],idx=[],g=new Color(c.theme.grass),dark=new Color(c.theme.dark),path=new Color(c.theme.path);
  for(let j=0;j<=m;j++){const d=first+(last-first)*j/m;for(let i=0;i<=n;i++){
@@ -85,18 +70,14 @@ export function makeScene(canvas,c,s){
  for(let i=0;i<4750;i++){let d=i<1200?-10+random()*37:-8+random()*(c.length+20),x=(random()-.5)*53;if(d<10&&Math.abs(x)<7)continue;if(Math.abs(x)<4&&random()<.85)continue;let h=.4+random()*.85;grass.push({x,y:ground(c,x,d)+.01,z:-d,sx:h,sy:h,sz:h,ry:random()*6.28,rz:(random()-.5)*.44,color:random()>.55?c.theme.dark:c.theme.grass})}
  instance(world,blade,new MeshStandardMaterial({color:0xffffff,side:DoubleSide,roughness:1}),grass);
  for(const p of c.props){let m=propModel(p);m.position.set(p.x,ground(c,p.x,p.d),-p.d);m.rotation.y=p.rotation;world.add(m);props.set(p.id,m)}
- const launcher=new Group();world.add(launcher);const postD=-.1;
- for(let side of [-1,1]){const x=side*3.85,y=ground(c,x,postD);
-  mesh(launcher,new CylinderGeometry(.27,.31,2.35,16),woodMat,x,y+1.15,-postD);
-  mesh(launcher,new CylinderGeometry(.30,.30,.15,16),woodLight,x,y+2.31,-postD);
-  for(let k=0;k<2;k++)mesh(launcher,new TorusGeometry(.29,.06,6,18),woodDark,x,y+1.92+k*.13,-postD).rotation.x=Math.PI/2;
- }
- const stripe=texCanvas(128,(ctx,n)=>{for(let i=0;i<12;i++){ctx.fillStyle=i%2?'#d34435':'#fff0d3';ctx.fillRect(i*n/12,0,n/12+1,n)}});
- const cream=mat(0xf1ca90,.65),ropeMesh=mesh(launcher,new TubeGeometry(new CatmullRomCurve3([v(-3.85,8,0),v(0,7,2),v(3.85,8,0)]),22,.135,8,false),cream,0,0,0);
+ const launcher=new Group();world.add(launcher);
+ let sling=makeSlingKit(s.power,c);launcher.add(sling.posts);
+ const ropeMesh=mesh(launcher,sling.geometry([v(-sling.postX,8,0),v(0,7,2),v(sling.postX,8,0)]),sling.material,0,0,0);
  const shadowTex=texCanvas(128,(ctx,n)=>{let a=ctx.createRadialGradient(n/2,n/2,1,n/2,n/2,n/2);a.addColorStop(0,'#1725289c');a.addColorStop(.45,'#18252774');a.addColorStop(1,'#16232600');ctx.fillStyle=a;ctx.fillRect(0,0,n,n)});
  const shadowMaterial=new MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false});
  const shadow=mesh(world,new PlaneGeometry(1,1),shadowMaterial,0,0,0,4,4,1);shadow.rotation.x=-Math.PI/2;
- const tex=rockSurface(),rock=mesh(world,rockGeometry(),new MeshStandardMaterial({vertexColors:true,map:tex,bumpMap:tex,bumpScale:.045,color:0xdad6c6,roughness:.88}),0,0,0); rock.rotation.set(.2,.2,.3);
+ let rockForm=makeRockForm(s.size);
+ const rock=mesh(world,rockForm.geometry,rockForm.material,0,0,0);rock.rotation.set(.2,.2,.3);
  const finish=new Group();world.add(finish);finish.position.set(0,ground(c,0,c.length),-c.length);
  for(let x of [-4.9,4.9]){mesh(finish,cylG,white,x,2.6,0,.10,5.2,.1);mesh(finish,sphereG,goldMat,x,5.25,0,.23,.23,.23)}
  const flagGeo=new PlaneGeometry(3.4,1.65,16,7);const flag=mesh(finish,flagGeo,new MeshStandardMaterial({color:0xec774e,roughness:.85,side:DoubleSide}),-3.1,4.25,0);
@@ -107,7 +88,11 @@ export function makeScene(canvas,c,s){
  const aim=v(0,0,0),desiredPos=v(0,0,0),desiredLook=v(0,0,0),q=new Quaternion();
  function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
  const ro=new ResizeObserver(size);ro.observe(canvas);size();
- function ropes(x,d,r){let y=ground(c,x,d)+r*.6;let pts=[v(-3.85,ground(c,-3.85,postD)+2.0,-postD),v(-r*.56+x,y,-d+r*.75),v(x,y-.04,-d+r*.92),v(r*.56+x,y,-d+r*.75),v(3.85,ground(c,3.85,postD)+2,-postD)];ropeMesh.geometry.dispose();ropeMesh.geometry=new TubeGeometry(new CatmullRomCurve3(pts),26,.13,8,false)}
+ function ropes(x,d,r,pull=0){let y=ground(c,x,d)+r*.6;
+  const px=sling.postX,ph=sling.anchorH,pd=sling.d;
+  const pts=[v(-px,ground(c,-px,pd)+ph,-pd),v(-r*.56+x,y,-d+r*.75),v(x,y-.04,-d+r*.92),v(r*.56+x,y,-d+r*.75),v(px,ground(c,px,pd)+ph,-pd)];
+  ropeMesh.geometry.dispose();ropeMesh.geometry=sling.geometry(pts,pull)
+ }
  function setRock(x,d,r,rolling){const y=ground(c,x,d)+r*.94;rock.position.set(x,y,-d);renderRadius=rolling?MathUtils.lerp(renderRadius,r,.19):r;rock.scale.setScalar(renderRadius);
   if(rolling){let dx=x-oldX,dz=-(d-oldD),dist=Math.hypot(dx,dz);if(dist>.0001){q.setFromAxisAngle(v(dz,0,-dx).normalize(),dist/r);rock.quaternion.premultiply(q)}}
   shadow.position.set(x,ground(c,x,d)+.035,-d);shadow.scale.set(r*3.05,r*3.05,1);oldX=x;oldD=d;currentRadius=r;lastPos.copy(rock.position);
@@ -115,13 +100,18 @@ export function makeScene(canvas,c,s){
  function look(x,d,r,immediate=false){const aspect=camera.aspect,wide=aspect>1.2,isRolling=mode==='roll';
   const back=isRolling?(wide?7.8:6.1)+r*1.45:(wide?9.5:9.0)+r*1.25,height=isRolling?3.8+r*.8:(wide?5.4:5.25)+r*.62;let y=ground(c,x,d);
   const fov=isRolling?57:50;if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
-  desiredPos.set(x*.65,y+height,-d+back);
-  desiredLook.set(x*.92,y+.95+r*.46,-d-(isRolling?7.0:5.5));
+  desiredPos.set(x*.90,y+height,-d+back);
+  desiredLook.set(x*.98,y+.95+r*.46,-d-(isRolling?7.0:5.5));
   if(immediate)camera.position.copy(desiredPos);else camera.position.lerp(desiredPos,.16);
   if(shake>.02)camera.position.x+=Math.sin(drawtime*65)*shake*.15;
   camera.lookAt(desiredLook);
  }
- function preview(power=0,ang=0,state=s){s=state;mode='ready';launcher.visible=true;cream.map=s.power>=5?stripe:null;cream.color.setHex(s.power>=5?0xffffff:0xf1ca90);cream.needsUpdate=true;rock.material.color.setHex(s.size>=15?0x877d9f:s.size>=10?0xb49c79:s.size>=5?0xbcc5bc:0xdad6c6);if(rockLevel!==s.size){rock.geometry.dispose();rock.geometry=rockGeometry(s.size/25);rockLevel=s.size}const r=stats(s).radius,d=-.9-power*3.1,x=-ang*5.7;setRock(x,d,r,false);ropes(x,d,r);look(0,0,r,true)}
+ function preview(power=0,ang=0,state=s){
+  s=state;mode='ready';launcher.visible=true;
+  if(rockForm.tier!==tierIndex(s.size)){const old=rockForm;rockForm=makeRockForm(s.size);rock.geometry=rockForm.geometry;rock.material=rockForm.material;old.dispose()}
+  if(sling.tier!==tierIndex(s.power)){const old=sling;launcher.remove(old.posts);sling=makeSlingKit(s.power,c);launcher.add(sling.posts);ropeMesh.material=sling.material;old.dispose()}
+  const r=stats(s).radius,d=-.9-power*(3.1+sling.tier*.19),x=-ang*5.7;setRock(x,d,r,false);ropes(x,d,r,power);look(0,0,r,true)
+ }
  function rolling(r){if(mode!=='roll')ropes(0,.6,currentRadius*.22);mode='roll';launcher.visible=r.d<12;setRock(r.x,r.d,r.radius,true);look(r.x,r.d,renderRadius)}
  function fragment(x,y,z,material,scale,velocity,life,coin=false){let m;if(coin){m=new Group();mesh(m,coinG,goldMat,0,0,0);mesh(m,coinRing,goldLight,0,.06,0).rotation.x=Math.PI/2;mesh(m,coinFace,goldLight,0,.056,0);m.scale.setScalar(scale);m.rotation.x=Math.PI/2;world.add(m)}else{m=mesh(world,boxG,material,x,y,z,scale*.75,scale*.45,scale);m.rotation.set(random()*6.28,random()*6.28,random()*6.28)}
   m.position.set(x,y,z);debris.push({m,velocity,spin:v(random()*6,random()*6,random()*6),age:0,life,coin});
@@ -139,5 +129,5 @@ export function makeScene(canvas,c,s){
  }
  function reset(newState){for(const m of props.values())m.visible=true;for(const a of debris)world.remove(a.m);debris.length=0;rock.rotation.set(.2,.2,.3);shake=0;preview(0,0,newState)}
  preview();raf=requestAnimationFrame(animate);
- return {preview,rolling,smash,payout,reset,bump(){shake=.45},dispose(){disposed=true;cancelAnimationFrame(raf);ro.disconnect();world.traverse(o=>{if(o.geometry&&![boxG,cylG,coneG,sphereG,ballG].includes(o.geometry))o.geometry.dispose()});tex.dispose();shadowTex.dispose();stripe.dispose();renderer.dispose()}};
+ return {preview,rolling,smash,payout,reset,bump(){shake=.45},dispose(){disposed=true;cancelAnimationFrame(raf);ro.disconnect();world.traverse(o=>{if(o.geometry&&![boxG,cylG,coneG,sphereG,ballG].includes(o.geometry))o.geometry.dispose()});rockForm.dispose();sling.dispose();shadowTex.dispose();renderer.dispose()}};
 }
