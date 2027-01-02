@@ -39489,7 +39489,7 @@ export const GAMES: Game[] = [
   {
     "id": "pocket-payday",
     "name": "Pocket Payday",
-    "tagline": "One big red button. Ridiculous amounts of pretend cash.",
+    "tagline": "One big shiny button. Ridiculous amounts of pretend cash.",
     "description": "An original, intentionally simple toy-money clicker with a real Three.js 3D button, animated cartoon banknotes, falling stacks, glossy progress meters and three upgrade paths. Advance from cash to gold ingots, diamonds, jeweled crowns and cash-filled briefcases. Fill bars, improve your payout, lower the number of presses needed and unlock automatic tapping. Play money only; no real earnings, purchases, ads or gambling. Local saves and optional sound, music and particle controls.",
     "categories": [
       "Arcade",
@@ -39497,7 +39497,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Three.js",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "updated": "2027-01-02",
     "status": "live",
     "bundled": true,
@@ -39512,15 +39512,15 @@ export const GAMES: Game[] = [
       "emoji": "🔴"
     },
     "highlights": [
-      "Glossy 3D red button with springy travel",
+      "Gold starter and glossy red 3D button with springy travel",
       "Original curved $1, $5, $20, $100 bills and green cash stacks",
       "Twelve button stages, including actual 3D gold, diamond and crown treasures",
       "Pause automatic taps at any time; no offline accumulation",
       "Saved toy-money balance and optional effects"
     ],
     "howToPlay": [
-      "Tap the big red button or press Space to fill the lower meter.",
-      "Every full bar pays pretend money. Buy Button, Efficiency or Auto Tap upgrades.",
+      "Tap the big button or press Space to fill the lower meter.",
+      "Start with 50 presses per bar and earn $0.75 in play money; buy Button, Efficiency or Auto Tap upgrades.",
       "Reach level 12, then keep upgrading if you like. Pause Auto Tap at any time."
     ],
     "levels": "12 button stages · repeatable bars and upgrades",
