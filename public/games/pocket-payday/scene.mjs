@@ -1,5 +1,5 @@
 import {Scene,Group,OrthographicCamera,WebGLRenderer,HemisphereLight,DirectionalLight,Mesh,MeshPhysicalMaterial,MeshBasicMaterial,LatheGeometry,Vector2,Vector3,PlaneGeometry,CanvasTexture,SRGBColorSpace,DoubleSide,MathUtils,BoxGeometry,SphereGeometry,CylinderGeometry,BufferGeometry,Float32BufferAttribute,OctahedronGeometry,TorusGeometry} from './three.min.mjs';
-import {treasureFor} from './engine.mjs?v=1';
+import {treasureFor,buttonLayout} from './engine.mjs?v=2';
 const rand=(a,b)=>a+Math.random()*(b-a);
 const values=[1,5,20,100,'stack'];
 const palette={1:['#b0f16a','#4ea83d','#1b7331'],5:['#81ed78','#179747','#114e39'],20:['#ffe153','#f49318','#237b42'],100:['#20bd9e','#08786c','#e5ab32'],stack:['#c8ff7d','#6fbf29','#32883b']};
@@ -27,8 +27,12 @@ export function createScene(canvas,stage){
  const machine=new Group();scene.add(machine);
  const bodyMat=new MeshPhysicalMaterial({color:0xdbe8ff,roughness:.23,metalness:.08,clearcoat:.9,clearcoatRoughness:.15});
  const edgeMat=new MeshPhysicalMaterial({color:0x9daecc,roughness:.32,metalness:.12});
- const base=new Mesh(geo([[0,0],[1.23,0],[1.41,.075],[1.47,.14],[1.44,.25],[1.33,.43],[1.12,.54],[.92,.58],[0,.58]]),bodyMat);machine.add(base);
- const edge=new Mesh(geo([[0,-.045],[1.25,-.045],[1.43,.01],[1.46,.065],[1.40,.1],[0,.1]]),edgeMat);machine.add(edge);
+ const standardBase=geo([[0,0],[1.23,0],[1.41,.075],[1.47,.14],[1.44,.25],[1.33,.43],[1.12,.54],[.92,.58],[0,.58]]);
+ const starterBase=geo([[0,0],[1.20,0],[1.30,.045],[1.32,.13],[1.32,.45],[1.29,.52],[1.22,.57],[1.04,.57],[1.01,.43],[0,.43]]);
+ const base=new Mesh(standardBase,bodyMat);machine.add(base);
+ const standardEdge=geo([[0,-.045],[1.25,-.045],[1.43,.01],[1.46,.065],[1.40,.1],[0,.1]]);
+ const starterEdge=geo([[0,-.035],[1.22,-.035],[1.31,.025],[1.33,.09],[1.33,.37],[1.29,.43],[1.26,.39],[1.26,.08],[0,.08]]);
+ const edge=new Mesh(standardEdge,edgeMat);machine.add(edge);
  const redGroup=new Group();machine.add(redGroup);redGroup.position.y=.43;
  const redMaterial=new MeshPhysicalMaterial({color:0xff1108,roughness:.19,metalness:.025,clearcoat:1,clearcoatRoughness:.09});
  const red=new Mesh(geo([[0,0],[.91,0],[.99,.10],[1.01,.68],[.99,.82],[.92,.97],[.74,1.06],[.48,1.12],[.2,1.145],[0,1.15]]),redMaterial);redGroup.add(red);
@@ -37,7 +41,7 @@ export function createScene(canvas,stage){
  const narrow=new Mesh(new PlaneGeometry(.13,.035),new MeshBasicMaterial({color:0xffe7d8,transparent:true,opacity:.62,side:DoubleSide}));narrow.rotation.x=-Math.PI/2+.32;narrow.rotation.z=-.45;narrow.position.set(-.68,1.027,.35);redGroup.add(narrow);
  const tex=shadeTexture(),shadowMat=new MeshBasicMaterial({map:tex,transparent:true,depthWrite:false});
  function shadow(w,h){const m=new Mesh(new PlaneGeometry(w,h),shadowMat);m.rotation.x=-Math.PI/2;m.position.y=-.09;scene.add(m);return m}
- shadow(4.5,3.9);
+ const buttonShadow=shadow(4.5,3.9);
  const textures=Object.fromEntries(values.map(v=>[v,noteTexture(v)]));const notes=[];
  const noteGeo=new PlaneGeometry(1.36,.78,12,4);const p=noteGeo.attributes.position;
  for(let i=0;i<p.count;i++){const u=p.getX(i),v=p.getY(i);p.setZ(i,.12*Math.cos(u*5)+.035*Math.sin(v*8+u*6))}noteGeo.computeVertexNormals();
@@ -93,12 +97,23 @@ export function createScene(canvas,stage){
   // Keep the red button large on both portrait and shallow iframe layouts.
   height=Math.max(3.9,5.25/aspect);width=height*aspect;if(width>10){height=10/aspect;width=10}
   camera.left=-width/2;camera.right=width/2;camera.top=height/2;camera.bottom=-height/2;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
-  machine.scale.setScalar(Math.min(1.22,Math.max(.70,height/3.75)));
+  const fit=buttonLayout(width,height);
+  machine.scale.setScalar(fit.scale);
+  machine.position.y=.75*(1-fit.scale);
+  buttonShadow.scale.setScalar(fit.scale);buttonShadow.position.y=machine.position.y-.09*fit.scale;
+  stage.style.setProperty('--button-width', (fit.width*100)+'%');
+  stage.style.setProperty('--button-height', (fit.height*100)+'%');
   for(const n of baseNotes){const i=baseNotes.indexOf(n),d=i%2?-1:1;const row=Math.floor(i/2);const compact=height<3.4;n.base.set(d*(width*(row===3?.15:.32+(row%2)*.048)),[1.6,.6,.28,1.9][row],[-1.55,.1,1.8,-2.25][row]);n.group.scale.setScalar(Math.min(1,height/4.5)*(tier>=9?(compact?.94:1.18):(.83+row*.05)));}
  }
- function setTier(n){if(tier===n&&baseNotes.length)return;tier=n;for(const note of baseNotes){clear(note);notes.splice(notes.indexOf(note),1)}baseNotes=[];for(const value of treasureFor(tier)){const note=addNote(value,new Vector3(),true);baseNotes.push(note)}stage.dataset.tier=String(tier);resize()}
- for(const value of treasureFor(tier)){const note=addNote(value,new Vector3(),true);baseNotes.push(note)}
- const ro=new ResizeObserver(resize);ro.observe(stage);resize();stage.dataset.tier=String(tier);
+ function setTier(n){if(tier===n&&stage.dataset.sceneTier===String(n))return;stage.dataset.sceneTier=String(n);tier=n;
+  const goldStarter=n===1;
+  base.geometry=goldStarter?starterBase:standardBase;edge.geometry=goldStarter?starterEdge:standardEdge;
+  redMaterial.color.setHex(goldStarter?0xffbe16:0xff1108);
+  bodyMat.color.setHex(goldStarter?0xada79a:0xdbe8ff);
+  bodyMat.metalness=goldStarter?.40:.08;
+  edgeMat.color.setHex(goldStarter?0x68645c:0x9daecc);
+  edgeMat.metalness=goldStarter?.40:.12;for(const note of baseNotes){clear(note);notes.splice(notes.indexOf(note),1)}baseNotes=[];for(const value of (tier===1?[]:treasureFor(tier))){const note=addNote(value,new Vector3(),true);baseNotes.push(note)}stage.dataset.tier=String(tier);resize()}
+ const ro=new ResizeObserver(resize);ro.observe(stage);setTier(Number(stage.dataset.tier)||1);resize();
  function animate(t){
   if(disposed)return;frame=requestAnimationFrame(animate);const dt=Math.min(.04,(t-last)/1000);last=t;if(document.hidden)return;
   down=MathUtils.damp(down,t<pressUntil?.21:0,24,dt);redGroup.position.y=.43-down;redGroup.scale.y=1-down*.12;
