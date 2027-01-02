@@ -39498,7 +39498,7 @@ export const GAMES: Game[] = [
       "Action"
     ],
     "runtime": "Three.js",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "updated": "2027-01-02",
     "status": "live",
     "bundled": true,
@@ -39520,7 +39520,7 @@ export const GAMES: Game[] = [
       "Six milestone forms each for Rock and Slingshot; responsive direct-drag steering"
     ],
     "howToPlay": [
-      "Pull down on the play field and release to launch. Pull diagonally to aim, or use Launch.",
+      "Pull the rock down and release to launch; the compact upgrade tray slides out of view. Pull diagonally to aim. Keyboard: hold and release Space.",
       "Watch the boulder roll and grow. Drag horizontally and hold to steer toward a lane; use Left/Right keys on desktop.",
       "Earn toy coins, upgrade Slingshot, Rock and Income, then roll again until you pass the finish flag. Every five Rock or Slingshot purchases unlocks an evolved material and form. All upgrades carry to the next route."
     ],
