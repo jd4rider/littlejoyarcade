@@ -106,7 +106,10 @@ export function makeScene(canvas,c,s){
   const fitFov=2*Math.atan((sling.postX+.65)/Math.max(1,back+.4)/Math.max(.34,aspect))*180/Math.PI;
   const fov=isRolling?57:Math.min(76,Math.max(48,fitFov));if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   desiredPos.set(x*.90,y+height,-d+back);
-  desiredLook.set(x*.98,y+.95+r*.46,-d-(isRolling?7.0:3.0));
+  // Short embedded frames still need the ready rock above the overlay tray.
+  // Tall/immersive framing is unchanged.
+  const compact=canvas.clientHeight<355;
+  desiredLook.set(x*.98,y+.95+r*.46,-d-(isRolling?7.0:compact?-1.2:3.0));
   if(immediate)camera.position.copy(desiredPos);else camera.position.lerp(desiredPos,.16);
   if(shake>.02)camera.position.x+=Math.sin(drawtime*65)*shake*.15;
   camera.lookAt(desiredLook);
