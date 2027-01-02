@@ -39490,7 +39490,7 @@ export const GAMES: Game[] = [
     "id": "boulder-stampede",
     "name": "Boulder Stampede",
     "tagline": "Sling a stone, smash the scenery, grow into a runaway boulder.",
-    "description": "An original 3D downhill slingshot game with a textured rolling boulder, bright grassy valleys, flexible elastic sling, breakable empty wooden crates, fences and sheds, debris and flying toy coins. Grow larger as you smash obstacles; upgrade your rock for rounder, stronger rolls, your slingshot for launch speed, and income for better payouts. Unlock a thousand deterministic routes across four landscapes. No ads, energy timers, real purchases or reset penalties. Local progress, keyboard controls and optional sound, music and particles.",
+    "description": "An original 3D downhill slingshot game with a textured rolling boulder, bright grassy valleys, flexible elastic sling, breakable empty wooden crates, fences and sheds, debris and flying toy coins. Grow larger as you smash obstacles; upgrade your rock for rounder, stronger rolls, your slingshot for launch speed, and income for better payouts. Unlock a thousand deterministic routes across nine distinct landscapes including farms, forests, towns, neon cities and a waterfront carnival. Six evolving rock forms and six changing slingshot materials unlock every five purchases. Responsive drag-and-hold steering. No ads, energy timers, real purchases or reset penalties. Local progress, keyboard controls and optional sound, music and particles.",
     "categories": [
       "Arcade",
       "Casual",
@@ -39498,7 +39498,7 @@ export const GAMES: Game[] = [
       "Action"
     ],
     "runtime": "Three.js",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "updated": "2027-01-02",
     "status": "live",
     "bundled": true,
@@ -39516,13 +39516,13 @@ export const GAMES: Game[] = [
       "Real Three.js terrain, stone texture, elastic launcher and rolling camera",
       "Boulder grows physically on each smash; debris and coin effects",
       "Slingshot, Rock and Income upgrades; lasting progress",
-      "1,000 seeded, verified-completable routes across four landscapes",
-      "Mobile-first pull-and-release, optional steering, keyboard and effects controls"
+      "1,000 seeded, verified-completable routes across nine distinct landscapes including farms, forests, towns, neon cities and a waterfront carnival",
+      "Six milestone forms each for Rock and Slingshot; responsive direct-drag steering"
     ],
     "howToPlay": [
       "Pull down on the play field and release to launch. Pull diagonally to aim, or use Launch.",
-      "Watch the boulder roll and grow. Swipe horizontally to steer gently on the way.",
-      "Earn toy coins, upgrade Slingshot, Rock and Income, then roll again until you pass the finish flag. Your upgrades carry to the next route."
+      "Watch the boulder roll and grow. Drag horizontally and hold to steer toward a lane; use Left/Right keys on desktop.",
+      "Earn toy coins, upgrade Slingshot, Rock and Income, then roll again until you pass the finish flag. Every five Rock or Slingshot purchases unlocks an evolved material and form. All upgrades carry to the next route."
     ],
     "levels": "1,000 numbered seeded routes · repeatable runs",
     "saveKey": "lja:boulder-stampede:v1",
