@@ -39497,7 +39497,7 @@ export const GAMES: Game[] = [
       "Casual"
     ],
     "runtime": "Three.js",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2027-01-02",
     "status": "live",
     "bundled": true,
@@ -39520,7 +39520,7 @@ export const GAMES: Game[] = [
     ],
     "howToPlay": [
       "Tap the big button or press Space to fill the lower meter.",
-      "Start with 50 presses per bar and earn $0.75 in play money; buy Button, Efficiency or Auto Tap upgrades.",
+      "Start with 50 presses per bar and earn $0.75 in play money; buy Button, Efficiency or Auto Tap upgrades. Every Efficiency upgrade permanently drops the presses needed by one (minimum four).",
       "Reach level 12, then keep upgrading if you like. Pause Auto Tap at any time."
     ],
     "levels": "12 button stages · repeatable bars and upgrades",
