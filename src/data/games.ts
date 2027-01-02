@@ -39487,6 +39487,48 @@ export const GAMES: Game[] = [
     "saveKey": "lja:clockwork-tiles:v1"
   },
   {
+    "id": "boulder-stampede",
+    "name": "Boulder Stampede",
+    "tagline": "Sling a stone, smash the scenery, grow into a runaway boulder.",
+    "description": "An original 3D downhill slingshot game with a textured rolling boulder, bright grassy valleys, flexible elastic sling, breakable empty wooden crates, fences and sheds, debris and flying toy coins. Grow larger as you smash obstacles; upgrade your rock for rounder, stronger rolls, your slingshot for launch speed, and income for better payouts. Unlock a thousand deterministic routes across four landscapes. No ads, energy timers, real purchases or reset penalties. Local progress, keyboard controls and optional sound, music and particles.",
+    "categories": [
+      "Arcade",
+      "Casual",
+      "Physics",
+      "Action"
+    ],
+    "runtime": "Three.js",
+    "version": "1.0.0",
+    "updated": "2027-01-02",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/boulder-stampede/",
+    "siteUrl": "https://littlejoyarcade.site/games/boulder-stampede/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/boulder-stampede",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#8bd8ed",
+      "to": "#78ad3d",
+      "emoji": "🪨"
+    },
+    "highlights": [
+      "Real Three.js terrain, stone texture, elastic launcher and rolling camera",
+      "Boulder grows physically on each smash; debris and coin effects",
+      "Slingshot, Rock and Income upgrades; lasting progress",
+      "1,000 seeded, verified-completable routes across four landscapes",
+      "Mobile-first pull-and-release, optional steering, keyboard and effects controls"
+    ],
+    "howToPlay": [
+      "Pull down on the play field and release to launch. Pull diagonally to aim, or use Launch.",
+      "Watch the boulder roll and grow. Swipe horizontally to steer gently on the way.",
+      "Earn toy coins, upgrade Slingshot, Rock and Income, then roll again until you pass the finish flag. Your upgrades carry to the next route."
+    ],
+    "levels": "1,000 numbered seeded routes · repeatable runs",
+    "saveKey": "lja:boulder-stampede:v1",
+    "featured": true
+  },
+  {
     "id": "pocket-payday",
     "name": "Pocket Payday",
     "tagline": "One big shiny button. Ridiculous amounts of pretend cash.",

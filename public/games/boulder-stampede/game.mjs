@@ -1,0 +1,99 @@
+import {fresh,restore,stats,cost,upgrade,courseFor,launch,step,result,clamp,SAVE_KEY,COURSE_COUNT,TYPES} from './engine.mjs';
+import {createEffects} from '../_effects/effects.mjs?v=2';
+import {makeFallback} from './fallback.mjs';
+const $=id=>document.getElementById(id),root=$('game'),field=$('field');
+let state;try{state=restore(JSON.parse(localStorage.getItem(SAVE_KEY)))}catch{state=fresh()}
+let course=courseFor(state.course),scene=null,render3d=null,phase='ready',run=null,activePointer=null,steer=0,aim=0,pull=0,last=0,acc=0,springTime=0,prevCourse=0;
+const fx=createEffects({host:$('gear')});
+const save=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch{}};
+function phaseTo(p){phase=p;root.dataset.phase=p}
+function fmt(n){return n.toLocaleString('en-US')}
+function cards(){
+ const a=stats(state);
+ for(const u of document.querySelectorAll('[data-kind]')){
+  const k=u.dataset.kind,n=state[k],price=cost(state,k);
+  u.disabled=phase!=='ready'||state.coins<price||!Number.isFinite(price);
+  u.querySelector('.lvl').textContent='Level '+(n+1);
+  u.querySelector('.value').textContent=k==='power'?a.launch.toFixed(1)+' m/s':k==='size'?a.radius.toFixed(2)+' m':a.income.toFixed(1)+'×';
+  u.querySelector('.cost').textContent=Number.isFinite(price)?'◈ '+fmt(price):'MAX';
+  u.querySelector('.pips').innerHTML=Array.from({length:5},(_,i)=>'<i class="'+(i<n%5?'on':'')+'"></i>').join('');
+  u.setAttribute('aria-label',(k==='power'?'Slingshot':k==='size'?'Rock':'Income')+' level '+(n+1)+', '+(Number.isFinite(price)?price+' coins':'max level'))
+ }
+ $('wallet').textContent=fmt(state.coins);
+ $('course').textContent=course.theme.name+' · Route '+course.id.toLocaleString('en-US');
+ $('record').textContent='Best: '+fmt(state.best)+' m · '+fmt(state.totalRuns)+' runs';
+}
+function hud(){
+ const r=run,a=stats(state),distance=r?Math.floor(r.d):0,speed=r&&!r.done?Math.round(Math.hypot(r.vd,r.vx)*3.6):0,n=r?r.smashes:0,rad=r?r.radius:a.radius,base=r?r.baseRadius:a.radius;
+ $('distance').textContent=fmt(distance)+' m';
+ $('speed').innerHTML=speed+' <i>km/h</i>';
+ $('smashes').textContent=fmt(n);
+ $('progress').textContent=Math.min(100,Math.floor(distance/course.length*100))+'%';
+ $('progressfill').style.height=clamp(distance/course.length*100,0,100)+'%';
+ $('radius').textContent=rad.toFixed(2)+' m';
+ $('growfill').style.width=clamp((rad/base-1)/.8*100,0,100)+'%';
+ field.dataset.distance=String(distance);field.dataset.radius=rad.toFixed(3);
+}
+function preview(){scene?.preview(pull,aim,state);$('powerfill').style.width=(pull*100)+'%';$('aimhint').textContent=pull>.02?Math.round(pull*100)+'% power · '+(Math.abs(aim)<.035?'Straight':aim<0?'Aim left':'Aim right'):'Swipe down or use the launch button.'}
+function rebuild(){
+ if(scene&&prevCourse===course.id){scene.reset(state);return}
+ if(scene){const old=$('world'),next=old.cloneNode(false);scene.dispose();old.replaceWith(next);scene=null}
+ let canvas=$('world');
+ try{if(!render3d)throw Error('WebGL unavailable');scene=render3d(canvas,course,state);field.dataset.renderer='webgl'}
+ catch(error){console.warn('Boulder Stampede renderer fallback:',error?.message||error);const c=canvas.cloneNode(false);canvas.replaceWith(c);scene=makeFallback(c,course,state);field.dataset.renderer='fallback'}
+ prevCourse=course.id;
+}
+function ready(){
+ course=courseFor(state.course);run=null;pull=0;aim=0;steer=0;activePointer=null;phaseTo('ready');$('result').hidden=true;rebuild();preview();cards();hud()
+}
+function go(power=1,angle=aim){
+ if(phase!=='ready'||!scene)return;
+ const p=clamp(power,.15,1);run=launch(state,course,p,angle);run.baseRadius=stats(state).radius;springTime=0;acc=0;steer=0;activePointer=null;pull=p;aim=angle;phaseTo('roll');cards();hud();fx.emit('select',$('world'),{particles:false});$('notice').textContent='Boulder launched'
+}
+function flash(text){const p=$('pop');p.classList.remove('flash');p.textContent=text;void p.offsetWidth;p.classList.add('flash')}
+function finish(){
+ if(phase!=='roll'||!run?.done)return;
+ const out=result(state,course,run);state=out.state;save();phaseTo('result');cards();hud();scene?.payout(fx.particlesEnabled());fx.emit('complete',$('result'),{particles:fx.particlesEnabled()});$('result-head').textContent=out.finished?(course.id===COURSE_COUNT?'ALL ROUTES CLEARED!':'FINISH LINE!'):'NICE ROLL!';
+ $('payout').textContent='+'+fmt(out.coins);$('summary').textContent=fmt(out.distance)+' m · '+out.smashes+' smashed · Rock reached '+run.radius.toFixed(2)+' m';$('again').textContent=out.finished&&course.id<COURSE_COUNT?'NEXT ROUTE ↗':'ROLL AGAIN ↻';$('result').hidden=false;$('notice').textContent='Run complete. '+out.coins+' toy coins earned.';
+}
+function tick(t){
+ const dt=last?Math.min(.09,(t-last)/1000):0;last=t;
+ if(phase==='roll'&&run&&!document.hidden){
+  if(springTime<.16){springTime+=dt;scene?.preview(pull*Math.max(0,1-springTime/.16),aim,state)}
+  else{
+   acc+=dt;let events=[];while(acc>=1/60&&!run.done){step(state,course,run,1/60,steer);events.push(...run.events);acc-=1/60}
+   for(const ev of events){if(ev.kind==='smash'){scene?.smash(ev.prop,fx.particlesEnabled());flash('+'+TYPES[ev.prop.type].coins+' ◈  ·  GROW!');fx.emit('match',$('world'),{particles:false})}else{scene?.bump();fx.emit('blocked',$('world'),{particles:false})}}
+   scene?.rolling(run);hud();if(run.done)finish()
+  }
+ }
+ requestAnimationFrame(tick)
+}
+function pointerDown(e){
+ if(e.target.id!=='world'||activePointer!==null||phase==='result')return;e.preventDefault();
+ activePointer={id:e.pointerId,x:e.clientX,y:e.clientY};try{field.setPointerCapture(e.pointerId)}catch{}
+ if(phase==='ready'){pull=0;preview()}
+}
+function pointerMove(e){
+ if(activePointer?.id!==e.pointerId)return;e.preventDefault();let dx=e.clientX-activePointer.x,dy=e.clientY-activePointer.y;
+ if(phase==='ready'){let max=Math.max(42,field.clientHeight*.37);pull=clamp(Math.max(0,dy)/max,0,1);aim=clamp(-dx/Math.max(100,field.clientWidth*.55),-.39,.39);preview()}
+ else if(phase==='roll')steer=clamp(dx/45,-1,1)
+}
+function pointerUp(e,cancel=false){if(activePointer?.id!==e.pointerId)return;const was=activePointer;activePointer=null;steer=0;try{field.releasePointerCapture(e.pointerId)}catch{}
+ if(phase==='ready'){if(!cancel&&(pull>.09||e.clientY-was.y>7))go(Math.max(.15,pull),aim);else if(!cancel&&Math.hypot(e.clientX-was.x,e.clientY-was.y)<6){pull=0;aim=0;preview()}else{pull=0;preview()}}
+}
+field.addEventListener('pointerdown',pointerDown);field.addEventListener('pointermove',pointerMove);field.addEventListener('pointerup',e=>pointerUp(e));field.addEventListener('pointercancel',e=>pointerUp(e,true));field.addEventListener('lostpointercapture',e=>pointerUp(e,true));
+function resetPointer(){activePointer=null;steer=0;if(phase==='ready'){pull=0;preview()}}
+window.addEventListener('blur',resetPointer);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetPointer()});window.addEventListener('pagehide',save);
+window.addEventListener('keydown',e=>{
+ if(e.repeat&&e.code==='Space')return;if(e.target instanceof HTMLButtonElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter'].includes(e.code))e.preventDefault();else return;
+ if(phase==='ready'){if(e.code==='ArrowLeft'||e.code==='ArrowRight'){aim=clamp(aim+(e.code==='ArrowLeft'?-.07:.07),-.39,.39);pull=Math.max(.45,pull);preview()}else if(e.code==='ArrowUp'||e.code==='ArrowDown'){pull=clamp(pull+.18,0,1);preview()}else go(pull>.05?pull:1,aim)}
+ else if(phase==='roll'&&(e.code==='ArrowLeft'||e.code==='ArrowRight'))steer=e.code==='ArrowLeft'?-1:1;
+ else if(phase==='result'&&(e.code==='Space'||e.code==='Enter'))ready()
+});
+window.addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='ArrowRight')steer=0});
+$('launch').addEventListener('click',()=>go(pull>.05?pull:1,aim));
+$('again').addEventListener('click',ready);
+for(const u of document.querySelectorAll('[data-kind]'))u.addEventListener('click',()=>{if(phase!=='ready')return;let n=upgrade(state,u.dataset.kind);if(n){state=n;save();cards();preview();hud();fx.emit('match',u);$('notice').textContent=u.querySelector('.name').textContent+' upgraded'}});
+try{({makeScene:render3d}=await import('./scene.mjs'))}catch{}
+ready();requestAnimationFrame(tick);
