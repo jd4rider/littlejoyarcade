@@ -39487,6 +39487,47 @@ export const GAMES: Game[] = [
     "saveKey": "lja:clockwork-tiles:v1"
   },
   {
+    "id": "pocket-payday",
+    "name": "Pocket Payday",
+    "tagline": "One big red button. Ridiculous amounts of pretend cash.",
+    "description": "An original, intentionally simple toy-money clicker with a real Three.js 3D button, animated cartoon banknotes, falling stacks, glossy progress meters and three upgrade paths. Fill bars, improve your payout, lower the number of presses needed and unlock automatic tapping. Play money only; no real earnings, purchases, ads or gambling. Local saves and optional sound, music and particle controls.",
+    "categories": [
+      "Arcade",
+      "Relaxing",
+      "Casual"
+    ],
+    "runtime": "Three.js",
+    "version": "1.0.0",
+    "updated": "2027-01-02",
+    "status": "live",
+    "bundled": true,
+    "playUrl": "https://littlejoyarcade.site/games/pocket-payday/",
+    "siteUrl": "https://littlejoyarcade.site/games/pocket-payday/",
+    "repoUrl": "https://github.com/jd4rider/littlejoyarcade/tree/main/public/games/pocket-payday",
+    "releasesUrl": "https://github.com/jd4rider/littlejoyarcade/releases",
+    "downloads": [],
+    "cover": {
+      "from": "#6ae6ff",
+      "to": "#194d9b",
+      "emoji": "🔴"
+    },
+    "highlights": [
+      "Glossy 3D red button with springy travel",
+      "Original curved $1, $5, $20, $100 bills and green cash stacks",
+      "Three upgrade paths and 12 stages",
+      "Pause automatic taps at any time; no offline accumulation",
+      "Saved toy-money balance and optional effects"
+    ],
+    "howToPlay": [
+      "Tap the big red button or press Space to fill the lower meter.",
+      "Every full bar pays pretend money. Buy Button, Efficiency or Auto Tap upgrades.",
+      "Reach level 12, then keep upgrading if you like. Pause Auto Tap at any time."
+    ],
+    "levels": "12 button stages · repeatable bars and upgrades",
+    "saveKey": "lja:pocket-payday:v1",
+    "featured": true
+  },
+  {
     "id": "classic-spider-solitaire",
     "name": "Classic Spider Solitaire",
     "tagline": "Eight elegant King-to-Ace runs on a velvet card table.",
