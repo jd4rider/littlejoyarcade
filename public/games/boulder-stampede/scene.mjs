@@ -1,6 +1,7 @@
 import {Scene,Group,PerspectiveCamera,WebGLRenderer,HemisphereLight,DirectionalLight,Mesh,MeshStandardMaterial,MeshBasicMaterial,PlaneGeometry,BoxGeometry,SphereGeometry,IcosahedronGeometry,CylinderGeometry,ConeGeometry,TorusGeometry,BufferGeometry,Float32BufferAttribute,CanvasTexture,SRGBColorSpace,DoubleSide,MathUtils,Vector3,Quaternion,Color,InstancedMesh,Object3D,Fog,CatmullRomCurve3,TubeGeometry} from './three.min.mjs';
-import {rng,ground,stats,TYPES,tierIndex} from './engine.mjs?v=2';
-import {makeRockForm,makeSlingKit} from './tiers.mjs?v=2';
+import {rng,ground,stats,TYPES,tierIndex} from './engine.mjs?v=3';
+import {makeRockForm,makeSlingKit} from './tiers.mjs?v=3';
+import {decorateWorld,specialProp,debrisColor} from './worlds.mjs?v=3';
 const v=(x,y,z)=>new Vector3(x,y,z);
 const mat=(color,roughness=.87)=>new MeshStandardMaterial({color,roughness});
 const boxG=new BoxGeometry(1,1,1),cylG=new CylinderGeometry(1,1,1,12),coneG=new ConeGeometry(1,1,9),sphereG=new IcosahedronGeometry(1,1),ballG=new SphereGeometry(1,12,8);
@@ -20,6 +21,7 @@ function terrain(c){
  const geometry=new BufferGeometry();geometry.setAttribute('position',new Float32BufferAttribute(verts,3));geometry.setAttribute('color',new Float32BufferAttribute(colors,3));geometry.setIndex(idx);geometry.computeVertexNormals();return geometry;
 }
 function propModel(p){
+ const themed=specialProp(p);if(themed)return themed;
  const g=new Group(),m=(a,b,c,x,y,z,m=woodMat)=>mesh(g,boxG,m,x,y,z,a,b,c);
  if(p.type==='crate'){
   m(1.85,1.72,1.70,0,.86,0,woodLight);
@@ -49,15 +51,16 @@ function instance(parent,geometry,material,points){
 }
 export function makeScene(canvas,c,s){
  const renderer=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(1.35,devicePixelRatio||1));renderer.outputColorSpace=SRGBColorSpace;
- const world=new Scene();world.background=new Color(c.theme.sky);world.fog=new Fog(c.theme.fog,60,155);
+ const world=new Scene();world.background=new Color(c.theme.sky);const night=c.theme.id==='city';world.fog=new Fog(c.theme.fog,night?82:60,night?195:155);
  const camera=new PerspectiveCamera(59,1,.1,320);
- world.add(new HemisphereLight(0xffffff,0x6c8240,2.5));let sun=new DirectionalLight(0xfff1c5,2.6);sun.position.set(-19,30,12);world.add(sun);
- let rim=new DirectionalLight(0xc9e5ff,.6);rim.position.set(10,22,-35);world.add(rim);
+ world.add(new HemisphereLight(night?0xb3d7ff:0xffffff,night?0x655579:0x6c8240,night?1.65:2.5));let sun=new DirectionalLight(night?0xcee4ff:0xfff1c5,night?1.9:2.6);sun.position.set(-19,30,12);world.add(sun);
+ let rim=new DirectionalLight(night?0xeb91e3:0xc9e5ff,night?1.45:.6);rim.position.set(10,22,-35);world.add(rim);
  mesh(world,terrain(c),new MeshStandardMaterial({vertexColors:true,roughness:.98}),0,0,0);
- const random=rng(c.seed+77),props=new Map(),debris=[],trees=[],crowns=[],pines=[],branches=[],grass=[],stones=[],clouds=[];
- for(let i=0;i<13;i++){const side=i%2?1:-1,x=side*(40+random()*45),d=15+i*29;mountain(world,c,x,d,26+random()*26,14+random()*18)}
- for(let i=0;i<11;i++){let x=(random()-.5)*180,d=25+random()*250;let g=new Group();g.position.set(x,30+random()*8,-d);world.add(g);for(let j=0;j<5;j++)mesh(g,ballG,new MeshBasicMaterial({color:0xf5fbf7}),j*2.7,Math.sin(j)*.85,0,3.2,1.25+random()*.6,1.6);clouds.push(g)}
- for(let i=0;i<120;i++){let d=10+random()*(c.length+30),sign=random()<.5?-1:1,x=sign*(9+random()*28),h=2.9+random()*3.9,base=ground(c,x,d),pine=random()>.48;
+ const environment=decorateWorld(world,c);
+ const random=rng(c.seed+77),props=new Map(),debris=[],trees=[],crowns=[],pines=[],branches=[],grass=[],stones=[],clouds=[],debrisMats=new Map();
+ if(!night){if(c.theme.id!=='town'&&c.theme.id!=='harbor')for(let i=0;i<13;i++){const side=i%2?1:-1,x=side*(40+random()*45),d=15+i*29;mountain(world,c,x,d,26+random()*26,14+random()*18)}
+ for(let i=0;i<11;i++){let x=(random()-.5)*180,d=25+random()*250;let g=new Group();g.position.set(x,30+random()*8,-d);world.add(g);for(let j=0;j<5;j++)mesh(g,ballG,new MeshBasicMaterial({color:0xf5fbf7}),j*2.7,Math.sin(j)*.85,0,3.2,1.25+random()*.6,1.6);clouds.push(g)}}
+ if(!environment){for(let i=0;i<120;i++){let d=10+random()*(c.length+30),sign=random()<.5?-1:1,x=sign*(9+random()*28),h=2.9+random()*3.9,base=ground(c,x,d),pine=random()>.48;
   trees.push({x,y:base+h*.40,z:-d,sx:h*.09,sy:h*.8,sz:h*.09,ry:random()*6.28});
   if(pine){for(let j=0;j<3;j++){let f=1-j*.19;pines.push({x,y:base+h*(.48+j*.17),z:-d,sx:h*.33*f,sy:h*.46*f,sz:h*.33*f,ry:random()*6.28,color:random()>.5?c.theme.tree:0x7aaf45})}}
   else {for(let j=0;j<3;j++){let a=j*2.094;crowns.push({x:x+Math.sin(a)*h*.20,y:base+h*.88+(j%2)*h*.07,z:-d+Math.cos(a)*h*.14,sx:h*.39,sy:h*.28,sz:h*.35,ry:random()*6.28,color:c.theme.tree})}}
@@ -68,7 +71,7 @@ export function makeScene(canvas,c,s){
  instance(world,sphereG,mat(0xffffff),stones);
  const blade=new BufferGeometry();blade.setAttribute('position',new Float32BufferAttribute([-.075,0,0,.075,0,0,.03,.62,.06,-.07,.34,.045],3));blade.setIndex([0,1,2,0,2,3]);blade.computeVertexNormals();
  for(let i=0;i<4750;i++){let d=i<1200?-10+random()*37:-8+random()*(c.length+20),x=(random()-.5)*53;if(d<10&&Math.abs(x)<7)continue;if(Math.abs(x)<4&&random()<.85)continue;let h=.4+random()*.85;grass.push({x,y:ground(c,x,d)+.01,z:-d,sx:h,sy:h,sz:h,ry:random()*6.28,rz:(random()-.5)*.44,color:random()>.55?c.theme.dark:c.theme.grass})}
- instance(world,blade,new MeshStandardMaterial({color:0xffffff,side:DoubleSide,roughness:1}),grass);
+ instance(world,blade,new MeshStandardMaterial({color:0xffffff,side:DoubleSide,roughness:1}),grass);}
  for(const p of c.props){let m=propModel(p);m.position.set(p.x,ground(c,p.x,p.d),-p.d);m.rotation.y=p.rotation;world.add(m);props.set(p.id,m)}
  const launcher=new Group();world.add(launcher);
  let sling=makeSlingKit(s.power,c);launcher.add(sling.posts);
@@ -117,17 +120,18 @@ export function makeScene(canvas,c,s){
   m.position.set(x,y,z);debris.push({m,velocity,spin:v(random()*6,random()*6,random()*6),age:0,life,coin});
  }
  function smash(p,particles){const m=props.get(p.id);if(m)m.visible=false;shake=.8;
-  const stone=p.type==='tower',color=stone?stoneMat:woodLight,y=ground(c,p.x,p.d)+.4;
-  if(particles)for(let j=0;j<Math.min(p.type==='shed'?16:10,100-debris.length);j++){let scale=.20+random()*.53;fragment(p.x,y+random()*1.5,-p.d,color,scale,v((random()-.5)*8,3+random()*5,(random()-.5)*8),1.4+random()*1.1)}
+  const shade=debrisColor(p.type);if(shade!==undefined&&!debrisMats.has(p.type))debrisMats.set(p.type,mat(shade,.65));
+  const color=debrisMats.get(p.type)||(p.type==='tower'?stoneMat:woodLight),y=ground(c,p.x,p.d)+.4;
+  if(particles)for(let j=0;j<Math.min(TYPES[p.type].radius>2?16:10,100-debris.length);j++){let scale=.20+random()*.53;fragment(p.x,y+random()*1.5,-p.d,color,scale,v((random()-.5)*8,3+random()*5,(random()-.5)*8),1.4+random()*1.1)}
   if(particles)for(let i=0;i<4;i++)fragment(p.x,y+.5,-p.d,goldMat,.82,v((random()-.5)*2.8,4+random()*3,(random()-.5)*2),1.25+random()*.4,true)
  }
  function payout(particles){if(!particles)return;for(let i=0;i<18;i++)fragment(lastPos.x,lastPos.y+currentRadius*.8,lastPos.z,goldMat,.7+random()*.4,v((random()-.5)*4,5+random()*5,(random()-.5)*4),1.4+random()*.7,true)}
  function animate(t){if(disposed)return;if(document.hidden||(lastT&&t-lastT<28)){raf=requestAnimationFrame(animate);return}let dt=lastT?Math.min(.09,(t-lastT)/1000):0;lastT=t;drawtime=t/1000;shake*=Math.exp(-dt*5);
   for(let i=debris.length-1;i>=0;i--){const a=debris[i];a.age+=dt;let p=a.m.position;a.velocity.y-=dt*(a.coin?5:11);p.addScaledVector(a.velocity,dt);a.m.rotation.x+=a.spin.x*dt;a.m.rotation.z+=a.spin.z*dt;const floor=ground(c,p.x,-p.z)+.12;if(!a.coin&&p.y<floor){p.y=floor;a.velocity.y=Math.abs(a.velocity.y)*.34;a.velocity.x*=.77;a.velocity.z*=.77}if(a.age>a.life){world.remove(a.m);debris.splice(i,1)}}
   for(let f of [flag,flag2]){const p=f.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*2.3+t*.004)*.22*(p.getX(i)+1.7)/3.4);p.needsUpdate=true}
-  renderer.render(world,camera);raf=requestAnimationFrame(animate)
+  environment?.tick(t/1000,lastPos);renderer.render(world,camera);raf=requestAnimationFrame(animate)
  }
  function reset(newState){for(const m of props.values())m.visible=true;for(const a of debris)world.remove(a.m);debris.length=0;rock.rotation.set(.2,.2,.3);shake=0;preview(0,0,newState)}
  preview();raf=requestAnimationFrame(animate);
- return {preview,rolling,smash,payout,reset,bump(){shake=.45},dispose(){disposed=true;cancelAnimationFrame(raf);ro.disconnect();world.traverse(o=>{if(o.geometry&&![boxG,cylG,coneG,sphereG,ballG].includes(o.geometry))o.geometry.dispose()});rockForm.dispose();sling.dispose();shadowTex.dispose();renderer.dispose()}};
+ return {preview,rolling,smash,payout,reset,setParticles(on){environment?.setParticles(on)},bump(){shake=.45},dispose(){disposed=true;cancelAnimationFrame(raf);ro.disconnect();world.traverse(o=>{if(o.geometry&&![boxG,cylG,coneG,sphereG,ballG].includes(o.geometry))o.geometry.dispose()});rockForm.dispose();sling.dispose();shadowTex.dispose();environment?.dispose();for(let m of debrisMats.values())m.dispose();renderer.dispose()}};
 }

@@ -1,11 +1,11 @@
 // Accessible non-WebGL fallback using the same deterministic physics.
-import {stats,TYPES,ROCK_TIERS,SLING_TIERS,tierIndex} from './engine.mjs?v=2';
+import {stats,TYPES,ROCK_TIERS,SLING_TIERS,tierIndex} from './engine.mjs?v=3';
 export function makeFallback(canvas,c,s){
- const ctx=canvas.getContext('2d');let hidden=new Set(),x=0,d=-.9,r=stats(s).radius,roll=false,p=0,dead=false,raf;
+ const ctx=canvas.getContext('2d');const hex=n=>'#'+n.toString(16).padStart(6,'0');let hidden=new Set(),x=0,d=-.9,r=stats(s).radius,roll=false,p=0,dead=false,raf;
  function loop(){if(dead)return;
   let w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(1.8,devicePixelRatio||1);
   if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)}
-  ctx.setTransform(scale,0,0,scale,0,0);let sky=ctx.createLinearGradient(0,0,0,h*.5);sky.addColorStop(0,'#86d4ef');sky.addColorStop(1,'#c7e6b0');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);ctx.fillStyle='#7da943';ctx.beginPath();ctx.moveTo(0,h*.30);for(let i=0;i<=20;i++)ctx.lineTo(w*i/20,h*(.27+Math.sin(i*.8)*.06));ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();ctx.fillStyle='#a8cb63';ctx.beginPath();ctx.moveTo(w*.42,h*.24);ctx.lineTo(w*.58,h*.24);ctx.lineTo(w*.97,h);ctx.lineTo(w*.03,h);ctx.fill();
+  ctx.setTransform(scale,0,0,scale,0,0);let sky=ctx.createLinearGradient(0,0,0,h*.5);sky.addColorStop(0,hex(c.theme.sky));sky.addColorStop(1,hex(c.theme.fog));ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);ctx.fillStyle=hex(c.theme.dark);ctx.beginPath();ctx.moveTo(0,h*.30);for(let i=0;i<=20;i++)ctx.lineTo(w*i/20,h*(.27+Math.sin(i*.8)*.06));ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();ctx.fillStyle=hex(c.theme.path);ctx.beginPath();ctx.moveTo(w*.42,h*.24);ctx.lineTo(w*.58,h*.24);ctx.lineTo(w*.97,h);ctx.lineTo(w*.03,h);ctx.fill();
   function project(px,pd){let f=Math.max(.10,Math.min(1.4,1-(pd-d)/90));return [w*.5+(px-x)*w*.052*f,h*.65-(pd-d)*h*.012*f,f]}
   for(const a of c.props){if(hidden.has(a.id)||a.d<d-8||a.d>d+85)continue;let [sx,sy,f]=project(a.x,a.d),sz=w*.07*TYPES[a.type].radius*f;ctx.fillStyle=a.type==='tower'?'#91998d':'#ad7e4e';ctx.fillRect(sx-sz/2,sy-sz,sz,sz);ctx.strokeStyle='#705c44';ctx.strokeRect(sx-sz/2,sy-sz,sz,sz)}
   if(!roll){let yy=h*.75,l=w*.20,rr=w*.80;ctx.strokeStyle=tierIndex(s.power)<3?'#8b5839':'#58636e';ctx.lineWidth=Math.max(6,w*.038);ctx.lineCap='round';for(const px of [l,rr]){ctx.beginPath();ctx.moveTo(px,yy);ctx.lineTo(px,yy-h*.18);ctx.stroke()}ctx.strokeStyle=SLING_TIERS[tierIndex(s.power)].color;ctx.lineWidth=Math.max(3,w*(tierIndex(s.power)>2?.024:.014));ctx.beginPath();ctx.moveTo(l,yy-h*.15);ctx.quadraticCurveTo(w*.5,yy+p*h*.14,rr,yy-h*.15);ctx.stroke()}

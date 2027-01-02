@@ -1,6 +1,6 @@
-import {fresh,restore,stats,cost,upgrade,courseFor,launch,step,result,clamp,SAVE_KEY,COURSE_COUNT,TYPES,ROCK_TIERS,SLING_TIERS,tierIndex,dragLane,CAP} from './engine.mjs?v=2';
+import {fresh,restore,stats,cost,upgrade,courseFor,launch,step,result,clamp,SAVE_KEY,COURSE_COUNT,TYPES,ROCK_TIERS,SLING_TIERS,tierIndex,dragLane,CAP} from './engine.mjs?v=3';
 import {createEffects} from '../_effects/effects.mjs?v=2';
-import {makeFallback} from './fallback.mjs?v=2';
+import {makeFallback} from './fallback.mjs?v=3';
 const $=id=>document.getElementById(id),root=$('game'),field=$('field');
 let state;try{state=restore(JSON.parse(localStorage.getItem(SAVE_KEY)))}catch{state=fresh()}
 let course=courseFor(state.course),scene=null,render3d=null,phase='ready',run=null,activePointer=null,steer=0,aim=0,pull=0,last=0,acc=0,springTime=0,prevCourse=0,evolutionTimer=0;
@@ -11,7 +11,7 @@ function phaseTo(p){phase=p;root.dataset.phase=p}
 function fmt(n){return n.toLocaleString('en-US')}
 function cards(){
  const a=stats(state);
- field.dataset.rockTier=String(a.rockTier);field.dataset.slingshotTier=String(a.slingTier);
+ field.dataset.theme=course.theme.id;field.dataset.rockTier=String(a.rockTier);field.dataset.slingshotTier=String(a.slingTier);
  for(const u of document.querySelectorAll('[data-kind]')){
   const k=u.dataset.kind,n=state[k],price=cost(state,k);
   u.disabled=phase!=='ready'||state.coins<price||!Number.isFinite(price);
@@ -55,7 +55,7 @@ function rebuild(){
  prevCourse=course.id;
 }
 function ready(){
- course=courseFor(state.course);run=null;pull=0;aim=0;steer=0;activePointer=null;keys.clear();phaseTo('ready');$('result').hidden=true;rebuild();preview();cards();hud()
+ course=courseFor(state.course);field.dataset.lastSmash='';run=null;pull=0;aim=0;steer=0;activePointer=null;keys.clear();phaseTo('ready');$('result').hidden=true;rebuild();preview();cards();hud()
 }
 function go(power=1,angle=aim){
  if(phase!=='ready'||!scene)return;
@@ -69,11 +69,12 @@ function finish(){
 }
 function tick(t){
  const dt=last?Math.min(.09,(t-last)/1000):0;last=t;
+ scene?.setParticles?.(fx.particlesEnabled());
  if(phase==='roll'&&run&&!document.hidden){
   if(springTime<.16){springTime+=dt;scene?.preview(pull*Math.max(0,1-springTime/.16),aim,state)}
   else{
    acc+=dt;let events=[];while(acc>=1/60&&!run.done){step(state,course,run,1/60,steer);events.push(...run.events);acc-=1/60}
-   for(const ev of events){if(ev.kind==='smash'){scene?.smash(ev.prop,fx.particlesEnabled());flash('+'+TYPES[ev.prop.type].coins+' ◈  ·  GROW!');fx.emit('match',$('world'),{particles:false})}else{scene?.bump();fx.emit('blocked',$('world'),{particles:false})}}
+   for(const ev of events){if(ev.kind==='smash'){field.dataset.lastSmash=ev.prop.type;scene?.smash(ev.prop,fx.particlesEnabled());flash('+'+TYPES[ev.prop.type].coins+' ◈  ·  GROW!');fx.emit('match',$('world'),{particles:false})}else{scene?.bump();fx.emit('blocked',$('world'),{particles:false})}}
    scene?.rolling(run);hud();if(run.done)finish()
   }
  }
@@ -115,5 +116,5 @@ function celebrate(k,n){
  evolutionTimer=setTimeout(()=>panel.classList.remove('show'),2100);fx.emit('complete',$('world'));$('notice').textContent=t.name+' evolved to tier '+(tierIndex(n)+1)
 }
 for(const u of document.querySelectorAll('[data-kind]'))u.addEventListener('click',()=>{if(phase!=='ready')return;const k=u.dataset.kind,before=state[k];let n=upgrade(state,k);if(n){state=n;save();cards();preview();hud();if((k==='power'||k==='size')&&tierIndex(state[k])>tierIndex(before))celebrate(k,state[k]);else{fx.emit('match',u);$('notice').textContent=u.querySelector('.name').textContent+' upgraded'}}});
-try{({makeScene:render3d}=await import('./scene.mjs?v=2'))}catch{}
+try{({makeScene:render3d}=await import('./scene.mjs?v=3'))}catch{}
 ready();requestAnimationFrame(tick);

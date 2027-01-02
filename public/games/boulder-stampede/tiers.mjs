@@ -1,6 +1,6 @@
 // Original procedural upgrade forms; no external textures or models.
 import {Group,Mesh,MeshStandardMaterial,BoxGeometry,CylinderGeometry,ConeGeometry,TorusGeometry,PlaneGeometry,IcosahedronGeometry,BufferGeometry,Float32BufferAttribute,CanvasTexture,SRGBColorSpace,DoubleSide,CatmullRomCurve3,TubeGeometry,Vector3} from './three.min.mjs';
-import {rng,ROCK_TIERS,tierIndex,ground} from './engine.mjs?v=2';
+import {rng,ROCK_TIERS,tierIndex,ground} from './engine.mjs?v=3';
 const C=(r,g,b)=>'rgb('+Math.round(r)+','+Math.round(g)+','+Math.round(b)+')';
 const v=(x,y,z)=>new Vector3(x,y,z);
 function texture(size,draw){let c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'),size);let t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;return t}

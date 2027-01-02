@@ -39490,7 +39490,7 @@ export const GAMES: Game[] = [
     "id": "boulder-stampede",
     "name": "Boulder Stampede",
     "tagline": "Sling a stone, smash the scenery, grow into a runaway boulder.",
-    "description": "An original 3D downhill slingshot game with a textured rolling boulder, bright grassy valleys, flexible elastic sling, breakable empty wooden crates, fences and sheds, debris and flying toy coins. Grow larger as you smash obstacles; upgrade your rock for rounder, stronger rolls, your slingshot for launch speed, and income for better payouts. Unlock a thousand deterministic routes across four landscapes. Six evolving rock forms and six changing slingshot materials unlock every five purchases. Responsive drag-and-hold steering. No ads, energy timers, real purchases or reset penalties. Local progress, keyboard controls and optional sound, music and particles.",
+    "description": "An original 3D downhill slingshot game with a textured rolling boulder, bright grassy valleys, flexible elastic sling, breakable empty wooden crates, fences and sheds, debris and flying toy coins. Grow larger as you smash obstacles; upgrade your rock for rounder, stronger rolls, your slingshot for launch speed, and income for better payouts. Unlock a thousand deterministic routes across nine distinct landscapes including farms, forests, towns, neon cities and a waterfront carnival. Six evolving rock forms and six changing slingshot materials unlock every five purchases. Responsive drag-and-hold steering. No ads, energy timers, real purchases or reset penalties. Local progress, keyboard controls and optional sound, music and particles.",
     "categories": [
       "Arcade",
       "Casual",
@@ -39498,7 +39498,7 @@ export const GAMES: Game[] = [
       "Action"
     ],
     "runtime": "Three.js",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2027-01-02",
     "status": "live",
     "bundled": true,
@@ -39516,7 +39516,7 @@ export const GAMES: Game[] = [
       "Real Three.js terrain, stone texture, elastic launcher and rolling camera",
       "Boulder grows physically on each smash; debris and coin effects",
       "Slingshot, Rock and Income upgrades; lasting progress",
-      "1,000 seeded, verified-completable routes across four landscapes",
+      "1,000 seeded, verified-completable routes across nine distinct landscapes including farms, forests, towns, neon cities and a waterfront carnival",
       "Six milestone forms each for Rock and Slingshot; responsive direct-drag steering"
     ],
     "howToPlay": [
