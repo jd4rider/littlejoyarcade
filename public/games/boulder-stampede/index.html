@@ -1,22 +1,21 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8dd6eb"><title>Boulder Stampede | Little Joy Arcade</title><meta name="description" content="Sling a boulder across a sunny valley, watch it grow as it smashes wooden obstacles, and upgrade your rock for the next run."><link rel="canonical" href="https://littlejoyarcade.site/games/boulder-stampede/"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="style.css?v=3"></head>
-<body data-game="boulder-stampede"><main id="game" class="game" data-phase="ready">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8dd6eb"><title>Boulder Stampede | Little Joy Arcade</title><meta name="description" content="Sling a boulder across a sunny valley, watch it grow as it smashes wooden obstacles, and upgrade your rock for the next run."><link rel="canonical" href="https://littlejoyarcade.site/games/boulder-stampede/"><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="style.css?v=4"></head>
+<body data-game="boulder-stampede"><main id="game" class="game" data-phase="ready" data-pulling="false">
  <header class="top"><div class="wallet"><span class="coin" aria-hidden="true">◈</span><output id="wallet" aria-label="Play coins">0</output></div><div class="brand"><strong>BOULDER STAMPEDE</strong><small id="course">Sunbeam Valley · Route 1</small></div><div id="gear"></div></header>
  <section class="field" id="field" aria-label="Boulder slingshot and rolling field">
-  <canvas id="world" tabindex="0" role="application" aria-label="Drag anywhere down to pull back the slingshot and release to launch. Arrow keys aim; Space launches. While rolling, swipe horizontally to steer."></canvas>
+  <canvas id="world" tabindex="0" role="application" aria-label="Drag anywhere down to pull back the slingshot and release to launch. Arrow keys aim and draw back. Hold Space to pull and release Space to roll. Escape cancels. While rolling, swipe horizontally to steer."></canvas>
   <div class="hud"><div class="stat"><small>DISTANCE</small><strong id="distance">0 m</strong></div><div class="stat"><small>SPEED</small><strong id="speed">0 <i>km/h</i></strong></div><div class="stat"><small>SMASHES</small><strong id="smashes">0</strong></div></div>
   <div class="growth" id="growth"><small>BOULDER GROWTH</small><div class="growth-track"><i id="growfill"></i></div><strong id="radius">1.05 m</strong></div>
   <div class="progress" aria-label="Course progress"><span aria-hidden="true">🏁</span><div class="progress-track"><i id="progressfill"></i></div><strong id="progress">0%</strong></div>
   <div id="pop" class="pop" aria-hidden="true"></div>
-  <div class="instructions" id="instructions"><b>Pull back, then release!</b><span id="aimhint">Swipe down or use the launch button.</span><div class="power-meter"><i id="powerfill"></i></div></div>
-  <button type="button" id="launch" class="primary launch">LAUNCH <span>↗</span></button>
+  <div class="instructions" id="instructions"><b>Pull back, then release!</b><span id="aimhint">Drag the rock down, then let go.</span><div class="power-meter"><i id="powerfill"></i></div></div>
   <div class="roll-controls"><div class="steer-strip" aria-hidden="true"><span id="lane-target"></span><i id="lane-marker"></i></div><div class="rolltip" id="rolltip">Drag left or right to steer</div></div>
   <div class="evolution" id="evolution" aria-hidden="true"><span id="evo-tier"></span><strong id="evo-name"></strong><small id="evo-detail">New material · stronger roll</small></div>
   <section class="result" id="result" hidden aria-label="Run complete"><p id="result-head">NICE ROLL!</p><div class="resultcoins"><span class="coin" aria-hidden="true">◈</span><strong id="payout">+0</strong></div><div id="summary">0 m · 0 obstacles smashed</div><button class="primary" id="again">ROLL AGAIN ↻</button></section>
  </section>
- <section class="upgrades" id="upgrades" aria-label="Upgrades">
+ <div class="upgrade-tray" id="upgrade-tray"><section class="upgrades" id="upgrades" aria-label="Upgrades">
  <button class="upgrade" data-kind="power"><img src="sling.svg" alt=""><span class="name">Slingshot</span><span class="lvl">Level 1</span><span class="tier"></span><div class="pips"></div><span class="value">15 m/s</span><span class="cost">◈ 10</span></button>
  <button class="upgrade" data-kind="size"><img src="rock.svg" alt=""><span class="name">Rock</span><span class="lvl">Level 1</span><span class="tier"></span><div class="pips"></div><span class="value">1.05 m</span><span class="cost">◈ 10</span></button>
  <button class="upgrade" data-kind="income"><img src="coins.svg" alt=""><span class="name">Income</span><span class="lvl">Level 1</span><span class="tier"></span><div class="pips"></div><span class="value">1.0×</span><span class="cost">◈ 10</span></button>
  </section>
- <footer><span id="record">Best: 0 m · 0 runs</span><span>TOY COINS · NO ADS</span></footer><div class="sr" role="status" aria-live="polite" id="notice"></div>
-</main><script type="module" src="game.mjs?v=3"></script></body></html>
+ <footer><span id="record">Best: 0 m · 0 runs</span><span>TOY COINS · NO ADS</span></footer></div><div class="sr" role="status" aria-live="polite" id="notice"></div>
+</main><script type="module" src="game.mjs?v=4"></script></body></html>

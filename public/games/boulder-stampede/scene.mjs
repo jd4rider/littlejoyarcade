@@ -1,5 +1,5 @@
 import {Scene,Group,PerspectiveCamera,WebGLRenderer,HemisphereLight,DirectionalLight,Mesh,MeshStandardMaterial,MeshBasicMaterial,PlaneGeometry,BoxGeometry,SphereGeometry,IcosahedronGeometry,CylinderGeometry,ConeGeometry,TorusGeometry,BufferGeometry,Float32BufferAttribute,CanvasTexture,SRGBColorSpace,DoubleSide,MathUtils,Vector3,Quaternion,Color,InstancedMesh,Object3D,Fog,CatmullRomCurve3,TubeGeometry} from './three.min.mjs';
-import {rng,ground,stats,TYPES,tierIndex} from './engine.mjs?v=3';
+import {rng,ground,stats,TYPES,tierIndex} from './engine.mjs?v=4';
 import {makeRockForm,makeSlingKit} from './tiers.mjs?v=3';
 import {decorateWorld,specialProp,debrisColor} from './worlds.mjs?v=3';
 const v=(x,y,z)=>new Vector3(x,y,z);
@@ -89,7 +89,7 @@ export function makeScene(canvas,c,s){
  const coinG=new CylinderGeometry(.34,.34,.09,24),coinRing=new TorusGeometry(.25,.03,6,24),coinFace=new CylinderGeometry(.105,.105,.015,6);
  let raf,disposed=false,oldD=0,oldX=0,lastPos=v(0,0,0),viewX=0,viewD=0,currentRadius=stats(s).radius,renderRadius=stats(s).radius,rockLevel=0,lastT=0,drawtime=0,mode='ready',shake=0;
  const aim=v(0,0,0),desiredPos=v(0,0,0),desiredLook=v(0,0,0),q=new Quaternion();
- function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(mode==='ready')look(0,0,currentRadius,true)}
  const ro=new ResizeObserver(size);ro.observe(canvas);size();
  function ropes(x,d,r,pull=0){let y=ground(c,x,d)+r*.6;
   const px=sling.postX,ph=sling.anchorH,pd=sling.d;
@@ -102,9 +102,14 @@ export function makeScene(canvas,c,s){
  }
  function look(x,d,r,immediate=false){const aspect=camera.aspect,wide=aspect>1.2,isRolling=mode==='roll';
   const back=isRolling?(wide?7.8:6.1)+r*1.45:(wide?9.5:9.0)+r*1.25,height=isRolling?3.8+r*.8:(wide?5.4:5.25)+r*.62;let y=ground(c,x,d);
-  const fov=isRolling?57:50;if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
+  // Fit both posts in very tall portrait frames without shrinking the canvas.
+  const fitFov=2*Math.atan((sling.postX+.65)/Math.max(1,back+.4)/Math.max(.34,aspect))*180/Math.PI;
+  const fov=isRolling?57:Math.min(76,Math.max(48,fitFov));if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
   desiredPos.set(x*.90,y+height,-d+back);
-  desiredLook.set(x*.98,y+.95+r*.46,-d-(isRolling?7.0:5.5));
+  // Short embedded frames still need the ready rock above the overlay tray.
+  // Tall/immersive framing is unchanged.
+  const compact=canvas.clientHeight<355;
+  desiredLook.set(x*.98,y+.95+r*.46,-d-(isRolling?7.0:compact?-1.2:3.0));
   if(immediate)camera.position.copy(desiredPos);else camera.position.lerp(desiredPos,.16);
   if(shake>.02)camera.position.x+=Math.sin(drawtime*65)*shake*.15;
   camera.lookAt(desiredLook);

@@ -20,6 +20,8 @@ export const SLING_TIERS=[
 ];
 export function tierIndex(level){return Math.min(5,Math.floor(clamp(level||0,0,CAP)/5))}
 export function dragLane(start,dx,width){return clamp(start+dx/Math.max(100,width)*52,-20,20)}
+// The full-height field remains stable while the tray translates offscreen.
+export function pullFromDrag(dy,height){return clamp(Math.max(0,dy)/Math.min(155,Math.max(42,height*.24)),0,1)}
 
 export const THEMES=[
  {id:'valley',name:'Sunbeam Valley',sky:0x95d9ef,fog:0xc6e6c1,grass:0x97c74e,dark:0x5d9938,path:0xbcd877,tree:0x5ca431,hill:0x7eaf5f},
