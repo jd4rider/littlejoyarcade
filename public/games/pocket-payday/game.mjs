@@ -1,4 +1,4 @@
-import {fresh,restore,stats,price,buy,addPresses,money,SAVE_KEY,treasureFor} from './engine.mjs?v=2';
+import {fresh,restore,stats,price,buy,addPresses,money,SAVE_KEY,treasureFor} from './engine.mjs?v=3';
 import {createEffects} from '../_effects/effects.mjs?v=2';
 const $=id=>document.getElementById(id),stage=$('stage'),button=$('press'),fx=createEffects({host:$('gear')});let state;
 try{state=restore(JSON.parse(localStorage.getItem(SAVE_KEY)))}catch{state=fresh()}
@@ -33,5 +33,5 @@ const pauseFrame=()=>{carry=0;last=performance.now();if(dirty)save()};document.a
 window.addEventListener('keydown',e=>{if(e.code==='Space'&&(e.target===document.body||e.target===document.documentElement)){e.preventDefault();if(!e.repeat)press()}});stage.addEventListener('contextmenu',e=>e.preventDefault());
 function tick(t){requestAnimationFrame(tick);let dt=Math.min(.2,(t-last)/1000);last=t;scene?.particles(fx.particlesEnabled());if(document.hidden||state.paused||!state.auto){carry=0;return}carry+=stats(state).rate*dt;let n=Math.floor(carry);if(n>0){carry-=n;press(n,false)}if(dirty&&t-lastSaved>1000)save()}
 render();requestAnimationFrame(tick);
-import('./scene.mjs?v=2').then(({createScene})=>{try{scene=createScene($('scene'),stage);scene.setTier(stats(state).stage);stage.dataset.renderer='webgl'}catch{stage.dataset.renderer='fallback'}}).catch(()=>{stage.dataset.renderer='fallback'});
+import('./scene.mjs?v=3').then(({createScene})=>{try{scene=createScene($('scene'),stage);scene.setTier(stats(state).stage);stage.dataset.renderer='webgl'}catch{stage.dataset.renderer='fallback'}}).catch(()=>{stage.dataset.renderer='fallback'});
 $('scene').addEventListener('webglcontextlost',e=>{e.preventDefault();scene?.dispose();scene=null;stage.dataset.renderer='fallback'});

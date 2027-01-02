@@ -4,3 +4,5 @@ Original portrait toy clicker. Money is fictional and nonredeemable. No network 
 The economy is pure and tested in tests/pocket-payday.test.mjs. The WebGL scene degrades to interactive CSS art if WebGL is unavailable. Saved state is local to the browser. Press the red button or use Space; Auto Tap can be paused.
 
 Version 1.1: fresh starts require 50 presses per bar and pay $0.75 in toy money. First button upgrade costs $2.44, first efficiency upgrade $30, and first auto tap $50. The gold starter becomes red on the first upgrade. The ramp preserves the existing level-six and max-button milestones and all earned cash, levels and valid saved press progress. The button fits the actual stage dimensions (including fullscreen) and its touch target follows the projection.
+
+Version 1.2: 50 starting presses, one fewer for every efficiency upgrade until the four-press minimum. Raising the button payout never raises the press requirement. Efficiency stops at MAX rather than charging for a no-op. Old saves keep earned cash, levels and total taps; when already counted taps meet the new shorter target, the completed bar is credited and the surplus stays in the meter.

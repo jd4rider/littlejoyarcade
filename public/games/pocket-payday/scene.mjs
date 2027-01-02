@@ -1,5 +1,5 @@
 import {Scene,Group,OrthographicCamera,WebGLRenderer,HemisphereLight,DirectionalLight,Mesh,MeshPhysicalMaterial,MeshBasicMaterial,LatheGeometry,Vector2,Vector3,PlaneGeometry,CanvasTexture,SRGBColorSpace,DoubleSide,MathUtils,BoxGeometry,SphereGeometry,CylinderGeometry,BufferGeometry,Float32BufferAttribute,OctahedronGeometry,TorusGeometry} from './three.min.mjs';
-import {treasureFor,buttonLayout} from './engine.mjs?v=2';
+import {treasureFor,buttonLayout} from './engine.mjs?v=3';
 const rand=(a,b)=>a+Math.random()*(b-a);
 const values=[1,5,20,100,'stack'];
 const palette={1:['#b0f16a','#4ea83d','#1b7331'],5:['#81ed78','#179747','#114e39'],20:['#ffe153','#f49318','#237b42'],100:['#20bd9e','#08786c','#e5ab32'],stack:['#c8ff7d','#6fbf29','#32883b']};
